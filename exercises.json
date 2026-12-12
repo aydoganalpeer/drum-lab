@@ -17073,6 +17073,502 @@
    ]
   },
   {
+   "id": "island-in-the-sun",
+   "cat": "sarki",
+   "artist": "Weezer",
+   "genre": "rock",
+   "song": true,
+   "start": 0,
+   "level": 2,
+   "ts": "4/4",
+   "sub": 2,
+   "bpm": 100,
+   "goal": 115,
+   "songBpm": 115,
+   "title": {
+    "tr": "Island in the Sun",
+    "nl": "Island in the Sun",
+    "en": "Island in the Sun"
+   },
+   "tip": {
+    "tr": "Neredeyse bütün şarkı temel beat: hi-hat sekizlik, kick 1 ve 3, trampet 2 ve 4. Kıta ve nakaratların son ölçüsünde 4’te hi-hat yerine crash. İkinci nakaratın tekrarında birkaç ölçüde kick 3’ün &’inde de var. Davul 2 ölçü gitardan sonra girer.",
+    "nl": "Bijna het hele nummer is de basisbeat: hi-hat in achtsten, kick op 1 en 3, snare op 2 en 4. In de laatste maat van de coupletten en refreinen een crash op 4 in plaats van de hi-hat. In de herhaling van het tweede refrein zit in een paar maten ook een kick op de en van 3. De drums komen binnen na 2 maten gitaar.",
+    "en": "Almost the whole song is the basic beat: eighths on the hi-hat, kick on 1 and 3, snare on 2 and 4. In the last bar of the verses and choruses a crash on 4 instead of the hi-hat. In the repeat of the second chorus a few bars also have a kick on the & of 3. The drums come in after 2 bars of guitar."
+   },
+   "ytq": "Weezer Island in the Sun",
+   "yt": {
+    "id": "beX-9wW5rL0",
+    "map": [
+     [
+      0,
+      0.416
+     ],
+     [
+      94,
+      197.221
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "name": {
+      "tr": "Giriş",
+      "nl": "Intro",
+      "en": "Intro"
+     },
+     "bars": [
+      {
+       "mr": 2
+      },
+      {
+       "HH": "xxxxxxxx",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Kıta 1",
+      "nl": "Couplet 1",
+      "en": "Verse 1"
+     },
+     "bars": [
+      {
+       "HH": "xxxxxxxx",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "HH": "xxxxxx-x",
+       "CR": "------x-",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Nakarat 1",
+      "nl": "Refrein 1",
+      "en": "Chorus 1"
+     },
+     "bars": [
+      {
+       "HH": "xxxxxxxx",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "HH": "xxxxxx-x",
+       "CR": "------x-",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Ara 1",
+      "nl": "Tussenstuk 1",
+      "en": "Interlude 1"
+     },
+     "bars": [
+      {
+       "HH": "xxxxxxxx",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Kıta 2",
+      "nl": "Couplet 2",
+      "en": "Verse 2"
+     },
+     "bars": [
+      {
+       "HH": "xxxxxxxx",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "HH": "xxxxxx-x",
+       "CR": "------x-",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Nakarat 2",
+      "nl": "Refrein 2",
+      "en": "Chorus 2"
+     },
+     "bars": [
+      {
+       "HH": "xxxxxxxx",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "HH": "xxxxxx-x",
+       "CR": "------x-",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Nakarat 2 (tekrar)",
+      "nl": "Refrein 2 (herhaling)",
+      "en": "Chorus 2 (again)"
+     },
+     "bars": [
+      {
+       "HH": "xxxxxxxx",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "HH": "xxxxxx-x",
+       "CR": "------x-",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      },
+      {
+       "HH": "xxxxxxxx",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      },
+      {
+       "HH": "xxxxxxxx",
+       "BD": "x---xx--",
+       "SN": "--x---x-"
+      },
+      {
+       "HH": "xxxxxxxx",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      },
+      {
+       "HH": "xxxxxxxx",
+       "BD": "x---xx--",
+       "SN": "--x---x-"
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Ara 2",
+      "nl": "Tussenstuk 2",
+      "en": "Interlude 2"
+     },
+     "bars": [
+      {
+       "HH": "xxxxxxxx",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      },
+      {
+       "HH": "xxxxxx-x",
+       "CR": "------x-",
+       "BD": "x---xx--",
+       "SN": "--x---x-"
+      },
+      {
+       "HH": "xxxxxxxx",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      },
+      {
+       "sim": true
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Gitar",
+      "nl": "Gitaar",
+      "en": "Guitar"
+     },
+     "bars": [
+      {
+       "HH": "xxxxxxxx",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Nakarat 3",
+      "nl": "Refrein 3",
+      "en": "Chorus 3"
+     },
+     "bars": [
+      {
+       "HH": "xxxxxxxx",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "HH": "xxxxxx-x",
+       "CR": "------x-",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Nakarat 3 (tekrar)",
+      "nl": "Refrein 3 (herhaling)",
+      "en": "Chorus 3 (again)"
+     },
+     "bars": [
+      {
+       "HH": "xxxxxxxx",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "HH": "xxxxxx-x",
+       "CR": "------x-",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Çıkış",
+      "nl": "Outro",
+      "en": "Outro"
+     },
+     "bars": [
+      {
+       "HH": "xxxxxxxx",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "CR": "x-------",
+       "BD": "x-------"
+      }
+     ]
+    }
+   ],
+   "easy": [
+    {
+     "e": "beat-a",
+     "k": "beat"
+    },
+    {
+     "e": "g24-1",
+     "k": "parts"
+    }
+   ]
+  },
+  {
    "id": "beat-a",
    "cat": "temel",
    "level": 1,
