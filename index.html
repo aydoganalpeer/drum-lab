@@ -2016,7 +2016,7 @@ function viewLib2(){
   let q=LS.get('u2q','');
   shelves.append(...SHELF.map((s,i)=>{const n=shelfCount(s),u=T('u2S')[s.id];return h('li',{},h('a',{class:'cat',href:s.href||'#raf-'+s.id},
     h('span',{class:'no',text:i+1}),h('div',{},h('h2',{text:u[0]}),h('p',{text:u[1]})),h('span',{class:'ct'},h('b',{text:n}),' '+(s.id==='teori'?T('nl'):s.cats.some(c=>catTopics(c).length)?T('tTopics'):T('n'))(n).replace(/^\d+\s/,''))))}));
-  const pool=DB.ex.filter(e=>!e.cat.startsWith('_'));
+  const pool=DB.ex.filter(e=>!e.cat.startsWith('_')&&!e.pathOnly);
   const chips=h('div',{class:'u2f'});
   const chip=(label,on,fn,cnt)=>h('button',{type:'button','aria-pressed':String(!!on),class:cnt===0?'none':null,onclick:fn},label,cnt!=null?h('small',{text:cnt}):null);
   const match=(e,f)=>(!f.ts||(f.ts==='aksak'?AKSAK.includes(e.ts):e.ts===f.ts))&&(!f.feel||exFeel(e)===f.feel)&&(!f.lv||e.level===f.lv)&&(!f.song||!!(e.artist||e.song||e.clip));
@@ -2049,7 +2049,7 @@ function viewLib2(){
 function viewShelf(s){
   const u=T('u2S')[s.id];document.title=u[0]+' · '+T('app');
   const parts=s.cats.map(cid=>{const c=DB.cats.find(x=>x.id===cid);if(!c)return null;
-    const tops=catTopics(cid),inT=new Set(tops.flatMap(tItems)),list=inCat(cid).filter(e=>!inT.has(e.id)&&!e.clip);
+    const tops=catTopics(cid),inT=new Set(tops.flatMap(tItems)),list=inCat(cid).filter(e=>!inT.has(e.id)&&!e.clip&&!e.pathOnly);
     return [s.cats.length>1&&h('h2',{class:'sec',text:tx(c.name)}),s.cats.length>1&&h('p',{class:'secp',text:tx(c.desc)}),
       cid==='solfej'&&h('p',{class:'u2call',text:T('u2Solfej')}),
       tops.length?h('ol',{class:'tops'},tops.map(topicCard)):null,
@@ -2200,7 +2200,7 @@ function viewStop(st){
 const GEN={rock:L=>({tr:'Rock',nl:'Rock',en:'Rock'})[L],pop:L=>({tr:'Pop',nl:'Pop',en:'Pop'})[L],funk:L=>({tr:'Funk & soul',nl:'Funk & soul',en:'Funk & soul'})[L],jazz:L=>({tr:'Caz',nl:'Jazz',en:'Jazz'})[L],latin:L=>({tr:'Latin',nl:'Latin',en:'Latin'})[L],metal:L=>({tr:'Metal',nl:'Metal',en:'Metal'})[L],hiphop:L=>({tr:'Hip-hop & R&B',nl:'Hiphop & R&B',en:'Hip-hop & R&B'})[L],reggae:L=>({tr:'Reggae',nl:'Reggae',en:'Reggae'})[L]};
 function viewLib(c){
   document.title=tx(c.name)+' · '+T('app');
-  const all=inCat(c.id);let g=LS.get('genre','all'),q='';
+  const all=inCat(c.id).filter(e=>!e.pathOnly);let g=LS.get('genre','all'),q='';
   const list=h('ul',{class:'exs'}),chips=h('div',{class:'gchips',role:'group'});
   const render=()=>{
     chips.replaceChildren(...['all',...Object.keys(GEN)].map(k=>{const n=k==='all'?all.length:all.filter(e=>e.genre===k).length;
@@ -2290,7 +2290,7 @@ function topicCard(t,i){const n=t.steps.length+(t.use||[]).length;return h('li',
 function viewCat(c){
   if(c.id==='sarki')return viewLib(c);
   document.title=tx(c.name)+' · '+T('app');
-  const tops=catTopics(c.id),inT=new Set(tops.flatMap(tItems)),list=inCat(c.id).filter(e=>!inT.has(e.id)&&!e.clip);
+  const tops=catTopics(c.id),inT=new Set(tops.flatMap(tItems)),list=inCat(c.id).filter(e=>!inT.has(e.id)&&!e.clip&&!e.pathOnly);
   view.replaceChildren(hero(ui2()?['#kutuphane',T('u2Lib')]:['#',T('home')],tx(c.name),tx(c.desc)),
     h('section',{class:'band'},h('div',{class:'wrap'},
       tops.length?h('ol',{class:'tops'},tops.map(topicCard)):null,
