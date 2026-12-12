@@ -21038,6 +21038,387 @@
    ]
   },
   {
+   "id": "faded",
+   "cat": "sarki",
+   "artist": "Alan Walker",
+   "genre": "pop",
+   "song": true,
+   "start": 0,
+   "level": 2,
+   "ts": "4/4",
+   "sub": 2,
+   "bpm": 70,
+   "goal": 90,
+   "songBpm": 90,
+   "title": {
+    "tr": "Faded",
+    "nl": "Faded",
+    "en": "Faded"
+   },
+   "tip": {
+    "tr": "Katman katman kurulan bir şarkı: kıtada sadece dörtlük hi-hat, ön nakaratta önce 1'de kick, sonra 3'te trampet eklenir. Drop'tan önceki ölçüde 1'den sonra her şey susar. Drop'ta dörtlük crash, kick 1 ve 3, trampet 2 ve 4; her 4 ölçüde bir atak (önce trampette 3 & 4 &, sonra tomlara inen atak).",
+    "nl": "Een nummer dat laag voor laag wordt opgebouwd: in het couplet alleen een hi-hat in kwarten, in het pre-refrein komt eerst de kick op 1 erbij en dan de snare op 3. In de maat voor de drop is alles na de 1 stil. In de drop een crash in kwarten, kick op 1 en 3, snare op 2 en 4; elke 4 maten een fill (eerst op de snare op 3 & 4 &, dan een fill naar de toms).",
+    "en": "A song built up layer by layer: in the verse only quarter notes on the hi-hat, in the pre-chorus first the kick on 1 comes in, then the snare on 3. In the bar before the drop everything stops after beat 1. In the drop quarter notes on the crash, kick on 1 and 3, snare on 2 and 4; a fill every 4 bars (first on the snare on 3 & 4 &, then a fill down the toms)."
+   },
+   "ytq": "Alan Walker Faded",
+   "yt": {
+    "id": "zbxl4aiJo3M",
+    "map": [
+     [
+      0,
+      0.5744
+     ],
+     [
+      80,
+      213.901
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "name": {
+      "tr": "Giriş",
+      "nl": "Intro",
+      "en": "Intro"
+     },
+     "bars": [
+      {
+       "mr": 4
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Kıta 1",
+      "nl": "Couplet 1",
+      "en": "Verse 1"
+     },
+     "bars": [
+      {
+       "HH": "x-x-x-x-"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Ön nakarat 1",
+      "nl": "Pre-refrein 1",
+      "en": "Pre-chorus 1"
+     },
+     "bars": [
+      {
+       "HH": "x-x-x-x-",
+       "BD": "x-------"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "HH": "x-x-x-x-",
+       "BD": "x-------",
+       "SN": "----x---"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "HH": "x-------",
+       "BD": "x-------"
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Drop 1",
+      "nl": "Drop 1",
+      "en": "Drop 1"
+     },
+     "bars": [
+      {
+       "CR": "x-x-x-x-",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "CR": "x-x-----",
+       "BD": "x-------",
+       "SN": "--x-xxxx"
+      },
+      {
+       "CR": "x-x-x-x-",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "SN": "xx------",
+       "T1": "--xx----",
+       "T2": "----xx--",
+       "FT": "------xx"
+      },
+      {
+       "CR": "x-x-x-x-",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "CR": "x-x-----",
+       "BD": "x-------",
+       "SN": "--x-xxxx"
+      },
+      {
+       "CR": "x-x-x-x-",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "SN": "xx------",
+       "T1": "--xx----",
+       "T2": "----xx--",
+       "FT": "------xx"
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Kıta 2",
+      "nl": "Couplet 2",
+      "en": "Verse 2"
+     },
+     "bars": [
+      {
+       "CR": "x-------",
+       "BD": "x-------"
+      },
+      {
+       "HH": "x-x-x-x-"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Ön nakarat 2",
+      "nl": "Pre-refrein 2",
+      "en": "Pre-chorus 2"
+     },
+     "bars": [
+      {
+       "HH": "x-x-x-x-",
+       "BD": "x-------"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "HH": "x-x-x-x-",
+       "BD": "x-------",
+       "SN": "----x---"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "HH": "x-x-----",
+       "BD": "x-------",
+       "SN": "----xxxx"
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Drop 2",
+      "nl": "Drop 2",
+      "en": "Drop 2"
+     },
+     "bars": [
+      {
+       "CR": "x-x-x-x-",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "CR": "x-x-----",
+       "BD": "x-------",
+       "SN": "--x-xxxx"
+      },
+      {
+       "CR": "x-x-x-x-",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "SN": "xx------",
+       "T1": "--xx----",
+       "T2": "----xx--",
+       "FT": "------xx"
+      },
+      {
+       "CR": "x-x-x-x-",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "CR": "x-x-----",
+       "BD": "x-------",
+       "SN": "--x-xxxx"
+      },
+      {
+       "CR": "x-x-x-x-",
+       "BD": "x---x---",
+       "SN": "--x---x-"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "SN": "xx------",
+       "T1": "--xx----",
+       "T2": "----xx--",
+       "FT": "------xx"
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Çıkış",
+      "nl": "Outro",
+      "en": "Outro"
+     },
+     "bars": [
+      {
+       "CR": "x-------",
+       "BD": "x-------"
+      },
+      {
+       "mr": 6
+      }
+     ]
+    }
+   ],
+   "easy": [
+    {
+     "e": "beat-a",
+     "k": "try"
+    }
+   ]
+  },
+  {
    "id": "beat-a",
    "cat": "temel",
    "level": 1,
