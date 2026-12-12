@@ -2,7 +2,11 @@
 The chart's fills mix 32nd notes and 16th-note triplets in one bar, so the song uses the fine grid: sub 24 = 24 steps a
 beat (a 16th = 6 steps, a 32nd = 3, a 16th triplet = 4). Repeats are written out (intro 13-16 twice, outro twice), and a
 % bar is {"sim": true}, which plays the bar before it, crash included, as the chart's % does.
-No sync map yet: it needs the album audio measured in the app's browser (see CLAUDE.md).
+Sync map (scripts/smoke_on_the_water_map.json): measured from the official album audio (qK7j_EERgT4, 2024 remaster) in the
+app's browser: DP beat tracking from the hi-hat entrance (17.61 s = bar 8), checked bar by bar against the chart's hits
+(median shift 5 ms); bars 0-7 from the guitar riff (each riff starts a 2-bar phrase: 0.351, 4.65, 8.951, 13.275 s).
+Sung line starts (lrclib, times only) fall on bars 24, 40, 54, 70, 112, 128. The album's outro is longer than the chart's:
+the chart's 6-bar outro group is played 4 times (24 bars) and the fade ends around bar 158.
 Run from the repo root: python3 scripts/smoke_on_the_water.py   (safe to run twice), then easier.py and levels6.py"""
 import json
 FILE = 'exercises.json'
@@ -96,22 +100,23 @@ lines = [
   L('Riff 3', 'Riff 3', 'Riff 3', [RC, R, SIM, SIM, SIM, SIM, SIM, F108]),
   L('Kıta 3', 'Couplet 3', 'Verse 3', [VC, V, SIM, V112, VC, SIM, SIM, F116, VC, V, SIM, VC, V, SIM, SIM, F124]),
   L('Nakarat 3', 'Refrein 3', 'Chorus 3', [C1, C6b, C3, C4, C1, C7]),
-  L('Çıkış (ses kısılarak biter)', 'Outro (fade-out)', 'Outro (fades out)', outro + outro),
+  L('Çıkış (ses kısılarak biter)', 'Outro (fade-out)', 'Outro (fades out)', outro * 4),
 ]
-n = sum(b.get('mr', 1) for l in lines for b in l['bars']); assert n == 146, n
+n = sum(b.get('mr', 1) for l in lines for b in l['bars']); assert n == 158, n
 for l in lines:
     for b in l['bars']:
         for k, v in b.items():
             if k not in ('sim', 'mr'): assert len(v) == RES, (l['name']['en'], k, len(v))
 ex = {
   "id": "smoke-on-the-water", "cat": "sarki", "artist": "Deep Purple", "genre": "rock", "song": True, "start": 0,
-  "level": 4, "ts": "4/4", "sub": 24, "bpm": 112, "goal": 112, "songBpm": 112,
+  "level": 4, "ts": "4/4", "sub": 24, "bpm": 112, "goal": 115, "songBpm": 115,
   "title": T("Smoke on the Water", "Smoke on the Water", "Smoke on the Water"),
   "tip": T(
     "Şarkı gitarın riff’iyle başlar; davul önce hi-hat’te 16’lıklarla girer, sonra trampet 2 ve 4’te, sonra kick her vuruşta. Kıtada hi-hat sekizlik, kick 1 ve 3’te ikişer sekizlik (1 & 3 &), trampet 2 ve 4. Nakaratta hi-hat dörtlük ve kick yer değiştirir. Ataklarda 32’likler (R R L L) ve 16’lık triplet’ler var: önce yavaş çal. Gitar solosunda trampette düz 16’lıklar, kick dörtlük.",
     "Het nummer begint met de gitaarriff; de drums komen eerst binnen met 16den op de hi-hat, dan de snare op 2 en 4, dan de kick op elke tel. In het couplet hi-hat in achtsten, kick twee achtsten op 1 en 3 (1 en 3 en), snare op 2 en 4. In het refrein hi-hat in kwarten en een kick die verschuift. In de fills zitten 32sten (R R L L) en 16de triolen: speel ze eerst langzaam. In de gitaarsolo gewone 16den op de snare, kick in kwarten.",
     "The song starts with the guitar riff; the drums come in first with 16ths on the hi-hat, then the snare on 2 and 4, then the kick on every beat. In the verse eighths on the hi-hat, two eighths on the kick on 1 and 3 (1 & 3 &), snare on 2 and 4. In the chorus quarter notes on the hi-hat and a kick that moves around. The fills have 32nd notes (R R L L) and 16th-note triplets: play them slowly first. In the guitar solo straight 16ths on the snare, kick on the quarter notes."),
   "ytq": "Deep Purple Smoke on the Water Machine Head",
+  "yt": {"id": "qK7j_EERgT4", "map": json.load(open('scripts/smoke_on_the_water_map.json'))},
   "lines": lines,
 }
 E = d['exercises']; ids = [e['id'] for e in E]
