@@ -882,9 +882,10 @@ function grpCount(ex,b){if(!Array.isArray(ex.grp))return b+1;for(const n of ex.g
 function grid(ts,want,grp){
   const [TN,TD]=String(ts||'4/4').split('/').map(Number);
   const compound=TD===8&&TN%3===0&&!grp;
-  const sub=compound?3:([1,2,3,4,6].includes(want)?want:2),tup=!compound&&(sub===3||sub===6);
+  // sub 24 = 24 steps a beat: straight 32nds and 16th triplets in the same bar (fine grid, Smoke on the Water)
+  const sub=compound?3:([1,2,3,4,6,24].includes(want)?want:2),tup=!compound&&(sub===3||sub===6);
   const beats=compound?TN/3:TN,res=beats*sub,six=compound?2:tup?0:(TD===8?2:4)/sub;
-  return {ts:String(ts||'4/4'),TN,TD,compound,tup,sub,beats,res,six};
+  return {ts:String(ts||'4/4'),TN,TD,compound,tup,sub,beats,res,six,fine:sub===24};
 }
 // road map: the playing order worked out from the signs, as a player reads a chart:
 // repeats (twice), 1st/2nd endings, D.C./D.S. (once), then Fine or To Coda -> Coda; after a D.C./D.S. repeats are not taken again and the last ending is played
@@ -1045,7 +1046,8 @@ function sayCut(v,t,gain){
   SAYL={s,g,t0,v:gain||1.1,end:t0+v.buf.duration-v.off};
 }
 // count labels between the beats: e & a; triplets "1 trip let" (Alper, 11 Dec), sixteenth triplets "1 trip let & trip let"; 6/8 and 12/8 stay "1 & a"
-function countLB(X){const tri=X.tup||(X.sub===3&&!/\/8$/.test(X.ts||''));
+function countLB(X){if(X.sub===24){const a=Array(24).fill('');a[6]='e';a[12]='&';a[18]='a';a[4]=a[16]='trip';a[8]=a[20]='let';return a}
+  const tri=X.tup||(X.sub===3&&!/\/8$/.test(X.ts||''));
   return tri?(X.sub===3?['','trip','let']:['','trip','let','&','trip','let']):X.sub===3?['','&','a']:X.sub===2?['','&']:X.sub===4?['','e','&','a']:['']}
 // what a note at step s of the bar is called: 1, 2… on the beat, then the count-line label
 function sylKey(X,s){const p=s%X.sub;if(!p)return grpCount(X,Math.floor(s/X.sub));
@@ -1082,6 +1084,28 @@ function voiceNotes(VF,ex,bar,ins,dir,multi){
   const pos=[];for(let s=0;s<ex.res;s++)if(ins.some(i=>bar[i.k][s]))pos.push(s);
   const at=p=>ins.filter(i=>bar[i.k][p]);
   out.tuplets=[];
+  if(ex.fine){
+    // 24 steps a beat (12 Dec 2026): a beat is written straight (32nd steps) when it can be, else half a beat at a time,
+    // straight or as a 16th triplet; every place in a triplet shows (a note or a rest), as on the triplet grids
+    const U=3,SD={1:'32',2:'16',3:'16d',4:'8',6:'8d',8:'q'},piece=u=>[8,6,4,3,2,1].find(x=>x<=u);
+    const rest=(p,u)=>{while(u>0){let k=piece(u);if(k===3&&(p/U)%2)k=1;else if(k===6&&(p/U)%4)k=(p/U)%2?1:2;add(null,p,k*U,SD[k]);p+=k*U;u-=k}};
+    const straight=(a,b,hp)=>{if(!hp.length){rest(a,(b-a)/U);return}
+      if(hp[0]>a)rest(a,(hp[0]-a)/U);
+      hp.forEach((p,j)=>{const u=((j+1<hp.length?hp[j+1]:b)-p)/U,k=SD[u]?u:piece(u);add(at(p),p,k*U,SD[k]);if(u>k)rest(p+k*U,u-k)})};
+    const trip=(h0,hp,cell,base,whole)=>{if(hp.length===1&&hp[0]===h0){add(at(h0),h0,cell*3,whole);return}
+      const ns=[];for(let q=h0;q<h0+cell*3;q+=cell)ns.push(add(hp.includes(q)?at(q):null,q,cell,base));
+      out.tuplets.push(new VF.Tuplet(ns,{num_notes:3,notes_occupied:2,ratioed:false}))};
+    for(let b=0;b<ex.beats;b++){
+      const s0=b*ex.sub,e0=s0+ex.sub,bp=pos.filter(p=>p>=s0&&p<e0);
+      if(bp.every(p=>(p-s0)%U===0)){straight(s0,e0,bp);continue}
+      if(bp.every(p=>(p-s0)%8===0)){trip(s0,bp,8,'8','q');continue}
+      for(const h0 of [s0,s0+12]){const hp=bp.filter(p=>p>=h0&&p<h0+12);
+        if(hp.every(p=>(p-h0)%U===0))straight(h0,h0+12,hp);
+        else if(hp.every(p=>(p-h0)%4===0))trip(h0,hp,4,'16','8');
+        else straight(h0,h0+12,[...new Set(hp.map(p=>h0+Math.min(9,Math.round((p-h0)/U)*U)))])}
+    }
+    return out;
+  }
   if(ex.tup){
     // triplet grids in simple time: sub 3 = eighth triplets, sub 6 = two sixteenth triplets per beat
     // '.' in a part = a written rest: it ends the note before it ("x.x" = eighth, eighth rest, eighth under the 3)
@@ -1155,7 +1179,7 @@ function drawLine(VF,ex,line,li,host,showTs){
   // width a bar needs depends on how many notes it really has, not on the grid
   // reading notation: rests take room too, so count what is really written (notes and rests)
   const dens=Math.max(4,...line.bars.map(b=>{if(b.mr)return 4;if(ex.notation==='read')return voiceNotes(VF,ex,b,ex.used,1,false).length;let n=0;for(let s=0;s<ex.res;s++){const v=INST.map(i=>b[i.k][s]);if(v.some(x=>x))n+=v.some(x=>DRAG(x))?2:v.some(x=>FLAM(x))?1.5:1}return n}));
-  const nb=line.bars.length,minW=ex.notation==='read'?Math.max(dens,4)*22+44:Math.max(dens,ex.sub===4?6:ex.sub===6?8:0)*24+70,per=Math.max(1,Math.min(nb,Math.floor(W/minW)));
+  const nb=line.bars.length,minW=ex.notation==='read'?Math.max(dens,4)*22+44:Math.max(dens,ex.sub===4?6:ex.sub===6||ex.sub===24?8:0)*24+70,per=Math.max(1,Math.min(nb,Math.floor(W/minW)));
   const hands=ex.used.filter(i=>i.up),feet=ex.used.filter(i=>!i.up);
   const two=ex.voices!==1&&hands.length&&feet.length;
   const groups=two?[{ins:hands,dir:1},{ins:feet,dir:-1}]:[{ins:ex.used,dir:1}];
@@ -1202,7 +1226,7 @@ function drawLine(VF,ex,line,li,host,showTs){
         geo.push({xs,hl,cnt:[],stk:[],row,x0:(j?x:st.getNoteStartX()-8)*sc,x1:(x+w)*sc});continue;
       }
       const vs=groups.map(gp=>{const notes=voiceNotes(VF,ex,bar,gp.ins,gp.dir,two);
-        const beams=VF.Beam.generateBeams(notes,{groups:Array.isArray(ex.grp)?ex.grp.map(n=>new VF.Fraction(n,8)):[ex.tup?new VF.Fraction(1,4):new VF.Fraction(ex.sub*ex.six,16)],stem_direction:gp.dir,beam_rests:!!ex.tup,beam_middle_only:true});
+        const beams=VF.Beam.generateBeams(notes,{groups:Array.isArray(ex.grp)?ex.grp.map(n=>new VF.Fraction(n,8)):[ex.tup?new VF.Fraction(1,4):new VF.Fraction(ex.sub*ex.six,16)],stem_direction:gp.dir,beam_rests:!!(ex.tup||ex.fine),beam_middle_only:true});
         return {notes,beams,tup:notes.tuplets||[],v:new VF.Voice({num_beats:ex.TN,beat_value:ex.TD}).addTickables(notes)}});
       new VF.Formatter().joinVoices(vs.map(o=>o.v)).formatToStave(vs.map(o=>o.v),st);
       vs.forEach(o=>{o.v.draw(c,st);o.beams.forEach(b=>b.setContext(c).draw());o.tup.forEach(t=>t.setContext(c).draw())});
@@ -1218,7 +1242,7 @@ function drawLine(VF,ex,line,li,host,showTs){
       if(sc!==1)for(let s=0;s<=ex.res;s++)xs[s]*=sc;
       const cnt=[],stk=[],hitAt=new Set();vs.forEach(o=>o.notes.forEach(nn=>{if(!nn.isRest())hitAt.add(nn._s)}));
       for(let s=0;s<ex.res;s++){
-        const gap=Math.min(s?xs[s]-xs[s-1]:99,xs[s+1]-xs[s]),quiet=s%ex.sub&&!hitAt.has(s)&&(gap<15||(ex.sub===4&&s%2===1));
+        const gap=Math.min(s?xs[s]-xs[s-1]:99,xs[s+1]-xs[s]),quiet=s%ex.sub&&!hitAt.has(s)&&(gap<15||(ex.sub===4&&s%2===1)||ex.fine);
         const t=h('span',{class:'cnt'+(s%ex.sub?'':' b'),text:quiet?'':s%ex.sub?LB[s%ex.sub]:String(grpCount(ex,s/ex.sub))});t.style.left=xs[s]+'px';row.append(t);cnt.push(t);
         const ch=(line.st[bi*ex.res+s]||' ').trim();
         if(ch){const k=h('span',{class:'stk '+(ch.toUpperCase()==='L'?'L':ch.toUpperCase()==='R'?'R':''),text:ch.toUpperCase()});k.style.left=xs[s]+'px';k.style.top=stY*sc+'px';row.append(k);stk.push(k)}else stk.push(null);
@@ -1931,7 +1955,7 @@ const SHELF=[
   {id:'okuma',cats:['solfej','okuma']},{id:'teknik',cats:['rudiment']},{id:'groove',cats:['temel','stil']},
   {id:'atak',cats:['atak']},{id:'sarki',href:'#k-sarki',cats:['sarki']},{id:'teori',href:'#teori',cats:[]}];
 const AKSAK=['5/8','7/8','9/8','5/4','7/4'];
-function exFeel(e){const [n,d]=String(e.ts||'4/4').split('/').map(Number);if((d===8&&n%3===0&&!e.grp)||e.sub===3||e.sub===6)return 'uc';return e.sub===4?'16':'8'}
+function exFeel(e){const [n,d]=String(e.ts||'4/4').split('/').map(Number);if((d===8&&n%3===0&&!e.grp)||e.sub===3||e.sub===6)return 'uc';return e.sub===4||e.sub===24?'16':'8'}
 function myPath(){const P=pathsPro();if(!P.length)return null;const id=LS.get('myPath','');return P.find(x=>x.id===id)||P.find(x=>pDone(x.id).size)||P[0]}
 function viewHome2(){
   document.title=T('app');
