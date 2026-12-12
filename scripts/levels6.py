@@ -48,7 +48,7 @@ LV = {
     'stil-motown': 3, 'stil-reggaeton': 3, 'stil-disko': 4, 'stil-dortluk-senkop': 4, 'stil-halftime-shuffle': 6,
     # full songs
     'the-reason': 2, 'clint-eastwood': 2, '21-guns': 3, 'like-a-stone': 3, 'all-i-want': 3, 'sunflower': 3,
-    'radioactive': 3, 'boulevard': 3, 'livin-on-a-prayer': 4, 'roxanne': 4, 'smoke-on-the-water': 4, 'dream-on': 3, 'back-in-black-full': 4, 'island-in-the-sun': 2, 'yellow': 3, 'yellow-easy': 2,
+    'radioactive': 3, 'boulevard': 3, 'livin-on-a-prayer': 4, 'roxanne': 4, 'smoke-on-the-water': 4, 'dream-on': 3, 'back-in-black-full': 4, 'island-in-the-sun': 2, 'yellow': 3, 'yellow-easy': 2, 'last-nite': 3,
     # fills
     'first-fill': 2, 'form-builder': 3, 'atak-calisma': 3, 'fill-16-toms': 4, 'paradiddle-fill': 5,
     # road map
