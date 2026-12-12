@@ -1241,9 +1241,12 @@ function drawLine(VF,ex,line,li,host,showTs){
       for(let s=1;s<ex.res;s++)if(xs[s]==null){let b=s+1;while(xs[b]==null)b++;xs[s]=xs[s-1]+(xs[b]-xs[s-1])/(b-s+1)}
       if(sc!==1)for(let s=0;s<=ex.res;s++)xs[s]*=sc;
       const cnt=[],stk=[],hitAt=new Set();vs.forEach(o=>o.notes.forEach(nn=>{if(!nn.isRest())hitAt.add(nn._s)}));
+      // fine grid: a beat written as eighth-note triplets counts 1 trip let (steps 8 and 16), not as 16th triplets
+      const t8=ex.fine?Array.from({length:ex.res/24},(_,b)=>{let any=false,ok=true;hitAt.forEach(x=>{if(Math.floor(x/24)===b){const r=x%24;if(r%8)ok=false;else if(r)any=true}});return ok&&any}):null;
       for(let s=0;s<ex.res;s++){
         const gap=Math.min(s?xs[s]-xs[s-1]:99,xs[s+1]-xs[s]),quiet=s%ex.sub&&!hitAt.has(s)&&(gap<15||(ex.sub===4&&s%2===1)||ex.fine);
-        const t=h('span',{class:'cnt'+(s%ex.sub?'':' b'),text:quiet?'':s%ex.sub?LB[s%ex.sub]:String(grpCount(ex,s/ex.sub))});t.style.left=xs[s]+'px';row.append(t);cnt.push(t);
+        const lb=t8&&t8[Math.floor(s/24)]?({8:'trip',16:'let'})[s%24]||'':LB[s%ex.sub];
+        const t=h('span',{class:'cnt'+(s%ex.sub?'':' b'),text:quiet?'':s%ex.sub?lb:String(grpCount(ex,s/ex.sub))});t.style.left=xs[s]+'px';row.append(t);cnt.push(t);
         const ch=(line.st[bi*ex.res+s]||' ').trim();
         if(ch){const k=h('span',{class:'stk '+(ch.toUpperCase()==='L'?'L':ch.toUpperCase()==='R'?'R':''),text:ch.toUpperCase()});k.style.left=xs[s]+'px';k.style.top=stY*sc+'px';row.append(k);stk.push(k)}else stk.push(null);
       }
