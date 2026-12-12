@@ -185,7 +185,7 @@ HAND = {
     'the-reason': ['blok-the-reason-11'], '21-guns': ['blok-21-guns-12'], 'radioactive': ['blok-radioactive-3313'],
     'livin-on-a-prayer': ['blok-livin-on-a-prayer-31'], 'sunflower': ['blok-sunflower-38'], 'roxanne': ['roxanne-verse'],
     'senkop-3-orig': ['senkop-3'], 'groove-builder': ['g24-1'], 'offbeat-1': ['beat-a'], 'kid-2': ['kid-1'], 'kid-3': ['kid-2'],
-    'kick-1and': ['beat-a'], 'last-nite': ['beat-a'], 'faded': ['beat-a'], 'blind-128': ['bb-128'], 'nem-68': ['bb-68'],
+    'kick-1and': ['beat-a'], 'last-nite': ['beat-a'], 'faded': ['beat-a'], 'seven-nation-army': ['beat-a'], 'blind-128': ['bb-128'], 'nem-68': ['bb-68'],
     # no easier groove: the lesson on how the bar is counted (Alper, 12 Dec)
     'bb-68': ['olcu-isaretleri'], 'bb-128': ['olcu-isaretleri'], 'bb-shuffle': ['shuf-intro', 'shuffle'],
     # rudiments: the one that is really simpler, not just the one before in the list
