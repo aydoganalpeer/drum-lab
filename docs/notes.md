@@ -204,3 +204,14 @@ Alper'in (Amsterdam'da davul öğretmeni) öğrencileri için davul pratik uygul
 - Sabit tempolu prodüksiyonlarda (Soda Pop 126, Roar 90, Golden, Can't Stop the Feeling) tek doğru harita en iyisi; yerel yeniden uydurma (refit) senkoplu yerlerde yanılıyor.
 - Ölçünün 1'i (2 vuruş kayma) sesten her zaman çıkmıyor (Another One, Golden, Can't Stop RHCP); şarkı sözü satır başları (lrclib) ölçü başına oturuyorsa o faz alındı.
 - **Billie Jean** (11 Aralık gece, Alper kulakla buldu: notalar yarım ölçü geç giriyordu): harita 2 vuruş (yarım ölçü) öne alındı, 0. ölçü 0,197 s (şarkı davulla hemen başlıyor). Şarkı sözleriyle doğrulandı: 2. kıta artık tam 54. ölçüde (`clip` sonu), eskiden 53,5'teydi. Bölümler: giriş 14, kıta 20, ön nakarat 8, nakarat 12 (eskiden 14/18/10/12). `bj-beat-a` aynı haritayı kullanıyor. Ders: kick 1-3 / trampet 2-4 beat'inde 2 vuruş kayma vuruş profilinden görünmez; bölüm sınırlarını (şarkı sözü) ölçü başına oturtarak kontrol et. Diğer kick 1-3 şarkılarında da (Another One, Golden, Can't Stop the Feeling, Can't Stop RHCP) aynı kayma olabilir; Alper söylerse haritayı yarım ölçü kaydır.
+
+## MuseScore gidiş-dönüş (14 Aralık 2026)
+- Alper notaları MuseScore'da düzeltecek. `scripts/musescore.py export` bütün şarkıları (33) ve egzersizleri (184) MusicXML
+  olarak verdi; Alper'e iki zip gönderildi (şarkılar: "Ad - Sanatçı", egzersizler: "<id> <başlık>", kategori klasörlerinde).
+- Geri okuma (`import`) ölçü ölçü karşılaştırır (difflib): değişmeyen ölçü exercises.json'daki haliyle kalır (yazılı
+  susların '.' işareti, % ölçüler). Bölüm işaretleri (kutulu adlar) satırları ayırır; ad değişirse import durur.
+- MuseScore'un sınırları (mscore3 ile denendi, 217/217 gidip geliyor): aksan akora aittir (hangi davulda olduğu, ölçü
+  değişmediyse eskisinden, değiştiyse SN > tomlar > HH > ride > crash sırasıyla); yarı açık hi-hat kendi sesi (23) ve
+  elmas kafa ile; çok ölçülük sus işareti (multiple-rest) bölüm işaretini yutuyordu, yazılmıyor; aksak ölçüler 2+2+3 ve
+  grup grup çizgi (beam).
+- Senkronlu şarkıda ölçü sayısı değişirse import durur (`--force` ile geçilir, sonra harita yeniden ölçülmeli).

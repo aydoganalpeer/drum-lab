@@ -88,6 +88,28 @@ def run(quick=False):
             if m[-1][0] < need: mp.append(f"{e['id']}: harita {m[-1][0]}. ölçüde bitiyor, şarkı {need} ölçü")
         if e.get('clip') and m[-1][0] < e['clip']: mp.append(f"{e['id']}: harita kesitten ({e['clip']} ölçü) kısa")
     R.check(not mp, f'şarkı haritaları ileri gidiyor ve çalınanı kapsıyor ({n_map} harita)' + (f': {mp[:6]}' if mp else ''))
+
+    # MuseScore: every notation goes out as MusicXML and comes back the same; Alper's files in notation/ are applied
+    import sys
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    import musescore as MS
+    ms_bad, ms_n = [], 0
+    for e in E:
+        if not (e.get('lines') or e.get('variants')): continue
+        ms_n += 1
+        f = ROOT / 'tests' / '.cache' / 'ms.musicxml'; f.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            f.write_text(MS.export(e), encoding='utf-8')
+            if MS.apply_file(e, f, force=True)[2]: ms_bad.append(e['id'])
+        except MS.Bad as x: ms_bad.append(f"{e['id']}: {x}")
+    R.check(not ms_bad, f'MuseScore dosyası gidip geliyor ({ms_n} nota)' + (f': {ms_bad[:6]}' if ms_bad else ''))
+    stale = []
+    for f in sorted((ROOT / 'notation').glob('*.musicxml')):
+        e = next((x for x in E if x['id'] == f.stem), None)
+        try:
+            if e is None or MS.apply_file(e, f, force=True)[2]: stale.append(f.stem)
+        except MS.Bad as x: stale.append(f'{f.stem}: {x}')
+    R.check(not stale, 'notation/ içindeki MuseScore notaları exercises.json\'da' + (f' (musescore.py apply): {stale}' if stale else ''))
     return R
 
 

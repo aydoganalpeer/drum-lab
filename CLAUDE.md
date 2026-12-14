@@ -34,7 +34,11 @@ ayrıntısı ve tarihçesi `docs/notes.md`'de: bir şeye dokunmadan önce orada 
 ## Yapı
 - `index.html`: tek sayfalık uygulama (VexFlow 4.2.5 nota, WebAudio ses, YouTube IFrame API). Kod tek bir `{ }` bloğunun içinde.
 - `exercises.json`: egzersizler, konular, yollar. `scripts/` içindeki Python betikleri yazar; egzersiz yazan her betikten sonra
-  `levels6.py` ve `easier.py` çalıştır. `theory.json`: teori dersleri.
+  `musescore.py apply`, `levels6.py` ve `easier.py` çalıştır. `theory.json`: teori dersleri.
+- MuseScore (`scripts/musescore.py`): Alper notaları MuseScore'da düzeltir. `export` MusicXML verir; geri gelen dosya
+  `import <dosya>` (önce rapor, sonra `--write`) ile işlenir: sadece değişen ölçüler değişir, dosya `notation/<id>.musicxml`
+  olarak saklanır ve betiklerin ürettiğinin üstüne yazılır (`apply`). Bölüm işaretleri (kutulu adlar) satırları ayırır.
+  Senkronlu şarkıda ölçü sayısı değişirse harita yeniden ölçülmeli (import durur). .mscz okunmaz: MusicXML olarak dışa aktarsın.
 - `sw.js`, `manifest.webmanifest`, `icons/`: PWA. `sounds/`: davul ve sayım sesleri.
 - `tests/`: testler (`run.py`), sahte YouTube oynatıcısı (`ytmock.js`), onaylı resimler (`baseline/`).
 
