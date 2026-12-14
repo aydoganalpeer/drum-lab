@@ -34,7 +34,7 @@ def shoot(url, dest):
         b = launch(p)
         for name, hsh, mode in PAGES:
             init = "localStorage.setItem('dp.songMode',JSON.stringify(false));" + (f"localStorage.setItem('dp.mode',JSON.stringify('{mode}'));" if mode else '')
-            pg = page(b, init)
+            pg = page(b, init, scale=1)
             pg.goto(url + hsh); pg.wait_for_timeout(2500)
             pg.add_style_tag(content='*{animation:none!important;transition:none!important;caret-color:transparent!important}')
             pg.screenshot(path=str(dest / f'{name}.png'), full_page=True)

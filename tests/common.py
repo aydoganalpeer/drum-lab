@@ -42,9 +42,9 @@ def server(root=None):
 BASE_INIT = "localStorage.setItem('dp.lang',JSON.stringify('tr'));localStorage.setItem('dp.mode',JSON.stringify('pro'));"
 
 
-def page(browser, init='', cpu=1, phone=True, errors=None):
+def page(browser, init='', cpu=1, phone=True, errors=None, scale=2):
     """A new page (own context) with VexFlow and the fake YouTube player routed in."""
-    ctx = browser.new_context(**({'viewport': {'width': 390, 'height': 844}, 'device_scale_factor': 2,
+    ctx = browser.new_context(**({'viewport': {'width': 390, 'height': 844}, 'device_scale_factor': scale,
                                   'is_mobile': True, 'has_touch': True} if phone else {'viewport': {'width': 1100, 'height': 900}}))
     pg = ctx.new_page()
     vf, mock = vexflow(), (TESTS / 'ytmock.js').read_text()
