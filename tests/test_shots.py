@@ -1,0 +1,69 @@
+"""Picture test (spec: ekranda bozulma olmaması): key pages, phone size, compared with the last approved pictures
+in tests/baseline/. A difference is not always a mistake (a change can be wanted): the test says which pages changed and
+saves the new picture and a difference image in tests/.out/ to look at. `python3 tests/run.py --approve-shots` makes the
+current pictures the new baseline."""
+import os, shutil, sys
+from pathlib import Path
+from PIL import Image, ImageChops
+from playwright.sync_api import sync_playwright
+from common import Report, TESTS, launch, page, server
+
+PAGES = [  # name, hash, what to do before the picture
+    ('ana-sayfa', '', None),
+    ('kutuphane', '#kutuphane', None),
+    ('groove', '#e-beat-a', None),
+    ('acik-hh', '#e-ohh-kick-3', None),
+    ('okuma', '#e-oku-3-1', None),
+    ('aksak', '#e-aksak-7-1', None),
+    ('68', '#e-nem-68', None),
+    ('yol-haritasi', '#e-isaret-ds-coda', None),
+    ('sarki-bib', '#e-back-in-black-full', None),
+    ('sarki-bj', '#e-billie-jean-full', None),
+    ('atak', '#e-form-builder', None),
+    ('teori', '#t-shuffle', None),
+    ('cocuk', '#cocuk', 'kid'),
+    ('minik', '#minik', 'mini'),
+]
+BASE, OUT = TESTS / 'baseline', TESTS / '.out'
+LIMIT = .002  # share of pixels that may differ (anti-aliasing noise)
+
+
+def shoot(url, dest):
+    dest.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as p:
+        b = launch(p)
+        for name, hsh, mode in PAGES:
+            init = "localStorage.setItem('dp.songMode',JSON.stringify(false));" + (f"localStorage.setItem('dp.mode',JSON.stringify('{mode}'));" if mode else '')
+            pg = page(b, init)
+            pg.goto(url + hsh); pg.wait_for_timeout(2500)
+            pg.add_style_tag(content='*{animation:none!important;transition:none!important;caret-color:transparent!important}')
+            pg.screenshot(path=str(dest / f'{name}.png'), full_page=True)
+            pg.close()
+        b.close()
+
+
+def run(quick=False, approve=False):
+    R = Report('Görüntü (önceki onaylı sürümle)')
+    with server() as url:
+        shoot(url, OUT)
+    if approve or not BASE.exists():
+        if BASE.exists(): shutil.rmtree(BASE)
+        shutil.copytree(OUT, BASE, ignore=shutil.ignore_patterns('*-fark.png'))
+        R.note(f'{len(PAGES)} sayfanın resmi yeni temel olarak kaydedildi')
+        return R
+    for name, hsh, _ in PAGES:
+        a, b_ = BASE / f'{name}.png', OUT / f'{name}.png'
+        if not a.exists(): R.check(False, f'{name}: temel resim yok'); continue
+        A, B = Image.open(a).convert('RGB'), Image.open(b_).convert('RGB')
+        if A.size != B.size:
+            R.check(False, f'{name} ({hsh or "/"}): boyut değişti {A.size} → {B.size}'); continue
+        diff = ImageChops.difference(A, B).convert('L').point(lambda v: 255 if v > 24 else 0)
+        share = sum(diff.histogram()[255:]) / (A.size[0] * A.size[1])
+        ok = share <= LIMIT
+        if not ok: Image.composite(Image.new('RGB', A.size, (255, 0, 0)), B, diff).save(OUT / f'{name}-fark.png')
+        R.check(ok, f'{name} ({hsh or "/"}): {share * 100:.2f}% piksel farklı')
+    return R
+
+
+if __name__ == '__main__':
+    run(approve='--approve' in sys.argv).show()

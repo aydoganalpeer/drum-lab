@@ -38170,10 +38170,10 @@
       },
       "items": [
        {
-        "e": "oku-12-1"
+        "e": "oku-6-1"
        },
        {
-        "e": "oku-12-2"
+        "e": "oku-6-2"
        },
        {
         "e": "beat-e"
@@ -38182,7 +38182,7 @@
         "e": "beat-f"
        },
        {
-        "e": "oku-12-sinav"
+        "e": "oku-6-sinav"
        }
       ]
      },
@@ -38254,7 +38254,7 @@
       },
       "items": [
        {
-        "e": "oku-14-1"
+        "e": "oku-8-1"
        },
        {
         "e": "hh16-1"
@@ -38356,34 +38356,16 @@
         "d": "okuma-5"
        },
        {
-        "d": "okuma-6"
-       },
-       {
-        "d": "okuma-7"
-       },
-       {
-        "d": "okuma-8"
-       },
-       {
-        "d": "okuma-9"
-       },
-       {
-        "d": "okuma-10"
-       },
-       {
-        "d": "okuma-11"
-       },
-       {
         "t": "sus-noktali"
        },
        {
-        "d": "okuma-12"
+        "d": "okuma-6"
        },
        {
         "e": "beat-f"
        },
        {
-        "e": "oku-12-sinav"
+        "e": "oku-6-sinav"
        }
       ]
      },
@@ -38403,13 +38385,13 @@
         "t": "yapi-taslari"
        },
        {
-        "d": "okuma-13"
+        "d": "okuma-7"
        },
        {
         "e": "g24-3"
        },
        {
-        "e": "oku-13-sinav"
+        "e": "oku-7-sinav"
        }
       ]
      },
@@ -38426,16 +38408,16 @@
       },
       "items": [
        {
-        "d": "okuma-14"
+        "d": "okuma-8"
        },
        {
-        "d": "okuma-15"
+        "d": "okuma-9"
        },
        {
         "e": "hh16-1"
        },
        {
-        "e": "oku-15-sinav"
+        "e": "oku-9-sinav"
        }
       ]
      },
@@ -38452,16 +38434,16 @@
       },
       "items": [
        {
-        "d": "okuma-16"
+        "d": "okuma-10"
        },
        {
-        "d": "okuma-17"
+        "d": "okuma-11"
        },
        {
         "e": "kick16-3"
        },
        {
-        "e": "oku-17-sinav"
+        "e": "oku-11-sinav"
        }
       ]
      },
@@ -38478,16 +38460,16 @@
       },
       "items": [
        {
-        "d": "okuma-18"
+        "d": "okuma-12"
        },
        {
-        "d": "okuma-19"
+        "d": "okuma-13"
        },
        {
         "e": "livin-on-a-prayer"
        },
        {
-        "e": "oku-19-sinav"
+        "e": "oku-13-sinav"
        }
       ]
      },
@@ -38504,10 +38486,10 @@
       },
       "items": [
        {
-        "d": "okuma-20"
+        "d": "okuma-14"
        },
        {
-        "e": "oku-20-sinav"
+        "e": "oku-14-sinav"
        }
       ]
      },
@@ -38524,16 +38506,16 @@
       },
       "items": [
        {
-        "d": "okuma-21"
+        "d": "okuma-15"
        },
        {
         "e": "rud-flam"
        },
        {
-        "d": "okuma-22"
+        "d": "okuma-16"
        },
        {
-        "e": "oku-22-sinav"
+        "e": "oku-16-sinav"
        }
       ]
      },

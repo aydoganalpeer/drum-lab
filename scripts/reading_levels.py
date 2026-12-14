@@ -212,7 +212,10 @@ def mapid(kind,v):
     if not m: return v
     n=NEWN(int(m.group(1)));sfx={'1':'1','2':'2','3':'2','yeni':'1','sinav':'sinav'}[m.group(2)]
     return 'oku-%d-%s'%(n,sfx)
-for mode in d['paths']:
+# The paths were moved to the new level numbers once, on 11 Dec 2026. Doing it again shifts them by one level each run
+# (that is what broke the reading path; scripts/fix_reading_links.py put it back), so it only runs on purpose.
+REMAP_PATHS=False
+for mode in (d['paths'] if REMAP_PATHS else []):
     P_=d['paths'][mode]
     if not isinstance(P_,list): continue
     for pth in P_:

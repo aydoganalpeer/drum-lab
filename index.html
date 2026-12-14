@@ -140,6 +140,8 @@ a.cat.theory:hover{border-color:#fff}
 .line.peek{opacity:.45;pointer-events:none;margin-top:8px;padding-top:22px;border-top:1px dashed #d9d9d9;border-radius:0}
 .line.peek::before{content:attr(data-peek);position:absolute;left:2px;top:4px;font-size:12px;font-weight:700;color:#6b6b6b}
 .line.peek .rows>*:not(:first-child){display:none}
+/* a section that comes on the stand while playing shows its rows over the next frames, a few at a time (14 Dec) */
+.rows>.later{display:none}
 .row svg{display:block}
 .cnt,.stk{position:absolute;transform:translateX(-50%);white-space:nowrap;line-height:1;pointer-events:none}
 .cnt{top:2px;font-size:13px;color:#7d7d7d;font-weight:600}
@@ -993,10 +995,15 @@ function outLat(){
   if(!ctx.outputLatency&&ctx.getOutputTimestamp&&ctx.state==='running'){try{const ts=ctx.getOutputTimestamp();if(ts&&ts.contextTime>0){const e=ctx.currentTime-ts.contextTime-(n-ts.performanceTime)/1000;if(e>0&&e<.6){LATs.push(e);if(LATs.length>9)LATs.shift();const s=LATs.slice().sort((a,b)=>a-b);L=Math.max(L,s[s.length>>1])}}}catch(e){}}
   return LATv=Math.min(.5,Math.max(0,L))+.006;
 }
+// every scheduled sound goes through one bus; stopping or jumping cuts the bus, so sounds handed to the audio device
+// ahead of time (LOOK) never play after the stop. A new bus starts with the next sound.
+let BUS=null;const LOOK=.3;
+function bus(){if(!BUS){BUS=ctx.createGain();BUS.connect(master)}return BUS}
+function cutBus(){if(!BUS||!ctx)return;const b=BUS;BUS=null;try{b.gain.setTargetAtTime(0,ctx.currentTime,.006)}catch(e){}setTimeout(()=>{try{b.disconnect()}catch(e){}},400)}
 function sample(name,t,gain){
   const b=BUF[name];if(!b)return null;
   const s=ctx.createBufferSource();s.buffer=b;s.playbackRate.value=1+(Math.random()-.5)*.02;
-  const g=ctx.createGain();g.gain.value=gain*DYNG*(.95+Math.random()*.1);s.connect(g);g.connect(master);s.start(t,OFF[name]||0);return {s,g};
+  const g=ctx.createGain();g.gain.value=gain*DYNG*(.95+Math.random()*.1);s.connect(g);g.connect(bus());s.start(t,OFF[name]||0);return {s,g};
 }
 function choke(t){if(openSrc){try{openSrc.g.gain.setTargetAtTime(0,t,.025)}catch(e){}openSrc=null}}
 // lineAcc: this instrument has accents in the line, so its unaccented notes are played as soft taps
@@ -1018,7 +1025,7 @@ function clapAt(t,v){
   [0,.011,.022].forEach((o,k)=>{const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain(),tt=t+o,end=k===2?.18:.018;
     s.buffer=CLAPBUF;f.type='bandpass';f.frequency.value=1150;f.Q.value=.8;
     g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(g0*(k===2?1:.7),tt+.002);g.gain.exponentialRampToValueAtTime(.001,tt+end);
-    s.connect(f);f.connect(g);g.connect(master);s.start(tt,Math.random()*.05);s.stop(tt+end+.02)});
+    s.connect(f);f.connect(g);g.connect(bus());s.start(tt,Math.random()*.05);s.stop(tt+end+.02)});
 }
 // spoken count-in for children (Minikler and Çocuk): "1, 2, 3, 4" in the page's language, sounds/voice/<lang>-<n>.mp3
 // off: where the sound starts; lead: from there to the vowel, so the vowel lands on the beat
@@ -1037,11 +1044,11 @@ function loadSay(L){
   const K=['e','and','a','trip','let'];
   return SAYV[L]=Promise.all([loadVoice(L),...K.map(k=>decVox('sounds/voice/'+L+'-'+k+'.mp3'))]).then(([n,...v])=>{const o={n};K.forEach((k,i)=>o[k]=v[i]);return o});
 }
-function sayAt(v,t){const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=v.buf;g.gain.value=1.1;s.connect(g);g.connect(master);s.start(Math.max(ctx.currentTime,t-v.lead),v.off)}
+function sayAt(v,t){const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=v.buf;g.gain.value=1.1;s.connect(g);g.connect(bus());s.start(Math.max(ctx.currentTime,t-v.lead),v.off)}
 // one syllable at a time: the one before fades out when the next one starts
 let SAYL=null;
 function sayCut(v,t,gain){
-  const t0=Math.max(ctx.currentTime,t-v.lead),s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=v.buf;g.gain.value=gain||1.1;s.connect(g);g.connect(master);s.start(t0,v.off);
+  const t0=Math.max(ctx.currentTime,t-v.lead),s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=v.buf;g.gain.value=gain||1.1;s.connect(g);g.connect(bus());s.start(t0,v.off);
   if(SAYL&&SAYL.end>t0){const p=SAYL;try{p.g.gain.setValueAtTime(p.v,Math.max(p.t0,t0-.025));p.g.gain.linearRampToValueAtTime(0,t0);p.s.stop(t0+.01)}catch(e){}}
   SAYL={s,g,t0,v:gain||1.1,end:t0+v.buf.duration-v.off};
 }
@@ -1056,7 +1063,7 @@ function sylKey(X,s){const p=s%X.sub;if(!p)return grpCount(X,Math.floor(s/X.sub)
 function sayNote(V,X,s,t,v){const k=sylKey(X,s),b=typeof k==='number'?V.n[(k-1)%8]:V[k];if(b)sayCut(b,t,(typeof k==='number'?1.15:.95)*(v===2?1.15:v===3?.5:1)*(DYNG||1))}
 function click(t,first){
   const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=first?1760:1240;
-  g.gain.setValueAtTime(first?.5:.32,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g);g.connect(master);o.start(t);o.stop(t+.06);
+  g.gain.setValueAtTime(first?.5:.32,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g);g.connect(bus());o.start(t);o.stop(t+.06);
 }
 
 /* ---------- notation ---------- */
@@ -1166,7 +1173,10 @@ function voiceNotes(VF,ex,bar,ins,dir,multi){
   }
   return out;
 }
-function drawLine(VF,ex,line,li,host,showTs){
+// drawn a row at a time (a generator), so the player can draw the sections ahead in small pieces between frames;
+// drawLine draws the whole line at once. Wc: the width to draw at (a hidden section has none of its own)
+function drawLine(...a){const g=drawLineG(...a);let r;do r=g.next();while(!r.done);return r.value}
+function* drawLineG(VF,ex,line,li,host,showTs,Wc0){
   host.textContent='';
   // the line's own grid; the player's drum colours (children) stay on
   if(line.x&&line.x!==ex)ex=ex.colors?Object.assign({},line.x,{colors:true}):line.x;showTs=showTs||line.tsChange;
@@ -1174,7 +1184,7 @@ function drawLine(VF,ex,line,li,host,showTs){
   {const ev=[];line.bars.forEach(b=>{if(!b||b.mr||!b.HH)return;for(let q=0;q<b.HH.length;q++)if(b.HH[q])ev.push([b,q,b.HH[q]])});
    ev.forEach(([b,q,v],k)=>{const pv=k?ev[k-1]:(!ex.song&&ev.length>1?ev[ev.length-1]:null);
      if(v!==4&&v!==11&&pv&&pv[2]===4){if(!b.hhC)Object.defineProperty(b,'hhC',{value:new Set(),configurable:true});b.hhC.add(q)}})}
-  const Wc=host.clientWidth;if(!Wc)return[];
+  const Wc=Wc0||host.clientWidth;if(!Wc)return[];
   const sc=ex.scale||1,W=Wc/sc;
   // width a bar needs depends on how many notes it really has, not on the grid
   // reading notation: rests take room too, so count what is really written (notes and rests)
@@ -1246,13 +1256,15 @@ function drawLine(VF,ex,line,li,host,showTs){
       for(let s=0;s<ex.res;s++){
         const gap=Math.min(s?xs[s]-xs[s-1]:99,xs[s+1]-xs[s]),quiet=s%ex.sub&&!hitAt.has(s)&&(gap<15||(ex.sub===4&&s%2===1)||ex.fine);
         const lb=t8&&t8[Math.floor(s/24)]?({8:'trip',16:'let'})[s%24]||'':LB[s%ex.sub];
-        const t=h('span',{class:'cnt'+(s%ex.sub?'':' b'),text:quiet?'':s%ex.sub?lb:String(grpCount(ex,s/ex.sub))});t.style.left=xs[s]+'px';row.append(t);cnt.push(t);
+        // an empty label between the beats shows nothing, so it is not made (fine grids had 96 per bar: slow to lay out)
+        const tx_=quiet?'':s%ex.sub?lb:String(grpCount(ex,s/ex.sub));if(!tx_&&s%ex.sub){cnt.push(null)}else{const t=h('span',{class:'cnt'+(s%ex.sub?'':' b'),text:tx_});t.style.left=xs[s]+'px';row.append(t);cnt.push(t)}
         const ch=(line.st[bi*ex.res+s]||' ').trim();
         if(ch){const k=h('span',{class:'stk '+(ch.toUpperCase()==='L'?'L':ch.toUpperCase()==='R'?'R':''),text:ch.toUpperCase()});k.style.left=xs[s]+'px';k.style.top=stY*sc+'px';row.append(k);stk.push(k)}else stk.push(null);
       }
       if(showDyn&&bar.dyn){const dy=h('span',{class:'dyn',text:bar.dyn});dy.style.left=xs[0]+'px';dy.style.top=(hasSt?stY+20:Y+84)*sc+'px';row.append(dy)}
       geo.push({xs,hl,cnt,stk,row,x0:(j?x:st.getNoteStartX()-8)*sc,x1:(x+w)*sc});
     }
+    yield;
   }
   return geo;
 }
@@ -1380,16 +1392,21 @@ function makePlayer(ex,full,style,hooks){
   function select(i){S.cur=i;if(!S.on)lines.forEach((o,j)=>o.el.setAttribute('aria-pressed',String(j===i)))}
   function showLine(i){
     if(!song||S.vis===i)return;S.vis=i;
+    // while playing, a long section is not shown all at once (laying out 16 rows of notes froze a slow phone for a
+    // moment): the first rows at once, the rest one per frame; nobody reads that far down in the first second
+    {const rs=lines[i].rows.children;for(let k=0;k<rs.length;k++)rs[k].classList.toggle('later',!!S.on&&k>=3);if(S.on&&rs.length>3)reveal(i)}
     lines.forEach((o,j)=>{o.el.hidden=j!==i;o.el.classList.remove('peek')});
     chips.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-pressed',String(j===i));if(j===i&&chips.scrollWidth>chips.clientWidth)chips.scrollTo({left:b.offsetLeft-chips.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})});
-    drawOne(i);buildDots(i);peek();
+    drawOne(i);buildDots(i);peek();bgLater();
   }
+  function reveal(i){requestAnimationFrame(()=>{const r=lines[i].rows.querySelector('.later');if(!r)return;r.classList.remove('later');if(S.vis===i)reveal(i);else lines[i].rows.querySelectorAll('.later').forEach(x=>x.classList.remove('later'))})}
   // under the section on the stand: the first line of the one that comes next (not when a section or a stretch repeats)
   function peek(){
     if(!song)return;const n=S.vis+1;
     lines.forEach((o,j)=>{if(j!==S.vis&&o.el.classList.contains('peek')){o.el.classList.remove('peek');o.el.hidden=true}});
     if(n>=lines.length||loopSong||OPTS.loopSec||LP.r)return;
-    const o=lines[n];o.el.hidden=false;o.el.classList.add('peek');o.el.dataset.peek=T('peekH')(tx(ex.L[n].name)||String(n+1));drawOne(n);
+    const o=lines[n];o.el.hidden=false;o.el.classList.add('peek');o.el.dataset.peek=T('peekH')(tx(ex.L[n].name)||String(n+1));
+    if(!S.on||(o.w===lineW()&&o.geo.length))drawOne(n);else bgLater();
   }
   // loop a chosen stretch: tap the first bar, then the last one
   const LP={pick:0,a:null,r:null};
@@ -1430,7 +1447,7 @@ function makePlayer(ex,full,style,hooks){
   function seekLoop(){Y.player.seekTo(loopT0(),true);Y.raw=null;Y.lastG=-1e9;Y.hold=performance.now()+800}
   function jump(i){
     if(LP.r&&LP.r.li!==i)clearLoop();
-    if(Y.mode){S.cur=i;showLine(i);if(S.on){Y.sec=i;seekSec(i)}return}
+    if(Y.mode){S.cur=i;showLine(i);if(S.on){cutBus();Y.sec=i;seekSec(i)}return}
     const was=S.on;if(was)stop();S.cur=i;showLine(i);if(was)start();
   }
   const ci=h('div',{class:'ci','aria-hidden':'true'}),tm=h('span',{text:S.bpm}),bv=h('span',{text:S.bpm}),loopEl=h('span',{class:'loopc','aria-live':'off'});
@@ -1578,7 +1595,7 @@ function makePlayer(ex,full,style,hooks){
       onPlaybackRateChange:e=>{const r=+e.data;if(!r)return;if(Math.abs(r-Y.rate)>.001&&performance.now()-(Y.asked||0)<1500)Y.fine=false;Y.rate=r;Y.raw=null;showRate()},
       onStateChange:e=>{if(!Y.mode)return;
         const P=Y.pre;if(P&&P.phase!=='run'){if(e.data===1){if(P.phase==='unlock'){try{Y.player.pauseVideo();Y.player.seekTo(0,true)}catch(x){}applyVol();P.phase='wait'}else if(P.phase==='go'){P.phase='run';P.t1=performance.now();Y.raw=null;Y.lastG=-1e9}}return}
-        if(e.data===1&&!S.on)beginSong(false);else if((e.data===2||e.data===0)&&S.on){stop(true);if(e.data===0)Y.resume=null}}}});
+        if(e.data===1&&!S.on)beginSong(false);else if((e.data===2||e.data===0)&&S.on){stop(true,e.data===0);if(e.data===0)Y.resume=null}}}});
   }
   function seekSec(i){const m=M0[i];Y.player.seekTo((i===0&&!ex.clip)||!YM?0:Math.max(0,m2t(m)-2-Y.off),true);Y.raw=null;Y.lastG=-1e9}
   function beginSong(seek){
@@ -1644,17 +1661,18 @@ function makePlayer(ex,full,style,hooks){
   // (audio output delay, much longer with Bluetooth headphones), so they are scheduled that much earlier
   function schedY(vt){
     if(!YM||!ctx||!(OPTS.sDrums||OPTS.sClick||Y.cin)||Y.player.getPlayerState()!==1)return;
-    const now=ctx.currentTime,LAT=outLat(),fNow=t2m(vt+LAT*Y.rate),fEnd=t2m(vt+(LAT+.15)*Y.rate);
+    const now=ctx.currentTime,LAT=outLat(),fNow=t2m(vt+LAT*Y.rate),fEnd=t2m(vt+(LAT+LOOK)*Y.rate);
+    const cap=LP.r&&!loopSong?M0[LP.r.li]+LP.r.m1+1:OPTS.loopSec&&song?M0[Y.sec]+ex.L[Y.sec].meas:Infinity;
     if(fNow<Y.lastG-.5)Y.lastG=fNow-1e-6;
     const C=Y.cin;if(C)while(C.i<C.beats.length&&C.beats[C.i].f<fEnd){const bt=C.beats[C.i++];if(bt.f<fNow-1e-9)continue;const at=now+(m2t(bt.f)-vt)/Y.rate-LAT;if(at>=now)cinHit(at,bt.n)}
     for(let gm=Math.max(0,Math.floor(fNow));gm<=Math.floor(fEnd)&&gm<CEND;gm++){
       const gl=wrapM(gm);let li=0;while(li<M0.length-1&&gl>=M0[li+1])li++;
       const ln=ex.L[li],X=ln.x||ex,bar=ln.bars[ln.map[gl-M0[li]]];
       for(let s=0;s<X.res;s++){
-        const f=gm+s/X.res;if(f<=Y.lastG+1e-9||f<fNow-1e-9||f>=fEnd)continue;Y.lastG=f;if(C&&f<C.b)continue;
+        const f=gm+s/X.res;if(f<=Y.lastG+1e-9||f<fNow-1e-9||f>=fEnd||f>=cap)continue;Y.lastG=f;if(C&&f<C.b)continue;
         const at=now+(m2t(f)-vt)/Y.rate-LAT;if(at<now)continue;
         if(OPTS.sClick&&s%X.sub===0)click(at,s===0);
-        if(OPTS.sDrums&&!bar.mr&&!bar.silent)ex.used.forEach(i=>{const v=bar[i.k][s];if(v&&!SILENT(v)){if(ex.clap&&i.k==='SN')clapAt(at,v);else hit(i,v,at,ln.acc.has(i.k))}});
+        if(OPTS.sDrums&&!bar.mr&&!bar.silent)ex.used.forEach(i=>{const v=bar[i.k][s];if(v&&!SILENT(v)){if(window.__dlHit)window.__dlHit(i.k,v,at);if(ex.clap&&i.k==='SN')clapAt(at,v);else hit(i,v,at,ln.acc.has(i.k))}});
       }
     }
   }
@@ -1674,7 +1692,7 @@ function makePlayer(ex,full,style,hooks){
     else if(mf>=CEND){
       // a song excerpt (clip) loops: back to its first bar, just before it, and on
       if(ex.clip){if(performance.now()>(Y.hold||0)){Y.player.seekTo(Math.max(0,m2t(0)-.3-Y.off),true);Y.raw=null;Y.lastG=-1e9;Y.hold=performance.now()+800}}
-      else{stop(true);Y.resume=null;S.cur=first;showLine(first);return}}
+      else{stop(true,true);Y.resume=null;S.cur=first;showLine(first);return}}
     else if(mf>=0){
       const gm=Math.floor(mf),gl=wrapM(gm);let li=0;while(li<M0.length-1&&gl>=M0[li+1])li++;
       const l=ex.L[li],m=gl-M0[li];
@@ -1686,17 +1704,36 @@ function makePlayer(ex,full,style,hooks){
 
   function drawOne(li){
     const VF=window.Vex&&Vex.Flow;if(!VF&&!mini)return;
-    const o=lines[li],w=o.rows.clientWidth;if(!w||(w===o.w&&o.geo.length))return;
-    o.w=w;o.geo=mini?drawMini(ex,ex.L[li],li,o.rows):drawLine(VF,ex,ex.L[li],li,o.rows,true);
+    const o=lines[li],w=o.rows.clientWidth||(song&&!mini?lineW():0);if(!w||(w===o.w&&o.geo.length))return;
+    if(o.job&&o.job.w===w){let r;do r=o.job.g.next();while(!r.done);o.geo=r.value}
+    else o.geo=mini?drawMini(ex,ex.L[li],li,o.rows):drawLine(VF,ex,ex.L[li],li,o.rows,true,w);
+    o.job=null;o.w=w;
     if(rd&&li===0)roadBuild();
     if(LP.r||LP.a)paintLoop();
   }
+  // Song sections are drawn ahead, one row at a time, in the browser's quiet moments (the next ones first), so a section
+  // change never waits for drawing: drawing a long section at once froze the page and made the drums late (14 Dec).
+  // While playing only the next two sections are prepared, a row now and then; when stopped, all of them.
+  function lineW(){for(const o of lines)if(!o.el.hidden&&o.rows.clientWidth)return o.rows.clientWidth;return 0}
+  function bgNext(){
+    const w=lineW(),n=lines.length;if(!w)return null;
+    for(let k=1;k<=(S.on?2:n);k++){const li=(Math.max(0,S.vis)+k)%n,o=lines[li];if(li!==S.vis&&!(o.w===w&&o.geo.length))return {li,w}}
+    return null;
+  }
+  function bgStep(){
+    S.bgT=0;const VF=window.Vex&&Vex.Flow;if(!VF||!score.isConnected)return;
+    const n=bgNext();if(!n)return;
+    const o=lines[n.li];if(!o.job||o.job.w!==n.w)o.job={w:n.w,g:drawLineG(VF,ex,ex.L[n.li],n.li,o.rows,true,n.w)};
+    const r=o.job.g.next();if(r.done){o.geo=r.value;o.w=n.w;o.job=null}
+    bgLater();
+  }
+  function bgLater(){if(S.bgT||!song||mini)return;S.bgT=setTimeout(()=>{if(!S.on&&window.requestIdleCallback)requestIdleCallback(bgStep,{timeout:200});else bgStep()},S.on?90:20)}
   function draw(){
     const VF=window.Vex&&Vex.Flow;
     if(!VF&&!mini){lines[0].rows.replaceChildren(h('p',{class:'err',text:T('vf')}));return}
     try{lines.forEach((o,li)=>{o.w=0;if(!song||li===S.vis||o.el.classList.contains('peek'))drawOne(li)});if(legend){if(mini)miniKey(legend,ex);else drawKey(legend,kitItems(ex.used).map(it=>ex.colors?Object.assign(it,{col:COL[INST.find(i=>i.key===it.key).k]}):it))}}
     catch(err){console.error(err);lines[0].rows.replaceChildren(h('p',{class:'err',text:T('vf')}))}
-    S.lastKey=null;S.lastOn=[];S.lastHl=null;
+    S.lastKey=null;S.lastOn=[];S.lastHl=null;S.dKey=null;bgLater();
   }
   const ro=new ResizeObserver(()=>{const w=score.clientWidth;if(w&&Math.abs(w-S.lastW)>2){S.lastW=w;draw()}});ro.observe(score);OBS.push(ro);
   function setBpm(v,quiet){
@@ -1706,7 +1743,7 @@ function makePlayer(ex,full,style,hooks){
   }
   const lineLen=li=>ex.L[li].len;
   function sched(){
-    const ahead=ctx.currentTime+.12;
+    const ahead=ctx.currentTime+LOOK;
     while(S.next<ahead&&!S.done){
       const t=S.next;
       if(S.cin>0){
@@ -1726,7 +1763,7 @@ function makePlayer(ex,full,style,hooks){
         }
         const ln=ex.L[S.line],X=ln.x||ex,m=Math.floor(S.pos/X.res),bi=ln.map[m],s=S.pos%X.res,bar=ln.bars[bi];
         if(OPTS.click&&s%X.sub===0)click(t,s===0&&m===0);
-        DYNG=bar.dg||1;if((OPTS.drums||S.say)&&!bar.mr&&!bar.silent){const la=ln.acc;ex.used.forEach(i=>{const v=bar[i.k][s];if(v&&!SILENT(v)){if(S.say&&i.k==='SN'){sayNote(S.say,X,s,t,v);if(ex.say)return}if(!OPTS.drums)return;if(ex.clap&&i.k==='SN')clapAt(t,v);else hit(i,v,t,la.has(i.k))}})}
+        DYNG=bar.dg||1;if((OPTS.drums||S.say)&&!bar.mr&&!bar.silent){const la=ln.acc;ex.used.forEach(i=>{const v=bar[i.k][s];if(v&&!SILENT(v)){if(S.say&&i.k==='SN'){sayNote(S.say,X,s,t,v);if(ex.say)return}if(!OPTS.drums)return;if(window.__dlHit)window.__dlHit(i.k,v,t);if(ex.clap&&i.k==='SN')clapAt(t,v);else hit(i,v,t,la.has(i.k))}})}
         S.q.push({t,line:S.line,bi,m,s,loop:S.loop});S.pos++;
       }
       S.next+=60/S.bpm/((ex.L[S.line]||ex.L[0]).x||ex).sub;
@@ -1738,7 +1775,7 @@ function makePlayer(ex,full,style,hooks){
     ci.classList.remove('show');
     if(song){showLine(e.line);S.cur=e.line}
     else lines.forEach((o,i)=>{const a=i===e.line;o.el.classList.toggle('dim',!a&&multi);o.el.setAttribute('aria-pressed',String(a))});
-    loopEl.textContent=!Y.mode&&(!song||OPTS.loopSec)?'('+(e.loop+1)+')':'';
+    {const lt=!Y.mode&&(!song||OPTS.loopSec)?'('+(e.loop+1)+')':'';if(loopEl.textContent!==lt)loopEl.textContent=lt}
     S.lastOn.forEach(x=>x&&x.classList.remove('on'));
     const g=lines[e.line].geo[e.bi];if(!g)return;
     const s=e.s;
@@ -1750,7 +1787,7 @@ function makePlayer(ex,full,style,hooks){
       S.lastOn=[g.cnt[s],g.stk[s]];S.lastOn.forEach(x=>x&&x.classList.add('on'));
       if(rd){roadAt(e.m,e.s);const c=rd.at[e.m];if(c!==rd.last){if(rd.last)rd.last.classList.remove('on');if(c)c.classList.add('on');rd.last=c}g.hl.style.background=c?c._c+'2e':''}
     }
-    if(dots){buildDots(e.line);const ds=dots.querySelectorAll('i');ds.forEach((d,i)=>d.classList.toggle('on',i===e.m));dots.querySelector('.phrn').textContent=T('bar')+' '+(e.m+1)+'/'+ds.length}
+    if(dots&&S.dKey!==e.line+'|'+e.m){S.dKey=e.line+'|'+e.m;buildDots(e.line);const ds=dots.querySelectorAll('i');ds.forEach((d,i)=>d.classList.toggle('on',i===e.m));dots.querySelector('.phrn').textContent=T('bar')+' '+(e.m+1)+'/'+ds.length}
     // follow the music, but not while the player is scrolling the page themselves (resumes 6 s after their last touch)
     // the playing line moves up near the top, so the lines that come next are on screen below it (reads downward, like a page)
     if(S.lastRow!==g.row&&performance.now()-UT>6000){S.lastRow=g.row;const r=g.row.getBoundingClientRect(),top=Math.min(96,innerHeight*.12);
@@ -1760,7 +1797,7 @@ function makePlayer(ex,full,style,hooks){
     if(!S.on)return;
     // the note lights up when it is heard, not when it is handed to the audio device
     const now=ctx.currentTime-outLat();
-    if(S.done&&now>=S.endT){stop();S.cur=first;showLine(first);return}
+    if(S.done&&now>=S.endT){stop(false,true);S.cur=first;showLine(first);return}
     while(S.q.length>1&&S.q[1].t<=now)S.q.shift();
     if(S.q[0]&&S.q[0].t<=now)show(S.q[0]);
     S.raf=requestAnimationFrame(frame);
@@ -1781,12 +1818,12 @@ function makePlayer(ex,full,style,hooks){
     if(rd)roadAt(-1);
     sched();S.timer=setInterval(sched,25);S.raf=requestAnimationFrame(frame);setIcon(true);
   }
-  function stop(keepVideo){
+  function stop(keepVideo,ended){
     if(Y.mode&&Y.ready&&!keepVideo)try{Y.player.pauseVideo()}catch(e){}
     if(!S.on)return;
     if(Y.mode&&Y.ready){let t=null;try{t=Y.player.getCurrentTime()}catch(e){}Y.resume=Y.pre&&Y.pre.phase!=='run'?null:{cur:S.cur,lp:LP.r,t}}
     if(Y.pre){clearTimeout(Y.pre.tm);if(Y.pre.phase!=='run')applyVol();Y.pre=null}Y.cin=null;
-    S.on=false;clearInterval(S.timer);cancelAnimationFrame(S.raf);if(ctx)choke(ctx.currentTime);
+    S.on=false;clearInterval(S.timer);cancelAnimationFrame(S.raf);if(ctx)choke(ctx.currentTime);if(!ended)cutBus();S.dKey=null;
     ci.classList.remove('show');
     lines.forEach((o,i)=>{o.el.classList.remove('dim');o.el.setAttribute('aria-pressed',String(i===S.cur))});loopEl.textContent='';
     if(S.lastHl)S.lastHl.style.display='none';S.lastRow=null;
