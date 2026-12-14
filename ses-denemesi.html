@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ses denemesi · Drum Lab</title>
+<style>
+:root{--ink:#1d1d1b;--mut:#6b6b66;--bg:#f6f4ee;--card:#fff;--a:#e5322d;--b:#2456d6}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:26px;margin:4px 0 6px}
+p{margin:0 0 12px;color:var(--mut)}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:22px 0 8px}
+.kits{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kits button{padding:18px 10px;border-radius:16px;border:3px solid transparent;background:var(--card);font:700 18px system-ui;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.kits button small{display:block;font-weight:500;font-size:13px;color:var(--mut);margin-top:2px}
+.kits button[aria-pressed=true]#kA{border-color:var(--a)}
+.kits button[aria-pressed=true]#kB{border-color:var(--b)}
+.kits button.now#kA{background:#fde6e5}.kits button.now#kB{background:#e3ebfb}
+label.auto{display:flex;gap:8px;align-items:center;margin:12px 2px 0;font-size:15px}
+label.auto input{width:20px;height:20px}
+.pats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pats button{padding:12px;border-radius:12px;border:2px solid #ddd;background:var(--card);font:600 15px system-ui;color:var(--ink);text-align:left}
+.pats button small{display:block;font-weight:400;font-size:12.5px;color:var(--mut)}
+.pats button[aria-pressed=true]{border-color:var(--ink)}
+.play{display:block;width:100%;margin-top:14px;padding:16px;border:0;border-radius:16px;background:var(--ink);color:#fff;font:700 19px system-ui}
+.bars{display:flex;gap:6px;margin-top:10px}.bars i{flex:1;height:8px;border-radius:4px;background:#ddd}.bars i.on{background:var(--ink)}
+.one{display:flex;flex-wrap:wrap;gap:6px}
+.one button{padding:9px 11px;border-radius:10px;border:1px solid #ddd;background:var(--card);font:500 14px system-ui;color:var(--ink)}
+.note{font-size:13.5px;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+<h1>Ses denemesi</h1>
+<p>Aynı ritmi iki sesle dinle, mümkünse kulaklıkla. Çalarken alttaki iki düğmeyle sesi değiştirebilirsin; ritim kesilmez.</p>
+
+<div class="kits">
+  <button id="kA" type="button" aria-pressed="true">Şimdiki ses<small>uygulamadaki</small></button>
+  <button id="kB" type="button" aria-pressed="false">Yeni ses (B)<small>tek bir set, oda sesiyle</small></button>
+</div>
+<label class="auto"><input id="auto" type="checkbox"> Her 2 ölçüde bir sırayla değiştir</label>
+
+<h2>Ritim</h2>
+<div class="pats" id="pats"></div>
+<button class="play" id="play" type="button">▶ Çal</button>
+<div class="bars" id="bars"></div>
+
+<h2>Tek tek</h2>
+<div class="one" id="one"></div>
+
+<p class="note">Seviyeler eşit: yeni sesteki her vuruş, şimdiki sesteki karşılığıyla aynı yükseklikte. Fark kayıtların kendisinde: aynı davul setinin bütün parçaları, yakın ve üst mikrofonlar, biraz oda sesi, stereo. Bu sayfa sadece deneme; uygulamanın sesi sen seçene kadar değişmez.</p>
+</main>
+<script>
+{
+// ---- the app's own sound logic (index.html: INST gains, LAYERS, VEL, hit), one table per kit ----
+const INST={CR:{g:1},RD:{g:2},HH:{g:1.25},T1:{g:.6,snd:'tom-hi'},T2:{g:.6,snd:'tom-mid'},SN:{g:1.6},FT:{g:.6,snd:'tom-floor'},BD:{g:.45,snd:'kick'},HF:{g:.7,snd:'hh-pedal'}};
+const VEL={acc:1,norm:.78,tap:.5,ghost:.28};
+const KITS={
+ A:{dir:'sounds/',gain:1,half:['hh-open',.3],
+  L:{SN:{acc:[['snare-acc','snare-acc2'],1],norm:[['snare','snare-2'],1],tap:[['snare-tap','snare-tap2'],1],ghost:[['snare-ghost'],1]},
+     HH:{acc:[['hh-acc'],1],norm:[['hh-closed'],1],tap:[['hh-closed2'],.85],ghost:[['hh-soft'],4]},
+     CR:{acc:[['crash','crash2'],1.1],norm:[['crash','crash2'],1],tap:[['crash2'],.7],ghost:[['crash2'],.4]},
+     RD:{acc:[['ride-acc'],1],norm:[['ride','ride-2'],1],tap:[['ride','ride-2'],.65],ghost:[['ride-2'],.4]}}},
+ B:{dir:'sounds/b/',gain:1,half:['hh-half',1],
+  L:{SN:{acc:[['snare-acc','snare-acc2'],1],norm:[['snare','snare-2'],1],tap:[['snare-tap','snare-tap2'],1],ghost:[['snare-ghost','snare-ghost2'],1]},
+     HH:{acc:[['hh-acc','hh-acc2'],1],norm:[['hh-closed','hh-closed2'],1],tap:[['hh-tap','hh-tap2'],.85],ghost:[['hh-soft'],4]},
+     CR:{acc:[['crash','crash2'],1.1],norm:[['crash','crash2'],1],tap:[['crash-soft'],.7],ghost:[['crash-soft'],.4]},
+     RD:{acc:[['ride-acc'],1],norm:[['ride','ride-2'],1],tap:[['ride','ride-2'],.65],ghost:[['ride-2'],.4]},
+     BD:{acc:[['kick-acc'],1],norm:[['kick','kick-2'],.78],tap:[['kick-soft'],.5],ghost:[['kick-soft'],.28]},
+     T1:{acc:[['tom-hi-acc'],1],norm:[['tom-hi','tom-hi2'],.78],tap:[['tom-hi-soft'],.5],ghost:[['tom-hi-soft'],.28]},
+     T2:{acc:[['tom-mid-acc'],1],norm:[['tom-mid','tom-mid2'],.78],tap:[['tom-mid-soft'],.5],ghost:[['tom-mid-soft'],.28]},
+     FT:{acc:[['tom-floor-acc'],1],norm:[['tom-floor','tom-floor2'],.78],tap:[['tom-floor-soft'],.5],ghost:[['tom-floor-soft'],.28]}}}};
+const FILES={A:['kick','snare','snare-2','snare-acc','snare-acc2','snare-tap','snare-tap2','snare-ghost','snare-xs','snare-xs2','tom-hi','tom-mid','tom-floor','hh-closed','hh-closed2','hh-acc','hh-soft','hh-open','hh-pedal','ride','ride-2','ride-acc','ride-bell','ride-bell2','crash','crash2'],
+ B:['kick','kick-2','kick-acc','kick-soft','snare','snare-2','snare-acc','snare-acc2','snare-tap','snare-tap2','snare-ghost','snare-ghost2','snare-xs','snare-xs2','hh-acc','hh-acc2','hh-closed','hh-closed2','hh-tap','hh-tap2','hh-soft','hh-open','hh-half','hh-pedal','tom-hi','tom-hi2','tom-hi-acc','tom-hi-soft','tom-mid','tom-mid2','tom-mid-acc','tom-mid-soft','tom-floor','tom-floor2','tom-floor-acc','tom-floor-soft','ride','ride-2','ride-acc','ride-bell','ride-bell2','crash','crash2','crash-soft']};
+const CODE={'-':0,'.':0,x:1,X:2,g:3,o:4,f:5,t:9,h:11,b:12,c:13};
+const ACC=v=>v===2||v===8,FLAM=v=>v===5||v===8;
+let ctx=null,master=null,BUF={A:{},B:{}},OFF={A:{},B:{}},loading=null,openSrc=null,RR=0;
+function ac(){if(ctx)return ctx;ctx=new(window.AudioContext||window.webkitAudioContext)();
+  const lim=ctx.createDynamicsCompressor();lim.threshold.value=-3;lim.knee.value=4;lim.ratio.value=12;lim.attack.value=.002;lim.release.value=.08;lim.connect(ctx.destination);
+  master=ctx.createGain();master.gain.value=.7;master.connect(lim);return ctx}
+function load(){if(loading)return loading;
+  loading=fetch('sounds/b/kit.json').then(r=>r.json()).then(j=>{KITS.B.gain=Math.pow(10,(j.headroom_db||0)/20)}).catch(()=>{}).then(()=>
+   Promise.all(['A','B'].flatMap(k=>FILES[k].map(n=>fetch(KITS[k].dir+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise(res=>{
+    ctx.decodeAudioData(b,buf=>{const d=buf.getChannelData(0);let i=0;while(i<d.length&&Math.abs(d[i])<.02*(k==='B'?1/KITS.B.gain:1))i++;OFF[k][n]=Math.max(0,i/buf.sampleRate-.002);BUF[k][n]=buf;res()},()=>res())})).catch(()=>{})))));
+  return loading}
+function sample(k,name,t,gain){const b=BUF[k][name];if(!b)return null;const s=ctx.createBufferSource();s.buffer=b;s.playbackRate.value=1+(Math.random()-.5)*.02;
+  const g=ctx.createGain();g.gain.value=gain*KITS[k].gain*(.95+Math.random()*.1);s.connect(g);g.connect(master);s.start(t,OFF[k][name]||0);return {s,g}}
+function choke(t){if(openSrc){try{openSrc.g.gain.setTargetAtTime(0,t,.025)}catch(e){}openSrc=null}}
+function hit(k,ik,v,t,lineAcc){const K=KITS[k],i=INST[ik];
+  if(ik==='HH'||ik==='HF')choke(t);
+  if(ik==='HH'&&v===4){openSrc=sample(k,'hh-open',t,.5);return}
+  if(ik==='HH'&&v===11){openSrc=sample(k,K.half[0],t,K.half[1]);return}
+  if(ik==='RD'&&v===12){sample(k,RR++%2?'ride-bell2':'ride-bell',t,i.g*.75);return}
+  if(ik==='SN'&&v===13){sample(k,RR++%2?'snare-xs2':'snare-xs',t,i.g);return}
+  if(FLAM(v)){hit(k,ik,3,Math.max(ctx.currentTime,t-.03),false);v=ACC(v)?2:1;if(v===1)lineAcc=false}
+  const kind=v===2?'acc':v===3?'ghost':lineAcc?'tap':'norm',L=K.L[ik];
+  if(L){const [names,g]=L[kind];sample(k,names[RR++%names.length],t,i.g*g);return}
+  sample(k,i.snd,t,i.g*VEL[kind])}
+
+// ---- patterns: bars as in exercises.json (one character a step), sub = steps a beat ----
+const bar=o=>o;
+const R1={HH:'x-x-x-x-x-x-x-x-',SN:'----x-------x---',BD:'x-------x-x-----'},
+      R0={CR:'x---------------',HH:'--x-x-x-x-x-x-x-',SN:'----x-------x---',BD:'x-------x-x-----'},
+      RF={SN:'XxxxXxxx--------',T1:'--------Xx------',T2:'----------Xx----',FT:'------------XxXx',BD:'x---------------'};
+const F1={HH:'x-x-x-x-x-x-x-o-',SN:'-g--X--g-g--X--g',BD:'x--x--x---x-----'},
+      F2={HH:'x-x-x-x-x-x-x-x-',SN:'-g--X--g-g--X-gg',BD:'x--x--x---x--x--',HF:'--------------x-'};
+const J1={RD:'x--x-xx--x-x',HF:'---x-----x--',SN:'-----g-----g',BD:'g--g--g--g--'},
+      J2={RD:'x--x-xx--x-x',HF:'---x-----x--',SN:'--g-----X--g',BD:'g--g--g--g-x'};
+const S1={CR:'x-------',RD:'-xbxbxbx',SN:'--x---x-',BD:'x---x--x'},S2={RD:'bxbxbxbx',SN:'--x---x-',BD:'x--xx---'},
+      S3={HH:'oxxxxxxx',SN:'--c---c-',BD:'x--x----'},S4={HH:'xxxxxxxx',SN:'--c---c-',BD:'-x-xx---'};
+const PATS=[
+ {id:'rock',name:'Rock beat + atak',d:'hi-hat, trampet, kick, tomlar, crash',bpm:100,sub:4,bars:[R0,R1,R1,RF]},
+ {id:'funk',name:'Funk, hayalet nota',d:'aksanlı trampet, hayalet notalar, açık hi-hat',bpm:92,sub:4,bars:[F1,F2,F1,F2]},
+ {id:'jazz',name:'Caz, swing ride',d:'ride, hi-hat ayak, yumuşak kick',bpm:140,sub:3,bars:[J1,J2,J1,J2]},
+ {id:'sc',name:'Sweet Child',d:'ride çanı, sonra cross-stick',bpm:120,sub:2,bars:[S1,S2,S3,S4]}];
+const KEYS=['CR','RD','HH','T1','T2','SN','FT','BD','HF'];
+PATS.forEach(p=>{p.res=p.sub*4;p.acc=new Set(KEYS.filter(k=>p.bars.some(b=>(b[k]||'').split('').some(c=>ACC(CODE[c])))));
+  p.B=p.bars.map(b=>Object.fromEntries(KEYS.map(k=>[k,(b[k]||'').padEnd(p.res,'-').split('').map(c=>CODE[c]||0)])))});
+
+// ---- player ----
+let kit='A',pat=PATS[0],playing=false,busy=false,timer=null,next=0,step=0,nbar=0;
+const $=id=>document.getElementById(id);
+function setKit(k){kit=k;$('kA').setAttribute('aria-pressed',k==='A');$('kB').setAttribute('aria-pressed',k==='B')}
+function sched(){const look=.3,dur=60/pat.bpm/pat.sub,n=pat.res*pat.bars.length;
+  while(next<ctx.currentTime+look){const bi=Math.floor(step/pat.res)%pat.bars.length,s=step%pat.res;
+    if(s===0){if($('auto').checked&&nbar>0&&nbar%2===0)setKit(kit==='A'?'B':'A');nbar++;const k=kit,at=next;setTimeout(()=>showBar(bi,k),Math.max(0,(at-ctx.currentTime)*1000))}
+    const B=pat.B[bi];KEYS.forEach(k=>{const v=B[k][s];if(v&&v!==9)hit(kit,k,v,next,pat.acc.has(k))});
+    next+=dur;step=(step+1)%n}}
+function showBar(bi,k){[...$('bars').children].forEach((e,i)=>e.classList.toggle('on',i===bi));$('kA').classList.toggle('now',playing&&k==='A');$('kB').classList.toggle('now',playing&&k==='B')}
+async function start(){if(busy)return;busy=true;ac();if(ctx.state!=='running')await ctx.resume();$('play').textContent='Sesler yükleniyor…';await load();
+  playing=true;busy=false;$('play').textContent='■ Durdur';step=0;nbar=0;next=ctx.currentTime+.15;sched();timer=setInterval(sched,25)}
+function stop(){playing=false;clearInterval(timer);timer=null;$('play').textContent='▶ Çal';showBar(-1,null);choke(ctx.currentTime)}
+$('play').onclick=()=>playing?stop():start();
+$('kA').onclick=()=>setKit('A');$('kB').onclick=()=>setKit('B');
+PATS.forEach(p=>{const b=document.createElement('button');b.type='button';b.innerHTML=p.name+'<small>'+p.d+' · '+p.bpm+' BPM</small>';
+  b.setAttribute('aria-pressed',p===pat);b.onclick=()=>{pat=p;[...$('pats').children].forEach(x=>x.setAttribute('aria-pressed',x===b));
+   $('bars').innerHTML=p.bars.map(()=>'<i></i>').join('');if(playing){step=0;nbar=0;next=ctx.currentTime+.1}};$('pats').append(b)});
+$('bars').innerHTML=pat.bars.map(()=>'<i></i>').join('');
+[['Kick','BD',1],['Trampet','SN',1],['Aksan','SN',2],['Hayalet nota','SN',3],['Cross-stick','SN',13],['Hi-hat','HH',1],['Açık hi-hat','HH',4],
+ ['Hi-hat ayak','HF',1],['Tom 1','T1',1],['Tom 2','T2',1],['Yer tomu','FT',1],['Ride','RD',1],['Ride çanı','RD',12],['Crash','CR',1]].forEach(([n,k,v])=>{
+  const b=document.createElement('button');b.type='button';b.textContent=n;
+  b.onclick=async()=>{ac();if(ctx.state!=='running')await ctx.resume();await load();hit(kit,k,v,ctx.currentTime+.02,false)};$('one').append(b)});
+window.__ses={PATS,KITS,BUF,hit,get kit(){return kit}};
+}
+</script>
+</body>
+</html>
