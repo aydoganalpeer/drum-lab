@@ -4,6 +4,10 @@ import contextlib, json, os, subprocess, sys, tarfile, time, io, socket
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# the browser engine: chromium (Chrome, Android) or webkit (Safari: every browser on an iPhone). DL_ENGINE=webkit
+ENGINE = os.environ.get('DL_ENGINE', 'chromium')
+IPHONE_UA = ('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) '
+             'Version/18.0 Mobile/15E148 Safari/604.1')
 TESTS = ROOT / 'tests'
 CACHE = TESTS / '.cache'
 EX = json.load(open(ROOT / 'exercises.json'))
@@ -39,27 +43,39 @@ def server(root=None):
 
 
 # localStorage for every page: Turkish, the 12+ mode; tests add their own keys
-BASE_INIT = "localStorage.setItem('dp.lang',JSON.stringify('tr'));localStorage.setItem('dp.mode',JSON.stringify('pro'));"
+# device sync 0: the tests measure the app against the fake player, not a phone's own delay
+BASE_INIT = ("localStorage.setItem('dp.lang',JSON.stringify('tr'));localStorage.setItem('dp.mode',JSON.stringify('pro'));"
+             "if(localStorage.getItem('dp.syncDev')==null)localStorage.setItem('dp.syncDev','0');")
 
 
-def page(browser, init='', cpu=1, phone=True, errors=None, scale=2):
-    """A new page (own context) with VexFlow and the fake YouTube player routed in."""
-    ctx = browser.new_context(**({'viewport': {'width': 390, 'height': 844}, 'device_scale_factor': scale,
-                                  'is_mobile': True, 'has_touch': True} if phone else {'viewport': {'width': 1100, 'height': 900}}))
-    pg = ctx.new_page()
+def page(browser, init='', cpu=1, phone=True, errors=None, scale=2, ctx=None):
+    """A new page (own context, or the given one: same storage) with VexFlow and the fake YouTube player routed in."""
+    if ctx is not None:
+        return _routes(ctx.new_page(), init, errors)
+    opts = ({'viewport': {'width': 390, 'height': 844}, 'device_scale_factor': scale, 'is_mobile': True, 'has_touch': True}
+            if phone else {'viewport': {'width': 1100, 'height': 900}})
+    if ENGINE == 'webkit' and phone: opts['user_agent'] = IPHONE_UA
+    ctx = browser.new_context(**opts)
+    pg = _routes(ctx.new_page(), init, errors)
+    if cpu != 1 and ENGINE == 'chromium':  # only Chromium can slow its CPU down
+        ctx.new_cdp_session(pg).send('Emulation.setCPUThrottlingRate', {'rate': cpu})
+    return pg
+
+
+def _routes(pg, init, errors):
     vf, mock = vexflow(), (TESTS / 'ytmock.js').read_text()
     pg.route('**/vexflow-bravura.js', lambda r: r.fulfill(body=vf, content_type='application/javascript'))
     pg.route('**/www.youtube.com/iframe_api', lambda r: r.fulfill(body=mock, content_type='application/javascript'))
     pg.route('**/i.ytimg.com/**', lambda r: r.abort())
     if errors is not None:
-        pg.on('pageerror', lambda e: errors.append(str(e)))
+        # WebKit reports a ResizeObserver that re-measured within one frame as an error; it is a notice, not a fault
+        pg.on('pageerror', lambda e: None if 'ResizeObserver loop' in str(e) else errors.append(str(e)))
     pg.add_init_script(BASE_INIT + init)
-    if cpu != 1:
-        ctx.new_cdp_session(pg).send('Emulation.setCPUThrottlingRate', {'rate': cpu})
     return pg
 
 
 def launch(p):
+    if ENGINE == 'webkit': return p.webkit.launch()
     return p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required'])
 
 

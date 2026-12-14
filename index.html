@@ -1638,10 +1638,14 @@ function makePlayer(ex,full,style,hooks){
     const C=Y.cin,LAT=outLat(),r=Y.rate,lag=Math.min(.8,Math.max(0,+LS.get('ytLag',.25)||0)),v0=m2t(C.a),now=ctx.currentTime;
     const A=now+Math.max(LAT+.15,lag+.35-(Y.off-v0)/r),H0=A+(Y.off-v0)/r;
     C.beats.forEach(bt=>{const at=A+(m2t(bt.f)-v0)/r-LAT;if(at>=now)cinHit(at,bt.n)});C.i=C.beats.length;
-    const P=Y.pre={phase:'unlock',A,v0,lag,clean:false};
+    const P=Y.pre={phase:'unlock',A,v0,lag,H0,clean:false};
     try{Y.player.mute();Y.player.seekTo(0,true);Y.player.setPlaybackRate(r);Y.player.playVideo()}catch(e){}
-    P.tm=setTimeout(()=>{if(Y.pre!==P||!S.on)return;
-      if(P.phase==='wait'){P.clean=true;try{Y.player.playVideo()}catch(e){}P.phase='go'}else if(P.phase==='unlock'){applyVol();P.phase='go'}},Math.max(0,(H0-lag-ctx.currentTime)*1000));
+    // the video is asked to play lag seconds before it should be heard. A timer set seconds ahead can fire late, so it is
+    // set again for the last stretch, and the moment of the call is noted: what is learned is YouTube's own delay
+    // (from the call to the sound), not the timer's (14 Dec: the count's last beat to the song's first was 16-64 ms off)
+    const go=()=>{if(Y.pre!==P||!S.on)return;const rest=H0-lag-ctx.currentTime;if(rest>.003){P.tm=setTimeout(go,Math.max(0,rest*1000-1));return}
+      if(P.phase==='wait'){P.clean=true;P.c1=ctx.currentTime;try{Y.player.playVideo()}catch(e){}P.phase='go'}else if(P.phase==='unlock'){applyVol();P.phase='go'}};
+    P.tm=setTimeout(go,Math.max(0,(H0-lag-ctx.currentTime)*1000-60));
   }
   function vtime(){
     const p=Y.player,raw=p.getCurrentTime()||0,now=performance.now()/1000;
@@ -1682,7 +1686,8 @@ function makePlayer(ex,full,style,hooks){
     if(TAP.on||!YM){S.raf=requestAnimationFrame(frameY);return}
     const mf=t2m(vt);
     if(P&&P.phase==='run'&&!P.done&&performance.now()-P.t1>900){P.done=true;
-      if(P.clean){const d=vt-(P.v0+(ctx.currentTime-P.A)*Y.rate);LS.set('ytLag',+Math.min(.8,Math.max(0,P.lag-d*.7)).toFixed(3))}}
+      // d: how far the video is ahead of plan. It started at H0-d/rate, so YouTube's delay this time was that minus the call
+      if(P.clean){const d=vt-(P.v0+(ctx.currentTime-P.A)*Y.rate),act=P.H0-d/Y.rate-P.c1;LS.set('ytLag',+Math.min(.8,Math.max(0,P.lag+(act-P.lag)*.7)).toFixed(3))}}
     schedY(vt);
     const C=Y.cin;
     if(C&&mf<C.b){if(mf>=C.a){const k=Math.floor(mf-C.a);show({ci:Math.min(C.nb,Math.floor((mf-C.a-k)*C.nb)+1)})}S.raf=requestAnimationFrame(frameY);return}
@@ -1713,7 +1718,8 @@ function makePlayer(ex,full,style,hooks){
   }
   // Song sections are drawn ahead, one row at a time, in the browser's quiet moments (the next ones first), so a section
   // change never waits for drawing: drawing a long section at once froze the page and made the drums late (14 Dec).
-  // While playing only the next two sections are prepared, a row now and then; when stopped, all of them.
+  // While playing only the next two sections are prepared, a row every quarter second, just after a frame; when stopped,
+  // all of them.
   function lineW(){for(const o of lines)if(!o.el.hidden&&o.rows.clientWidth)return o.rows.clientWidth;return 0}
   function bgNext(){
     const w=lineW(),n=lines.length;if(!w)return null;
@@ -1727,7 +1733,7 @@ function makePlayer(ex,full,style,hooks){
     const r=o.job.g.next();if(r.done){o.geo=r.value;o.w=n.w;o.job=null}
     bgLater();
   }
-  function bgLater(){if(S.bgT||!song||mini)return;S.bgT=setTimeout(()=>{if(!S.on&&window.requestIdleCallback)requestIdleCallback(bgStep,{timeout:200});else bgStep()},S.on?90:20)}
+  function bgLater(){if(S.bgT||!song||mini)return;S.bgT=setTimeout(()=>{if(!S.on&&window.requestIdleCallback)requestIdleCallback(bgStep,{timeout:200});else if(S.on)requestAnimationFrame(()=>setTimeout(bgStep,0));else bgStep()},S.on?250:20)}
   function draw(){
     const VF=window.Vex&&Vex.Flow;
     if(!VF&&!mini){lines[0].rows.replaceChildren(h('p',{class:'err',text:T('vf')}));return}

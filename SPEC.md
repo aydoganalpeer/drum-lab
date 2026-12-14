@@ -18,11 +18,12 @@ Drum Lab'in temeli zamanlama. Aşağıdaki değişmezler her yeni özellikten ö
 
 Ekranda istenmeden bir şey değişmez: `test_shots` 14 temel sayfayı onaylı resimlerle karşılaştırır.
 
-**Bilinen sınır (14 Aralık):** davulun şarkıyla hemen başladığı şarkılarda (Billie Jean, Clint Eastwood) sayım bizim
-saatimizle çalar; sayımın son vuruşu ile şarkının ilk vuruşu arasını YouTube'un başlama gecikmesi belirler. Gecikme cihazda
-öğreniliyor; sahte oynatıcıda ikinci denemede 16–64 ms (yayındaki sürüm de aynı). Test şimdilik 70 ms'ye bakar. Gerçek değer
-Alper'in iPhone ekran kaydından ölçülecek; sonra hedef ±20 ms'ye çekilir. Şarkı bir kez başladıktan sonra davul ve ışık video
-saatini izler (değişmez 2 orada geçerli).
+**Bilinen sınır:** davulun şarkıyla hemen başladığı şarkılarda (Billie Jean, Clint Eastwood) sayım bizim saatimizle çalar;
+sayımın son vuruşu ile şarkının ilk vuruşu arasını YouTube'un başlama gecikmesi belirler. Gecikme cihazda öğrenilir: 14 Aralık'tan
+beri zamanlayıcının kendi kaymasından ayrı ölçülüyor ve iki denemede doğru değere iniyor (sahte oynatıcıda 180 ms'ye karşı
+181-186 ms; test ±15 ms'ye bakar). İkinci denemede sayım hatası WebKit'te (iPhone motoru) −7…+13 ms; bu bilgisayardaki Chromium'da
++16…+60 ms çıkıyor (Chromium'un sanal ses saatinin etkisi olabilir). Test sayım hatası için şimdilik 70 ms'ye bakar; gerçek değer
+iPhone kaydıyla doğrulanacak. Şarkı bir kez başladıktan sonra davul ve ışık video saatini izler (değişmez 2 orada geçerli).
 
 **Cihaz gecikmesi:** haritalar sesten ölçülür; geriye kalan fark cihazın kendi gecikmesidir ve "Senkron ±" (`syncDev`) ile
 ayarlanır. iPhone ve iPad'de varsayılan +0,05 s (14 Aralık: Alper'in iPhone'u, kablolu kulaklık, uygulamanın davulu şarkınınkinden
@@ -31,12 +32,13 @@ ayarlanır. iPhone ve iPad'de varsayılan +0,05 s (14 Aralık: Alper'in iPhone'u
 ## Testler
 
 ```
-python3 tests/run.py                  # hepsi, yaklaşık 3-4 dakika: motor değişikliğinden sonra şart
+python3 tests/run.py                  # hepsi, Chromium ve WebKit (Safari, iPhone), yaklaşık 7 dakika: motor değişince şart
 python3 tests/run.py --quick          # veri, resimler, iki çalma: sadece içerik (şarkı, metin) değiştiyse
 python3 tests/run.py --approve-shots  # istenen bir görünüm değişikliğinden sonra yeni resimler onaylı olur
 ```
 
-Biri kırmızıysa yayın yok. Her yayında Alper'e sonucu tek satırla bildir. Testlerin ne ölçtüğü her test dosyasının başında yazılı.
+WebKit'te kare süreleri sadece bilgi olarak yazılır: buradaki WebKit yazılımla çizer, iPhone'dan çok yavaştır; iPhone'un kendi
+kare süreleri ekran kayıtlarından ölçülür. Biri kırmızıysa yayın yok. Her yayında Alper'e sonucu tek satırla bildir. Testlerin ne ölçtüğü her test dosyasının başında yazılı.
 
 ## Motorun kuralları (değişmezleri koruyanlar)
 
@@ -48,6 +50,9 @@ Biri kırmızıysa yayın yok. Her yayında Alper'e sonucu tek satırla bildir. 
   (`cutBus`). Müziğin doğal sonu kesmez.
 - **Tekrar edilen aralığın sonundan sonrası planlanmaz** (`schedY` içinde `cap`).
 - **Boş sayım etiketi yapılmaz** (ince ızgarada ölçü başına 96 boş etiket sayfayı yavaşlatıyordu).
+- **Motor ayrı dosyaya ayrılmadı (14 Aralık kararı):** kod tek `{ }` bloğunda, 210 ortak ad paylaşıyor. Ayırmak ya hepsini global
+  yapmak ya da modüle çevirmek demek; ayrıca telefonun önbelleğinde yeni sayfa ile eski motor dosyası buluşabilir (GitHub Pages
+  10 dakika tutuyor, PWA). Motoru artık testler koruyor; risk faydadan büyük. Kod büyürse yeniden düşünülür.
 - Testler için tek kanca: `window.__dlHit(k, v, t)` her planlanan davul vuruşunda çağrılır. Uygulama kodu tek bir `{ }`
   bloğunun içinde; testler iç değişkenlere ulaşamaz, kancayı kullanır.
 

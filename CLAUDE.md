@@ -12,7 +12,7 @@ ayrıntısı ve tarihçesi `docs/notes.md`'de: bir şeye dokunmadan önce orada 
 - Spec belgesi (Alper'in okuduğu, yorum yazdığı): https://claude.ai/artifact/TSQe42uuFZv2oSUtoAvDpe
 
 ## Yayın adımları
-1. `python3 tests/run.py` (motor değiştiyse hepsi; sadece içerik değiştiyse `--quick`). Kırmızı varsa yayın yok.
+1. `python3 tests/run.py` (motor değiştiyse hepsi: Chromium + WebKit, ~7 dk; sadece içerik değiştiyse `--quick`). Kırmızı varsa yayın yok.
 2. Commit, push.
 3. Artifact'i yayınla (sadece değişen dosyalar).
 4. Canlı siteyi curl ile kontrol et (GitHub Pages ~40 s).

@@ -6,7 +6,7 @@ import os, shutil, sys
 from pathlib import Path
 from PIL import Image, ImageChops
 from playwright.sync_api import sync_playwright
-from common import Report, TESTS, launch, page, server
+from common import ENGINE, Report, TESTS, launch, page, server
 
 PAGES = [  # name, hash, what to do before the picture
     ('ana-sayfa', '', None),
@@ -24,7 +24,8 @@ PAGES = [  # name, hash, what to do before the picture
     ('cocuk', '#cocuk', 'kid'),
     ('minik', '#minik', 'mini'),
 ]
-BASE, OUT = TESTS / 'baseline', TESTS / '.out'
+BASE = TESTS / ('baseline' if ENGINE == 'chromium' else 'baseline-' + ENGINE)
+OUT = TESTS / ('.out' if ENGINE == 'chromium' else '.out-' + ENGINE)
 LIMIT = .002  # share of pixels that may differ (anti-aliasing noise)
 
 
@@ -43,7 +44,7 @@ def shoot(url, dest):
 
 
 def run(quick=False, approve=False):
-    R = Report('Görüntü (önceki onaylı sürümle)')
+    R = Report(f'Görüntü (önceki onaylı sürümle, {ENGINE})')
     with server() as url:
         shoot(url, OUT)
     if approve or not BASE.exists():

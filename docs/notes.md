@@ -17,6 +17,9 @@ Kısa kurallar CLAUDE.md'de, değişmezler SPEC.md'de. Bu dosya her özelliğin 
   (`scrollTo`) atlanıyor. Kayıttaki sesin ölçümü (uygulamanın kick/trampet örnekleri kayıtta eşleşen filtreyle bulundu, şarkının
   vuruşları onların etrafında ortalandı): şarkının davulu uygulamanın davulundan 48-55 ms önde, 6 dakika boyunca sabit. Yani bu
   iPhone'da "Senkron ±" +0,05 s olmalı. Hangi kulaklıkla olduğu bilinmiyor; Alper'e soruldu.
+- Testler WebKit'te de (iPhone'daki her tarayıcının motoru, iPhone tanıtımıyla) çalışıyor; görüntülerin ayrı temeli
+  `tests/baseline-webkit/`. Sayım: YouTube başlama gecikmesi artık zamanlayıcının kendi kaymasından ayrı öğreniliyor (`P.c1`,
+  `P.H0`; iki aşamalı zamanlayıcı). Çalarken sıradaki bölümler 250 ms'de bir satır, kareden hemen sonra çiziliyor.
 - Denenip geri alınanlar: satırlarda `content-visibility:auto` (ekran dışı satırlar tam sayfa görüntüde boş çıkıyordu, Safari'de
   de riskli); sıradaki bölümü görünmez ama yerleşik tutmak (bölüm ilk satır olarak görününce donma oraya kayıyordu); video
   başlatma zamanlayıcısını iki aşamalı yapmak (sayım hatası azalmadı).

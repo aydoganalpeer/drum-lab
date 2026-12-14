@@ -7,7 +7,7 @@ section change, in "Sadece davul" and in "Şarkıyla" mode (fake YouTube player)
 - in "Sadece davul": the drum hits played, step by step, against what is written in exercises.json"""
 import json, re, statistics
 from playwright.sync_api import sync_playwright
-from common import BY_ID, Report, launch, page, server
+from common import BY_ID, ENGINE, Report, launch, page, server
 
 CPU = 6
 FRAME_MAX = 100  # ms
@@ -58,7 +58,7 @@ def written(eid, sec_name):
 
 
 def run(quick=False):
-    R = Report(f'Çalma: zamanlama, kasma, nota = ses (işlemci {CPU} kat yavaş)')
+    R = Report(f'Çalma: zamanlama, kasma, nota = ses ' + (f'(işlemci {CPU} kat yavaş)' if ENGINE == 'chromium' else f'({ENGINE}, iPhone)'))
     with server() as url, sync_playwright() as p:
         b = launch(p)
         def play(eid, mode, sec, secs, errs):
@@ -79,7 +79,7 @@ def run(quick=False):
             # the test computer is shared and now and then stalls on its own: a long frame is checked once more,
             # a real freeze in the app comes back every time
             again = ''
-            if max([g for _, g in r['fr']] or [0]) > FRAME_MAX:
+            if ENGINE == 'chromium' and max([g for _, g in r['fr']] or [0]) > FRAME_MAX:
                 first = max(g for _, g in r['fr'])
                 r, bpm = play(eid, mode, sec, secs, errs); again = f' (ilk denemede {first:.0f} ms, tekrar denendi)'
             gaps = [g for _, g in r['fr']]
@@ -89,7 +89,12 @@ def run(quick=False):
             R.check(not late and len(heads) > 10, f'{name}: {len(heads)} ses, geç kalan {len(late)}' + (f' (en kötü {min(late):.0f} ms)' if late else f', en az pay {min(heads or [0]):.0f} ms'))
             mx = max(gaps or [0])
             at = ', '.join(f'{(t - r["t0"]) / 1000:.1f} s' for t, g in r['fr'] if g > FRAME_MAX)
-            R.check(mx <= FRAME_MAX, f'{name}: en uzun kare {mx:.0f} ms (sınır {FRAME_MAX}), 50 ms üstü {sum(g > 50 for g in gaps)} kare' + again + (f'; uzun kareler {at}' if at else ''))
+            # frame times are a gate only in Chromium with its CPU slowed down: the WebKit here draws in software, far
+            # slower than an iPhone, so there they are shown, not judged (the iPhone's own come from screen recordings)
+            if ENGINE == 'chromium':
+                R.check(mx <= FRAME_MAX, f'{name}: en uzun kare {mx:.0f} ms (sınır {FRAME_MAX}), 50 ms üstü {sum(g > 50 for g in gaps)} kare' + again + (f'; uzun kareler {at}' if at else ''))
+            else:
+                R.note(f'{name}: en uzun kare {mx:.0f} ms, 100 ms üstü {sum(g > 100 for g in gaps)} kare (bilgi)')
             if errs: R.check(False, f'{name}: sayfa hatası {errs[:2]}')
             if mode == 'drums' and r['hits']:
                 exp, res = written(eid, sec)

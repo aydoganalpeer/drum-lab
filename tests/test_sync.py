@@ -8,7 +8,7 @@ that starts 180 ms after "play", like a phone).
 - stop and play again: the song goes on from where it stopped (no jump back, no count)"""
 import json
 from playwright.sync_api import sync_playwright
-from common import BY_ID, Report, launch, page, server
+from common import BY_ID, ENGINE, Report, launch, page, server
 
 INIT = ("localStorage.setItem('dp.songMode',JSON.stringify(true));localStorage.setItem('dp.opts',JSON.stringify({sCin:1}));"
         "window.__clk=[];const S0=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(t){const c=this.context;"
@@ -37,7 +37,7 @@ def count_error(pg, eid, entry_bar, wait):
 
 
 def run(quick=False):
-    R = Report('Senkron ve sayım (sahte YouTube oynatıcısıyla)')
+    R = Report(f'Senkron ve sayım (sahte YouTube oynatıcısıyla, {ENGINE})')
     import os
     with server(os.environ.get('DL_ROOT')) as url, sync_playwright() as p:
         b = launch(p)
@@ -51,8 +51,15 @@ def run(quick=False):
         pg = page(b, INIT)
         pg.goto(url + '#e-billie-jean-full'); pg.wait_for_selector('.sheet svg'); pg.wait_for_timeout(1200)
         e1 = count_error(pg, 'billie-jean-full', 0, 5000)
-        pg.reload(); pg.wait_for_selector('.sheet svg'); pg.wait_for_timeout(1200)
+        # same phone: the delay learned on the first try is carried to the second (a fresh page, so that WebKit does not
+        # take YouTube's script from its cache past the fake one)
+        lag = pg.evaluate("localStorage.getItem('dp.ytLag')"); pg.close()
+        pg = page(b, INIT + (f"localStorage.setItem('dp.ytLag',{json.dumps(lag)});" if lag else ''))
+        pg.goto(url + '#e-billie-jean-full'); pg.wait_for_selector('.sheet svg'); pg.wait_for_timeout(1200)
         e2 = count_error(pg, 'billie-jean-full', 0, 5000)
+        lag2 = float(pg.evaluate("localStorage.getItem('dp.ytLag')") or 0)
+        # what the app learns is YouTube's own start delay; the fake player's is 180 ms
+        R.check(abs(lag2 - .18) <= .015, f'YouTube başlama gecikmesi öğrenildi: 2 denemeden sonra {lag2 * 1000:.0f} ms (gerçeği 180 ms)')
         # Known limit (14 Dec): here the count runs on our clock and YouTube's start delay decides the last gap. It is
         # learned on the device, but one try does not settle it: the 2nd try was 16-64 ms off, the published version the
         # same. Checked: it is not worse than that; the real figure comes from the iPhone screen recording (spec).

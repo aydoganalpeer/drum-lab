@@ -1,13 +1,15 @@
 """Drum Lab tests: run before every publish (SPEC.md). Nothing is published while one of them fails.
 
-    python3 tests/run.py                 all tests (about 4 minutes)
-    python3 tests/run.py --quick         data, pictures and two play runs: for content-only changes (new song, text)
+    python3 tests/run.py                 all tests, in Chromium and then in WebKit (Safari: every iPhone), about 7 minutes
+    python3 tests/run.py --quick         data, pictures and two play runs, Chromium only: for content changes (song, text)
     python3 tests/run.py --approve-shots the current pictures become the approved ones (after a wanted visual change)
+    DL_ENGINE=webkit python3 tests/run.py ...   one engine only
 
 Needs Python with Playwright and Pillow, and npm (VexFlow is fetched once into tests/.cache)."""
-import sys, time
-sys.path.insert(0, __import__('os').path.dirname(__file__))
+import os, subprocess, sys, time
+sys.path.insert(0, os.path.dirname(__file__))
 import test_data, test_play, test_shots, test_sync
+from common import ENGINE
 
 quick = '--quick' in sys.argv
 t0 = time.time()
@@ -21,5 +23,10 @@ if not quick:
 reports.append(test_play.run(quick))
 for r in reports: r.show()
 bad = sum(r.failed for r in reports)
-print(f"\n{'HEPSİ GEÇTİ' if not bad else str(bad) + ' HATA: yayınlama'} ({time.time() - t0:.0f} s)")
+print(f"\n[{ENGINE}] {'HEPSİ GEÇTİ' if not bad else str(bad) + ' HATA: yayınlama'} ({time.time() - t0:.0f} s)")
+if not quick and 'DL_ENGINE' not in os.environ:
+    # the same tests in WebKit, the engine of every browser on an iPhone
+    w = subprocess.run([sys.executable, __file__] + [a for a in sys.argv[1:]], env=dict(os.environ, DL_ENGINE='webkit'))
+    bad += w.returncode
+    print(f"\n{'HEPSİ GEÇTİ (Chromium ve WebKit)' if not bad else 'HATA VAR: yayınlama'} ({time.time() - t0:.0f} s)")
 sys.exit(1 if bad else 0)
