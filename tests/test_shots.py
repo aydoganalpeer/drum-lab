@@ -19,6 +19,8 @@ PAGES = [  # name, hash, what to do before the picture
     ('yol-haritasi', '#e-isaret-ds-coda', None),
     ('sarki-bib', '#e-back-in-black-full', None),
     ('sarki-bj', '#e-billie-jean-full', None),
+    ('sarki-sc', '#e-sweet-child', None),     # ride bell (intro)
+    ('rehber', '#rehber', None),              # the notation key: drums and strokes
     ('atak', '#e-form-builder', None),
     ('teori', '#t-shuffle', None),
     ('cocuk', '#cocuk', 'kid'),

@@ -5,9 +5,8 @@ the intro, quarter-note triplets in the ending).
 Verses: eighths on the hi-hat, kick 1, 2&, 3, 4&, snare 2 and 4. Choruses and solos: the ride with crashes on 1 and
 2&, kick 1, 2&, 3&. Interlude: the ride bell on the beats, the ride on the &s. Bridge 1: the hi-hat with a cross-stick on
 2 and 4. Fills: snare and floor tom together in eighths, flams on the snare.
-Not in the app yet, written the nearest way (the MuseScore file is the same):
-  - ride bell (interlude, intro): an accented ride note;
-  - cross-stick (bridge 1 on 2 and 4, bridge 2 on 2): a snare note; the tip and the line name say so.
+Ride bell (`b` on the ride: intro, interlude) and cross-stick (`c` on the snare: bridge 1 on 2 and 4, bridge 2 on 2),
+the app's own strokes since 14 Dec 2026.
 Chart as written: the turnaround bars 24, 40 and 48 have the snare on the & of 1 (kept).
 Form against the record (sung lines, lrclib, times only): verse 1 (bar 16), chorus 1 (32), verse 2 (48) and chorus 2
 (64) fit a straight line at ~125.6 BPM with bar 0 at 15.4 s; the outro's first sung line falls at the start of the
@@ -42,7 +41,7 @@ def fine(b):
 
 
 ALL, ANDS, BEATS = range(8), (1, 3, 5, 7), (0, 2, 4, 6)
-BELL = tuple((p, 'X') for p in BEATS)                                       # ride bell, written as an accent
+BELL = tuple((p, 'b') for p in BEATS)                                       # ride bell
 # verses (hi-hat)
 VC  = bar(cr=(0,), hh=range(1, 8), sn=(2, 6), bd=(0, 3, 4, 7))
 V   = bar(hh=ALL, sn=(2, 6), bd=(0, 3, 4, 7))
@@ -67,18 +66,20 @@ F1  = bar(cr=(0,), sn=ALL, ft=range(1, 8))
 F2  = bar(sn=(0, 1, 2, 3, 4, (6, 'f')), ft=(0, 1, 2, 3, 4), bd=(5, 7))
 F4  = bar(sn=(0, 1, 2, 3, 4, (6, 'f')), ft=(0, 1, 2, 3, 4), bd=(5,))
 F3  = bar(sn=(0, 1, 2, 3, 4, 5, (6, 'f')), ft=(0, 1, 2, 3, 4, 5), bd=(7,))
-# bridges: hi-hat, cross-stick (written as snare) on 2 and 4
-K77 = bar(hh=((0, 'o'),) + tuple(range(1, 8)), sn=(2, 6), bd=(0, 3))
-K78 = bar(hh=ALL, sn=(2, 6), bd=(0, 3))
-K80 = bar(hh=ALL, sn=(2, 6), bd=(1, 3, 4))
-K88 = bar(hh=range(6), sn=(2, (6, 'f'), (7, 'f')), bd=(0, 3, 4))
+# bridges: hi-hat; bridge 1 cross-stick on 2 and 4, bridge 2 cross-stick on 2 and the snare on 4
+XS = ((2, 'c'), (6, 'c'))
+K77 = bar(hh=((0, 'o'),) + tuple(range(1, 8)), sn=XS, bd=(0, 3))
+K78 = bar(hh=ALL, sn=XS, bd=(0, 3))
+K80 = bar(hh=ALL, sn=XS, bd=(1, 3, 4))
+K85 = bar(hh=ALL, sn=((2, 'c'), 6), bd=(0, 3))
+K88 = bar(hh=range(6), sn=((2, 'c'), (6, 'f'), (7, 'f')), bd=(0, 3, 4))
 K89 = bar(cr=(0,), hh=range(1, 8), sn=(2, 6), bd=(0, 3, 5))
 K90 = bar(hh=ALL, sn=(2, 6), bd=(0, 3, 5, 7))
 K91 = bar(cr=(0,), sn=(0,), t2=range(1, 8), ft=range(1, 8))
 K92 = bar(t1=(0,), t2=(2,), ft=(0, 2), sn=((4, 'f'), (6, 'f')), bd=(1, 3, 5, 7))
 # intro and ending on the fine grid (24 steps a beat)
 I1  = bar(96, cr=(0,), bd=(0,), rd=(84, 88, 92))                           # sixteenth triplet on 4&
-I2  = bar(96, rd=((0, 'X'),))                                               # ride bell on 1
+I2  = bar(96, rd=((0, 'b'),))                                               # ride bell on 1
 Q103 = fine(bar(cr=(0, 3), rd=(1, 2, 4, 5), sn=(2, (6, 'f')), bd=(0, 3, 5)))
 Q106 = fine(bar(cr=(0, 3), rd=(1, 2, 4, 5), sn=(2, (6, 'f')), bd=(0, 3, 5, 7)))
 QT  = bar(96, cr=range(0, 96, 16), bd=range(0, 96, 16))                    # quarter-note triplets
@@ -102,17 +103,16 @@ lines = [
   L('Giriş', 'Intro', 'Intro', [{"mr": 8}, I1, I2, I1, I2, I1, I2, fine(F1), fine(F2)], sub=24),
   L('Kıta 1', 'Couplet 1', 'Verse 1', V1 * 2),
   L('Nakarat 1', 'Refrein 1', 'Chorus 1', [Q1, Q2, Q3, Q4, Q1, Q1, Q3, QF]),
-  L('Ara (ride çanı)', 'Tussenstuk (ride-bel)', 'Interlude (ride bell)', [B33, B34, B34, B36, B36, B36, B39, B40]),
+  L('Ara', 'Tussenstuk', 'Interlude', [B33, B34, B34, B36, B36, B36, B39, B40]),
   L('Kıta 2', 'Couplet 2', 'Verse 2', V2 * 2),
   L('Nakarat 2', 'Refrein 2', 'Chorus 2', C2a + [Q3, QF] + C2a + [F1, F4]),
   L('Gitar solosu 1', 'Gitaarsolo 1', 'Guitar solo 1', [Q1] * 15 + [F1, F3]),
   L('Gitar solosu 2', 'Gitaarsolo 2', 'Guitar solo 2', ([Q1] * 3 + [QE]) * 4),
-  L('Köprü 1 (cross-stick)', 'Brug 1 (cross-stick)', 'Bridge 1 (cross-stick)', [K77, K78, K78, K80, K78, K78, K78, K80]),
-  L('Köprü 2', 'Brug 2', 'Bridge 2', [K78, K78, K78, K88, K89, K90, K91, K92]),
+  L('Köprü 1', 'Brug 1', 'Bridge 1', [K77, K78, K78, K80, K78, K78, K78, K80]),
+  L('Köprü 2', 'Brug 2', 'Bridge 2', [K85, K85, K85, K88, K89, K90, K91, K92]),
   L('Köprü 3', 'Brug 3', 'Bridge 3', ([Q1] * 3 + [QE]) * 2),
   L('Bitiş', 'Slot', 'Ending', [fQ1, fQ1, Q103, QT, fQ1, Q106, E107, E108, E109], sub=24),
 ]
-# bridge 2: the cross-stick is on 2 only (4 is a real snare); same notes, so the bars stay as written
 n = sum(b.get('mr', 1) for l in lines for b in l['bars']); assert n == 146, n
 for l in lines:
     R = 96 if l.get('sub') == 24 else 8
@@ -130,9 +130,9 @@ ex = {
   "level": 3, "ts": "4/4", "sub": 2, "bpm": 96, "goal": 126, "songBpm": 126,
   "title": T("Sweet Child O' Mine", "Sweet Child O' Mine", "Sweet Child O' Mine"),
   "tip": T(
-    "Kıtalar hi-hat'te: kick 1, 2'nin ve'si, 3, 4'ün ve'si; trampet 2 ve 4. Nakarat ve solo ride'da, crash 1'de ve 2'nin ve'sinde; kick 1, 2'nin ve'si, 3'ün ve'si. Ara bölümde vuruşlar ride'ın çanında (notada aksanlı ride), ve'ler ride'da. Köprü 1'de 2 ve 4 cross-stick, Köprü 2'de 2 cross-stick, 4 trampet (notada trampet olarak yazılı). Ataklar trampet ve yer tomu birlikte sekizlik, sonda flam.",
-    "Coupletten op de hi-hat: kick op 1, de en van 2, 3, de en van 4; snare op 2 en 4. Refrein en solo op de ride, crash op 1 en de en van 2; kick op 1, de en van 2, de en van 3. In het tussenstuk de tellen op de bel van de ride (in de noten een ride met accent), de en's op de ride. Brug 1: cross-stick op 2 en 4, brug 2: cross-stick op 2, snare op 4 (in de noten als snare). Fills: snare en floortom samen in achtsten, aan het eind een flam.",
-    "Verses on the hi-hat: kick on 1, the & of 2, 3, the & of 4; snare on 2 and 4. Chorus and solos on the ride, crash on 1 and the & of 2; kick on 1, the & of 2, the & of 3. In the interlude the beats are on the ride bell (written as an accented ride), the &s on the ride. Bridge 1: cross-stick on 2 and 4, bridge 2: cross-stick on 2, snare on 4 (written as snare). Fills: snare and floor tom together in eighths, a flam at the end."),
+    "Kıtalar hi-hat'te: kick 1, 2'nin ve'si, 3, 4'ün ve'si; trampet 2 ve 4. Nakarat ve solo ride'da, crash 1'de ve 2'nin ve'sinde; kick 1, 2'nin ve'si, 3'ün ve'si. Ara bölümde vuruşlar ride'ın çanında, ve'ler ride'da. Köprü 1'de 2 ve 4 cross-stick, Köprü 2'de 2 cross-stick, 4 trampet. Ataklar trampet ve yer tomu birlikte sekizlik, sonda flam.",
+    "Coupletten op de hi-hat: kick op 1, de en van 2, 3, de en van 4; snare op 2 en 4. Refrein en solo op de ride, crash op 1 en de en van 2; kick op 1, de en van 2, de en van 3. In het tussenstuk de tellen op de bel van de ride, de en's op de ride. Brug 1: cross-stick op 2 en 4, brug 2: cross-stick op 2, snare op 4. Fills: snare en floortom samen in achtsten, aan het eind een flam.",
+    "Verses on the hi-hat: kick on 1, the & of 2, 3, the & of 4; snare on 2 and 4. Chorus and solos on the ride, crash on 1 and the & of 2; kick on 1, the & of 2, the & of 3. In the interlude the beats are on the ride bell, the &s on the ride. Bridge 1: cross-stick on 2 and 4, bridge 2: cross-stick on 2, snare on 4. Fills: snare and floor tom together in eighths, a flam at the end."),
   "ytq": "Guns N' Roses Sweet Child O' Mine",
   "yt": {"id": "oMfMUfgjiLg", "map": M},
   "lines": lines,

@@ -3,7 +3,7 @@ import json, re
 from common import ROOT, Report
 
 INS = ['SN', 'BD', 'HH', 'CR', 'FT', 'T1', 'T2', 'RD', 'HF']
-NOTE_CHARS = set('-xXhogfFdDt.')
+NOTE_CHARS = set('-xXhogfFdDt.bc')
 
 
 def run(quick=False):
@@ -67,6 +67,8 @@ def run(quick=False):
                 if len(ls) > 1: probs.append(f"{e['id']}: ölçüde farklı uzunluklar {ls}")
                 for k in INS:
                     if isinstance(b.get(k), str) and set(b[k]) - NOTE_CHARS: probs.append(f"{e['id']}: bilinmeyen işaret {set(b[k]) - NOTE_CHARS}")
+                    # ride bell only on the ride, cross-stick only on the snare
+                    if isinstance(b.get(k), str) and ('b' in b[k] and k != 'RD' or 'c' in b[k] and k != 'SN'): probs.append(f"{e['id']}: {k} satırında çan/cross-stick")
                 lens |= ls
             if len(lens) > 1: probs.append(f"{e['id']}: satırda farklı uzunluklar {lens}")
     R.check(not probs, 'nota yazımı tutarlı (ölçü uzunlukları, işaretler)' + (f': {probs[:6]}' if probs else ''))

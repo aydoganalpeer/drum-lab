@@ -42,9 +42,11 @@ def feats(bar, n_res):
                 if c == 'X': out.add(('CYa', p))
                 if c == 'o': out.add(('HHo', p))
                 if c == 'h': out.add(('HHh', p))
+                if c == 'b': out.add(('RDb', p))   # ride bell: a ride note plus the bell
             elif c == 'g': out.add((k + 'g', p))
             else:
                 out.add((k, p))
+                if c == 'c': out.add((k + 'c', p))   # cross-stick: a snare note plus the stroke
                 if c in 'fFdD': out.add((k + 'f', p))
                 if c in 'XFD': out.add((k + 'a', p))
     return frozenset(out)

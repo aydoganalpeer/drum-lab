@@ -44,7 +44,7 @@ ayrıntısı ve tarihçesi `docs/notes.md`'de: bir şeye dokunmadan önce orada 
 - `tests/`: testler (`run.py`), sahte YouTube oynatıcısı (`ytmock.js`), onaylı resimler (`baseline/`).
 
 ## Motor haritası (index.html)
-- `prep(ex)`: JSON'daki ölçüleri çalınabilir dizilere çevirir (`CODE`: x 1, X 2, g 3, o 4, f 5, d 6, D 7, F 8, t 9, s 10, h 11).
+- `prep(ex)`: JSON'daki ölçüleri çalınabilir dizilere çevirir (`CODE`: x 1, X 2, g 3, o 4, f 5, d 6, D 7, F 8, t 9, s 10, h 11, b 12 ride çanı, c 13 cross-stick; nota başı `KEYV`).
 - `drawLine` / `drawLineG`: bir satırı (bölümü) VexFlow ile çizer; `G` sürümü her nota satırından sonra durur.
 - Oyuncu (`makePlayer`): `sched` ("Sadece davul", 25 ms'de bir, `LOOK` önceden), `schedY` + `frameY` (şarkıyla, video saatine
   göre), `frame` + `show` (ışık ve kaydırma), `showLine` / `peek` / `bgStep` (bölümler), `preRoll` (davulla başlayan şarkıda

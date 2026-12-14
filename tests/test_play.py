@@ -18,18 +18,23 @@ CASES = [
     ('back-in-black-full', 'song', 'Nakarat 2', 16),
     ('billie-jean-full', 'drums', 'Klavye', 16),
     ('vultures-full', 'song', 'Giriş tekrar', 16),
+    ('sweet-child', 'drums', 'Ara', 12),        # ride bell on the beats
+    ('sweet-child', 'drums', 'Köprü 1', 12),    # cross-stick on 2 and 4
 ]
+# strokes with their own recordings: (drum, code) -> the sound files that must play for them
+OWN = {('RD', 12): 'ride-bell', ('SN', 13): 'snare-xs'}
 QUICK = [CASES[0], CASES[1]]
 
 INIT = """
 localStorage.setItem('dp.songMode',JSON.stringify(%s));localStorage.setItem('dp.opts',JSON.stringify({sDrums:true,drums:true,count:true}));
-window.__au=[];window.__fr=[];window.__lt=[];window.__hits=[];
+window.__au=[];window.__fr=[];window.__lt=[];window.__hits=[];window.__snd=[];
 for (const C of [AudioBufferSourceNode, OscillatorNode]) {const S0=C.prototype.start;C.prototype.start=function(t){const c=this.context;__au.push({h:(t||0)-c.currentTime,p:performance.now()});return S0.apply(this,arguments)}}
 let last=0;function loop(n){if(last)__fr.push([n,n-last]);last=n;requestAnimationFrame(loop)}requestAnimationFrame(loop);
 try{new PerformanceObserver(l=>l.getEntries().forEach(e=>__lt.push([e.startTime,e.duration]))).observe({type:'longtask',buffered:true})}catch(e){}
 window.__dlHit=(k,v,t)=>__hits.push([k,v,t]);  // the app calls this for every drum hit it schedules (test hook)
+window.__dlSnd=n=>__snd.push(n);  // and this for every sound file it starts
 """
-CODE = {'-': 0, '.': 0, ' ': 0, 'x': 1, 'X': 2, 'g': 3, 'o': 4, 'f': 5, 'd': 6, 'D': 7, 'F': 8, 't': 9, 's': 10, 'h': 11}
+CODE = {'-': 0, '.': 0, ' ': 0, 'x': 1, 'X': 2, 'g': 3, 'o': 4, 'f': 5, 'd': 6, 'D': 7, 'F': 8, 't': 9, 's': 10, 'h': 11, 'b': 12, 'c': 13}
 INS = ['SN', 'BD', 'HH', 'CR', 'FT', 'T1', 'T2', 'RD', 'HF']
 
 
@@ -39,7 +44,7 @@ def written(eid, sec_name):
     li0 = next(i for i, l in enumerate(e['lines']) if l['name']['tr'] == sec_name)
     out, step, res = [], 0, None
     for l in e['lines'][li0:]:
-        assert not l.get('sub') and not l.get('ts') and not l.get('road'), 'test needs one grid'
+        if l.get('sub') or l.get('ts') or l.get('road'): break   # another grid: the test plays less than this far
         prev = None
         for b in l['bars']:
             if b.get('sim') and prev is not None: b = prev
@@ -66,11 +71,11 @@ def run(quick=False):
             pg.goto(url + '#e-' + eid)
             pg.wait_for_selector('.sheet svg', timeout=60000); pg.wait_for_timeout(1500)
             pg.get_by_role('button', name=re.compile('^' + re.escape(sec) + r'\s*\d')).first.click(); pg.wait_for_timeout(800)
-            pg.evaluate('__fr.length=0;__lt.length=0;__au.length=0;__hits.length=0;window.__t0=performance.now()')
+            pg.evaluate('__fr.length=0;__lt.length=0;__au.length=0;__hits.length=0;__snd.length=0;window.__t0=performance.now()')
             pg.locator('button.play').first.click()
             pg.wait_for_timeout(int(secs * 1000))
             bpm = pg.evaluate("+(document.querySelector('.bv span')||{}).textContent||0")
-            r = pg.evaluate('({fr:__fr.filter(x=>x[0]>__t0+1000),lt:__lt.filter(x=>x[0]>__t0),au:__au,hits:__hits,t0:__t0})')
+            r = pg.evaluate('({fr:__fr.filter(x=>x[0]>__t0+1000),lt:__lt.filter(x=>x[0]>__t0),au:__au,hits:__hits,snd:__snd,t0:__t0})')
             pg.locator('button.play').first.click(); pg.close()
             return r, bpm
         for eid, mode, sec, secs in (QUICK if quick else CASES):
@@ -106,6 +111,10 @@ def run(quick=False):
                 want = sorted(x for x in exp if x[0] <= last)
                 miss = [x for x in want if x not in got][:4]; extra = [x for x in got if x not in want][:4]
                 R.check(got == want, f'{name}: çalınan {len(got)} vuruş notayla aynı' + ('' if got == want else f' — eksik {miss}, fazla {extra}'))
+                # a ride bell or a cross-stick sounds as itself: one of its own recordings for each, none for anything else
+                for (k, v), f in OWN.items():
+                    n_hit = sum(1 for kk, vv, _ in r['hits'] if (kk, vv) == (k, v)); n_snd = sum(1 for x in r['snd'] if x.startswith(f))
+                    if n_hit or n_snd: R.check(n_hit == n_snd, f'{name}: {n_hit} {"ride çanı" if k == "RD" else "cross-stick"} vuruşu, {n_snd} kendi sesi ({f})')
         b.close()
     return R
 

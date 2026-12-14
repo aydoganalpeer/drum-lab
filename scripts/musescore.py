@@ -32,14 +32,15 @@ ROOT = Path(__file__).resolve().parent.parent
 FILE = ROOT / 'exercises.json'
 NOTA = ROOT / 'notation'
 INS = ['CR', 'HH', 'RD', 'T1', 'T2', 'SN', 'FT', 'BD', 'HF']
-CODE = {'-': 0, '.': 0, ' ': 0, 'x': 1, 'X': 2, 'g': 3, 'o': 4, 'f': 5, 'd': 6, 'D': 7, 'F': 8, 't': 9, 's': 10, 'h': 11}
-CH = {1: 'x', 2: 'X', 3: 'g', 4: 'o', 5: 'f', 6: 'd', 7: 'D', 8: 'F', 9: 't', 10: 's', 11: 'h'}
+CODE = {'-': 0, '.': 0, ' ': 0, 'x': 1, 'X': 2, 'g': 3, 'o': 4, 'f': 5, 'd': 6, 'D': 7, 'F': 8, 't': 9, 's': 10, 'h': 11, 'b': 12, 'c': 13}
+CH = {1: 'x', 2: 'X', 3: 'g', 4: 'o', 5: 'f', 6: 'd', 7: 'D', 8: 'F', 9: 't', 10: 's', 11: 'h', 12: 'b', 13: 'c'}
 # our drum -> (MuseScore drum set pitch, display step, octave, notehead, voice: 1 hands, 2 feet)
 KIT = {'CR': (49, 'A', 5, 'x', 1), 'HH': (42, 'G', 5, 'x', 1), 'RD': (51, 'F', 5, 'x', 1), 'T1': (50, 'E', 5, None, 1),
        'T2': (47, 'D', 5, None, 1), 'SN': (38, 'C', 5, None, 1), 'FT': (43, 'A', 4, None, 1), 'BD': (36, 'F', 4, None, 2),
        'HF': (44, 'D', 4, 'x', 2)}
 OPEN_HH, HALF_HH = 46, 23  # 23: half-open hi-hat in common drum maps; its own sound, so MuseScore keeps its diamond head
-NAMES = {49: 'Crash Cymbal 1', 42: 'Closed Hi-Hat', 46: 'Open Hi-Hat', 23: 'Half-Open Hi-Hat', 51: 'Ride Cymbal 1', 50: 'High Tom', 47: 'Low-Mid Tom',
+BELL, XSTICK = 53, 37  # ride bell (diamond on the ride line) and cross-stick (x on the snare): the drum set's own pieces
+NAMES = {49: 'Crash Cymbal 1', 42: 'Closed Hi-Hat', 46: 'Open Hi-Hat', 23: 'Half-Open Hi-Hat', 51: 'Ride Cymbal 1', 53: 'Ride Bell', 37: 'Side Stick', 50: 'High Tom', 47: 'Low-Mid Tom',
          38: 'Acoustic Snare', 43: 'High Floor Tom', 36: 'Bass Drum 1', 44: 'Pedal Hi-Hat'}
 # MuseScore drum set pitches back to our drums, other kit pieces from its palette included
 PITCH = {35: 'BD', 36: 'BD', 37: 'SN', 38: 'SN', 39: 'SN', 40: 'SN', 41: 'FT', 43: 'FT', 45: 'T2', 47: 'T2', 48: 'T1', 50: 'T1',
@@ -208,6 +209,8 @@ def note_xml(vo, L, typ, dots, tm, tup, k, v, chord, tie, lyric):
     if k == 'HH' and v in (4, 11): p_ = OPEN_HH if v == 4 else HALF_HH
     if v == 10: ds, oc, head = 'B', 4, 'slash'
     if k == 'HH' and v == 11: head = 'diamond'  # half-open, as the app draws it (MuseScore keeps the head, not the sign)
+    if k == 'RD' and v == 12: p_, head = BELL, 'diamond'
+    if k == 'SN' and v == 13: p_, head = XSTICK, 'x'
     heads = f'<notehead parentheses="yes">{head or "normal"}</notehead>' if v == 3 else f'<notehead>{head}</notehead>' if head else ''
     ties = ''.join(f'<tie type="{t}"/>' for t in tie)
     nots = ''.join(f'<tied type="{t}"/>' for t in tie)
@@ -284,7 +287,9 @@ def export(ex):
     U = [units(s) for s in S]
     used = sorted({KIT[k][0] for us in U for u in us for _, k, _ in u['c']} |
                   ({OPEN_HH} if any(k == 'HH' and v == 4 for us in U for u in us for _, k, v in u['c']) else set()) |
-                  ({HALF_HH} if any(k == 'HH' and v == 11 for us in U for u in us for _, k, v in u['c']) else set()))
+                  ({HALF_HH} if any(k == 'HH' and v == 11 for us in U for u in us for _, k, v in u['c']) else set()) |
+                  ({BELL} if any(k == 'RD' and v == 12 for us in U for u in us for _, k, v in u['c']) else set()) |
+                  ({XSTICK} if any(k == 'SN' and v == 13 for us in U for u in us for _, k, v in u['c']) else set()))
     o = ['<?xml version="1.0" encoding="UTF-8" standalone="no"?>',
          '<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">',
          '<score-partwise version="4.0">', f'<work><work-title>{escape(tx(ex.get("title")))}</work-title></work>',
@@ -490,6 +495,9 @@ def read(path):
                 elif k == 'HH' and (pitch == OPEN_HH or (tech is not None and (tech.find('open-string') is not None or tech.find('open') is not None))):
                     v = 11 if tech is not None and tech.find('half-muted') is not None else 4
                 if k == 'HH' and pitch is None and nh is not None and (nh.text or '') == 'diamond': v = 11
+                head = (nh.text or '') if nh is not None else ''
+                if k == 'RD' and (pitch == BELL or (pitch is None and head == 'diamond')): v = 12
+                if k == 'SN' and (pitch == XSTICK or (pitch is None and head in ('x', 'cross'))): v = 13
                 g = pend.pop(k, 0)
                 if g == 1: v = 8 if acc else 5
                 elif g >= 2: v = 7 if acc else 6
