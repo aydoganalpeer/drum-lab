@@ -51,6 +51,7 @@ label.auto input{width:20px;height:20px}
 <h2>Tek tek</h2>
 <div class="one" id="one"></div>
 
+<p class="note">Ses gelmezse: telefonun sesini aç, kulaklık takılıysa bağlı olduğundan emin ol; sayfayı yenileyip tekrar Çal'a bas.</p>
 <p class="note">Seviyeler eşit: yeni sesteki her vuruş, şimdiki sesteki karşılığıyla aynı yükseklikte. Fark kayıtların kendisinde: aynı davul setinin bütün parçaları, yakın ve üst mikrofonlar, biraz oda sesi, stereo. Bu sayfa sadece deneme; uygulamanın sesi sen seçene kadar değişmez.</p>
 </main>
 <script>
@@ -78,13 +79,20 @@ const FILES={A:['kick','snare','snare-2','snare-acc','snare-acc2','snare-tap','s
 const CODE={'-':0,'.':0,x:1,X:2,g:3,o:4,f:5,t:9,h:11,b:12,c:13};
 const ACC=v=>v===2||v===8,FLAM=v=>v===5||v===8;
 let ctx=null,master=null,BUF={A:{},B:{}},OFF={A:{},B:{}},loading=null,openSrc=null,RR=0;
-function ac(){if(ctx)return ctx;ctx=new(window.AudioContext||window.webkitAudioContext)();
+// iPhone: Web Audio is muted by the ring/silent switch unless the page plays as media. The audio session API says so where
+// there is one (iOS 17+); a looping silent <audio> does it on older ones. Both need a tap, so ac() runs from one.
+let MEDIA=null;function asMedia(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  if(!MEDIA){MEDIA=new Audio('data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YSADAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==');MEDIA.loop=true;MEDIA.setAttribute('playsinline','');}
+  const p=MEDIA.play();if(p&&p.catch)p.catch(()=>{})}
+function ac(){asMedia();if(ctx)return ctx;ctx=new(window.AudioContext||window.webkitAudioContext)();
   const lim=ctx.createDynamicsCompressor();lim.threshold.value=-3;lim.knee.value=4;lim.ratio.value=12;lim.attack.value=.002;lim.release.value=.08;lim.connect(ctx.destination);
   master=ctx.createGain();master.gain.value=.7;master.connect(lim);return ctx}
+// the files are fetched as soon as the page opens; decoding needs the audio, so it waits for the first tap
+const RAW=fetch('sounds/b/kit.json').then(r=>r.json()).then(j=>{KITS.B.gain=Math.pow(10,(j.headroom_db||0)/20)}).catch(()=>{}).then(()=>
+  Promise.all(['A','B'].flatMap(k=>FILES[k].map(n=>fetch(KITS[k].dir+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>[k,n,b]).catch(()=>null)))));
 function load(){if(loading)return loading;
-  loading=fetch('sounds/b/kit.json').then(r=>r.json()).then(j=>{KITS.B.gain=Math.pow(10,(j.headroom_db||0)/20)}).catch(()=>{}).then(()=>
-   Promise.all(['A','B'].flatMap(k=>FILES[k].map(n=>fetch(KITS[k].dir+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise(res=>{
-    ctx.decodeAudioData(b,buf=>{const d=buf.getChannelData(0);let i=0;while(i<d.length&&Math.abs(d[i])<.02*(k==='B'?1/KITS.B.gain:1))i++;OFF[k][n]=Math.max(0,i/buf.sampleRate-.002);BUF[k][n]=buf;res()},()=>res())})).catch(()=>{})))));
+  loading=RAW.then(all=>Promise.all(all.filter(Boolean).map(([k,n,b])=>new Promise(res=>{
+    ctx.decodeAudioData(b,buf=>{const d=buf.getChannelData(0);let i=0;while(i<d.length&&Math.abs(d[i])<.02*(k==='B'?1/KITS.B.gain:1))i++;OFF[k][n]=Math.max(0,i/buf.sampleRate-.002);BUF[k][n]=buf;res()},()=>res())}))));
   return loading}
 function sample(k,name,t,gain){const b=BUF[k][name];if(!b)return null;const s=ctx.createBufferSource();s.buffer=b;s.playbackRate.value=1+(Math.random()-.5)*.02;
   const g=ctx.createGain();g.gain.value=gain*KITS[k].gain*(.95+Math.random()*.1);s.connect(g);g.connect(master);s.start(t,OFF[k][name]||0);return {s,g}}
