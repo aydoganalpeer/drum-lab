@@ -11,6 +11,12 @@ Kısa kurallar CLAUDE.md'de, değişmezler SPEC.md'de. Bu dosya her özelliğin 
 - Veri testi bir hata buldu: `reading_levels.py` yollardaki okuma bağlantılarını her çalıştırmada bir seviye kaydırıyordu;
   "Okumayı geliştir" 3.-9. adımlar 7-22. seviyelere (17-22 yok), "Sıfırdan başlayanlar" Senkop adımı triplet seviyesine,
   16'lıklar adımı 6/8'e gidiyordu. `scripts/fix_reading_links.py` düzeltti; `reading_levels.py` artık yolları kaydırmıyor.
+- Alper'in iPhone ekran kaydı (14 Aralık 15:31, Billie Jean, şarkıyla, davul sesi açık): ışık 2 dakika boyunca her 16'lıkta
+  düzenli ilerledi (133 ms, takılma yok). Bölüm değişince sayfa kısalıyor, sayfa aşağı atlıyor ve yumuşak kaydırma iPhone'da
+  yarıda kalıyordu: yeni bölümün ilk ölçüsü ~2 s ekranın üstünde kalıyordu. Artık bölüm değişince hemen, sayfa konumuyla
+  (`scrollTo`) atlanıyor. Kayıttaki sesin ölçümü (uygulamanın kick/trampet örnekleri kayıtta eşleşen filtreyle bulundu, şarkının
+  vuruşları onların etrafında ortalandı): şarkının davulu uygulamanın davulundan 48-55 ms önde, 6 dakika boyunca sabit. Yani bu
+  iPhone'da "Senkron ±" +0,05 s olmalı. Hangi kulaklıkla olduğu bilinmiyor; Alper'e soruldu.
 - Denenip geri alınanlar: satırlarda `content-visibility:auto` (ekran dışı satırlar tam sayfa görüntüde boş çıkıyordu, Safari'de
   de riskli); sıradaki bölümü görünmez ama yerleşik tutmak (bölüm ilk satır olarak görününce donma oraya kayıyordu); video
   başlatma zamanlayıcısını iki aşamalı yapmak (sayım hatası azalmadı).

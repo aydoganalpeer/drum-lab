@@ -1790,8 +1790,12 @@ function makePlayer(ex,full,style,hooks){
     if(dots&&S.dKey!==e.line+'|'+e.m){S.dKey=e.line+'|'+e.m;buildDots(e.line);const ds=dots.querySelectorAll('i');ds.forEach((d,i)=>d.classList.toggle('on',i===e.m));dots.querySelector('.phrn').textContent=T('bar')+' '+(e.m+1)+'/'+ds.length}
     // follow the music, but not while the player is scrolling the page themselves (resumes 6 s after their last touch)
     // the playing line moves up near the top, so the lines that come next are on screen below it (reads downward, like a page)
-    if(S.lastRow!==g.row&&performance.now()-UT>6000){S.lastRow=g.row;const r=g.row.getBoundingClientRect(),top=Math.min(96,innerHeight*.12);
-      if(r.top<0||r.bottom>innerHeight||r.top>innerHeight*.38)scrollBy({top:r.top-top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+    // a new song section on the stand jumps there at once: the old section is gone and the page is shorter, and on an
+    // iPhone a relative smooth scroll from there stopped short, leaving the first bar above the screen (Alper's screen
+    // recording, 14 Dec). The target is a page position, so it holds even if the browser moves the page meanwhile.
+    if(S.lastRow!==g.row&&performance.now()-UT>6000){S.lastRow=g.row;const sec=song&&S.lastSec!==e.line;S.lastSec=e.line;
+      const r=g.row.getBoundingClientRect(),top=Math.min(96,innerHeight*.12);
+      if(sec||r.top<0||r.bottom>innerHeight||r.top>innerHeight*.38)scrollTo({top:Math.max(0,scrollY+r.top-top),behavior:sec||matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
   }
   function frame(){
     if(!S.on)return;
@@ -1826,7 +1830,7 @@ function makePlayer(ex,full,style,hooks){
     S.on=false;clearInterval(S.timer);cancelAnimationFrame(S.raf);if(ctx)choke(ctx.currentTime);if(!ended)cutBus();S.dKey=null;
     ci.classList.remove('show');
     lines.forEach((o,i)=>{o.el.classList.remove('dim');o.el.setAttribute('aria-pressed',String(i===S.cur))});loopEl.textContent='';
-    if(S.lastHl)S.lastHl.style.display='none';S.lastRow=null;
+    if(S.lastHl)S.lastHl.style.display='none';S.lastRow=null;S.lastSec=null;
     if(dots){dots.querySelectorAll('i').forEach(d=>d.classList.remove('on'));dots.querySelector('.phrn').textContent=''}
     if(rd&&rd.last){rd.last.classList.remove('on');rd.last=null}
     if(rd)roadAt(null);
