@@ -9,8 +9,13 @@ Form (album audio, sections from the record's energy and the sung lines, lrclib 
 pre-chorus 1 8 (4 kick + 3 snare + stop), drop 1 16, verse 2 8, pre-chorus 2 13 (4 + 8 + a snare build into the drop:
 the record keeps going there), drop 2 16, outro 7 (piano, fades out).
 Sync: album audio zbxl4aiJo3M (Alan Walker - Topic, "Provided to YouTube by Sony Music Entertainment", 3:32). Steady
-90.00 BPM: beats tracked in every section sit within ±12 ms of one straight line; bar 0 = the first piano chord at
-0.574 s, the drop 1 downbeat (bar 20) at 53.906 s right after the silent beats 2-4 of bar 19.
+90.00 BPM: beats tracked in every section sit within ±12 ms of one straight line; bar 0 = the first piano chord, the
+drop 1 downbeat (bar 20) right after the silent beats 2-4 of bar 19.
+14 Dec: Alper heard it shifted. His iPhone screen recording (click on, song from the start): the first piano chord came
+0.37 s before the app's bar 0 and the chord changes ~0.4 s before every bar line, while the clicks still sat on the
+song's eighths: the whole map was late by about an eighth. 0.3389 s is the capture offset of the 11 Dec measuring setup
+(notes.md, "Senkron kontrolü"); the 12 Dec measurement must have run with it uncorrected. Map moved 0.3389 s earlier:
+bar 0 at 0.2355 s (was 0.5744), drop 1 at 53.567 s.
 Run from the repo root: python3 scripts/faded.py   (safe to run twice), then levels6.py and easier.py"""
 import json
 FILE = 'exercises.json'
@@ -44,7 +49,7 @@ lines = [
   L('Çıkış', 'Outro', 'Outro', [END, {"mr": 6}]),
 ]
 n = sum(b.get('mr', 1) for l in lines for b in l['bars']); assert n == 80, n
-B0, BAR = 0.5744, 2.666588
+B0, BAR = 0.2355, 2.666588   # 0.5744 - 0.3389 (14 Dec)
 ex = {
   "id": "faded", "cat": "sarki", "artist": "Alan Walker", "genre": "pop", "song": True, "start": 0,
   "level": 2, "ts": "4/4", "sub": 2, "bpm": 70, "goal": 90, "songBpm": 90,
