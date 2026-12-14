@@ -21,7 +21,8 @@ ayrıntısı ve tarihçesi `docs/notes.md`'de: bir şeye dokunmadan önce orada 
 ## Kurallar (Alper'in istekleri)
 - Mesaj ya da e-posta göndermeden önce mutlaka Alper'e sor.
 - Şarkılarda klip değil, **resmi audio / albüm sesi** kullan. Senkronu ofsetle değil, ölçü haritasını (`yt.map`) sesten doğru
-  ölçerek kur; YouTube senkron varsayılanı 0 (`YT_OFF`); "Senkron ±" cihaz başına tek ayar (`syncDev`).
+  ölçerek kur; şarkı başına ofset yok (`YT_OFF` 0); "Senkron ±" cihaz başına tek ayar (`syncDev`), iPhone/iPad'de
+  varsayılanı +0,05 s (`SYNC0`, SPEC.md).
 - Şarkı sözü yazma (lrclib'den sadece zaman damgaları). Kitaplardan alıştırma kopyalama; sadece yöntemi al.
 - Kaynak notaların, videoların ve transkripsiyon yapanların adı sitede geçmez (21 Guns videosundaki kişinin adı asla).
 - Türkçe metinlerde "triole" değil "triplet".

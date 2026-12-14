@@ -71,7 +71,19 @@ def run(quick=False):
         seeks = [x for x in r['y'] if x['ev'] == 'seek' and x['p'] > pl['p'] - 2000]
         ok = abs(pl['t'] - t_stop) < .3 and not seeks and r['c'] == 0
         R.check(ok, f'Vultures: durdur ({t_stop:.2f} s) ve devam ({pl["t"]:.2f} s), sayım yok, geri sarma yok' if ok else f'Vultures: devam etmedi (durdu {t_stop:.2f}, başladı {pl["t"]:.2f}, sarma {len(seeks)}, sayım sesi {r["c"]})')
-        pg.close(); b.close()
+        pg.close()
+        # 4. iPhones and iPads start at +0.05 s (measured on Alper's iPhone, 14 Dec); a value the player set stays
+        IPH = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
+        got = []
+        for ua, stored in [(IPH, None), (IPH, 0), (None, None)]:
+            ctx = b.new_context(**({'user_agent': ua} if ua else {}))
+            pg = ctx.new_page()
+            pg.route('**/www.youtube.com/iframe_api', lambda r: r.fulfill(body='', content_type='application/javascript'))
+            pg.add_init_script("localStorage.setItem('dp.lang',JSON.stringify('tr'));localStorage.setItem('dp.mode',JSON.stringify('pro'));" + (f"localStorage.setItem('dp.syncDev','{stored}');" if stored is not None else ''))
+            pg.goto(url + '#e-billie-jean-full'); pg.wait_for_selector('.syncv', state='attached', timeout=20000)
+            got.append(pg.evaluate("document.querySelector('.syncv').textContent")); ctx.close()
+        R.check(got == ['+0.05 s', '0.00 s', '0.00 s'], f'Cihaz senkronu: iPhone varsayılanı {got[0]}, iPhone elle 0 {got[1]}, bilgisayar {got[2]}')
+        b.close()
     return R
 
 

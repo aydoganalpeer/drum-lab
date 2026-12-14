@@ -24,6 +24,10 @@ saatimizle çalar; sayımın son vuruşu ile şarkının ilk vuruşu arasını Y
 Alper'in iPhone ekran kaydından ölçülecek; sonra hedef ±20 ms'ye çekilir. Şarkı bir kez başladıktan sonra davul ve ışık video
 saatini izler (değişmez 2 orada geçerli).
 
+**Cihaz gecikmesi:** haritalar sesten ölçülür; geriye kalan fark cihazın kendi gecikmesidir ve "Senkron ±" (`syncDev`) ile
+ayarlanır. iPhone ve iPad'de varsayılan +0,05 s (14 Aralık: Alper'in iPhone'u, kablolu kulaklık, uygulamanın davulu şarkınınkinden
+48-55 ms geç, 6 dakika sabit; Alper onayladı). Elle ayarlanmış değer korunur. Başka bir iPhone kaydıyla doğrulanacak.
+
 ## Testler
 
 ```

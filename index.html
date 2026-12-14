@@ -1370,7 +1370,7 @@ function makePlayer(ex,full,style,hooks){
   const TOT=M0[M0.length-1]+ex.L[ex.L.length-1].meas;
   // a kid song is a short beat that repeats through the whole song: global bar numbers wrap around the beat
   const loopSong=!!(yt&&(ex.kidSong||ex.clip||ex.loop)),CEND=loopSong?(ex.clip||Infinity):TOT;
-  const Y={mode:false,player:null,ready:false,rate:1,fine:true,asked:0,off:yt?(+LS.get('syncDev',0)||0)+(yt.off??YT_OFF):0,raw:null,t0:0,at:0,sec:0};
+  const Y={mode:false,player:null,ready:false,rate:1,fine:true,asked:0,off:yt?(+LS.get('syncDev',SYNC0)||0)+(yt.off??YT_OFF):0,raw:null,t0:0,at:0,sec:0};
   // beats from the start of the song to each bar (a 3/4 bar is shorter)
   const BA=[0];ex.L.forEach(l=>{const X=l.x||ex;for(let k=0;k<l.meas;k++)BA.push(BA[BA.length-1]+X.TN*(X.TD===8?.5:1))});
   // a looped song may start with bars that play once (ex.pre, e.g. a pickup): the loop wraps the bars after them
@@ -1522,7 +1522,7 @@ function makePlayer(ex,full,style,hooks){
   if(mini){const tv=[Math.round(ex.bpm*.8),ex.bpm,Math.round(ex.bpm*1.2)],seg=h('div',{class:'seg',role:'group','aria-label':'Tempo'},tv.map((v,i)=>h('button',{'aria-pressed':String(v===S.bpm||(i===1&&!tv.includes(S.bpm))),text:T(['slow','mid','fast'][i]),onclick:e=>{const b=e.currentTarget;setBpm(v);seg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}})));bpmBox.replaceChildren(seg)}
   // play along with the song: the video is the clock, the notation follows it
   // the bar maps are measured from the audio; what is left is this device's own delay, so the nudge is one setting for every song (syncDev)
-  const devOff=()=>+LS.get('syncDev',0)||0,vtarget=h('div'),fmtOff=()=>{const d=devOff();return (d>0?'+':'')+d.toFixed(2)+' s'},syncV=h('span',{class:'syncv',text:fmtOff()});
+  const devOff=()=>+LS.get('syncDev',SYNC0)||0,vtarget=h('div'),fmtOff=()=>{const d=devOff();return (d>0?'+':'')+d.toFixed(2)+' s'},syncV=h('span',{class:'syncv',text:fmtOff()});
   const nudge=d=>{const v=Math.round((devOff()+d)*100)/100;LS.set('syncDev',v);Y.off=v+(yt.off??YT_OFF);syncV.textContent=fmtOff()};
   // tap along to set the bar map: one tap on beat 1 of every bar, from the first drum bar of the chosen section
   const TAP={on:false,t:[]};
@@ -2143,6 +2143,11 @@ function instBox(){
 if('serviceWorker' in navigator&&!framed()&&isSecureContext)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 // default video sync: none. The bar map itself should be right; a song can override it with yt.off, a student nudges it on the device
 const YT_OFF=0;
+// this device's own delay for playing along with YouTube, until the player sets "Senkron ±" themselves (syncDev).
+// iPhone/iPad: Alper's iPhone screen recording (14 Dec, wired headphones) had our drums 48-55 ms after the song's, steady
+// for 6 minutes, so iPhones and iPads start at +0.05 s (Alper agreed). iPadOS reports itself as a Mac with a touch screen.
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const SYNC0=IOS?.05:0;
 // share links point at the site the page is served from (works before and after a repo rename); the Claude copy uses the public address
 const APP_URL=/\.github\.io$/.test(location.hostname)?location.origin+location.pathname.replace(/[^/]*$/,''):'https://aydoganalpeer.github.io/drum-lab/';
 function appUrl(){let fr=true;try{fr=window.top!==window}catch(e){}return fr?APP_URL:location.href.split('#')[0]}
