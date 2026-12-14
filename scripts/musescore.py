@@ -1,8 +1,9 @@
 """Drum Lab ⇄ MuseScore (14 Dec 2026): the notation in exercises.json as MusicXML files that MuseScore opens, and back.
 
-  python3 scripts/musescore.py export <id> [<id> ...] [--out DIR]   one <id>.musicxml per exercise (default ./musescore)
+  python3 scripts/musescore.py export <id> [<id> ...] [--out DIR] [--mscz]   one <id>.musicxml per exercise (default
+        ./musescore); --mscz: MuseScore 4 files instead, with scripts/musescore.mss (section names on the left)
   python3 scripts/musescore.py import <file> [--id ID] [--write] [--force]
-        read a file Alper edited (.musicxml or .mxl) back into its exercise. Without --write it only reports which bars
+        read a file Alper edited (.mscz through MuseScore 4, .musicxml or .mxl) back into its exercise. Without --write it only reports which bars
         changed. With --write it changes exercises.json and keeps the file as notation/<id>.musicxml.
   python3 scripts/musescore.py apply      read every notation/*.musicxml in again: run it after any script that writes
                                           exercises.json (Alper's edits win over what the scripts generate)
@@ -22,7 +23,7 @@ Reading back changes only the bars that changed: every other bar keeps exactly w
 % signs, etc.), compared bar by bar in order (inserted or removed bars are found too). A song's audio map counts bars:
 if a synced song's bar count changes, import refuses until the map has been measured again (or --force).
 """
-import difflib, json, re, subprocess, sys, zipfile, xml.etree.ElementTree as ET
+import difflib, json, os, re, subprocess, sys, tempfile, zipfile, xml.etree.ElementTree as ET
 from fractions import Fraction as F
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -336,7 +337,7 @@ def export(ex):
             for r in sm.get('rep', ()): d(f'<{r}/>', sound=f'<sound {r}="{r}"/>')
             if sm.get('dyn'): d(f'<dynamics><{sm["dyn"]}/></dynamics>', 'below')
             if sm.get('silent'): d(f'<words font-weight="bold">{SILENT}</words>')
-            if not u['c']:
+            if not u['c'] or u['mode']:  # a % bar is written as a rest: MuseScore 4 then shows the % sign alone
                 o.append(f'<note><rest measure="yes"/><duration>{barD}</duration><voice>1</voice></note>')
             else:
                 on1 = {st_ * G['stepQ'] for st_, k, _ in u['c'] if KIT[k][4] == 1}
@@ -363,8 +364,13 @@ def export(ex):
                             lyr = ch if c == 0 and ch and (vo == 1 or p not in on1) else ''
                             o.append(note_xml(vo, L, typ, dots, tm, tup if c == 0 else None, k, v, c > 0, tie, lyr))
                     write_voice(o, vo, on, chord, G)
-            if em.get('txt'): d(f'<words>{escape(em["txt"])}</words>')
-            for r in em.get('rep', ()): d(f'<words>{JUMP[r][0]}</words>', sound=f'<sound {JUMP[r][1]}/>')
+            if em.get('txt') or em.get('rep'):
+                # marks at the end of a bar go on its last note: at the bar line itself MuseScore 4 loses them in .mscz
+                back = barD - int(max([st_ * G['stepQ'] for st_, _, _ in u['c']], default=0) * DIV)
+                if back: o.append(f'<backup><duration>{back}</duration></backup>')
+                if em.get('txt'): d(f'<words>{escape(em["txt"])}</words>')
+                for r in em.get('rep', ()): d(f'<words>{JUMP[r][0]}</words>', sound=f'<sound {JUMP[r][1]}/>')
+                if back: o.append(f'<forward><duration>{back}</duration></forward>')
             right = ''
             if em.get('end') == 'repeat': right += '<bar-style>light-heavy</bar-style>'
             elif em.get('end') == 'double': right += '<bar-style>light-light</bar-style>'
@@ -391,8 +397,11 @@ def load_xml(path):
         try: name = ET.fromstring(z.read('META-INF/container.xml')).find('.//rootfile').get('full-path')
         except KeyError: name = next(n for n in z.namelist() if n.endswith('.xml') and not n.startswith('META-INF'))
         return ET.fromstring(z.read(name))
-    if path.suffix.lower() in ('.mscz', '.mscx'):
-        raise Bad('MuseScore dosyası (.mscz) okunamıyor: MuseScore\'da Dosya → Dışa aktar → MusicXML ile kaydet')
+    if path.suffix.lower() in ('.mscz', '.mscx'):  # MuseScore's own file: MuseScore 4 turns it into MusicXML
+        out = Path(tempfile.mkdtemp()) / (path.stem + '.musicxml')
+        subprocess.run([mscore4(), '-o', str(out), str(path)], capture_output=True, timeout=300)
+        if not out.exists(): raise Bad(f'MuseScore 4 {path.name} dosyasını açamadı')
+        return ET.parse(out).getroot()
     return ET.parse(path).getroot()
 
 
@@ -448,6 +457,8 @@ def read(path):
                         t = w.text.strip(); key = re.sub(r'[\s.]', '', t.lower())
                         if t.lower() == SILENT.lower(): x['sm']['silent'] = True
                         elif key in WORDS: reps.add(WORDS[key])
+                        elif key in ('\ue047', '\U0001d10b'): reps.add('segno')  # MuseScore 4 writes the signs as SMuFL glyphs
+                        elif key in ('\ue048', '\ue049', '\U0001d10c'): reps.add('coda')
                         elif snd is not None and snd.get('dalsegno'): reps.add('dsfine' if 'fine' in key else 'dscoda')
                         elif snd is not None and snd.get('dacapo'): reps.add('dcfine' if 'fine' in key else 'dccoda')
                         elif snd is not None and snd.get('tocoda'): reps.add('tocoda')
@@ -493,6 +504,17 @@ def read(path):
         if 'volta' in x['sm']: open_end = True
         if 'volta' in x['em']: open_end = False
         out.append(x)
+    # MuseScore 4 writes a % bar out with the marks of the bar it repeats (section name, segno...): those are not this bar's
+    orig = [(list(x['reh']), dict(x['sm']), dict(x['em'])) for x in out]
+    for i, x in enumerate(out):
+        md = x['mode']
+        if md and i >= md:
+            reh0, sm0, em0 = orig[i - md]
+            if x['reh'] == reh0: x['reh'] = []
+            for key in ('sec', 'dyn', 'rep', 'silent'):
+                if key in x['sm'] and x['sm'][key] == sm0.get(key): del x['sm'][key]
+            for key in ('txt', 'rep'):
+                if key in x['em'] and x['em'][key] == em0.get(key): del x['em'][key]
     if out and out[-1]['em'].get('end') == 'end': out[-1]['final'] = True
     title = root.findtext('work/work-title') or root.findtext('movement-title') or ''
     did = next((f.text for f in root.iter('miscellaneous-field') if f.get('name') == 'drumlab-id'), None)
@@ -657,6 +679,24 @@ def apply_file(ex, path, force=False):
     return ex2, rep + [f'uyarı: {w}' for w in warn], any_change
 
 
+def mscore4():
+    ms = os.environ.get('DL_MSCORE4') or '/tmp/ms4/mscore4'
+    if not Path(ms).exists(): raise Bad('MuseScore 4 yok (/tmp/ms4/mscore4: kurulumu docs/notes.md\'de)')
+    return ms
+
+
+def to_mscz(pairs):
+    """[(exercise, path.mscz)]: MuseScore's own files, made by MuseScore 4 with our style (section names on the left)"""
+    tmp = Path(tempfile.mkdtemp()); job = []
+    for ex, out in pairs:
+        f = tmp / f"{ex['id']}.musicxml"; f.write_text(export(ex), encoding='utf-8')
+        Path(out).parent.mkdir(parents=True, exist_ok=True); job.append({'in': str(f), 'out': str(out)})
+    (tmp / 'job.json').write_text(json.dumps(job, ensure_ascii=False))
+    subprocess.run([mscore4(), '-S', str(ROOT / 'scripts' / 'musescore.mss'), '-j', str(tmp / 'job.json')], capture_output=True, timeout=1800)
+    missing = [j['out'] for j in job if not Path(j['out']).exists()]
+    if missing: raise Bad(f'MuseScore 4 şunları yazamadı: {missing[:5]}')
+
+
 def save(d):
     json.dump(d, open(FILE, 'w'), ensure_ascii=False, indent=1)
 
@@ -705,7 +745,9 @@ def main(a):
     d = json.load(open(FILE)); E = {e['id']: e for e in d['exercises']}
     if cmd == 'export':
         out = Path(val('--out') or 'musescore'); out.mkdir(parents=True, exist_ok=True)
-        for i in args: (out / f'{i}.musicxml').write_text(export(E[i]), encoding='utf-8'); print('yazıldı', out / f'{i}.musicxml')
+        if '--mscz' in flags: to_mscz([(E[i], out / f'{i}.mscz') for i in args]); print(f'{len(args)} .mscz yazıldı', out)
+        else:
+            for i in args: (out / f'{i}.musicxml').write_text(export(E[i]), encoding='utf-8'); print('yazıldı', out / f'{i}.musicxml')
     elif cmd == 'import':
         path = Path(args[0]); ex = find_ex(E, path, val('--id'))
         ex2, rep, changed = apply_file(ex, path, '--force' in flags)

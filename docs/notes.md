@@ -215,3 +215,12 @@ Alper'in (Amsterdam'da davul öğretmeni) öğrencileri için davul pratik uygul
   elmas kafa ile; çok ölçülük sus işareti (multiple-rest) bölüm işaretini yutuyordu, yazılmıyor; aksak ölçüler 2+2+3 ve
   grup grup çizgi (beam).
 - Senkronlu şarkıda ölçü sayısı değişirse import durur (`--force` ile geçilir, sonra harita yeniden ölçülmeli).
+- 14 Aralık akşamüstü: MuseScore 4.7 (Linux test sürümü, ftp.osuosl.org/pub/musescore-nightlies/linux/4x/testing/, Alper
+  onayladı) /tmp/ms4'e açıldı; `/tmp/ms4/mscore4` onu sanal ekranla (xvfb-run) çalıştırır. Konteyner silinirse aynısı yeniden
+  kurulur (AppImage --appimage-extract + bu sarmalayıcı). 217/217 MuseScore 4'ten de (MusicXML ve .mscz yoluyla) aynen dönüyor.
+- MuseScore 4 farkları: % ölçüyü notalarıyla yazınca kick'leri de gösteriyordu → % ölçü sus olarak yazılıyor (okurken önceki
+  ölçü); % ölçülere kopyaladığı bölüm adı/segno okunmuyor; segno/coda'yı SMuFL karakteri olarak yazıyor; ölçü sonundaki
+  yazılar (Fine, D.S., To Coda, x4) .mscz'de kayboluyordu → son notanın üstüne konuyor; bölüm adları ortalıydı, sayfadan
+  taşıyordu → `scripts/musescore.mss` (rehearsalMarkPosition left) ile `export --mscz`.
+- Alper'e tek zip: 217 .mscz (Şarkılar, Çocuk şarkıları, Egzersizler/<kategori>). Geri gelen .mscz doğrudan okunur.
+- Açık kalan: aksak ölçüde akorla başlayan grubu MuseScore çizgiyle bağlamıyor (2+2+3'ün ortası); görünüş, nota doğru.

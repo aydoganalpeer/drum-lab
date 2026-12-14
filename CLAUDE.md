@@ -38,7 +38,8 @@ ayrıntısı ve tarihçesi `docs/notes.md`'de: bir şeye dokunmadan önce orada 
 - MuseScore (`scripts/musescore.py`): Alper notaları MuseScore'da düzeltir. `export` MusicXML verir; geri gelen dosya
   `import <dosya>` (önce rapor, sonra `--write`) ile işlenir: sadece değişen ölçüler değişir, dosya `notation/<id>.musicxml`
   olarak saklanır ve betiklerin ürettiğinin üstüne yazılır (`apply`). Bölüm işaretleri (kutulu adlar) satırları ayırır.
-  Senkronlu şarkıda ölçü sayısı değişirse harita yeniden ölçülmeli (import durur). .mscz okunmaz: MusicXML olarak dışa aktarsın.
+  Senkronlu şarkıda ölçü sayısı değişirse harita yeniden ölçülmeli (import durur). .mscz, MuseScore 4 ile okunur/yazılır
+  (`/tmp/ms4/mscore4`, `export --mscz`; kurulum `docs/notes.md`).
 - `sw.js`, `manifest.webmanifest`, `icons/`: PWA. `sounds/`: davul ve sayım sesleri.
 - `tests/`: testler (`run.py`), sahte YouTube oynatıcısı (`ytmock.js`), onaylı resimler (`baseline/`).
 
