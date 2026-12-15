@@ -11,10 +11,11 @@ Sync: tameimpalaVEVO "(Audio)" 2SUwOgmvzK4 (official audio). Measured 15 Dec (Al
 browser on his Mac (in-page capture, calibration bias ~0): beats tracked through the record (~117 BPM, 0.51 s a beat),
 one map point a bar in scripts/less_i_know_map.json. The kick/snare profile fits the chart on the beat (kick 1 and 3,
 snare 2 and 4), which leaves two places for the bar line. 15 Dec morning the bar was put at the first sound (0.84 s);
-Alper (iPhone screen recording, then "2 beat kayık, ölçü yanlış") heard the bars 2 beats off. Moved by 2 beats: bar 0
-starts at -0.186 s, so the record comes in on beat 3 of bar 0 (a pickup at 0.66 s, beat 3 at 0.83, beat 4 at 1.34) and
-bar 1 is the kick at 1.866 s. Now the sung lines start right on the verse and chorus bars of this form (12.06, 32.3,
-52.3, 68.4, 92.8), as they should. The 14 Dec line (bar 0 at 0 s, 2.069 s a bar) drifted by a second.
+Alper (iPhone screen recording, then "2 beat kayık, ölçü yanlış") heard the bars 2 beats off; moved by 2 beats. Then
+(second recording): "the 1s are right, but the notes are one bar early". So bar 0 is the kick at 1.865 s: the record's
+first 1.2 s (from 0.66 s) is a pickup before the chart's first bar. The sung lines now start one bar before the verse
+and chorus bars of this form (11.1, 31.3, 51.3, 67.4, 91.8): the drums change one bar after the singing comes in. The
+14 Dec line (bar 0 at 0 s, 2.069 s a bar) was 1.9 s early at the start.
 Run from the repo root: python3 scripts/less_i_know.py   (safe to run twice), then musescore.py apply, levels6.py and
 easier.py"""
 import json
