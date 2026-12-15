@@ -51,6 +51,13 @@ FD  = bar(RD="xxxxxxxx", T1="x---x---", SN="--x---x-", BD="-x-x-x-x")  # fade: r
 
 D = dict
 sim = lambda b: D(b, sim=True)
+def R(b):
+    """the chorus on the ride (Alper, 15 Dec: "in Roxanne the choruses are ride, not hi-hat"): hi-hat notes move to the ride,
+    open hi-hat becomes a plain ride note"""
+    o = dict(b)
+    if 'HH' in o:
+        o['RD'] = o.pop('HH').replace('o', 'x')
+    return o
 L = lambda tr, nl, en, bars, **k: dict({"name": T(tr, nl, en), "bars": bars}, **k)
 FADE = 12
 lines = [
@@ -59,14 +66,14 @@ lines = [
   L('Kıta 1', 'Couplet 1', 'Verse 1', [D(V), sim(V), sim(V), sim(V), D(V1), D(E1b), D(STP), D(PUo)]),
   L('Kıta 1 (tekrar)', 'Couplet 1 (herhaling)', 'Verse 1 (repeat)', [D(V), sim(V), sim(V), sim(V), D(V), D(E2b), D(STP), D(PUa)]),
   L('Ön nakarat 1', 'Pre-chorus 1', 'Pre-chorus 1', [D(PA), D(PB), D(PA), D(PB), D(PA), D(P6), D(P7), D(P8)]),
-  L('Nakarat 1', 'Refrein 1', 'Chorus 1', [D(C1), D(C2), D(C3), D(C2), D(C3), D(C2), D(C3), D(C8), D(C3), D(C10)]),
+  L('Nakarat 1', 'Refrein 1', 'Chorus 1', [R(C1), R(C2), R(C3), R(C2), R(C3), R(C2), R(C3), R(C8), R(C3), R(C10)]),
   L('Ara', 'Tussenstuk', 'Link', [D(T1b), D(T2b)]),
   L('Köprü', 'Brug', 'Bridge', [D(B1), D(V), sim(V), D(V1)]),
   L('Kıta 2', 'Couplet 2', 'Verse 2', [D(V), sim(V), sim(V), sim(V), D(V1), D(E1b), D(STP), D(PUo)]),
   L('Kıta 2 (tekrar)', 'Couplet 2 (herhaling)', 'Verse 2 (repeat)', [D(V), sim(V), sim(V), sim(V), D(V), D(E2b), D(STP), D(PUa)]),
   L('Ön nakarat 2', 'Pre-chorus 2', 'Pre-chorus 2', [D(PA), D(PB), D(PA), D(PB), D(PA), D(P6), D(P7), D(P8)]),
   # the album's outro chorus is 8 bars longer than the chart: its 4-bar half-open phrase comes three times
-  L('Son nakarat', 'Slotrefrein', 'Outro chorus', [D(C3), D(C2), D(C3), D(C2), D(C3), D(O6), D(O7), D(O8)]
+  L('Son nakarat', 'Slotrefrein', 'Outro chorus', [R(C3), R(C2), R(C3), R(C2), R(C3), D(O6), D(O7), D(O8)]
     + [D(O9), sim(O9), D(O7), D(O8)] * 2 + [D(O9), sim(O9), D(O7), D(O12), D(O13), sim(O13)]),
   L('Çıkış (ses kısılarak biter)', 'Outro (fade-out)', 'Outro (fades out)', [D(FD)] + [sim(FD) for _ in range(FADE - 1)]),
 ]
