@@ -99,7 +99,7 @@ def run(quick=False):
         R.check('Günde 5–10 dakika' in pg.locator('.tip').first.inner_text(), 'sabır kutusu')
         R.check('Neden hi-hat?' in pg.locator('.tip').nth(1).inner_text(), 'hi-hat kutusu: neden önemli')
         src = pg.locator('.vidb video').get_attribute('src') or ''
-        R.check(src.endswith('media/moeller.mp4'), f'video: {src}')
+        R.check(src.endswith('media/moeller-tr.mp4'), f'video Türkçe: {src}')
         R.check(pg.locator('.vch button').count() == 6, f'videoda {pg.locator(".vch button").count()} bölüm düğmesi')
         steps = [x for x in pg.locator('.tsteps li').all_inner_texts() if not x.startswith('↓')]  # '↓': the easier topic before it
         want = [BY_ID[s['ex']]['title']['tr'] for s in next(t for t in EX['topics'] if t['id'] == 'moeller')['steps']]

@@ -46011,8 +46011,16 @@
     }
    ],
    "video": {
-    "src": "media/moeller.mp4",
-    "poster": "media/moeller.jpg",
+    "src": {
+     "tr": "media/moeller-tr.mp4",
+     "nl": "media/moeller-nl.mp4",
+     "en": "media/moeller.mp4"
+    },
+    "poster": {
+     "tr": "media/moeller-tr.jpg",
+     "nl": "media/moeller-nl.jpg",
+     "en": "media/moeller.jpg"
+    },
     "chapters": [
      [
       3.6,

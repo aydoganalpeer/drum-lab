@@ -75,7 +75,9 @@ TOPIC = {
                'p': {'tr': 'Hi-hat groove’un saati: neredeyse her beat’te en çok çalınan şey o. Sekizlikleri Moeller’le çalarsan tempo yükseldiğinde de el gevşek kalır, aksanlar kendiliğinden düzgün gelir ve groove canlanır. Sıra: önce trampette, sonra aynı hareket hi-hat’te, en son groove’un içinde.',
                      'nl': 'De hi-hat is de klok van de groove: in bijna elke beat speel je hem het meest. Speel je de achtsten met Moeller, dan blijft je hand ook in hoge tempo’s los, komen de accenten vanzelf gelijk en gaat de groove leven. De volgorde: eerst op de snare, dan dezelfde beweging op de hi-hat, als laatste in de groove.',
                      'en': 'The hi-hat is the clock of the groove: in almost every beat it is what you play most. Play the eighths with Moeller and your hand stays loose when the tempo goes up, the accents come out even by themselves and the groove comes alive. The order: first on the snare, then the same motion on the hi-hat, last inside the groove.'}}],
-    'video': {'src': 'media/moeller.mp4', 'poster': 'media/moeller.jpg', 'chapters': [[t, n] for t, n in CH]},
+    # the explainer video in the student's language (on-screen words; the same pictures and sounds)
+    'video': {'src': {'tr': 'media/moeller-tr.mp4', 'nl': 'media/moeller-nl.mp4', 'en': 'media/moeller.mp4'},
+              'poster': {'tr': 'media/moeller-tr.jpg', 'nl': 'media/moeller-nl.jpg', 'en': 'media/moeller.jpg'}, 'chapters': [[t, n] for t, n in CH]},
     'steps': [{'ex': e['id']} for e in EXS],
 }
 

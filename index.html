@@ -2394,7 +2394,8 @@ function exCard(e){const mine=LS.get('bpm.'+e.id,null);return h('li',{},h('a',{c
   mine&&h('span',{class:'mine',text:T('mine')+': '+mine+' BPM'})))}
 // a video kept with the app (media/), with chapter buttons that jump in it
 function vidBox(v){if(!v||!v.src)return null;
-  const el=h('video',{src:v.src,poster:v.poster||null,controls:true,playsinline:true,preload:'metadata'});
+  // src and poster: one file, or one per language {tr,nl,en}
+  const el=h('video',{src:tx(v.src),poster:tx(v.poster)||null,controls:true,playsinline:true,preload:'metadata'});
   const ch=(v.chapters||[]).map(([t,n])=>h('button',{type:'button',text:tx(n),onclick:()=>{try{el.currentTime=t;el.play()}catch(e){}}}));
   return h('div',{class:'vidb'},el,ch.length?h('div',{class:'gchips vch'},ch):null)}
 function topicCard(t,i){const nl=(t.lessons||[]).length,n=t.steps.length+(t.use||[]).length||nl;return h('li',{},h('a',{class:'cat',href:'#d-'+t.id},

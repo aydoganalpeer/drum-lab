@@ -1,0 +1,50 @@
+"""On-screen words of moeller3.py per language (MOE_LANG=en|tr|nl)."""
+import os
+LANG = os.environ.get('MOE_LANG', 'en')
+TXT = {
+ 'front': {'en': 'FRONT', 'tr': 'KARŞIDAN', 'nl': 'VOORKANT'},
+ 'side': {'en': 'SIDE', 'tr': 'YANDAN', 'nl': 'ZIJKANT'},
+ 'p1': {'en': 'Sit up straight, leaning a little forward.', 'tr': 'Dik otur, gövde hafifçe önde.', 'nl': 'Zit rechtop, iets naar voren.'},
+ 'p2': {'en': 'Hips a little above the knees: the thighs slope slightly down.', 'tr': 'Kalça dizden biraz yüksek: uyluklar hafifçe aşağı iner.', 'nl': 'Heupen iets hoger dan de knieën: de dijen lopen licht naar beneden.'},
+ 'p3': {'en': 'Snare flat, about 2 in (5 cm) above the thighs.', 'tr': 'Trampet düz, uyluğun yaklaşık 5 cm üstünde.', 'nl': 'Snare vlak, ongeveer 5 cm boven de dijen.'},
+ 'p4': {'en': 'Elbow 90–110° when the stick hits the centre (here {a}°).', 'tr': 'Baget ortaya vurduğunda dirsek 90–110° (burada {a}°).', 'nl': 'Elleboog 90–110° als de stok het midden raakt (hier {a}°).'},
+ 'p5': {'en': 'Sticks make a V of about 60°, tips near the centre.', 'tr': 'Bagetler yaklaşık 60°’lik bir V yapar, uçlar ortaya yakın.', 'nl': 'De stokken maken een V van ongeveer 60°, de punten bij het midden.'},
+ 'p6': {'en': 'Hold each stick a third of the way from the butt end.', 'tr': 'Her bageti arka ucundan üçte bir mesafeden tut.', 'nl': 'Houd elke stok vast op een derde vanaf het achtereind.'},
+ 'hip': {'en': 'hip', 'tr': 'kalça', 'nl': 'heup'},
+ 'knee': {'en': 'knee', 'tr': 'diz', 'nl': 'knie'},
+ 'in2': {'en': '2 in', 'tr': '5 cm', 'nl': '5 cm'},
+ 'title': {'en': 'The Moeller Technique', 'tr': 'Moeller tekniği', 'nl': 'De moellertechniek'},
+ 'sub': {'en': 'One arm motion · two angles', 'tr': 'Tek kol hareketi · iki açı', 'nl': 'Eén armbeweging · twee kanten'},
+ 'sit': {'en': 'Sitting position', 'tr': 'Oturuş', 'nl': 'Zithouding'},
+ 'grip': {'en': 'Matched grip · right hand orange, left hand pink', 'tr': 'Matched grip · sağ el turuncu, sol el pembe', 'nl': 'Matched grip · rechterhand oranje, linkerhand roze'},
+ 'whip': {'en': '1 · The whip', 'tr': '1 · Kamçı', 'nl': '1 · De zweep'},
+ 'w1': {'en': 'Lift: the arm leads from the shoulder, the elbow opens. The stick tip hangs down.', 'tr': 'Kaldır: kol omuzdan önden gider, dirsek açılır. Bagetin ucu aşağıda kalır.', 'nl': 'Optillen: de arm leidt vanuit de schouder, de elleboog opent. De punt hangt omlaag.'},
+ 'high': {'en': 'high', 'tr': 'yüksek', 'nl': 'hoog'},
+ 'low': {'en': 'low · 1–2 in', 'tr': 'alçak · 2–5 cm', 'nl': 'laag · 2–5 cm'},
+ 'w2': {'en': 'Turn: the arm starts down, the tip is still going up.', 'tr': 'Dönüş: kol inmeye başlar, uç hâlâ yukarı gidiyor.', 'nl': 'Draai: de arm gaat al omlaag, de punt gaat nog omhoog.'},
+ 'w3': {'en': 'Drop: the tip snaps down.  ACCENT', 'tr': 'Bırak: uç hızla aşağı iner.  AKSAN', 'nl': 'Vallen: de punt klapt naar beneden.  ACCENT'},
+ 'w4': {'en': 'Stop 1–2 in above the head, ready for the next note.', 'tr': 'Derinin 2–5 cm üstünde dur, sonraki notaya hazır.', 'nl': 'Stop 2–5 cm boven het vel, klaar voor de volgende noot.'},
+ 'slow': {'en': 'slow motion', 'tr': 'ağır çekim', 'nl': 'vertraagd'},
+ 'du': {'en': '2 · Down and up', 'tr': '2 · Down ve Up', 'nl': '2 · Down en Up'},
+ 'du1': {'en': 'Slow motion: the down stroke stops low, the up stroke plays as the arm lifts.', 'tr': 'Ağır çekim: Down vuruşu alçakta durur, Up vuruşu kol kalkarken çalınır.', 'nl': 'Vertraagd: de downslag stopt laag, de upslag klinkt terwijl de arm omhooggaat.'},
+ 'du2': {'en': 'Down on the beat, up on the "&". 66 BPM', 'tr': 'Vuruşta Down, "&"de Up. 66 BPM', 'nl': 'Down op de tel, Up op de "&". 66 BPM'},
+ 'accUp': {'en': 'accent · stop 1–2 in up', 'tr': 'aksan · 2–5 cm yukarıda dur', 'nl': 'accent · stop 2–5 cm boven het vel'},
+ 'softUp': {'en': 'soft note · the arm lifts', 'tr': 'hafif nota · kol kalkar', 'nl': 'zachte noot · de arm gaat omhoog'},
+ 'dtu': {'en': '3 · Down, tap, up', 'tr': '3 · Down, Tap, Up', 'nl': '3 · Down, Tap, Up'},
+ 'dtu1': {'en': 'Three strokes in one motion. Slow motion.', 'tr': 'Tek harekette üç vuruş. Ağır çekim.', 'nl': 'Drie slagen in één beweging. Vertraagd.'},
+ 'accLow': {'en': 'accent · stop low', 'tr': 'aksan · alçakta dur', 'nl': 'accent · laag stoppen'},
+ 'lowSoft': {'en': 'low · soft', 'tr': 'alçak · hafif', 'nl': 'laag · zacht'},
+ 'tri': {'en': '4 · Moeller triplets', 'tr': '4 · Moeller triplet', 'nl': '4 · Moellertriolen'},
+ 'wave': {'en': 'One arm wave per beat · {b} BPM', 'tr': 'Her vuruşta bir kol dalgası · {b} BPM', 'nl': 'Eén armgolf per tel · {b} BPM'},
+ 'watch': {'en': 'Watch out', 'tr': 'Dikkat', 'nl': 'Let op'},
+ 'bad1': {'en': 'Lifting with the wrist only', 'tr': 'Sadece bilekle kaldırmak', 'nl': 'Alleen met de pols optillen'},
+ 'good1': {'en': 'Lift from the shoulder: forearm first, the wrist follows', 'tr': 'Omuzdan kaldır: önce önkol, bilek arkadan gelir', 'nl': 'Til vanuit de schouder: eerst de onderarm, de pols volgt'},
+ 'bad2': {'en': 'Squeezing the stick', 'tr': 'Bageti sıkmak', 'nl': 'De stok fijnknijpen'},
+ 'good2': {'en': 'Hold it loose and let it bounce', 'tr': 'Gevşek tut, sekmesine izin ver', 'nl': 'Houd hem los en laat hem stuiteren'},
+ 'end1': {'en': 'Start slow.', 'tr': 'Yavaş başla.', 'nl': 'Begin langzaam.'},
+ 'end2': {'en': 'Let the stick bounce.', 'tr': 'Bagetin sekmesine izin ver.', 'nl': 'Laat de stok stuiteren.'},
+}
+
+
+def L(k, **kw):
+    return TXT[k][LANG].format(**kw) if kw else TXT[k][LANG]
