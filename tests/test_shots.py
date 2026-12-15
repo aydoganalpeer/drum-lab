@@ -44,7 +44,7 @@ def shoot(url, dest):
     with sync_playwright() as p:
         b = launch(p)
         for name, hsh, mode in PAGES:
-            init = "localStorage.setItem('dp.songMode',JSON.stringify(false));" + (f"localStorage.setItem('dp.mode',JSON.stringify('{mode}'));" if mode else '')
+            init = "window.__dlStill=1;localStorage.setItem('dp.songMode',JSON.stringify(false));" + (f"localStorage.setItem('dp.mode',JSON.stringify('{mode}'));" if mode else '')
             pg = page(b, init, scale=1)
             if hsh.startswith('#drill'): pg.clock.set_fixed_time('2026-12-15T12:00:00')
             pg.goto(url + hsh); pg.wait_for_timeout(2500)

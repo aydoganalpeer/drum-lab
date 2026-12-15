@@ -54,7 +54,8 @@ kare süreleri ekran kayıtlarından ölçülür. Biri kırmızıysa yayın yok.
   yapmak ya da modüle çevirmek demek; ayrıca telefonun önbelleğinde yeni sayfa ile eski motor dosyası buluşabilir (GitHub Pages
   10 dakika tutuyor, PWA). Motoru artık testler koruyor; risk faydadan büyük. Kod büyürse yeniden düşünülür.
 - Testler için kancalar: `window.__dlHit(k, v, t)` her planlanan davul vuruşunda, `window.__dlAnim(vuruş, uçR, uçL)` Moeller figürünün
-  her çizilen karesinde (spec 5), `window.__dlLes(adım, st, model, KIT)` oturuş dersinin her çiziminde (spec 6) çağrılır. Uygulama kodu tek bir `{ }`
+  her çizilen karesinde (spec 5), `window.__dlLes(adım, st, model, KIT)` oturuş dersinin her çiziminde (spec 6) çağrılır; `window.__dlStill` derslerin
+  hareketli çizimlerini ilk karede tutar (ekran görüntüsü testi). Uygulama kodu tek bir `{ }`
   bloğunun içinde; testler iç değişkenlere ulaşamaz, kancayı kullanır.
 
 ## Yeni özellik akışı

@@ -50,6 +50,8 @@ ayrıntısı ve tarihçesi `docs/notes.md`'de: bir şeye dokunmadan önce orada 
   göre), `frame` + `show` (ışık ve kaydırma), `showLine` / `peek` / `bgStep` (bölümler), `preRoll` (davulla başlayan şarkıda
   sayım), `vtime` (YouTube saatini düzgünleştirir), `stop` / `cutBus`.
 - `outLat()`: cihazın ses gecikmesi; sesler bu kadar erken planlanır.
+- `wake()`: her çalmada sesi açar: iPhone'da ses oturumu "playback" (`audioSession`; yoksa sessiz `<audio>` döngüsü), durmuş
+  sesi yeniden başlatır; sistem sesi durdurursa (`onstatechange`), sayfa dönünce ve dokununca kendiliğinden. Test: `tests/test_audio.py`.
 - Şarkı etiketleri: `prep` ölçüye `cue` ('RD'/'HH': sağ el hi-hat ↔ ride geçişi) koyar; `drawLineG` bölüm adını ve "Ride"/"Hi-hat"
   etiketini `.blab` olarak çizer (etiketli satıra 20 px üst bant, `.row.lab`). Test: `tests/test_labels.py`.
 - Günlük drill (deneme): `#drill`, `#drill-N` (`viewDrills`, `viewDrill`, `drillEx`); veri `drills` (`scripts/drills.py`).

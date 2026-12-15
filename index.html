@@ -1012,9 +1012,23 @@ function decodeAll(){
   return Promise.all(SND.map(n=>{if(BUF[n]||!RAW[n])return null;const copy=RAW[n].slice(0);
     return new Promise(res=>{try{const p=ctx.decodeAudioData(copy,b=>{const d=b.getChannelData(0);let i=0;while(i<d.length&&Math.abs(d[i])<.02)i++;OFF[n]=Math.max(0,i/b.sampleRate-.002);BUF[n]=b;res()},()=>res());if(p&&p.catch)p.catch(()=>res())}catch(e){res()}})}));
 }
+// iPhone / iPad (Alper 15 Dec: "the sound keeps going away"): the ringer switch mutes web audio, which plays as
+// "ambient" sound, unless the page asks to play media; so ask for it (Safari 17+: navigator.audioSession), and on older
+// systems keep a silent <audio> looping while the app is open. When iOS interrupts or suspends the audio (a call, another
+// app, the YouTube player, the screen lock), start it again as soon as the page is back or is touched.
+const SILENTWAV='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+let UNM=null;
+function audioSess(){
+  try{if(navigator.audioSession){if(navigator.audioSession.type!=='playback')navigator.audioSession.type='playback';return}}catch(e){}
+  if(!/iP(hone|ad|od)/.test(navigator.userAgent)&&!(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent)))return;
+  if(!UNM){UNM=document.createElement('audio');UNM.src=SILENTWAV;UNM.loop=true;UNM.setAttribute('playsinline','');UNM.setAttribute('x-webkit-airplay','deny')}
+  if(UNM.paused){try{const p=UNM.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+}
+function wake(){ac();audioSess();if(ctx.state!=='running'){try{const p=ctx.resume();if(p&&p.catch)p.catch(()=>{})}catch(e){}}}
 function ac(){
   if(ctx)return ctx;
   ctx=new (window.AudioContext||window.webkitAudioContext)();
+  ctx.onstatechange=()=>{if(ctx.state!=='running'&&ctx.state!=='closed'&&!document.hidden){try{const p=ctx.resume();if(p&&p.catch)p.catch(()=>{})}catch(e){}}};
   const lim=ctx.createDynamicsCompressor();lim.threshold.value=-3;lim.knee.value=4;lim.ratio.value=12;lim.attack.value=.002;lim.release.value=.08;lim.connect(ctx.destination);
   master=ctx.createGain();master.gain.value=.7;master.connect(lim);
   return ctx;
@@ -1644,7 +1658,7 @@ function makePlayer(ex,full,style,hooks){
     if(!Y.ready)return;
     if(ACTIVE&&ACTIVE!==api)ACTIVE.stop();ACTIVE=api;
     Object.assign(S,{on:true,lastKey:null,q:[]});Y.sec=S.cur;Y.raw=null;Y.lastG=-1e9;Y.bars=0;Y.lastM=null;loopEl.textContent='';
-    ac();if(ctx.state!=='running')ctx.resume();if(SND.some(n=>!BUF[n]))loadSounds().then(decodeAll);applyVol();
+    wake();if(SND.some(n=>!BUF[n]))loadSounds().then(decodeAll);applyVol();
     S.raf=requestAnimationFrame(frameY);setIcon(true);
     if(seek){
       // after a stop, play on from where the song was paused (same section, same loop, video not moved)
@@ -1857,7 +1871,7 @@ function makePlayer(ex,full,style,hooks){
   function setIcon(on){playBtn.querySelector('path').setAttribute('d',on?PAUSE_D:PLAY_D);playBtn.setAttribute('aria-label',on?T('stop'):T('play'));if(on)UT=0;updFab()}
   async function start(){
     if(ACTIVE&&ACTIVE!==api)ACTIVE.stop();ACTIVE=api;
-    ac();if(ctx.state!=='running')ctx.resume();
+    wake();
     if(SND.some(n=>!BUF[n])){playBtn.setAttribute('aria-busy','true');playBtn.title=T('load');await loadSounds();await decodeAll();playBtn.removeAttribute('aria-busy');playBtn.title=''}
     let vox=null,say=null;
     if(ex.say||(canSay&&OPTS.sayRd)){try{say=await loadSay(lang)}catch(e){say=null}if(say&&!say.e)say=null}
@@ -2227,7 +2241,7 @@ function viewKit(){
   const home=MODE==='mini'?['#minik',T('md').mini]:['#cocuk',T('kidHero')];
   const fig=h('div',{class:'kitfig'});fig.innerHTML=kitArt();
   const order=['CR','HH','T1','T2','SN','FT','BD','RD'],list=h('div',{class:'kitl'});
-  const play=k=>{const i=INST.find(x=>x.k===k);if(!i)return;ac();if(ctx.state!=='running')ctx.resume();
+  const play=k=>{const i=INST.find(x=>x.k===k);if(!i)return;wake();
     const go=()=>hit(i,1,ctx.currentTime+.01,false);if(SND.some(n=>!BUF[n]))loadSounds().then(decodeAll).then(go);else go();
     [fig.querySelector('[data-k="'+k+'"]'),list.querySelector('[data-k="'+k+'"]')].forEach(e=>{if(!e)return;e.classList.add('hit');setTimeout(()=>e.classList.remove('hit'),260)})};
   order.forEach(k=>list.append(h('button',{type:'button','data-k':k,onclick:()=>play(k)},h('i',{style:'background:'+COL[k]}),T('ins')[k])));
@@ -3031,7 +3045,7 @@ const LES=(()=>{
     const mir=()=>LS.get('moe.mirror',true);
     function draw(){
       if(!W)return;const st=S[i],g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#1b1b1f';g.fillRect(0,0,W,Hh);
-      const t=(performance.now()-t0)/1000,yaw=st.anim==='yaw'?Math.sin(t*2*Math.PI/4)*35*D:0,lift=st.anim==='lift'?(.5-.5*Math.cos(t*2*Math.PI/3))*10*D:0;
+      const t=window.__dlStill?0:(performance.now()-t0)/1000,yaw=st.anim==='yaw'?Math.sin(t*2*Math.PI/4)*35*D:0,lift=st.anim==='lift'?(.5-.5*Math.cos(t*2*Math.PI/3))*10*D:0;
       if(st.view==='hand'||st.view==='grips'||st.view==='balance'||st.view==='fulcrum'){const info=st.view==='hand'?drawHand(g,st,t,W,Hh):st.view==='grips'?drawGrips(g,W,Hh):st.view==='fulcrum'?drawFulcrum(g,W,Hh):drawBalance(g,t,W,Hh);
         if(window.__dlLes)window.__dlLes(i,st,{special:st.view,info,t},KIT);return}
       const ped=st.ped?pedStep(st,t):null,m=model(yaw,lift,!!st.rest,ped&&ped.ps);if(ped)m.beat=ped.beat;
@@ -3349,7 +3363,10 @@ function viewLesson(ls){
   loadSounds();
 }
 document.addEventListener('keydown',e=>{if(e.code==='Space'&&ACTIVE&&!/INPUT|BUTTON|TEXTAREA|^A$/.test(e.target.tagName)&&!e.target.classList.contains('line')){e.preventDefault();ACTIVE.toggle()}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&ACTIVE)ACTIVE.stop()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(ACTIVE)ACTIVE.stop();if(UNM)UNM.pause()}else if(ctx)wake()});
+// any touch brings the audio back if iOS stopped it (an interrupted context only restarts from a gesture there)
+['pointerdown','touchend','keydown'].forEach(e=>document.addEventListener(e,()=>{if(ctx&&(ctx.state!=='running'||(UNM&&UNM.paused)))wake()},{passive:true,capture:true}));
+window.addEventListener('pageshow',()=>{if(ctx)wake()});
 }
 </script>
 </body>
