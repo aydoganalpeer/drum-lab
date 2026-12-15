@@ -1,4 +1,4 @@
-"""The 3D drummer (Alper 15 Dec 2026: "animations that look like a real person"): js/hum.js and media/drummer.glb.
+"""The 3D drummer (Alper 15 Dec 2026: "animations that look like a real person"): js/hum.js and media/drummer.txt.
 
 Chromium with its software WebGL: the Moeller figure loads the 3D drummer, draws it, and while it plays every frame
 puts each wrist on its target and the index finger's middle joint against its stick; the "3B insan" switch goes back

@@ -1,5 +1,5 @@
 /* The drummer in 3D (Alper 15 Dec 2026: "animations that look like a real person"): a lit, skinned human (the
-   MakeHuman base mesh, skeleton and weights, all CC0; built by scripts/build_human.py into media/drummer.glb) posed
+   MakeHuman base mesh, skeleton and weights, all CC0; built by scripts/build_human.py into media/drummer.txt, a GLB in base64) posed
    every frame from the same joints the 2D figure computes (MOE: shoulder, elbow, wrist, grip, stick ends, in inches,
    the player's right +x). Here the drummer's right is -x (a right-handed world), so every point goes through X().
    Bones have no rest rotation: a bone is aimed by turning its rest direction onto the wanted one, in world space, and
@@ -12,7 +12,9 @@ const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 // ---- the model file (our own GLB: positions, normals, colours, joints, weights, a bone tree with offsets only)
 let MODEL = null;
 async function loadModel(url) {
-  const buf = await (await fetch(url)).arrayBuffer(), dv = new DataView(buf);
+  const b = atob((await (await fetch(url)).text()).trim()), u8 = new Uint8Array(b.length);
+  for (let i = 0; i < b.length; i++) u8[i] = b.charCodeAt(i);
+  const buf = u8.buffer, dv = new DataView(buf);
   const jl = dv.getUint32(12, true), js = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jl)));
   const bin = 20 + jl + 8;
   const acc = i => {
@@ -119,7 +121,7 @@ function stick() {
 
 // ---- a figure: a renderer on a canvas, the drummer, the kit; draw(state) poses and renders front and side views
 export async function create(canvas, base) {
-  if (!MODEL) MODEL = loadModel(base + 'media/drummer.glb');
+  if (!MODEL) MODEL = loadModel(base + 'media/drummer.txt');
   const M = await MODEL, D = drummer(M), P = poser(D);
   const R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, preserveDrawingBuffer: !!window.__dlStill });
   R.outputColorSpace = THREE.SRGBColorSpace; R.setClearColor(0x1b1b1f, 1); R.autoClear = false;

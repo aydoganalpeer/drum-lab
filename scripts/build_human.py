@@ -172,9 +172,10 @@ gltf = {'asset': {'version': '2.0', 'generator': 'Drum Lab build_human.py (MakeH
         'extras': {'tails': {n: [float(x) for x in tail[n]] for n in order}}}
 js = json.dumps(gltf, separators=(',', ':')).encode(); js += b' ' * ((-len(js)) % 4)
 bin_ = b''.join(bufs)
-with open(OUT, 'wb') as f:
-    f.write(struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(bin_)))
-    f.write(struct.pack('<II', len(js), 0x4E4F534A)); f.write(js)
-    f.write(struct.pack('<II', len(bin_), 0x004E4942)); f.write(bin_)
+glb = struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(bin_)) + struct.pack('<II', len(js), 0x4E4F534A) + js \
+    + struct.pack('<II', len(bin_), 0x004E4942) + bin_
+# .txt: the GLB in base64, so every host serves it (the artifact copy does not serve .glb)
+import base64
+with open(OUT, 'wb') as f: f.write(base64.b64encode(glb) if OUT.endswith('.txt') else glb)
 print('vertices', len(used), 'triangles', len(T), 'bones', len(order), 'bytes', 12 + 16 + len(js) + len(bin_))
 print('height (in)', round(P[:, 1].max() - P[:, 1].min(), 1), 'shoulders', head['upperarm01.L'].round(2), head['upperarm01.R'].round(2))

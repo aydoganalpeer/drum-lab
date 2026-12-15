@@ -58,7 +58,7 @@ ayrıntısı ve tarihçesi `docs/notes.md`'de: bir şeye dokunmadan önce orada 
   Test: `tests/test_drill.py`.
 - Moeller figürü: `MOE` (3D model, notalardan Down/Up/Tap), `pl.clock()` (oynatıcının salt okunur saati), egzersizde `anim: 'moeller'`;
   konu videosu `vidBox` (`media/`). Veri `scripts/moeller.py`. Test: `tests/test_moeller.py`.
-- 3B davulcu: `js/hum.js` (three.js `js/three.module.min.js`, model `media/drummer.glb` ← `scripts/build_human.py`, MakeHuman CC0),
+- 3B davulcu: `js/hum.js` (three.js `js/three.module.min.js`, model `media/drummer.txt` ← `scripts/build_human.py`, MakeHuman CC0),
   MOE figürü yüklenince 2B yerine çizer (`hum3d()`, "3B insan" anahtarı `moe.3d`); pozu MOE'nin eklemlerinden. Test: `tests/test_hum.py`.
 - Başlangıç dersleri: `LES` (MOE modeli + standart set, adım adım çizim; pedallar `PD`/`foot`/`stroke`, `LES.live` ayaklar;
   el `drawHand`/`drawFulcrum`/`drawGrips`/`drawBalance`, vuruş `strokeArm`), teori bloğu `{t:'fig', steps}`, ders `ex` bloğunda
