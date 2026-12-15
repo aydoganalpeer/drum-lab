@@ -29625,6 +29625,893 @@
    ]
   },
   {
+   "id": "circles",
+   "cat": "sarki",
+   "artist": "Post Malone",
+   "genre": "pop",
+   "song": true,
+   "start": 0,
+   "level": 1,
+   "ts": "4/4",
+   "sub": 2,
+   "bpm": 90,
+   "goal": 120,
+   "songBpm": 120,
+   "title": {
+    "tr": "Circles",
+    "nl": "Circles",
+    "en": "Circles"
+   },
+   "tip": {
+    "tr": "Temel ritim: hi-hat sekizlik, kick 1 ve 3, trampet 2 ve 4. İlk kıta sadece kick'le başlar (dört dörtlük), ikinci kıta kick ve trampetle. Bölüm sonlarında 3'ün ve'sinden itibaren sekizlik atak. Köprüde 4 ölçü sus, sonra 2 ve 4'te hi-hat.",
+    "nl": "Basisritme: hi-hat in achtsten, kick op 1 en 3, snare op 2 en 4. Het eerste couplet begint met alleen de kick (vier kwarten), het tweede met kick en snare. Aan het eind van een deel een fill in achtsten vanaf de en van 3. In de brug 4 maten rust, dan de hi-hat op 2 en 4.",
+    "en": "Basic beat: eighths on the hi-hat, kick on 1 and 3, snare on 2 and 4. Verse 1 starts with the kick alone (four quarter notes), verse 2 with kick and snare. At the end of a section an eighth-note fill from the & of 3. In the bridge 4 bars rest, then the hi-hat on 2 and 4."
+   },
+   "ytq": "Post Malone Circles",
+   "yt": {
+    "id": "pQV0WEdT_OE",
+    "map": [
+     [
+      0,
+      0.517
+     ],
+     [
+      1,
+      2.525
+     ],
+     [
+      2,
+      4.563
+     ],
+     [
+      3,
+      6.548
+     ],
+     [
+      4,
+      8.545
+     ],
+     [
+      5,
+      10.571
+     ],
+     [
+      6,
+      12.562
+     ],
+     [
+      7,
+      14.571
+     ],
+     [
+      8,
+      16.527
+     ],
+     [
+      9,
+      18.524
+     ],
+     [
+      10,
+      20.526
+     ],
+     [
+      11,
+      22.523
+     ],
+     [
+      12,
+      24.526
+     ],
+     [
+      13,
+      26.523
+     ],
+     [
+      14,
+      28.526
+     ],
+     [
+      15,
+      30.523
+     ],
+     [
+      16,
+      32.525
+     ],
+     [
+      17,
+      34.522
+     ],
+     [
+      18,
+      36.525
+     ],
+     [
+      19,
+      38.522
+     ],
+     [
+      20,
+      40.525
+     ],
+     [
+      21,
+      42.527
+     ],
+     [
+      22,
+      44.524
+     ],
+     [
+      23,
+      46.527
+     ],
+     [
+      24,
+      48.524
+     ],
+     [
+      25,
+      50.527
+     ],
+     [
+      26,
+      52.524
+     ],
+     [
+      27,
+      54.526
+     ],
+     [
+      28,
+      56.529
+     ],
+     [
+      29,
+      58.526
+     ],
+     [
+      30,
+      60.529
+     ],
+     [
+      31,
+      62.526
+     ],
+     [
+      32,
+      64.528
+     ],
+     [
+      33,
+      66.525
+     ],
+     [
+      34,
+      68.522
+     ],
+     [
+      35,
+      70.519
+     ],
+     [
+      36,
+      72.522
+     ],
+     [
+      37,
+      74.524
+     ],
+     [
+      38,
+      76.521
+     ],
+     [
+      39,
+      78.518
+     ],
+     [
+      40,
+      80.527
+     ],
+     [
+      41,
+      82.524
+     ],
+     [
+      42,
+      84.521
+     ],
+     [
+      43,
+      86.523
+     ],
+     [
+      44,
+      88.532
+     ],
+     [
+      45,
+      90.523
+     ],
+     [
+      46,
+      92.52
+     ],
+     [
+      47,
+      94.523
+     ],
+     [
+      48,
+      96.525
+     ],
+     [
+      49,
+      98.516
+     ],
+     [
+      50,
+      100.513
+     ],
+     [
+      51,
+      102.516
+     ],
+     [
+      52,
+      104.519
+     ],
+     [
+      53,
+      106.522
+     ],
+     [
+      54,
+      108.518
+     ],
+     [
+      55,
+      110.521
+     ],
+     [
+      56,
+      112.518
+     ],
+     [
+      57,
+      114.521
+     ],
+     [
+      58,
+      116.518
+     ],
+     [
+      59,
+      118.52
+     ],
+     [
+      60,
+      120.517
+     ],
+     [
+      61,
+      122.514
+     ],
+     [
+      62,
+      124.517
+     ],
+     [
+      63,
+      126.52
+     ],
+     [
+      64,
+      128.517
+     ],
+     [
+      65,
+      130.519
+     ],
+     [
+      66,
+      132.516
+     ],
+     [
+      67,
+      134.519
+     ],
+     [
+      68,
+      136.528
+     ],
+     [
+      69,
+      138.513
+     ],
+     [
+      70,
+      140.51
+     ],
+     [
+      71,
+      142.507
+     ],
+     [
+      72,
+      144.515
+     ],
+     [
+      73,
+      146.512
+     ],
+     [
+      74,
+      148.503
+     ],
+     [
+      75,
+      150.506
+     ],
+     [
+      76,
+      152.52
+     ],
+     [
+      77,
+      154.511
+     ],
+     [
+      78,
+      156.508
+     ],
+     [
+      79,
+      158.511
+     ],
+     [
+      80,
+      160.514
+     ],
+     [
+      81,
+      162.505
+     ],
+     [
+      82,
+      164.525
+     ],
+     [
+      83,
+      166.516
+     ],
+     [
+      84,
+      168.519
+     ],
+     [
+      85,
+      170.51
+     ],
+     [
+      86,
+      172.513
+     ],
+     [
+      87,
+      174.521
+     ],
+     [
+      88,
+      176.506
+     ],
+     [
+      89,
+      178.509
+     ],
+     [
+      90,
+      180.512
+     ],
+     [
+      91,
+      182.509
+     ],
+     [
+      92,
+      184.512
+     ],
+     [
+      93,
+      186.514
+     ],
+     [
+      94,
+      188.511
+     ],
+     [
+      95,
+      190.508
+     ],
+     [
+      96,
+      192.517
+     ],
+     [
+      97,
+      194.537
+     ],
+     [
+      98,
+      196.522
+     ],
+     [
+      99,
+      198.525
+     ],
+     [
+      100,
+      200.522
+     ],
+     [
+      101,
+      202.507
+     ],
+     [
+      102,
+      204.498
+     ],
+     [
+      103,
+      206.512
+     ],
+     [
+      104,
+      208.463
+     ],
+     [
+      105,
+      210.437
+     ]
+    ]
+   },
+   "lines": [
+    {
+     "name": {
+      "tr": "Giriş",
+      "nl": "Intro",
+      "en": "Intro"
+     },
+     "bars": [
+      {
+       "mr": 8
+      },
+      {
+       "CR": "x-------",
+       "HH": "-xxxxxxx",
+       "SN": "--x---x-",
+       "BD": "x---x---"
+      },
+      {
+       "HH": "xxxxxxxx",
+       "SN": "--x---x-",
+       "BD": "x---x---"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "HH": "xxxx----",
+       "SN": "--x--xxx",
+       "BD": "x---x---"
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Kıta 1",
+      "nl": "Couplet 1",
+      "en": "Verse 1"
+     },
+     "bars": [
+      {
+       "CR": "x-------",
+       "BD": "x-x-x-x-"
+      },
+      {
+       "BD": "x-x-x-x-"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "CR": "x-------",
+       "HH": "-xxxxxxx",
+       "SN": "--x---x-",
+       "BD": "x---x---"
+      },
+      {
+       "HH": "xxxxxxxx",
+       "SN": "--x---x-",
+       "BD": "x---x---"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "HH": "xxxx----",
+       "SN": "--x--xxx",
+       "BD": "x---x---"
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Nakarat 1",
+      "nl": "Refrein 1",
+      "en": "Chorus 1"
+     },
+     "bars": [
+      {
+       "CR": "x-------",
+       "HH": "-xxxxxxx",
+       "SN": "--x---x-",
+       "BD": "x---x---"
+      },
+      {
+       "HH": "xxxxxxxx",
+       "SN": "--x---x-",
+       "BD": "x---x---"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "HH": "xxxx----",
+       "SN": "--x--xx-",
+       "T1": "-------x",
+       "BD": "x---x---"
+      },
+      {
+       "CR": "x-------",
+       "HH": "-xxxxxxx",
+       "SN": "--x---x-",
+       "BD": "x---x---"
+      },
+      {
+       "HH": "xxxxxxxx",
+       "SN": "--x---x-",
+       "BD": "x---x---"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "HH": "xxxx----",
+       "SN": "--x--xxx",
+       "FT": "-----xxx",
+       "BD": "x---x---"
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Kıta 2",
+      "nl": "Couplet 2",
+      "en": "Verse 2"
+     },
+     "bars": [
+      {
+       "CR": "x-------",
+       "SN": "------x-",
+       "BD": "x-x-x---"
+      },
+      {
+       "SN": "--x---x-",
+       "BD": "x---x---"
+      },
+      {
+       "sim": true
+      },
+      {
+       "SN": "--x-----",
+       "BD": "x---x---"
+      },
+      {
+       "HH": "xxxxxxxx",
+       "SN": "--x---x-",
+       "BD": "x---x---"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "SN": "----x-xx",
+       "T1": "-----x--",
+       "FT": "------xx",
+       "BD": "x-------"
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Nakarat 2",
+      "nl": "Refrein 2",
+      "en": "Chorus 2"
+     },
+     "bars": [
+      {
+       "CR": "x-------",
+       "HH": "-xxxxxxx",
+       "SN": "--x---x-",
+       "BD": "x---x---"
+      },
+      {
+       "HH": "xxxxxxxx",
+       "SN": "--x---x-",
+       "BD": "x---x---"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "HH": "xxxx----",
+       "SN": "--x--xx-",
+       "T1": "-------x",
+       "BD": "x---x---"
+      },
+      {
+       "CR": "x-------",
+       "HH": "-xxxxxxx",
+       "SN": "--x---x-",
+       "BD": "x---x---"
+      },
+      {
+       "HH": "xxxxxxxx",
+       "SN": "--x---x-",
+       "BD": "x---x---"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "HH": "xxxx----",
+       "SN": "--x--xxx",
+       "FT": "-----xxx",
+       "BD": "x---x---"
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Köprü",
+      "nl": "Brug",
+      "en": "Bridge"
+     },
+     "bars": [
+      {
+       "mr": 4
+      },
+      {
+       "HH": "--x---x-"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "SN": "-----xxx"
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Nakarat 3",
+      "nl": "Refrein 3",
+      "en": "Chorus 3"
+     },
+     "bars": [
+      {
+       "CR": "x-------",
+       "HH": "-xxxxxxx",
+       "SN": "--x---x-",
+       "BD": "x---x---"
+      },
+      {
+       "HH": "xxxxxxxx",
+       "SN": "--x---x-",
+       "BD": "x---x---"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "HH": "xxxx----",
+       "SN": "--x--xx-",
+       "T1": "-------x",
+       "BD": "x---x---"
+      },
+      {
+       "CR": "x-------",
+       "HH": "-xxxxxxx",
+       "SN": "--x---x-",
+       "BD": "x---x---"
+      },
+      {
+       "HH": "xxxxxxxx",
+       "SN": "--x---x-",
+       "BD": "x---x---"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "HH": "xxxx----",
+       "SN": "--x--xxx",
+       "FT": "-----xxx",
+       "BD": "x---x---"
+      },
+      {
+       "CR": "x-------",
+       "BD": "x-------"
+      }
+     ]
+    }
+   ],
+   "easy": [
+    {
+     "e": "beat-a",
+     "k": "try"
+    },
+    {
+     "e": "g24-1",
+     "k": "parts"
+    }
+   ]
+  },
+  {
    "id": "beat-a",
    "cat": "temel",
    "level": 1,
