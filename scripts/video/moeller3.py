@@ -1,5 +1,7 @@
 """Moeller technique, textbook posture, two angles (FRONT above, SIDE below), from one 3D model (rig3.py).
-python3 moeller3.py still SCENE T OUT.png | all"""
+python3 moeller3.py still SCENE T OUT.png | all
+MOE_3D=<dir>: the figure is the 3D drummer (frames from r3d.html, <dir>/<scene>/<frame>.jpg, front panel over side
+panel, same cameras as Front/Side below); only the notes, the trail and the hit rings are drawn here."""
 import math, os, subprocess, sys, wave, array
 import cairocffi as cairo
 from core import W as WPX, H as HPX, FPS, OR, BG, text, wrap, seg, ease, fade_at
@@ -10,6 +12,19 @@ PINK = (0xe0 / 255, 0x47 / 255, 0x9e / 255)
 BODYC, LIMB1, LIMB2 = (.19, .19, .22), (.33, .33, .37), (.42, .42, .47)
 STICKC, BEAD = (.91, .79, .6), (.96, .88, .72)
 FY0, FY1, SY0, SY1 = 300, 1020, 1030, 1670
+F3D = os.environ.get('MOE_3D'); CUR = {'name': None, 'i': 0, 'img': None, 'key': None}
+
+
+def img3d():
+    """the 3D picture of the current frame as a cairo surface (or None without MOE_3D)"""
+    if not F3D: return None
+    key = (CUR['name'], CUR['i'])
+    if CUR['key'] != key:
+        from PIL import Image
+        im = Image.open(f"{F3D}/{CUR['name']}/{CUR['i']:05d}.jpg").convert('RGBA')
+        CUR['img'] = cairo.ImageSurface.create_for_data(bytearray(im.tobytes('raw', 'BGRA')), cairo.FORMAT_RGB24, im.width, im.height, im.width * 4)
+        CUR['key'] = key
+    return CUR['img']
 
 # ---------- keys: (phase, dx, dy, dz, swivel, tip height, hit)   wrist = W0 + (dx, dy, dz), inches
 DN = (0, -0.3, 0, 0, 0.0)
@@ -160,6 +175,10 @@ def snare(ctx, V, front, flash=0, kind=None, hitp=None):
         poly(ctx, V, [(0, 0, -R.SNR), (0, 0, R.SNR), (0, -R.SND, R.SNR), (0, -R.SND, -R.SNR)], (.24, .24, .28))
         for i in range(5): z = -R.SNR + 1.4 + i * (2 * R.SNR - 2.8) / 4; limb(ctx, V, (0, -1.2, z), (0, -4.3, z), .35, (.62, .62, .67))
         limb(ctx, V, (0, 0, -R.SNR - .2), (0, 0, R.SNR + .2), .35, (.9, .9, .92))
+    flash_ring(ctx, V, flash, kind, hitp)
+
+
+def flash_ring(ctx, V, flash, kind, hitp):
     if flash > 0 and hitp:
         big = {'D': 1.0, 'U': .45, 'T': .35}[kind]; rr = .6 + (1 - flash) * 4.5 * big
         P = [V.p(q)[0] for q in ring(V, 0.05, rr, (hitp[0], hitp[2]))]
@@ -204,6 +223,20 @@ def panel(ctx, y0, y1, fill=True):
 
 def scene_draw(ctx, view, A, flash=0, kind=None, hitp=None, tips=None, guide_a=0, notes=None):
     VF, VS = VIEWS[view]
+    img = img3d()
+    if img:
+        ctx.save(); panel(ctx, FY0, FY1); ctx.set_source_surface(img, 24, FY0); ctx.paint()
+        flash_ring(ctx, VF, flash, kind, hitp)
+        if tips: trail(ctx, VF, tips)
+        if notes: notes(ctx, VF, VS, 'front')
+        ctx.restore(); text(ctx, L('front'), 56, FY0 + 50, 26, (.62, .62, .67), True, 'l')
+        ctx.save(); panel(ctx, SY0, SY1); ctx.set_source_surface(img, 24, SY0 - (FY1 - FY0)); ctx.paint()
+        flash_ring(ctx, VS, flash, kind, hitp)
+        if guide_a: guides(ctx, VS, guide_a)
+        if tips: trail(ctx, VS, tips)
+        if notes: notes(ctx, VF, VS, 'side')
+        ctx.restore(); text(ctx, L('side'), 56, SY0 + 50, 26, (.62, .62, .67), True, 'l')
+        return
     # FRONT: far to near
     ctx.save(); panel(ctx, FY0, FY1)
     throne(ctx, VF, True); torso(ctx, VF, True); legs(ctx, VF, (1, -1))
@@ -432,6 +465,7 @@ def overlay(ctx, sc, t, u, lh):
 
 
 def frame(sc, t):
+    CUR['name'], CUR['i'] = sc.name, min(round(sc.T * FPS) - 1, round(t * FPS))
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, WPX, HPX); c = cairo.Context(s); draw(c, sc, t, make_hit_cache(sc)); return s
 
 
@@ -442,6 +476,7 @@ def render(name):
                           '-i', '-', '-c:v', 'libx264', '-crf', '18', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', tmp], stdin=subprocess.PIPE)
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, WPX, HPX); c = cairo.Context(s)
     for i in range(round(sc.T * FPS)):
+        CUR['name'], CUR['i'] = name, i
         c.save(); draw(c, sc, i / FPS, cache); c.restore(); s.flush(); p.stdin.write(bytes(s.get_data()))
     p.stdin.close()
     if p.wait() == 0: os.replace(tmp, out)

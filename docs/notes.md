@@ -277,3 +277,10 @@ Alper'in (Amsterdam'da davul öğretmeni) öğrencileri için davul pratik uygul
 - `ctx.onstatechange`: sayfa görünürken bağlam durursa hemen `resume()`; `visibilitychange` (görünür), `pageshow` ve her dokunuşta (`pointerdown`, `touchend`, `keydown`) ses durmuşsa `wake()`.
 - Dikkat: `SILENT` adı zaten var (bağlı / slash nota süzgeci); yeni sabitlere başka ad ver (ilk denemede sayfa açılmadı, test yakaladı).
 - Test `tests/test_audio.py`: ses oturumu playback, bağlam durdurulunca kendiliğinden devam ve davul çalmayı sürdürüyor, dokunuş geri getiriyor, eski iPhone'da sessiz döngü, bilgisayarda fazladan ses öğesi yok.
+
+## 3B davulcu (15–16 Aralık 2026, Alper: "teknik videoları için gerçek insana benzer animasyonlar lazım"; seçim: 3B gerçekçi insan)
+- Model: MakeHuman CC0 gövde + iskelet + ağırlıklar, genç erkek hedefleri, ölçüler 2B figüre uyduruldu (omuz 7,3 inç ortadan, kol 12 + 10,5 inç), renkler: tişört, pantolon, ayakkabı, ten, kısa saç, göz bebeği. `scripts/build_human.py <makehuman klasörü> media/drummer.glb` (dosyalar raw.githubusercontent.com'dan, `docs/LICENSES-3D.md`). Kemiklerin dinlenme dönüşü yok, sadece konum.
+- `js/hum.js` (ES modül, three.js r170): kendi GLB okuyucusu, ışıklar, trampet, hi-hat, tabure, bagetler. Her karede MOE'nin eklemlerinden poz: gövde kalçadan omuz ortasına, kollar iki eklem IK (dirsek 2B figürün dirseğine doğru), el bagete göre (American 45°, avuç aşağı-içe), bilek, tutuş noktası (başparmakla işaret parmağının arası) bagetin üstüne gelecek yerde; parmaklar bagetin etrafında; bacaklar diz ve ayak bileğine. Ayna görünümü sahne grubunu x'te −1 ölçekleyerek (kamera değil: yüzler ve ışık doğru kalsın).
+- MOE figürü: `hum3d()` WebGL varsa modülü bir kez yükler; yüklenince WebGL tuvali 2B tuvalin altında, 2B tuval sadece yazıları çizer. "3B insan" anahtarı (`moe.3d`, varsayılan açık).
+- Test `tests/test_hum.py` (Chromium, yazılım WebGL): çiziliyor, bilek hedefinde (0,00 inç), tutuş noktası bagette, anahtar 2B'ye dönüyor. Ekran görüntüsü testi 2B figürle (`__dl2D`).
+- Tişört yakası yuvarlak (boyun kemiğine göre, önde alçak). Sıradaki: Moeller videosu ve dersler (oturuş, pedallar, tutuş) 3B davulcuyla.

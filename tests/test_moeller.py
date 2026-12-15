@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 from common import BY_ID, EX, Report, launch, page, server
 
 BPM = {'moe-du-r': 90, 'moe-dtu-rl': 70, 'moe-hh-r': 90, 'moe-grv': 80}
-HOOK = ("window.__an=[];window.__dlAnim=(u,r,l)=>__an.push([u,r,l,performance.now()]);"
+HOOK = ("window.__dl2D=1;window.__an=[];window.__dlAnim=(u,r,l)=>__an.push([u,r,l,performance.now()]);"
         "localStorage.setItem('dp.bpm.moe-du-r','90');localStorage.setItem('dp.bpm.moe-dtu-rl','70');localStorage.setItem('dp.bpm.moe-hh-r','90');localStorage.setItem('dp.bpm.moe-grv','80');")
 
 
@@ -90,7 +90,7 @@ def run(quick=False):
     errs = []
     with server() as url, sync_playwright() as p:
         b = launch(p)
-        pg = page(b, '', errors=errs)
+        pg = page(b, 'window.__dl2D=1;', errors=errs)
         pg.goto(url + '#k-rudiment'); pg.wait_for_timeout(1200)
         first = pg.locator('.tops li h2').first.inner_text()
         tops = pg.locator('.tops li h2').all_inner_texts()

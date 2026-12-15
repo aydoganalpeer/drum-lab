@@ -22,7 +22,7 @@ import math
 from playwright.sync_api import sync_playwright
 from common import EX, Report, launch, page, server
 
-HOOK = ("window.__ls=[];window.__dlLes=(i,st,m,K)=>{window.__kit=K;__ls.push({i,t:performance.now(),yaw:m.yaw,rest:m.rest,legs:m.legs&&{R:m.legs[1],L:m.legs[-1]},R:m.R&&m.R['1'],Lh:m.R&&m.R['-1'],"
+HOOK = ("window.__dl2D=1;window.__ls=[];window.__dlLes=(i,st,m,K)=>{window.__kit=K;__ls.push({i,t:performance.now(),yaw:m.yaw,rest:m.rest,legs:m.legs&&{R:m.legs[1],L:m.legs[-1]},R:m.R&&m.R['1'],Lh:m.R&&m.R['-1'],"
         "beat:m.beat,sp:m.special||null,tight:m.info&&m.info.tight,stroke:m.stroke&&{h:m.stroke.h,hit:m.stroke.hit},feet:m.feet&&{R:{p:m.feet[1].p,heel:m.feet[1].heel,plate:m.feet[1].b.at(1.2,.35)},L:{p:m.feet[-1].p}}})};"
         "window.__pd=[];window.__dlPed=(u,a,c)=>__pd.push([u,a,c]);")
 

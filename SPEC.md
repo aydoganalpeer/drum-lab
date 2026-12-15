@@ -55,7 +55,8 @@ kare süreleri ekran kayıtlarından ölçülür. Biri kırmızıysa yayın yok.
   10 dakika tutuyor, PWA). Motoru artık testler koruyor; risk faydadan büyük. Kod büyürse yeniden düşünülür.
 - Testler için kancalar: `window.__dlHit(k, v, t)` her planlanan davul vuruşunda, `window.__dlAnim(vuruş, uçR, uçL)` Moeller figürünün
   her çizilen karesinde (spec 5), `window.__dlLes(adım, st, model, KIT)` oturuş dersinin her çiziminde (spec 6) çağrılır; `window.__dlStill` derslerin
-  hareketli çizimlerini ilk karede tutar (ekran görüntüsü testi). Uygulama kodu tek bir `{ }`
+  hareketli çizimlerini ilk karede tutar, `window.__dl2D` 3B davulcuyu kapatır (ekran görüntüsü testi); `window.__dlHum(vuruş, uyum)`
+  3B davulcunun her karesinde bileğin hedefe ve bagetin ele uzaklığını verir. Uygulama kodu tek bir `{ }`
   bloğunun içinde; testler iç değişkenlere ulaşamaz, kancayı kullanır.
 
 ## Yeni özellik akışı
