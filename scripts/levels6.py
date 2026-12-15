@@ -55,6 +55,8 @@ LV = {
     'isaret-tekrar': 1, 'isaret-olcu-tekrari': 1, 'isaret-dinamik': 1, 'isaret-volta': 2, 'isaret-dc-fine': 2,
     'isaret-uzun-sus': 2, 'isaret-ds-fine': 3, 'isaret-dc-coda': 3, 'isaret-ds-coda': 4, 'isaret-sarki': 4, 'isaret-sinav': 4,
     # rudiments
+    # Moeller (spec 5): Down–Up is a first technique, the triplets come next
+    'moe-du-r': 1, 'moe-du-l': 1, 'moe-du-rl': 2, 'moe-dtu-r': 2, 'moe-dtu-l': 2, 'moe-dtu-rl': 3,
     'rud-tek-4': 1, 'rud-tek-8': 1, 'single-stroke': 2, 'rud-aksan-kay': 3,
     'rud-cift-8': 2, 'double-stroke': 3, 'rud-5': 3, 'rud-7': 3, 'rud-9': 4, 'rud-10': 4, 'rud-11': 4, 'rud-13': 5, 'rud-15': 5,
     'paradiddle': 2, 'rud-dbl-para': 3, 'rud-pdd': 3,

@@ -11,6 +11,7 @@ self.addEventListener('fetch',e=>{
   const u=new URL(r.url);
   const own=u.origin===location.origin,lib=/^(cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com)$/.test(u.host);
   if(!own&&!lib)return; // YouTube and everything else goes straight to the network
+  if(own&&/\.(mp4|webm|m4a)$/.test(u.pathname))return; // videos: straight to the network (Safari asks for byte ranges)
   const put=res=>{if(res&&(res.ok||res.type==='opaque')){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res};
   if(own){
     const fresh=r.mode==='navigate'||u.pathname.endsWith('/')||/\.(html|json|js|webmanifest)$/.test(u.pathname);

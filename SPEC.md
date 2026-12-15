@@ -33,7 +33,7 @@ ayarlanır. iPhone ve iPad'de varsayılan +0,05 s (14 Aralık: Alper'in iPhone'u
 
 ```
 python3 tests/run.py                  # hepsi, Chromium ve WebKit (Safari, iPhone), yaklaşık 7 dakika: motor değişince şart
-python3 tests/run.py --quick          # veri, resimler, şarkı etiketleri, günlük drill, iki çalma: sadece içerik (şarkı, metin) değiştiyse
+python3 tests/run.py --quick          # veri, resimler, şarkı etiketleri, günlük drill, Moeller figürü, iki çalma: sadece içerik (şarkı, metin) değiştiyse
 python3 tests/run.py --approve-shots  # istenen bir görünüm değişikliğinden sonra yeni resimler onaylı olur
 ```
 
@@ -53,7 +53,8 @@ kare süreleri ekran kayıtlarından ölçülür. Biri kırmızıysa yayın yok.
 - **Motor ayrı dosyaya ayrılmadı (14 Aralık kararı):** kod tek `{ }` bloğunda, 210 ortak ad paylaşıyor. Ayırmak ya hepsini global
   yapmak ya da modüle çevirmek demek; ayrıca telefonun önbelleğinde yeni sayfa ile eski motor dosyası buluşabilir (GitHub Pages
   10 dakika tutuyor, PWA). Motoru artık testler koruyor; risk faydadan büyük. Kod büyürse yeniden düşünülür.
-- Testler için tek kanca: `window.__dlHit(k, v, t)` her planlanan davul vuruşunda çağrılır. Uygulama kodu tek bir `{ }`
+- Testler için kancalar: `window.__dlHit(k, v, t)` her planlanan davul vuruşunda, `window.__dlAnim(vuruş, uçR, uçL)` Moeller figürünün
+  her çizilen karesinde çağrılır (spec 5). Uygulama kodu tek bir `{ }`
   bloğunun içinde; testler iç değişkenlere ulaşamaz, kancayı kullanır.
 
 ## Yeni özellik akışı

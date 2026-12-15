@@ -43358,6 +43358,233 @@
      "k": "prev"
     }
    ]
+  },
+  {
+   "id": "moe-du-r",
+   "cat": "rudiment",
+   "level": 1,
+   "ts": "4/4",
+   "sub": 2,
+   "bpm": 60,
+   "goal": 100,
+   "anim": "moeller",
+   "title": {
+    "tr": "Down–Up: sağ el",
+    "nl": "Down–Up: rechterhand",
+    "en": "Down–Up: right hand"
+   },
+   "tip": {
+    "tr": "Vuruşta Down: aksanı yukarıdan bırak, baget derinin 2–5 cm üstünde dursun. “Ve”de Up: hafif vur ve kolu kaldırarak bir sonraki aksana hazırlan. Önce “Yavaş izle”, sonra figürle birlikte çal.",
+    "nl": "Op de tel Down: laat het accent van boven vallen, de stok stopt 2–5 cm boven het vel. Op “en” Up: speel zacht en til de arm op voor het volgende accent. Eerst “Langzaam kijken”, dan samen met de figuur spelen.",
+    "en": "On the beat, Down: drop the accent from high and stop the stick 1–2 in above the head. On the “and”, Up: play softly and lift the arm for the next accent. First “Watch slowly”, then play along with the figure."
+   },
+   "lines": [
+    {
+     "bars": [
+      {
+       "SN": "XxXxXxXx"
+      }
+     ],
+     "st": "RRRRRRRR"
+    }
+   ],
+   "easy": []
+  },
+  {
+   "id": "moe-du-l",
+   "cat": "rudiment",
+   "level": 1,
+   "ts": "4/4",
+   "sub": 2,
+   "bpm": 60,
+   "goal": 100,
+   "anim": "moeller",
+   "title": {
+    "tr": "Down–Up: sol el",
+    "nl": "Down–Up: linkerhand",
+    "en": "Down–Up: left hand"
+   },
+   "tip": {
+    "tr": "Vuruşta Down: aksanı yukarıdan bırak, baget derinin 2–5 cm üstünde dursun. “Ve”de Up: hafif vur ve kolu kaldırarak bir sonraki aksana hazırlan. Önce “Yavaş izle”, sonra figürle birlikte çal.",
+    "nl": "Op de tel Down: laat het accent van boven vallen, de stok stopt 2–5 cm boven het vel. Op “en” Up: speel zacht en til de arm op voor het volgende accent. Eerst “Langzaam kijken”, dan samen met de figuur spelen.",
+    "en": "On the beat, Down: drop the accent from high and stop the stick 1–2 in above the head. On the “and”, Up: play softly and lift the arm for the next accent. First “Watch slowly”, then play along with the figure."
+   },
+   "lines": [
+    {
+     "bars": [
+      {
+       "SN": "XxXxXxXx"
+      }
+     ],
+     "st": "LLLLLLLL"
+    }
+   ],
+   "easy": [
+    {
+     "e": "moe-du-r",
+     "k": "prev"
+    }
+   ]
+  },
+  {
+   "id": "moe-du-rl",
+   "cat": "rudiment",
+   "level": 2,
+   "ts": "4/4",
+   "sub": 2,
+   "bpm": 60,
+   "goal": 100,
+   "anim": "moeller",
+   "title": {
+    "tr": "Down–Up: iki el (RRRR LLLL)",
+    "nl": "Down–Up: twee handen (RRRR LLLL)",
+    "en": "Down–Up: both hands (RRRR LLLL)"
+   },
+   "tip": {
+    "tr": "Vuruşta Down: aksanı yukarıdan bırak, baget derinin 2–5 cm üstünde dursun. “Ve”de Up: hafif vur ve kolu kaldırarak bir sonraki aksana hazırlan. Önce “Yavaş izle”, sonra figürle birlikte çal. İki elde: çalmayan el alçakta bekler, sırası gelmeden kalkar.",
+    "nl": "Op de tel Down: laat het accent van boven vallen, de stok stopt 2–5 cm boven het vel. Op “en” Up: speel zacht en til de arm op voor het volgende accent. Eerst “Langzaam kijken”, dan samen met de figuur spelen. Met twee handen: de hand die niet speelt wacht laag en gaat pas vlak voor zijn beurt omhoog.",
+    "en": "On the beat, Down: drop the accent from high and stop the stick 1–2 in above the head. On the “and”, Up: play softly and lift the arm for the next accent. First “Watch slowly”, then play along with the figure. With both hands: the hand that is not playing waits low and lifts just before its turn."
+   },
+   "lines": [
+    {
+     "bars": [
+      {
+       "SN": "XxXxXxXx"
+      }
+     ],
+     "st": "RRRRLLLL"
+    }
+   ],
+   "easy": [
+    {
+     "e": "moe-du-l",
+     "k": "prev"
+    },
+    {
+     "e": "moe-du-r",
+     "k": "base"
+    }
+   ]
+  },
+  {
+   "id": "moe-dtu-r",
+   "cat": "rudiment",
+   "level": 2,
+   "ts": "4/4",
+   "sub": 3,
+   "bpm": 50,
+   "goal": 90,
+   "anim": "moeller",
+   "title": {
+    "tr": "Down–Tap–Up: sağ el",
+    "nl": "Down–Tap–Up: rechterhand",
+    "en": "Down–Tap–Up: right hand"
+   },
+   "tip": {
+    "tr": "Bir kol dalgasında üç nota: Down (aksan, alçakta dur), Tap (alçaktan alçağa), Up (hafif vur, kol kalkar). “1 trip let” diye say. Önce “Yavaş izle”.",
+    "nl": "Drie noten in één golf van de arm: Down (accent, laag stoppen), Tap (van laag naar laag), Up (zacht spelen, de arm gaat omhoog). Tel “1 trip let”. Eerst “Langzaam kijken”.",
+    "en": "Three notes in one wave of the arm: Down (accent, stop low), Tap (low to low), Up (play softly, the arm lifts). Count “1 trip let”. First “Watch slowly”."
+   },
+   "lines": [
+    {
+     "bars": [
+      {
+       "SN": "XxxXxxXxxXxx"
+      }
+     ],
+     "st": "RRRRRRRRRRRR"
+    }
+   ],
+   "easy": [
+    {
+     "e": "moe-du-rl",
+     "k": "prev"
+    },
+    {
+     "e": "moe-du-r",
+     "k": "base"
+    }
+   ]
+  },
+  {
+   "id": "moe-dtu-l",
+   "cat": "rudiment",
+   "level": 2,
+   "ts": "4/4",
+   "sub": 3,
+   "bpm": 50,
+   "goal": 90,
+   "anim": "moeller",
+   "title": {
+    "tr": "Down–Tap–Up: sol el",
+    "nl": "Down–Tap–Up: linkerhand",
+    "en": "Down–Tap–Up: left hand"
+   },
+   "tip": {
+    "tr": "Bir kol dalgasında üç nota: Down (aksan, alçakta dur), Tap (alçaktan alçağa), Up (hafif vur, kol kalkar). “1 trip let” diye say. Önce “Yavaş izle”.",
+    "nl": "Drie noten in één golf van de arm: Down (accent, laag stoppen), Tap (van laag naar laag), Up (zacht spelen, de arm gaat omhoog). Tel “1 trip let”. Eerst “Langzaam kijken”.",
+    "en": "Three notes in one wave of the arm: Down (accent, stop low), Tap (low to low), Up (play softly, the arm lifts). Count “1 trip let”. First “Watch slowly”."
+   },
+   "lines": [
+    {
+     "bars": [
+      {
+       "SN": "XxxXxxXxxXxx"
+      }
+     ],
+     "st": "LLLLLLLLLLLL"
+    }
+   ],
+   "easy": [
+    {
+     "e": "moe-dtu-r",
+     "k": "prev"
+    },
+    {
+     "e": "moe-du-r",
+     "k": "base"
+    }
+   ]
+  },
+  {
+   "id": "moe-dtu-rl",
+   "cat": "rudiment",
+   "level": 3,
+   "ts": "4/4",
+   "sub": 3,
+   "bpm": 50,
+   "goal": 90,
+   "anim": "moeller",
+   "title": {
+    "tr": "Down–Tap–Up: iki el (RRR LLL)",
+    "nl": "Down–Tap–Up: twee handen (RRR LLL)",
+    "en": "Down–Tap–Up: both hands (RRR LLL)"
+   },
+   "tip": {
+    "tr": "Bir kol dalgasında üç nota: Down (aksan, alçakta dur), Tap (alçaktan alçağa), Up (hafif vur, kol kalkar). “1 trip let” diye say. Önce “Yavaş izle”. İki elde: çalmayan el alçakta bekler, sırası gelmeden kalkar.",
+    "nl": "Drie noten in één golf van de arm: Down (accent, laag stoppen), Tap (van laag naar laag), Up (zacht spelen, de arm gaat omhoog). Tel “1 trip let”. Eerst “Langzaam kijken”. Met twee handen: de hand die niet speelt wacht laag en gaat pas vlak voor zijn beurt omhoog.",
+    "en": "Three notes in one wave of the arm: Down (accent, stop low), Tap (low to low), Up (play softly, the arm lifts). Count “1 trip let”. First “Watch slowly”. With both hands: the hand that is not playing waits low and lifts just before its turn."
+   },
+   "lines": [
+    {
+     "bars": [
+      {
+       "SN": "XxxXxxXxxXxx"
+      }
+     ],
+     "st": "RRRLLLRRRLLL"
+    }
+   ],
+   "easy": [
+    {
+     "e": "moe-dtu-l",
+     "k": "prev"
+    },
+    {
+     "e": "moe-du-r",
+     "k": "base"
+    }
+   ]
   }
  ],
  "paths": {
@@ -45623,6 +45850,110 @@
    ]
   },
   {
+   "id": "moeller",
+   "cat": "rudiment",
+   "no": 0,
+   "mark": "★",
+   "first": true,
+   "level": 1,
+   "title": {
+    "tr": "Moeller tekniği",
+    "nl": "De moellertechniek",
+    "en": "The Moeller technique"
+   },
+   "intro": {
+    "tr": "Moeller, kolun kamçı gibi hareketiyle tek bir hareketten birden çok nota çıkarma tekniği. Tempo yükselince hi-hat’te sekizlikleri ve tek elle onaltılıkları bu teknik olmadan çalamazsın; aksanlar da kendiliğinden gelir.\nÖnce videoyu izle, sonra adımları sırayla çal. Figür seninle aynı anda çalar; karşıdan görünüm ayna gibidir: senin sağ elin ekranın sağında.",
+    "nl": "Moeller is de techniek waarmee je met één zweepbeweging van de arm meerdere noten speelt. Als het tempo omhooggaat, speel je achtsten op de hi-hat en zestienden met één hand niet zonder deze techniek; de accenten komen er vanzelf bij.\nKijk eerst de video en speel dan de stappen op volgorde. De figuur speelt tegelijk met je mee; het vooraanzicht is gespiegeld: jouw rechterhand staat rechts op het scherm.",
+    "en": "Moeller is the technique of getting several notes out of one whip-like motion of the arm. Once the tempo goes up, you cannot play eighths on the hi-hat or one-handed sixteenths without it, and the accents come by themselves.\nWatch the video first, then play the steps in order. The figure plays along with you; the front view is a mirror: your right hand is on the right of the screen."
+   },
+   "box": {
+    "h": {
+     "tr": "Sabır işi",
+     "nl": "Een kwestie van geduld",
+     "en": "It takes patience"
+    },
+    "p": {
+     "tr": "Günde 5–10 dakika yeter. İlk haftalar yavaş gelir, bu normal. Yavaş tempoda, gevşek ve düzenli çalışırsan birkaç ayda oturur.",
+     "nl": "5–10 minuten per dag is genoeg. De eerste weken gaat het langzaam, dat is normaal. Speel langzaam, ontspannen en regelmatig, en binnen een paar maanden zit het erin.",
+     "en": "5–10 minutes a day is enough. The first weeks feel slow, and that is normal. Play slowly, loosely and every day, and within a few months it settles."
+    }
+   },
+   "video": {
+    "src": "media/moeller.mp4",
+    "poster": "media/moeller.jpg",
+    "chapters": [
+     [
+      3.6,
+      {
+       "tr": "Oturuş",
+       "nl": "Houding",
+       "en": "Posture"
+      }
+     ],
+     [
+      16.6,
+      {
+       "tr": "Kamçı",
+       "nl": "Zweep",
+       "en": "The whip"
+      }
+     ],
+     [
+      27.1,
+      {
+       "tr": "Down–Up",
+       "nl": "Down–Up",
+       "en": "Down–Up"
+      }
+     ],
+     [
+      49.1,
+      {
+       "tr": "Down–Tap–Up",
+       "nl": "Down–Tap–Up",
+       "en": "Down–Tap–Up"
+      }
+     ],
+     [
+      60.7,
+      {
+       "tr": "Triplet",
+       "nl": "Triolen",
+       "en": "Triplets"
+      }
+     ],
+     [
+      83.1,
+      {
+       "tr": "Dikkat",
+       "nl": "Let op",
+       "en": "Watch out"
+      }
+     ]
+    ]
+   },
+   "steps": [
+    {
+     "ex": "moe-du-r"
+    },
+    {
+     "ex": "moe-du-l"
+    },
+    {
+     "ex": "moe-du-rl"
+    },
+    {
+     "ex": "moe-dtu-r"
+    },
+    {
+     "ex": "moe-dtu-l"
+    },
+    {
+     "ex": "moe-dtu-rl"
+    }
+   ]
+  },
+  {
    "id": "rud-tek",
    "cat": "rudiment",
    "no": 1,
@@ -45651,7 +45982,12 @@
      "ex": "rud-aksan-kay"
     }
    ],
-   "tags": "rudiment single stroke tek vuruş enkele"
+   "tags": "rudiment single stroke tek vuruş enkele",
+   "easy": [
+    {
+     "d": "moeller"
+    }
+   ]
   },
   {
    "id": "rud-rulo",
