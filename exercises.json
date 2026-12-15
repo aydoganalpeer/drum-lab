@@ -12892,90 +12892,90 @@
        "RD": "--x-x-x-x-x-x-x-"
       },
       {
-       "HH": "x-x-x-h-h-h-h-h-",
        "SN": "----x-------x---",
-       "BD": "x-x---x-x-x---x-"
+       "BD": "x-x---x-x-x---x-",
+       "RD": "x-x-x-x-x-x-x-x-"
       },
       {
        "CR": "x---------------",
-       "HH": "--h-h-h-h-h-h-h-",
        "SN": "----x-------x---",
-       "BD": "x-x---x-x-x---x-"
+       "BD": "x-x---x-x-x---x-",
+       "RD": "--x-x-x-x-x-x-x-"
       },
       {
        "CR": "----------x---x-",
-       "HH": "h-h-h-h-h---h---",
-       "SN": "----x-------x---",
-       "BD": "x-x---x-x-x---x-"
-      },
-      {
-       "HH": "h-h-h-h-h-h-h-h-",
-       "SN": "----x-------x---",
-       "BD": "x-x---x-x-x---x-"
-      },
-      {
-       "HH": "h-h-h-h-h-h-h-h-",
        "SN": "----x-------x---",
        "BD": "x-x---x-x-x---x-",
+       "RD": "x-x-x-x-x---x---"
+      },
+      {
+       "SN": "----x-------x---",
+       "BD": "x-x---x-x-x---x-",
+       "RD": "x-x-x-x-x-x-x-x-"
+      },
+      {
+       "SN": "----x-------x---",
+       "BD": "x-x---x-x-x---x-",
+       "RD": "x-x-x-x-x-x-x-x-",
        "sim": true
       },
       {
        "CR": "x---------------",
-       "HH": "--h-h-h-h-h-h-h-",
        "SN": "----x-------x---",
-       "BD": "x-x---x-x-x---x-"
+       "BD": "x-x---x-x-x---x-",
+       "RD": "--x-x-x-x-x-x-x-"
       },
       {
        "CR": "----------x---x-",
-       "HH": "h-h-h-h-h---h---",
-       "SN": "----x-------x---",
-       "BD": "x-x---x-x-x---x-"
-      },
-      {
-       "HH": "h-h-h-h-h-h-h-h-",
-       "SN": "----x-------x---",
-       "BD": "x-x---x-x-x---x-"
-      },
-      {
-       "HH": "h-h-h-h-h-h-h-h-",
        "SN": "----x-------x---",
        "BD": "x-x---x-x-x---x-",
+       "RD": "x-x-x-x-x---x---"
+      },
+      {
+       "SN": "----x-------x---",
+       "BD": "x-x---x-x-x---x-",
+       "RD": "x-x-x-x-x-x-x-x-"
+      },
+      {
+       "SN": "----x-------x---",
+       "BD": "x-x---x-x-x---x-",
+       "RD": "x-x-x-x-x-x-x-x-",
        "sim": true
       },
       {
        "CR": "x---------------",
-       "HH": "--h-h-h-h-h-h-h-",
        "SN": "----x-------x---",
-       "BD": "x-x---x-x-x---x-"
+       "BD": "x-x---x-x-x---x-",
+       "RD": "--x-x-x-x-x-x-x-"
       },
       {
        "CR": "----------x---x-",
-       "HH": "h-h-h-h-h---h---",
-       "SN": "----x-------x---",
-       "BD": "x-x---x-x-x---x-"
-      },
-      {
-       "HH": "h-h-h-h-h-h-h-h-",
-       "SN": "----x-------x---",
-       "BD": "x-x---x-x-x---x-"
-      },
-      {
-       "HH": "h-h-h-h-h-h-h-h-",
        "SN": "----x-------x---",
        "BD": "x-x---x-x-x---x-",
+       "RD": "x-x-x-x-x---x---"
+      },
+      {
+       "SN": "----x-------x---",
+       "BD": "x-x---x-x-x---x-",
+       "RD": "x-x-x-x-x-x-x-x-"
+      },
+      {
+       "SN": "----x-------x---",
+       "BD": "x-x---x-x-x---x-",
+       "RD": "x-x-x-x-x-x-x-x-",
        "sim": true
       },
       {
        "CR": "x---------------",
-       "HH": "--h-h-h-h-h-h-h-",
        "SN": "----x-------x---",
-       "BD": "x-x---x-x-x---x-"
+       "BD": "x-x---x-x-x---x-",
+       "RD": "--x-x-x-x-x-x-x-"
       },
       {
        "CR": "----------x---x-",
-       "HH": "h-h-h-h-h---h---",
        "SN": "----x---x---x---",
-       "BD": "x-x---x---x---x-"
+       "BD": "x-x---x---x---x-",
+       "RD": "x-x-x-x-x---x---"
       },
       {
        "CR": "x-x-x-x-x-x-x-x-",
@@ -13089,11 +13089,11 @@
      "k": "try"
     },
     {
-     "e": "kick-1and",
+     "e": "g44-4-3",
      "k": "beat"
     },
     {
-     "e": "ohh-intro",
+     "e": "beat-a",
      "k": "base"
     }
    ]
@@ -28314,9 +28314,9 @@
     "en": "Californication"
    },
    "tip": {
-    "tr": "Ana groove: hi-hat sekizlik; kick 1 ve 3'ün ve'si; trampet 2 ve 4, hayalet notalar 2'nin a'sı, 3'ün e'si ve 4'ün a'sı. Nakaratlarda sağ el ride'da. Nakarat sonunda crash 1 ve 3'te, kick 1 ve 3'te. Önce hayalet notalar olmadan çal, sonra çok hafif ekle.",
-    "nl": "Hoofdgroove: hi-hat in achtsten; kick op 1 en de en van 3; snare op 2 en 4, ghostnoten op de a van 2, de e van 3 en de a van 4. In de refreinen speelt de rechterhand op de ride. Aan het eind van het refrein crash op 1 en 3, kick op 1 en 3. Speel eerst zonder ghostnoten en voeg ze daarna heel zacht toe.",
-    "en": "Main groove: eighths on the hi-hat; kick on 1 and the & of 3; snare on 2 and 4, ghost notes on the a of 2, the e of 3 and the a of 4. In the choruses the right hand plays the ride. At the end of the chorus the crash is on 1 and 3, the kick on 1 and 3. Play it first without the ghost notes, then add them very softly."
+    "tr": "Ana groove: hi-hat sekizlik; kick 1 ve 3'ün ve'si; trampet 2 ve 4, hayalet notalar 2'nin a'sı, 3'ün e'si ve 4'ün a'sı. Nakaratlarda, nakarat sonlarında ve gitar solosunda sağ el ride'da, kıtalarda hi-hat'te. Nakarat sonunda crash 1 ve 3'te, kick 1 ve 3'te. Önce hayalet notalar olmadan çal, sonra çok hafif ekle.",
+    "nl": "Hoofdgroove: hi-hat in achtsten; kick op 1 en de en van 3; snare op 2 en 4, ghostnoten op de a van 2, de e van 3 en de a van 4. In de refreinen en de gitaarsolo speelt de rechterhand op de ride, in de coupletten op de hi-hat. Aan het eind van het refrein crash op 1 en 3, kick op 1 en 3. Speel eerst zonder ghostnoten en voeg ze daarna heel zacht toe.",
+    "en": "Main groove: eighths on the hi-hat; kick on 1 and the & of 3; snare on 2 and 4, ghost notes on the a of 2, the e of 3 and the a of 4. In the choruses and the guitar solo the right hand plays the ride, in the verses the hi-hat. At the end of the chorus the crash is on 1 and 3, the kick on 1 and 3. Play it first without the ghost notes, then add them very softly."
    },
    "ytq": "Red Hot Chili Peppers Californication",
    "yt": {
@@ -28981,14 +28981,14 @@
      "bars": [
       {
        "CR": "x---------------",
-       "HH": "--x-x-x-x-x-x-x-",
        "SN": "----x--g-g--x--g",
-       "BD": "x---------x-----"
+       "BD": "x---------x-----",
+       "RD": "--x-x-x-x-x-x-x-"
       },
       {
-       "HH": "x-x-x-x-x-x-x-x-",
        "SN": "----x--g-g--x--g",
-       "BD": "x---------x-----"
+       "BD": "x---------x-----",
+       "RD": "x-x-x-x-x-x-x-x-"
       },
       {
        "sim": true
@@ -29007,14 +29007,14 @@
      "bars": [
       {
        "CR": "x---------------",
-       "RD": "--x-x-x-x-x-x-x-",
        "SN": "----x--g-g--x--g",
-       "BD": "x---------x-----"
+       "BD": "x---------x-----",
+       "RD": "--x-x-x-x-x-x-x-"
       },
       {
-       "RD": "x-x-x-x-x-x-x-x-",
        "SN": "----x--g-g--x--g",
-       "BD": "x---------x-----"
+       "BD": "x---------x-----",
+       "RD": "x-x-x-x-x-x-x-x-"
       },
       {
        "sim": true
@@ -29024,22 +29024,22 @@
       },
       {
        "CR": "x---------------",
-       "RD": "--x-x-x-x-x-x-x-",
        "SN": "----x--g-g--x--g",
-       "BD": "x---------x-----"
+       "BD": "x---------x-----",
+       "RD": "--x-x-x-x-x-x-x-"
       },
       {
-       "RD": "x-x-x-x-x-x-x-x-",
        "SN": "----x--g-g--x--g",
-       "BD": "x---------x-----"
+       "BD": "x---------x-----",
+       "RD": "x-x-x-x-x-x-x-x-"
       },
       {
        "sim": true
       },
       {
-       "RD": "x-x-x-x-x-------",
        "SN": "----x----xxxxxxx",
-       "BD": "x-------x-------"
+       "BD": "x-------x-------",
+       "RD": "x-x-x-x-x-------"
       }
      ]
     },
@@ -29052,42 +29052,42 @@
      "bars": [
       {
        "CR": "x-------x-------",
-       "HH": "--x-x-x---x-x-x-",
        "SN": "----x-------x---",
-       "BD": "x-------x-------"
+       "BD": "x-------x-------",
+       "RD": "--x-x-x---x-x-x-"
       },
       {
-       "HH": "x-x-x-x-x-x-x-x-",
        "SN": "----x-------x---",
-       "BD": "x-------x-------"
+       "BD": "x-------x-------",
+       "RD": "x-x-x-x-x-x-x-x-"
       },
       {
        "CR": "x-------------x-",
-       "HH": "--x-x-x-x-x-x---",
        "SN": "----x-------x---",
-       "BD": "x-------x-x---x-"
+       "BD": "x-------x-x---x-",
+       "RD": "--x-x-x-x-x-x---"
       },
       {
-       "HH": "x-x-x-x-x-x-x-x-",
        "SN": "----x--x----x---",
-       "BD": "--x-------x-----"
+       "BD": "--x-------x-----",
+       "RD": "x-x-x-x-x-x-x-x-"
       },
       {
        "CR": "x-------x-------",
-       "HH": "--x-x-x---x-x-x-",
        "SN": "----x-------x---",
-       "BD": "x-------x-------"
+       "BD": "x-------x-------",
+       "RD": "--x-x-x---x-x-x-"
       },
       {
-       "HH": "x-x-x-x-x-x-x-x-",
        "SN": "----x-------x---",
-       "BD": "x-------x-------"
+       "BD": "x-------x-------",
+       "RD": "x-x-x-x-x-x-x-x-"
       },
       {
        "CR": "x---------x-x-x-",
-       "HH": "--x-x-x---------",
        "SN": "----x---f-------",
-       "BD": "x------x--x-x-x-"
+       "BD": "x------x--x-x-x-",
+       "RD": "--x-x-x---------"
       },
       {
        "SN": "---------------g"
@@ -29220,14 +29220,14 @@
      "bars": [
       {
        "CR": "x---------------",
-       "HH": "--x-x-x-x-x-x-x-",
        "SN": "----x--g-g--x--g",
-       "BD": "x---------x-----"
+       "BD": "x---------x-----",
+       "RD": "--x-x-x-x-x-x-x-"
       },
       {
-       "HH": "x-x-x-x-x-x-x-x-",
        "SN": "----x--g-g--x--g",
-       "BD": "x---------x-----"
+       "BD": "x---------x-----",
+       "RD": "x-x-x-x-x-x-x-x-"
       },
       {
        "sim": true
@@ -29246,14 +29246,14 @@
      "bars": [
       {
        "CR": "x---------------",
-       "RD": "--x-x-x-x-x-x-x-",
        "SN": "----x--g-g--x--g",
-       "BD": "x---------x-----"
+       "BD": "x---------x-----",
+       "RD": "--x-x-x-x-x-x-x-"
       },
       {
-       "RD": "x-x-x-x-x-x-x-x-",
        "SN": "----x--g-g--x--g",
-       "BD": "x---------x-----"
+       "BD": "x---------x-----",
+       "RD": "x-x-x-x-x-x-x-x-"
       },
       {
        "sim": true
@@ -29263,22 +29263,22 @@
       },
       {
        "CR": "x---------------",
-       "RD": "--x-x-x-x-x-x-x-",
        "SN": "----x--g-g--x--g",
-       "BD": "x---------x-----"
+       "BD": "x---------x-----",
+       "RD": "--x-x-x-x-x-x-x-"
       },
       {
-       "RD": "x-x-x-x-x-x-x-x-",
        "SN": "----x--g-g--x--g",
-       "BD": "x---------x-----"
+       "BD": "x---------x-----",
+       "RD": "x-x-x-x-x-x-x-x-"
       },
       {
        "sim": true
       },
       {
-       "RD": "x-x-x-x-x-------",
        "SN": "----x----xxxxxxx",
-       "BD": "x-------x-------"
+       "BD": "x-------x-------",
+       "RD": "x-x-x-x-x-------"
       }
      ]
     },
@@ -29291,42 +29291,42 @@
      "bars": [
       {
        "CR": "x-------x-------",
-       "HH": "--x-x-x---x-x-x-",
        "SN": "----x-------x---",
-       "BD": "x-------x-------"
+       "BD": "x-------x-------",
+       "RD": "--x-x-x---x-x-x-"
       },
       {
-       "HH": "x-x-x-x-x-x-x-x-",
        "SN": "----x-------x---",
-       "BD": "x-------x-------"
+       "BD": "x-------x-------",
+       "RD": "x-x-x-x-x-x-x-x-"
       },
       {
        "CR": "x-------------x-",
-       "HH": "--x-x-x-x-x-x---",
        "SN": "----x-------x---",
-       "BD": "x-------x-x---x-"
+       "BD": "x-------x-x---x-",
+       "RD": "--x-x-x-x-x-x---"
       },
       {
-       "HH": "x-x-x-x-x-x-x-x-",
        "SN": "----x--x----x---",
-       "BD": "--x-------x-----"
+       "BD": "--x-------x-----",
+       "RD": "x-x-x-x-x-x-x-x-"
       },
       {
        "CR": "x-------x-------",
-       "HH": "--x-x-x---x-x-x-",
        "SN": "----x-------x---",
-       "BD": "x-------x-------"
+       "BD": "x-------x-------",
+       "RD": "--x-x-x---x-x-x-"
       },
       {
-       "HH": "x-x-x-x-x-x-x-x-",
        "SN": "----x-------x---",
-       "BD": "x-------x-------"
+       "BD": "x-------x-------",
+       "RD": "x-x-x-x-x-x-x-x-"
       },
       {
        "CR": "x---------x-x-x-",
-       "HH": "--x-x-x---------",
        "SN": "----x---f-------",
-       "BD": "x------x--x-x-x-"
+       "BD": "x------x--x-x-x-",
+       "RD": "--x-x-x---------"
       },
       {
        "SN": "---------------g"
@@ -29341,9 +29341,9 @@
      },
      "bars": [
       {
-       "HH": "x-x-x-x-x-x-x-x-",
        "SN": "----x--g-g--x--g",
-       "BD": "x---------x-----"
+       "BD": "x---------x-----",
+       "RD": "x-x-x-x-x-x-x-x-"
       },
       {
        "sim": true
@@ -29355,26 +29355,26 @@
        "sim": true
       },
       {
-       "HH": "x-x-x-x-x-x-x-x-",
        "SN": "----x-------x---",
-       "BD": "x-------x-------"
+       "BD": "x-------x-------",
+       "RD": "x-x-x-x-x-x-x-x-"
       },
       {
        "CR": "--------------x-",
-       "HH": "x-x-x-x-x-x-x---",
        "SN": "----x-------x---",
-       "BD": "x-------x-------"
+       "BD": "x-------x-------",
+       "RD": "x-x-x-x-x-x-x---"
       },
       {
        "CR": "x---------------",
-       "HH": "--x-x-x-x-x-x-x-",
        "SN": "----x--g-g--x--g",
-       "BD": "x---------x-----"
+       "BD": "x---------x-----",
+       "RD": "--x-x-x-x-x-x-x-"
       },
       {
-       "HH": "x-x-x-x-x-x-x-x-",
        "SN": "----x--g-g--x--g",
-       "BD": "x---------x-----"
+       "BD": "x---------x-----",
+       "RD": "x-x-x-x-x-x-x-x-"
       },
       {
        "sim": true
@@ -29384,41 +29384,41 @@
       },
       {
        "CR": "x---------------",
-       "HH": "--x-x-x-x-x-x-x-",
        "SN": "----x-------x---",
-       "BD": "x-------x-------"
+       "BD": "x-------x-------",
+       "RD": "--x-x-x-x-x-x-x-"
       },
       {
        "CR": "--------------x-",
-       "HH": "x-x-x-x-x-x-x---",
        "SN": "----x-------x---",
-       "BD": "x-------x-------"
+       "BD": "x-------x-------",
+       "RD": "x-x-x-x-x-x-x---"
       },
       {
        "CR": "x---------------",
-       "HH": "--x-x-x-x-x-x-x-",
        "SN": "----x-------x---",
-       "BD": "x-------x-------"
+       "BD": "x-------x-------",
+       "RD": "--x-x-x-x-x-x-x-"
       },
       {
-       "HH": "x-x-x-x-x-x-x-x-",
        "SN": "----x-------x---",
-       "BD": "x-------x-------"
+       "BD": "x-------x-------",
+       "RD": "x-x-x-x-x-x-x-x-"
       },
       {
        "CR": "x-------x-------",
-       "HH": "--x-x-x---x-x-x-",
        "SN": "----x-------x---",
-       "BD": "x-------x-------"
+       "BD": "x-------x-------",
+       "RD": "--x-x-x---x-x-x-"
       },
       {
        "CR": "x---------------",
-       "HH": "--x-x-x-x-------",
        "SN": "----x-----------",
        "T1": "----------x-----",
        "T2": "------------x---",
        "FT": "--------------x-",
-       "BD": "x-------x-------"
+       "BD": "x-------x-------",
+       "RD": "--x-x-x-x-------"
       }
      ]
     },
@@ -29486,14 +29486,14 @@
      "bars": [
       {
        "CR": "x---------------",
-       "HH": "--x-x-x-x-x-x-x-",
        "SN": "----x--g-g--x--g",
-       "BD": "x---------x-----"
+       "BD": "x---------x-----",
+       "RD": "--x-x-x-x-x-x-x-"
       },
       {
-       "HH": "x-x-x-x-x-x-x-x-",
        "SN": "----x--g-g--x--g",
-       "BD": "x---------x-----"
+       "BD": "x---------x-----",
+       "RD": "x-x-x-x-x-x-x-x-"
       },
       {
        "sim": true
@@ -29512,14 +29512,14 @@
      "bars": [
       {
        "CR": "x---------------",
-       "RD": "--x-x-x-x-x-x-x-",
        "SN": "----x--g-g--x--g",
-       "BD": "x---------x-----"
+       "BD": "x---------x-----",
+       "RD": "--x-x-x-x-x-x-x-"
       },
       {
-       "RD": "x-x-x-x-x-x-x-x-",
        "SN": "----x--g-g--x--g",
-       "BD": "x---------x-----"
+       "BD": "x---------x-----",
+       "RD": "x-x-x-x-x-x-x-x-"
       },
       {
        "sim": true
@@ -29529,26 +29529,26 @@
       },
       {
        "CR": "x---------------",
-       "RD": "--x-x-x-x-x-x-x-",
        "SN": "----x--g-g--x--g",
-       "BD": "x---------x-----"
+       "BD": "x---------x-----",
+       "RD": "--x-x-x-x-x-x-x-"
       },
       {
-       "RD": "x-x-x-x-x-x-x-x-",
        "SN": "----x--g-g--x--g",
-       "BD": "x---------x-----"
+       "BD": "x---------x-----",
+       "RD": "x-x-x-x-x-x-x-x-"
       },
       {
        "CR": "x---------------",
-       "RD": "--x-x-x-x-x-x-x-",
        "SN": "----x--g-g--x--g",
-       "BD": "x---------x-----"
+       "BD": "x---------x-----",
+       "RD": "--x-x-x-x-x-x-x-"
       },
       {
-       "RD": "x-x-x-x-x-------",
        "SN": "----x----xxxxxxx",
        "FT": "---------xxxxxxx",
-       "BD": "x-------x-------"
+       "BD": "x-------x-------",
+       "RD": "x-x-x-x-x-------"
       }
      ]
     },
@@ -29561,24 +29561,24 @@
      "bars": [
       {
        "CR": "x-------x-------",
-       "HH": "--x-x-x---x-x-x-",
        "SN": "----x-------x---",
-       "BD": "x-------x-------"
+       "BD": "x-------x-------",
+       "RD": "--x-x-x---x-x-x-"
       },
       {
        "sim": true
       },
       {
        "CR": "x-------------x-",
-       "HH": "--x-x-x-x-x-x---",
        "SN": "----x-------x---",
-       "BD": "x-------x-x---x-"
+       "BD": "x-------x-x---x-",
+       "RD": "--x-x-x-x-x-x---"
       },
       {
-       "HH": "x-x-x-x-x-x-x-x-",
        "SN": "----x-x--x--x---",
        "FT": "-------x--------",
-       "BD": "--x-------x-----"
+       "BD": "--x-------x-----",
+       "RD": "x-x-x-x-x-x-x-x-"
       }
      ]
     },
@@ -29591,21 +29591,21 @@
      "bars": [
       {
        "CR": "x---------------",
-       "HH": "--x-x-x-x-x-x-x-",
        "SN": "----x-------x---",
-       "BD": "x-------x-------"
+       "BD": "x-------x-------",
+       "RD": "--x-x-x-x-x-x-x-"
       },
       {
        "CR": "x-------x-------",
-       "HH": "--x-x-x---x-x-x-",
        "SN": "----x-------x---",
-       "BD": "x-------x-------"
+       "BD": "x-------x-------",
+       "RD": "--x-x-x---x-x-x-"
       },
       {
        "CR": "x---------x-x-x-",
-       "HH": "--x-x-x---------",
        "SN": "----x---x-------",
-       "BD": "x---------x-x-x-"
+       "BD": "x---------x-x-x-",
+       "RD": "--x-x-x---------"
       },
       {
        "mr": 1

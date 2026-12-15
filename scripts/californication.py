@@ -6,7 +6,7 @@ position of the scrolling sheet kept as a page, the pages lined up by their nota
 then read bar by bar (bar numbers 1-126 printed on the sheet); unclear bars were read again from single frames.
 Main groove (G): hi-hat in eighths, kick 1 and 3&, snare 2 and 4, ghost notes on 2a, 3e and 4a. G4o: the same with the hi-hat open on 4. CG: crash on 1. B: the basic
 beat (kick 1 and 3, snare 2 and 4). C (refrain): crash on 1 and 3. Fills: snare sixteenths (F36), with the floor tom at
-the end (F60, F106), snare and floor tom together (F118), down the toms (F96); refrain hits with a flam (F39). The choruses (Nakarat 1-3) on the ride (Alper, 15 Dec; the sheet writes hi-hat). Half-open
+the end (F60, F106), snare and floor tom together (F118), down the toms (F96); refrain hits with a flam (F39). Ride or hi-hat as the sheet writes them (15 Dec, Alper: the ride parts are ride; first read wrongly as hi-hat): the sheet's x on the top line is the ride, above it the hi-hat; measured on every bar of the video: hi-hat in the intro, the verses and the instrumentals around them (bars 5-24, 41-60 and verse 5), the ride from Instrumental 2 on through the chorus and refrain, from Instrumental 5 through the guitar solo, and from Instrumental 7 to the end (RL lines). Half-open
 hi-hat (h) and open hi-hat (o) where the sheet has them (V14, V24, F60, F105-F106).
 Form against the record (15 Dec, measured in the app's browser on Alper's Mac, in-page capture of the album audio,
 calibration bias ~0): the video's audio is 4 bars shorter than the album. The sheet's bars 1-39 are the record's bars
@@ -61,14 +61,22 @@ F118 = bar(hh=(0, 2, 4, 6, 8), sn=(4,) + tuple(range(9, 16)), ft=tuple(range(9, 
 F96  = bar(cr=(0,), hh=(2, 4, 6, 8), sn=(4,), t1=(10,), t2=(12,), ft=(14,), bd=(0, 8))
 F39  = bar(cr=(0, 10, 12, 14), hh=(2, 4, 6), sn=(4, (8, 'f')), bd=(0, 7, 10, 12, 14))   # refrain hits
 F125 = bar(cr=(0, 10, 12, 14), hh=(2, 4, 6), sn=(4, 8), bd=(0, 10, 12, 14))
-# choruses on the ride (Alper, 15 Dec: "the hi-hat in the choruses is really the ride")
-Gr   = bar(rd=EV, sn=GS, bd=(0, 10))
-CGr  = bar(cr=(0,), rd=EV[1:], sn=GS, bd=(0, 10))
-F36r = bar(rd=(0, 2, 4, 6, 8), sn=(4, 9, 10, 11, 12, 13, 14, 15), bd=(0, 8))
-F118r = bar(rd=(0, 2, 4, 6, 8), sn=(4,) + tuple(range(9, 16)), ft=tuple(range(9, 16)), bd=(0, 8))
 HIT  = bar(cr=(0,), bd=(0,))
 UP   = bar(sn=((15, 'g'),))                          # the band rests, a ghost note on 4a leads back in
 REST = {"mr": 1}
+
+
+def ride(b):
+    """the same bar with the hi-hat notes on the ride (the sheet writes them on the ride line)"""
+    o = dict(b)
+    if 'HH' in o: o['RD'] = o.pop('HH')
+    return o
+
+
+def RL(tr_, nl, en, bars):
+    """a section the sheet plays on the ride: hi-hat notes become ride notes (bars stay shared, so % signs stay)"""
+    memo = {}
+    return L(tr_, nl, en, [memo.setdefault(id(b), ride(b)) if 'HH' in b else b for b in bars])
 
 
 def L(tr_, nl, en, bars):
@@ -83,23 +91,23 @@ lines = [
   L('Kıta 1', 'Couplet 1', 'Verse 1', [G, G, G, G4o, B, V14]),
   L('Ara 1', 'Instrumentaal 1', 'Instrumental 1', [G, G, G, G]),
   L('Kıta 2', 'Couplet 2', 'Verse 2', [G, G, G, G4o, B, V24]),
-  L('Ara 2', 'Instrumentaal 2', 'Instrumental 2', [CG, G, G, G]),
-  L('Nakarat 1', 'Refrein 1', 'Chorus 1', [CGr, Gr, Gr, Gr, CGr, Gr, Gr, F36r]),
-  L('Nakarat sonu 1', 'Slot refrein 1', 'Refrain 1', [C, B, C75, V76, C, B, F39, UP]),
+  RL('Ara 2', 'Instrumentaal 2', 'Instrumental 2', [CG, G, G, G]),
+  RL('Nakarat 1', 'Refrein 1', 'Chorus 1', [CG, G, G, G, CG, G, G, F36]),
+  RL('Nakarat sonu 1', 'Slot refrein 1', 'Refrain 1', [C, B, C75, V76, C, B, F39, UP]),
   L('Ara 3', 'Instrumentaal 3', 'Instrumental 3', [G, G, G, G]),
   L('Kıta 3', 'Couplet 3', 'Verse 3', [G, G, G, G4o, B, V14]),
   L('Ara 4', 'Instrumentaal 4', 'Instrumental 4', [G, G, G, G]),
   L('Kıta 4', 'Couplet 4', 'Verse 4', [G, G, G, G4o, B, F60]),
-  L('Ara 5', 'Instrumentaal 5', 'Instrumental 5', [CG, G, G, G]),
-  L('Nakarat 2', 'Refrein 2', 'Chorus 2', [CGr, Gr, Gr, Gr, CGr, Gr, Gr, F36r]),
-  L('Nakarat sonu 2', 'Slot refrein 2', 'Refrain 2', [C, B, C75, V76, C, B, F39, UP]),
-  L('Gitar solosu', 'Gitaarsolo', 'Guitar solo', [G, G, G, G, B, B86, CG, G, G, G, BC, B86, BC, B, C, F96]),
+  RL('Ara 5', 'Instrumentaal 5', 'Instrumental 5', [CG, G, G, G]),
+  RL('Nakarat 2', 'Refrein 2', 'Chorus 2', [CG, G, G, G, CG, G, G, F36]),
+  RL('Nakarat sonu 2', 'Slot refrein 2', 'Refrain 2', [C, B, C75, V76, C, B, F39, UP]),
+  RL('Gitar solosu', 'Gitaarsolo', 'Guitar solo', [G, G, G, G, B, B86, CG, G, G, G, BC, B86, BC, B, C, F96]),
   L('Ara 6', 'Instrumentaal 6', 'Instrumental 6', [HIT, {"mr": 2}, UP]),
   L('Kıta 5', 'Couplet 5', 'Verse 5', [G, G, G, G4o, Bh, F106]),
-  L('Ara 7', 'Instrumentaal 7', 'Instrumental 7', [CG, G, G, G]),
-  L('Nakarat 3', 'Refrein 3', 'Chorus 3', [CGr, Gr, Gr, Gr, CGr, Gr, CGr, F118r]),
-  L('Nakarat sonu 3', 'Slot refrein 3', 'Refrain 3', [C, C, C75, V122]),
-  L('Çıkış', 'Outro', 'Outro', [BC, C, F125, REST]),
+  RL('Ara 7', 'Instrumentaal 7', 'Instrumental 7', [CG, G, G, G]),
+  RL('Nakarat 3', 'Refrein 3', 'Chorus 3', [CG, G, G, G, CG, G, CG, F118]),
+  RL('Nakarat sonu 3', 'Slot refrein 3', 'Refrain 3', [C, C, C75, V122]),
+  RL('Çıkış', 'Outro', 'Outro', [BC, C, F125, REST]),
 ]
 n = sum(b.get('mr', 1) for l in lines for b in l['bars']); assert n == 130, n
 for l in lines:
@@ -116,9 +124,9 @@ ex = {
   "level": 3, "ts": "4/4", "sub": 4, "bpm": 76, "goal": 96, "songBpm": 96,
   "title": T("Californication", "Californication", "Californication"),
   "tip": T(
-    "Ana groove: hi-hat sekizlik; kick 1 ve 3'ün ve'si; trampet 2 ve 4, hayalet notalar 2'nin a'sı, 3'ün e'si ve 4'ün a'sı. Nakaratlarda sağ el ride'da. Nakarat sonunda crash 1 ve 3'te, kick 1 ve 3'te. Önce hayalet notalar olmadan çal, sonra çok hafif ekle.",
-    "Hoofdgroove: hi-hat in achtsten; kick op 1 en de en van 3; snare op 2 en 4, ghostnoten op de a van 2, de e van 3 en de a van 4. In de refreinen speelt de rechterhand op de ride. Aan het eind van het refrein crash op 1 en 3, kick op 1 en 3. Speel eerst zonder ghostnoten en voeg ze daarna heel zacht toe.",
-    "Main groove: eighths on the hi-hat; kick on 1 and the & of 3; snare on 2 and 4, ghost notes on the a of 2, the e of 3 and the a of 4. In the choruses the right hand plays the ride. At the end of the chorus the crash is on 1 and 3, the kick on 1 and 3. Play it first without the ghost notes, then add them very softly."),
+    "Ana groove: hi-hat sekizlik; kick 1 ve 3'ün ve'si; trampet 2 ve 4, hayalet notalar 2'nin a'sı, 3'ün e'si ve 4'ün a'sı. Nakaratlarda, nakarat sonlarında ve gitar solosunda sağ el ride'da, kıtalarda hi-hat'te. Nakarat sonunda crash 1 ve 3'te, kick 1 ve 3'te. Önce hayalet notalar olmadan çal, sonra çok hafif ekle.",
+    "Hoofdgroove: hi-hat in achtsten; kick op 1 en de en van 3; snare op 2 en 4, ghostnoten op de a van 2, de e van 3 en de a van 4. In de refreinen en de gitaarsolo speelt de rechterhand op de ride, in de coupletten op de hi-hat. Aan het eind van het refrein crash op 1 en 3, kick op 1 en 3. Speel eerst zonder ghostnoten en voeg ze daarna heel zacht toe.",
+    "Main groove: eighths on the hi-hat; kick on 1 and the & of 3; snare on 2 and 4, ghost notes on the a of 2, the e of 3 and the a of 4. In the choruses and the guitar solo the right hand plays the ride, in the verses the hi-hat. At the end of the chorus the crash is on 1 and 3, the kick on 1 and 3. Play it first without the ghost notes, then add them very softly."),
   "ytq": "Red Hot Chili Peppers Californication",
   "yt": {"id": "A__cH65WRvE", "map": M},
   "lines": lines,
