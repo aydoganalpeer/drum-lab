@@ -50,6 +50,8 @@ ayrıntısı ve tarihçesi `docs/notes.md`'de: bir şeye dokunmadan önce orada 
   göre), `frame` + `show` (ışık ve kaydırma), `showLine` / `peek` / `bgStep` (bölümler), `preRoll` (davulla başlayan şarkıda
   sayım), `vtime` (YouTube saatini düzgünleştirir), `stop` / `cutBus`.
 - `outLat()`: cihazın ses gecikmesi; sesler bu kadar erken planlanır.
+- Şarkı etiketleri: `prep` ölçüye `cue` ('RD'/'HH': sağ el hi-hat ↔ ride geçişi) koyar; `drawLineG` bölüm adını ve "Ride"/"Hi-hat"
+  etiketini `.blab` olarak çizer (etiketli satıra 20 px üst bant, `.row.lab`). Test: `tests/test_labels.py`.
 
 ## Bekleyenler (Alper'den)
 - "Super Simple Beginner Songs" (5-10 çok kolay şarkı), çocuk şarkılarının 4. seviye notaları, Stiller/Ataklar notaları.

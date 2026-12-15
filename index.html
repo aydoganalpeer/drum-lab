@@ -391,6 +391,7 @@ body.hasfab{padding-bottom:86px}
 .ezk{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:2px}
 .tintro{max-width:68ch;font-size:17px}
 .cat p small{display:block;font-weight:600}
+.row .blab{position:absolute;top:0;display:flex;gap:6px;align-items:center;white-space:nowrap;pointer-events:none;font-size:14px;line-height:18px}.row .blab b{font-weight:800;color:var(--red)}.row .blab i{font-style:normal;font-weight:700;font-size:12px;color:#fff;background:#2f7de1;border-radius:9px;padding:0 7px}.row.lab .cnt{top:22px}.row.lab .cnt.b{top:20px}.row.lab .hl{top:38px}
 .row .bsec{position:absolute;top:2px;font-weight:800;font-size:13px;color:var(--red);white-space:nowrap;pointer-events:none}
 .row .btxt{position:absolute;top:2px;transform:translateX(-100%);font-weight:700;font-size:13px;color:#333;pointer-events:none}
 .row .bsim{position:absolute;transform:translate(-50%,-50%);line-height:0;pointer-events:none}
@@ -948,6 +949,8 @@ function prep(ex){
     const ts=(G||G0).ts,tsChange=li>0&&ts!==prevTs;prevTs=ts;
     return {bars,st:String(l.st||''),name:l.name||null,map,meas:map.length,len:map.length*R,G,tsChange,auto:!!order&&order!==l.road};
   }).filter(l=>l.bars.length);
+  // songs: where the right hand moves between hi-hat and ride, that bar gets a cue (spec, Alper 15 Dec 2026)
+  if(ex.song){let last=null;L.forEach(l=>l.bars.forEach(b=>{if(b.mr)return;const hh=b.HH&&b.HH.some(v=>v),rd=b.RD&&b.RD.some(v=>v),st=rd&&!hh?'RD':hh&&!rd?'HH':null;if(st&&last&&st!==last)b.cue=st;if(st)last=st}))}
   L.forEach(l=>{l.acc=new Set(INST.filter(i=>l.bars.some(b=>b[i.k].some(ACC))).map(i=>i.k))});
   const used=INST.filter(i=>L.some(l=>l.bars.some(b=>b[i.k].some(v=>v))));
   const out=Object.assign({},ex,G0,{ts:ex.ts||'4/4',L,used,bpm:ex.bpm||60,level:Math.min(6,Math.max(1,ex.level||1))});
@@ -1205,13 +1208,14 @@ function* drawLineG(VF,ex,line,li,host,showTs,Wc0){
   const LB=countLB(ex);
   const geo=[];
   for(let r0=0;r0<nb;r0+=per){
-    const row=h('div',{class:'row'});host.append(row);
-    const R=new VF.Renderer(row,VF.Renderer.Backends.SVG);R.resize(Wc,Math.ceil(H*sc));const c=R.getContext();if(sc!==1)c.scale(sc,sc);
+    const lab=ex.song&&(r0===0&&!!line.name||line.bars.slice(r0,r0+per).some(b=>b&&b.cue)),off=lab?20:0,Yr=Y+off,Hr=H+off,stYr=stY+off;
+    const row=h('div',{class:lab?'row lab':'row'});host.append(row);
+    const R=new VF.Renderer(row,VF.Renderer.Backends.SVG);R.resize(Wc,Math.ceil(Hr*sc));const c=R.getContext();if(sc!==1)c.scale(sc,sc);
     const n=Math.min(per,nb-r0),ts=showTs&&(li===0||line.tsChange)&&r0===0,lead=ts?74:46,bw=(W-lead-2)/n;
     const hl=h('div',{class:'hl'});row.append(hl);
     for(let j=0;j<n;j++){
       const bi=r0+j,x=j?lead+j*bw:0,w=j?bw:bw+lead,bar=line.bars[bi];
-      const st=new VF.Stave(x,Y,w);
+      const st=new VF.Stave(x,Yr,w);
       if(j===0)st.addClef('percussion');if(j===0&&ts)st.addTimeSignature(ex.ts);
       if(ex.road){
         const BT=VF.Barline.type,RT=VF.Repetition.type,VT=VF.Volta.type;
@@ -1224,15 +1228,16 @@ function* drawLineG(VF,ex,line,li,host,showTs,Wc0){
       else if(ex.song){const BT=VF.Barline.type;if(bar.beg==='repeat')st.setBegBarType(BT.REPEAT_BEGIN);if(bar.end==='repeat')st.setEndBarType(BT.REPEAT_END);else if(bi===nb-1)st.setEndBarType(li===ex.L.length-1?BT.END:BT.DOUBLE)}
       else{if(bi===(ex.pre||0))st.setBegBarType(VF.Barline.type.REPEAT_BEGIN);if(bi===nb-1)st.setEndBarType(VF.Barline.type.REPEAT_END)}
       st.setContext(c).draw();
-      if(ex.road&&!ex.song){const t=h('span',{class:'bnum',text:bi+1});t.style.left=(j?x+3:4)*sc+'px';t.style.top=(Y+14)*sc+'px';row.append(t)}
+      if(ex.song){const nm=bi===0&&line.name?tx(line.name):'';if(nm||bar.cue){const t=h('span',{class:'blab'});t.dataset.bar=bi;if(nm)t.append(h('b',{text:nm}));if(bar.cue)t.append(h('i',{text:bar.cue==='RD'?'Ride':'Hi-hat'}));t.style.left=(j?x+6:4)*sc+'px';row.append(t)}}
+      if(ex.road&&!ex.song){const t=h('span',{class:'bnum',text:bi+1});t.style.left=(j?x+3:4)*sc+'px';t.style.top=(Yr+14)*sc+'px';row.append(t)}
       if(ex.road&&(bar.sec||bar.txt)){
         if(bar.sec){const t=h('span',{class:'bsec',text:bar.sec});t.style.left=(j?x:st.getNoteStartX()-30)*sc+'px';row.append(t)}
         if(bar.txt){const t=h('span',{class:'btxt',text:bar.txt});t.style.left=(x+w-4)*sc+'px';row.append(t)}}
       if(bar.sim||bar.sim2||bar.sim2b){
         const x0=st.getNoteStartX()+8,x1=st.getNoteEndX()-8,xs=Array.from({length:ex.res+1},(_,s)=>(x0+(x1-x0)*s/ex.res)*sc);
-        if(bar.sim){const t=h('span',{class:'bsim'});t.innerHTML='<svg viewBox="0 0 40 30" width="40" height="30"><path d="M9 27L31 3" stroke="#111" stroke-width="6"/><circle cx="9" cy="8" r="3.6" fill="#111"/><circle cx="31" cy="22" r="3.6" fill="#111"/></svg>';t.style.left=(x0+x1)/2*sc+'px';t.style.top=(Y+60)*sc+'px';row.append(t);}
+        if(bar.sim){const t=h('span',{class:'bsim'});t.innerHTML='<svg viewBox="0 0 40 30" width="40" height="30"><path d="M9 27L31 3" stroke="#111" stroke-width="6"/><circle cx="9" cy="8" r="3.6" fill="#111"/><circle cx="31" cy="22" r="3.6" fill="#111"/></svg>';t.style.left=(x0+x1)/2*sc+'px';t.style.top=(Yr+60)*sc+'px';row.append(t);}
         // 2-bar repeat: centred on the bar line between its two bars (or in the first one when they sit on different rows)
-        if(bar.sim2){const cx=j===n-1?(x0+x1)/2:x+w,t=h('span',{class:'bsim'});t.innerHTML='<svg viewBox="0 0 56 30" width="56" height="30"><path d="M7 27L27 3M25 27L45 3" stroke="#111" stroke-width="6"/><circle cx="7" cy="8" r="3.6" fill="#111"/><circle cx="45" cy="22" r="3.6" fill="#111"/></svg>';t.style.left=cx*sc+'px';t.style.top=(Y+60)*sc+'px';row.append(t);const k=h('span',{class:'bsim2n',text:'2'});k.style.left=cx*sc+'px';k.style.top=(Y+14)*sc+'px';row.append(k)}
+        if(bar.sim2){const cx=j===n-1?(x0+x1)/2:x+w,t=h('span',{class:'bsim'});t.innerHTML='<svg viewBox="0 0 56 30" width="56" height="30"><path d="M7 27L27 3M25 27L45 3" stroke="#111" stroke-width="6"/><circle cx="7" cy="8" r="3.6" fill="#111"/><circle cx="45" cy="22" r="3.6" fill="#111"/></svg>';t.style.left=cx*sc+'px';t.style.top=(Yr+60)*sc+'px';row.append(t);const k=h('span',{class:'bsim2n',text:'2'});k.style.left=cx*sc+'px';k.style.top=(Yr+14)*sc+'px';row.append(k)}
         geo.push({xs,hl,cnt:[],stk:[],row,x0:(j?x:st.getNoteStartX()-8)*sc,x1:(x+w)*sc});continue;
       }
       if(bar.mr){
@@ -1264,9 +1269,9 @@ function* drawLineG(VF,ex,line,li,host,showTs,Wc0){
         // an empty label between the beats shows nothing, so it is not made (fine grids had 96 per bar: slow to lay out)
         const tx_=quiet?'':s%ex.sub?lb:String(grpCount(ex,s/ex.sub));if(!tx_&&s%ex.sub){cnt.push(null)}else{const t=h('span',{class:'cnt'+(s%ex.sub?'':' b'),text:tx_});t.style.left=xs[s]+'px';row.append(t);cnt.push(t)}
         const ch=(line.st[bi*ex.res+s]||' ').trim();
-        if(ch){const k=h('span',{class:'stk '+(ch.toUpperCase()==='L'?'L':ch.toUpperCase()==='R'?'R':''),text:ch.toUpperCase()});k.style.left=xs[s]+'px';k.style.top=stY*sc+'px';row.append(k);stk.push(k)}else stk.push(null);
+        if(ch){const k=h('span',{class:'stk '+(ch.toUpperCase()==='L'?'L':ch.toUpperCase()==='R'?'R':''),text:ch.toUpperCase()});k.style.left=xs[s]+'px';k.style.top=stYr*sc+'px';row.append(k);stk.push(k)}else stk.push(null);
       }
-      if(showDyn&&bar.dyn){const dy=h('span',{class:'dyn',text:bar.dyn});dy.style.left=xs[0]+'px';dy.style.top=(hasSt?stY+20:Y+84)*sc+'px';row.append(dy)}
+      if(showDyn&&bar.dyn){const dy=h('span',{class:'dyn',text:bar.dyn});dy.style.left=xs[0]+'px';dy.style.top=(hasSt?stYr+20:Yr+84)*sc+'px';row.append(dy)}
       geo.push({xs,hl,cnt,stk,row,x0:(j?x:st.getNoteStartX()-8)*sc,x1:(x+w)*sc});
     }
     yield;

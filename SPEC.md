@@ -33,7 +33,7 @@ ayarlanır. iPhone ve iPad'de varsayılan +0,05 s (14 Aralık: Alper'in iPhone'u
 
 ```
 python3 tests/run.py                  # hepsi, Chromium ve WebKit (Safari, iPhone), yaklaşık 7 dakika: motor değişince şart
-python3 tests/run.py --quick          # veri, resimler, iki çalma: sadece içerik (şarkı, metin) değiştiyse
+python3 tests/run.py --quick          # veri, resimler, şarkı etiketleri, iki çalma: sadece içerik (şarkı, metin) değiştiyse
 python3 tests/run.py --approve-shots  # istenen bir görünüm değişikliğinden sonra yeni resimler onaylı olur
 ```
 
