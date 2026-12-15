@@ -1,6 +1,7 @@
 """Moeller topic and play-along figure (spec 5, Alper 15 Dec 2026).
 
-- the topic is the first in Teknik ve rudimentler, marked "Önce bu", with the patience box, the video (media/moeller.mp4)
+- the topic comes right after Başlangıç in Teknik ve rudimentler (Alper 15 Dec: grip and a clean stroke first) and links
+  back to it, with the patience box, the video in the student's language (media/moeller-tr.mp4)
   and its 6 chapter buttons, and the steps in Alper's order: Down–Up (right, left, both), then Down–Tap–Up
 - the figure follows the player's clock: its beat runs smoothly at the tempo (no freeze and jump between steps)
 - at every note the playing hand's stick tip is on the head (under 0.3 in); between two notes of a hand it is in the air;
@@ -95,7 +96,7 @@ def run(quick=False):
         tops = pg.locator('.tops li h2').all_inner_texts()
         R.check('Başlangıç' in tops[0] and 'Moeller' in tops[1], f'Teknik bölümünde ilk iki konu: {tops[0].splitlines()[0]}, {tops[1].splitlines()[0]}')
         pg.goto(url + '#d-moeller'); pg.wait_for_timeout(1500)
-        R.check(pg.locator('.first').count() == 1, '"Önce bu" etiketi')
+        R.check(pg.locator('.first').count() == 0 and pg.locator('a.tlink[href="#d-baslangic"]').count() == 1, 'Moeller Başlangıç’tan sonra: "Önce bunu bitir" bağlantısı')
         R.check('Günde 5–10 dakika' in pg.locator('.tip').first.inner_text(), 'sabır kutusu')
         R.check('Neden hi-hat?' in pg.locator('.tip').nth(1).inner_text(), 'hi-hat kutusu: neden önemli')
         src = pg.locator('.vidb video').get_attribute('src') or ''

@@ -8,12 +8,19 @@
   (back 5–12° from vertical), the snare head 1–2.5 in above the top of the thigh, the hi-hat 7–9 in above the snare,
   the elbow 90–110° at the strike, the feet on the pedals (the kick under the right foot, the hi-hat pedal under the
   left, symmetric within 1.5 in), the trunk turns ±35° in the turning step and the feet come off the pedals in the
-  balance test while the seat stays"""
+  balance test while the seat stays
+- Lesson 2, the pedals (bass drum and hi-hat): 8 drawings; heel up (the heel 2–4 in above the heel plate) and heel down
+  (the heel on the plate); the leg lifts before a stroke and the board is down at the note; release lets the beater off
+  the head at once, bury keeps it there; the hi-hat pedal closes and opens, and in "2 and 4" closes only on 2 and 4;
+  under it two play-along exercises whose feet follow the player: the beater on the head and the hi-hat closed at their
+  notes, off between them"""
 import math
 from playwright.sync_api import sync_playwright
 from common import EX, Report, launch, page, server
 
-HOOK = "window.__ls=[];window.__dlLes=(i,st,m,K)=>{window.__kit=K;__ls.push({i,yaw:m.yaw,rest:m.rest,legs:{R:m.legs[1],L:m.legs[-1]},R:m.R['1'],Lh:m.R['-1']})};"
+HOOK = ("window.__ls=[];window.__dlLes=(i,st,m,K)=>{window.__kit=K;__ls.push({i,t:performance.now(),yaw:m.yaw,rest:m.rest,legs:{R:m.legs[1],L:m.legs[-1]},R:m.R['1'],Lh:m.R['-1'],"
+        "beat:m.beat,feet:m.feet&&{R:{p:m.feet[1].p,heel:m.feet[1].heel,plate:m.feet[1].b.at(1.2,.35)},L:{p:m.feet[-1].p}}})};"
+        "window.__pd=[];window.__dlPed=(u,a,c)=>__pd.push([u,a,c]);")
 
 
 def ang(c, a, b):
@@ -33,8 +40,8 @@ def run():
         pg = page(b, HOOK, errors=errs, scale=1)
         pg.goto(url + '#d-baslangic'); pg.wait_for_selector('.tsteps')
         items = pg.eval_on_selector_all('.tsteps li > *', 'e=>e.map(x=>[x.tagName,x.getAttribute("href"),x.textContent])')
-        R.check(len(items) == 3 and items[0][1] == '#t-oturus' and all(i[0] == 'DIV' and 'Yakında' in i[2] for i in items[1:]),
-                f'konu sayfası: oturuş dersi açık, diğer ikisi "Yakında" ({[i[1] for i in items]})')
+        R.check(len(items) == 3 and items[0][1] == '#t-oturus' and items[1][1] == '#t-bas-davul-teknigi' and items[2][0] == 'DIV' and 'Yakında' in items[2][2],
+                f'konu sayfası: oturuş ve pedal dersleri açık, tutuş "Yakında" ({[i[1] for i in items]})')
         R.check(pg.locator('.first').count() == 1, 'konu sayfasında "Önce bu"')
 
         pg.goto(url + '#t-oturus'); pg.wait_for_selector('.lescv'); pg.wait_for_timeout(400)
@@ -83,12 +90,66 @@ def run():
         R.check(pg.locator('.lestx h3').text_content() == '1 · Throne height', 'İngilizce metin')
         pg.close()
 
+        pedals(R, b, url, errs)
         kd = page(b, "localStorage.setItem('dp.mode',JSON.stringify('kid'));", errors=errs, scale=1)
         kd.goto(url + '#'); kd.wait_for_selector('.kcard')
         R.check(kd.locator('a.kcard[href="#d-baslangic"]').count() == 1, 'çocuk ana sayfasında Başlangıç kartı')
         b.close()
     R.check(not errs, f'sayfa hatası yok {errs[:2]}')
     return R
+
+
+def pedals(R, b, url, errs):
+    pg = page(b, HOOK, errors=errs, scale=1)
+    pg.goto(url + '#t-bas-davul-teknigi'); pg.wait_for_selector('.lescv'); pg.wait_for_timeout(400)
+    n = pg.locator('.les').first.locator('.lesdots button').count()
+    R.check(n == 8, f'pedal dersi 8 adım ({n})')
+    seen = {}
+    for i in range(n):
+        pg.locator('.les').first.locator('.lesdots button').nth(i).click(); pg.wait_for_timeout(250 if i < 2 else 4300)
+        seen[i] = pg.evaluate('__ls.filter(x=>x.i==%d)' % i)
+    up = seen[1][-1]['feet']['R']; hu = up['heel'][1] - up['plate'][1]
+    R.check(2 <= hu <= 4, f'heel up: topuk tahtadan {hu:.1f} in yukarıda')
+    dn = [f['feet']['R'] for f in seen[5]]; hd = max(abs(f['heel'][1] - f['plate'][1]) for f in dn)
+    R.check(hd < .3, f'heel down: topuk tahtada (en çok {hd:.2f} in)')
+
+    def at(fr, key, cond):
+        return [f for f in fr if f['beat'] is not None and cond(f['beat'])]
+    kick = seen[2]
+    hit = at(kick, 'R', lambda b: b > 1.5 and (b % 1 < .012 or b % 1 > .993))
+    mid = at(kick, 'R', lambda b: b > 1.5 and .3 < b % 1 < .7)
+    R.check(hit and min(f['feet']['R']['p'] for f in hit) > .85 and max(f['feet']['R']['p'] for f in mid) < .05,
+            f'kick: notada tahta aşağıda, arada yukarıda ({len(hit)} kare)')
+    kn = lambda f: f['legs']['R']['knee'][1]
+    prep = at(kick, 'R', lambda b: b > 1.5 and .74 < b % 1 < .82)
+    R.check(prep and hit and min(map(kn, prep)) - max(map(kn, hit)) > .6, f'vuruştan önce diz kalkıyor ({min(map(kn, prep or [hit[0]])) - max(map(kn, hit or [prep[0]])):.1f} in)')
+    rel = at(seen[3], 'R', lambda b: b > 1.5 and .2 < b % 1 < .3)
+    bury = at(seen[4], 'R', lambda b: b > 1.5 and .05 < b % 1 < .35)
+    R.check(rel and max(f['feet']['R']['p'] for f in rel) < .1, 'bırak: tokmak hemen deriden ayrılıyor')
+    R.check(bury and min(f['feet']['R']['p'] for f in bury) > .95, 'göm: tokmak vuruştan sonra deride kalıyor')
+    hh = [f['feet']['L']['p'] for f in seen[6]]
+    R.check(max(hh) > .99 and min(hh) < .01, 'hi-hat pedalı kapanıyor ve açılıyor')
+    ch = seen[7]
+    on = at(ch, 'L', lambda b: b > 2.5 and int(round(b)) % 2 == 1 and abs(b - round(b)) < .012)   # beats 2 and 4 (b = 1, 3, 5…)
+    off = at(ch, 'L', lambda b: b > 2.5 and int(round(b)) % 2 == 0 and abs(b - round(b)) < .1)
+    R.check(on and off and min(f['feet']['L']['p'] for f in on) > .85 and max(f['feet']['L']['p'] for f in off) < .05,
+            f'2 ve 4: hi-hat yalnız 2’de ve 4’te kapanıyor ({len(on)}/{len(off)} kare)')
+
+    # play-along: kick on 1 and 3, the hi-hat foot on 2 and 4
+    R.check(pg.locator('.les.lesl').count() == 2, 'iki birlikte çalma figürü')
+    fig = pg.locator('figure.fig').nth(1); fig.scroll_into_view_if_needed()
+    fig.locator('button.play').first.click(); pg.wait_for_timeout(9000); fig.locator('button.play').first.click()
+    pd = pg.evaluate('__pd'); i0 = next((k for k, x in enumerate(pd) if x[0] >= .5), len(pd)); pd = pd[i0:]  # from the first half beat on (the loop starts again at 0)
+    bad = []
+    d4 = lambda u, n: min(abs(u % 4 - n), abs(u % 4 - n - 4), abs(u % 4 - n + 4))
+    for note, col, other, lim, air in ((0, 1, 1, 1.0, 2.0), (2, 1, 3, 1.0, 2.0), (1, 2, 0, .4, .8), (3, 2, 2, .4, .8)):
+        near = [x for x in pd if d4(x[0], note) < .12]
+        far = [x for x in pd if d4(x[0], other) < .05]
+        lo = min(near, key=lambda x: x[col]) if near else None
+        if not lo or lo[col] > lim or d4(lo[0], note) > .05: bad.append(f'{note + 1}: değmiyor')
+        if far and min(x[col] for x in far) < air: bad.append(f'{other + 1}: havada değil')
+    R.check(len(pd) > 100 and not bad, f'birlikte çalma: tokmak 1 ve 3’te deride, hi-hat 2 ve 4’te kapalı, aralarda açık ({len(pd)} kare) {bad}')
+    pg.close()
 
 
 if __name__ == '__main__':

@@ -43481,9 +43481,9 @@
     "en": "Down–Up on the hi-hat: right hand"
    },
    "tip": {
-    "tr": "Trampetteki hareketin aynısı, sağ el hi-hat’te: vuruşta Down (aksanı bagetin omzuyla hi-hat’in kenarına bırak), “ve”de Up (uçla üstüne hafif, kol kalkar). Sol el trampetin üstünde gevşek bekler. Önce “Yavaş izle”.",
-    "nl": "Dezelfde beweging als op de snare, nu met rechts op de hi-hat: op de tel Down (laat het accent met de schouder van de stok op de rand vallen), op “en” Up (zacht met de punt bovenop, de arm gaat omhoog). Links wacht los boven de snare. Eerst “Langzaam kijken”.",
-    "en": "The same motion as on the snare, now with the right hand on the hi-hat: on the beat, Down (drop the accent onto the edge with the shoulder of the stick), on the “and”, Up (softly with the tip on top, the arm lifts). The left hand waits loosely above the snare. First “Watch slowly”."
+    "tr": "Sağ el hi-hat’te, bilek detayına dikkat. Vuruşta Down: el aşağıda, bagetin omzu hi-hat’in kenarına vurur, uç yukarıda kalır (aksan). Sonra bilek önden kalkar, uç aşağı sarkar ve “ve”yi uçla hi-hat’in üstüne hafifçe çalar (Up), el kalkmaya devam eder. En üstte bilek geriye bükülür, uç havaya kalkar; kol iner, bir sonraki aksan gelir. Sol el trampetin üstünde gevşek bekler. Önce “Yavaş izle”.",
+    "nl": "Rechts op de hi-hat, let op de pols. Op de tel Down: de hand laag, de schouder van de stok raakt de rand van de hi-hat, de punt blijft omhoog (accent). Dan gaat de pols voorop omhoog, de punt hangt naar beneden en speelt de “en” zacht met de punt bovenop (Up), terwijl de hand verder omhooggaat. Bovenaan buigt de pols naar achteren, de punt gaat omhoog; de arm zakt en het volgende accent komt. Links wacht los boven de snare. Eerst “Langzaam kijken”.",
+    "en": "Right hand on the hi-hat; watch the wrist. On the beat, Down: the hand low, the shoulder of the stick hits the edge of the hi-hat, the tip stays up (accent). Then the wrist leads up, the tip hangs down and plays the “and” softly on top with the tip (Up) while the hand keeps rising. At the top the wrist bends back and the tip goes up; the arm drops and the next accent comes. The left hand waits loosely above the snare. First “Watch slowly”."
    },
    "lines": [
     {
@@ -45972,7 +45972,7 @@
    "cat": "rudiment",
    "no": 0,
    "mark": "★",
-   "first": true,
+   "after": "baslangic",
    "level": 1,
    "title": {
     "tr": "Moeller tekniği",

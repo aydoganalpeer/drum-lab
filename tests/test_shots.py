@@ -29,6 +29,7 @@ PAGES = [  # name, hash, what to do before the picture
     ('moeller-hh', '#e-moe-grv', None),     # the figure on the hi-hat, groove (spec 5)
     ('baslangic', '#d-baslangic', None),     # topic with lessons (spec 6)
     ('oturus', '#t-oturus', None),           # posture lesson: the drawing stepper, step 1
+    ('pedallar', '#t-bas-davul-teknigi', None),  # pedal lesson: step 1 and the two play-along feet figures
     ('cocuk', '#cocuk', 'kid'),
     ('minik', '#minik', 'mini'),
 ]

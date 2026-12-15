@@ -41,9 +41,9 @@ def ex(kind, key, hand, label):
 EXS = [ex(kind, key, hand, label) for kind in ('du', 'dtu') for key, hand, label in HANDS]
 
 # hi-hat (Alper 15 Dec 2026): the same eighths moved from the snare to the hi-hat, then inside a groove
-TIP_HH = {'tr': 'Trampetteki hareketin aynısı, sağ el hi-hat’te: vuruşta Down (aksanı bagetin omzuyla hi-hat’in kenarına bırak), “ve”de Up (uçla üstüne hafif, kol kalkar). Sol el trampetin üstünde gevşek bekler. Önce “Yavaş izle”.',
-          'nl': 'Dezelfde beweging als op de snare, nu met rechts op de hi-hat: op de tel Down (laat het accent met de schouder van de stok op de rand vallen), op “en” Up (zacht met de punt bovenop, de arm gaat omhoog). Links wacht los boven de snare. Eerst “Langzaam kijken”.',
-          'en': 'The same motion as on the snare, now with the right hand on the hi-hat: on the beat, Down (drop the accent onto the edge with the shoulder of the stick), on the “and”, Up (softly with the tip on top, the arm lifts). The left hand waits loosely above the snare. First “Watch slowly”.'}
+TIP_HH = {'tr': 'Sağ el hi-hat’te, bilek detayına dikkat. Vuruşta Down: el aşağıda, bagetin omzu hi-hat’in kenarına vurur, uç yukarıda kalır (aksan). Sonra bilek önden kalkar, uç aşağı sarkar ve “ve”yi uçla hi-hat’in üstüne hafifçe çalar (Up), el kalkmaya devam eder. En üstte bilek geriye bükülür, uç havaya kalkar; kol iner, bir sonraki aksan gelir. Sol el trampetin üstünde gevşek bekler. Önce “Yavaş izle”.',
+          'nl': 'Rechts op de hi-hat, let op de pols. Op de tel Down: de hand laag, de schouder van de stok raakt de rand van de hi-hat, de punt blijft omhoog (accent). Dan gaat de pols voorop omhoog, de punt hangt naar beneden en speelt de “en” zacht met de punt bovenop (Up), terwijl de hand verder omhooggaat. Bovenaan buigt de pols naar achteren, de punt gaat omhoog; de arm zakt en het volgende accent komt. Links wacht los boven de snare. Eerst “Langzaam kijken”.',
+          'en': 'Right hand on the hi-hat; watch the wrist. On the beat, Down: the hand low, the shoulder of the stick hits the edge of the hi-hat, the tip stays up (accent). Then the wrist leads up, the tip hangs down and plays the “and” softly on top with the tip (Up) while the hand keeps rising. At the top the wrist bends back and the tip goes up; the arm drops and the next accent comes. The left hand waits loosely above the snare. First “Watch slowly”.'}
 TIP_GRV = {'tr': 'Sağ el hi-hat’te Down–Up’a devam ediyor; kick 1 ve 3’te, sol el 2 ve 4’te trampete tam vuruş. Önce sadece hi-hat ile kick, sonra trampeti ekle. Hi-hat aksanları groove’a hareket katar ama trampetten yüksek olmasın.',
            'nl': 'Rechts speelt Down–Up door op de hi-hat; kick op 1 en 3, links een volle slag op de snare op 2 en 4. Eerst alleen hi-hat en kick, voeg dan de snare toe. De hi-hataccenten geven de groove beweging, maar blijven zachter dan de snare.',
            'en': 'The right hand keeps playing Down–Up on the hi-hat; kick on 1 and 3, the left hand a full stroke on the snare on 2 and 4. First just hi-hat and kick, then add the snare. The hi-hat accents give the groove movement but stay below the snare.'}
@@ -61,7 +61,7 @@ CH = [(3.6, {'tr': 'Oturuş', 'nl': 'Houding', 'en': 'Posture'}), (16.6, {'tr': 
       (60.7, {'tr': 'Triplet', 'nl': 'Triolen', 'en': 'Triplets'}), (83.1, {'tr': 'Dikkat', 'nl': 'Let op', 'en': 'Watch out'})]
 
 TOPIC = {
-    'id': 'moeller', 'cat': 'rudiment', 'no': 0, 'mark': '★', 'first': True, 'level': 1,
+    'id': 'moeller', 'cat': 'rudiment', 'no': 0, 'mark': '★', 'after': 'baslangic', 'level': 1,
     'title': {'tr': 'Moeller tekniği', 'nl': 'De moellertechniek', 'en': 'The Moeller technique'},
     'intro': {
         'tr': 'Moeller, kolun kamçı gibi hareketiyle tek bir hareketten birden çok nota çıkarma tekniği. Tempo yükselince hi-hat’te sekizlikleri ve tek elle onaltılıkları bu teknik olmadan çalamazsın; aksanlar da kendiliğinden gelir.\nÖnce videoyu izle, sonra adımları sırayla çal. Figür seninle aynı anda çalar; karşıdan görünüm ayna gibidir: senin sağ elin ekranın sağında.',

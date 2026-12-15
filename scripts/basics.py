@@ -77,8 +77,77 @@ OTURUS = {'id': 'oturus', 'title': {'tr': 'Oturuş ve set düzeni', 'nl': 'Zitho
                     'en': 'First your posture, then the kit around you. Step by step, from three sides.'},
           'blocks': [{'t': 'fig', 'steps': OTURUS_STEPS}]}
 
+KICKV = ['snare', 'tom', 'ftom', 'ride', 'crash', 'hh', 'legL', 'pedL']   # the right leg and the kick pedal
+HHV = ['snare', 'tom', 'ftom', 'ride', 'crash', 'kick', 'legR', 'pedR']    # the left leg and the hi-hat pedal
+
+
+def P(view, fit, h, p, notes, hide, anim=None, ped=None, beater=None):
+    st = S(view, fit, h, p, notes, hide, anim, rest=True)
+    st['ped'] = ped or {'R': 'up', 'L': 'up'}
+    if beater: st['beater'] = beater
+    return st
+
+
+PEDAL_STEPS = [
+    P('side', 'kickleg', {'tr': 'Ayak pedalda', 'nl': 'Voet op het pedaal', 'en': 'Foot on the pedal'},
+      {'tr': 'Sağ ayağı kick pedalının üstüne koy: ayak pedalla aynı çizgide, parmak kökleri tahtanın üst yarısında. Ayak dizin biraz önünde durur; bacak rahat, ne gergin ne sıkışık.',
+       'nl': 'Zet je rechtervoet op het bassdrumpedaal: de voet in één lijn met het pedaal, de bal van je voet op de bovenste helft van de plank. De voet staat iets voor de knie; het been ontspannen, niet gestrekt en niet gepropt.',
+       'en': 'Put your right foot on the kick pedal: the foot in line with the pedal, the ball of the foot on the upper half of the board. The foot sits a little in front of the knee; the leg relaxed, not stretched and not cramped.'},
+      ['kneeFoot'], KICKV),
+    P('side', 'kickleg', {'tr': 'Heel up: topuk havada', 'nl': 'Heel up: hiel omhoog', 'en': 'Heel up'},
+      {'tr': 'Topuğu kaldır, ağırlık ayağın ön tarafında (parmak köklerinde). Önce bu tekniği öğreniyoruz: daha güçlü ve hızlı çalar, çoğu davulcu bununla çalar.',
+       'nl': 'Til je hiel op, het gewicht op de voorkant van je voet (de bal). Deze techniek leren we eerst: krachtiger en sneller, de meeste drummers spelen zo.',
+       'en': 'Lift your heel; the weight is on the front of the foot (the ball). We learn this technique first: it is stronger and faster, and most drummers play this way.'},
+      ['heelUp'], KICKV),
+    P('side', 'kickleg', {'tr': 'Vuruş bacaktan gelir', 'nl': 'De slag komt uit het been', 'en': 'The stroke comes from the leg'},
+      {'tr': 'Diz biraz kalkar, ayak tahtaya düşer: vuruş bilekten değil bacaktan gelir. Pedala bastırmıyorsun, ayağı bırakıyorsun. Kalça ve baldır gevşek. Önce yavaş, 60 BPM.',
+       'nl': 'De knie gaat iets omhoog, de voet valt op de plank: de slag komt niet uit de enkel maar uit het been. Je drukt het pedaal niet, je laat je voet vallen. Heup en kuit ontspannen. Eerst langzaam, 60 BPM.',
+       'en': 'The knee lifts a little and the foot drops onto the board: the stroke comes from the leg, not the ankle. You don’t push the pedal, you let the foot fall. Hips and calf relaxed. Slowly first, 60 BPM.'},
+      ['count'], KICKV, 'kick'),
+    P('side', 'kickleg', {'tr': 'Bırak (release)', 'nl': 'Loslaten (release)', 'en': 'Release'},
+      {'tr': 'Vurduktan sonra ayağın ağırlığını hafifçe kaldır, tokmak deriden geri gelsin: ses açık ve uzun. Çoğu zaman böyle çalarsın.',
+       'nl': 'Haal na de slag een beetje gewicht van je voet, zodat de klopper terugkomt van het vel: de klank is open en lang. Zo speel je meestal.',
+       'en': 'After the stroke take a little weight off the foot so the beater comes back off the head: the sound is open and long. This is how you play most of the time.'},
+      ['beater', 'count'], KICKV, 'kick', beater='release'),
+    P('side', 'kickleg', {'tr': 'Göm (bury)', 'nl': 'Vasthouden (bury)', 'en': 'Bury'},
+      {'tr': 'Vurduktan sonra ayağı tahtada bırak, tokmak deride kalsın: ses kısa ve dolu. İkisini de bilerek çalabilmelisin; tokmak kendiliğinden deride kalmasın, sen seç.',
+       'nl': 'Laat na de slag je voet op de plank, zodat de klopper op het vel blijft: de klank is kort en vol. Je moet allebei bewust kunnen spelen; laat de klopper niet vanzelf op het vel liggen, kies het zelf.',
+       'en': 'After the stroke leave the foot on the board so the beater stays on the head: the sound is short and full. You should be able to play both on purpose; don’t let the beater rest on the head by accident, choose it.'},
+      ['beater', 'count'], KICKV, 'kick', beater='bury'),
+    P('side', 'kickleg', {'tr': 'Heel down', 'nl': 'Heel down', 'en': 'Heel down'},
+      {'tr': 'Topuk tahtada, hareket bilekten: sessiz ve yumuşak çalarken kullanılır, güç daha az. Heel up oturduktan sonra bunu da çalış.',
+       'nl': 'De hiel op het pedaal, de beweging uit de enkel: voor zacht en stil spelen, met minder kracht. Oefen dit als heel up goed zit.',
+       'en': 'The heel on the pedal, the motion from the ankle: for quiet, soft playing, with less power. Practise it once heel up sits well.'},
+      ['ankle', 'count'], KICKV, 'kick', ped={'R': 'down', 'L': 'up'}),
+    P('sideL', 'hhleg', {'tr': 'Hi-hat pedalı', 'nl': 'Hi-hatpedaal', 'en': 'Hi-hat pedal'},
+      {'tr': 'Sol ayak hi-hat pedalında. Basınca ziller kapanır: kısa, net ses. Ayağı hafifçe kaldırınca açılır. Kapalı tutarken ayağın ağırlığı yeter, sıkma.',
+       'nl': 'Je linkervoet op het hi-hatpedaal. Druk je, dan gaan de bekkens dicht: een korte, strakke klank. Til je de voet een beetje op, dan gaan ze open. Om hem dicht te houden is het gewicht van je voet genoeg, niet knijpen.',
+       'en': 'Your left foot on the hi-hat pedal. Press and the cymbals close: a short, tight sound. Lift the foot a little and they open. To keep it closed the weight of your foot is enough, don’t squeeze.'},
+      ['hhState'], HHV, 'hhoc'),
+    P('sideL', 'hhleg', {'tr': 'Ayakla hi-hat: 2 ve 4', 'nl': 'Hi-hat met de voet: 2 en 4', 'en': 'Hi-hat with the foot: 2 and 4'},
+      {'tr': 'Hi-hat’i ayakla çal: 2’de ve 4’te pedala bas, aralarda ayağı kaldır. Topuk havada, hareket yine bacaktan. Sesli say: 1 2 3 4.',
+       'nl': 'Speel de hi-hat met je voet: druk op 2 en 4, til je voet daartussen op. Hiel omhoog, de beweging weer uit het been. Tel hardop: 1 2 3 4.',
+       'en': 'Play the hi-hat with your foot: press on 2 and 4, lift the foot in between. Heel up, the motion again from the leg. Count out loud: 1 2 3 4.'},
+      ['hhState', 'count'], HHV, 'chick'),
+]
+
+PEDALS = {'id': 'bas-davul-teknigi', 'title': {'tr': 'Bas davul ve hi-hat pedalı', 'nl': 'Bassdrum en hi-hatpedaal', 'en': 'Bass drum and hi-hat pedal'},
+          'intro': {'tr': 'Ayakların tekniği: heel up ile bas davul, bırakma ve gömme, heel down, hi-hat pedalı. Sonra metronomla birlikte çal.',
+                    'nl': 'De techniek van je voeten: bassdrum met heel up, loslaten en vasthouden, heel down, het hi-hatpedaal. Daarna samen met de metronoom spelen.',
+                    'en': 'The technique of your feet: the bass drum with heel up, release and bury, heel down, the hi-hat pedal. Then play along with the metronome.'},
+          'blocks': [{'t': 'fig', 'steps': PEDAL_STEPS},
+                     {'t': 'h', 'text': {'tr': 'Metronomla birlikte çal', 'nl': 'Speel mee met de metronoom', 'en': 'Play along with the metronome'}},
+                     {'t': 'ex', 'anim': 'pedal', 'cap': {'tr': 'Kick 4’lük: her vuruşta bir. 60 BPM’de başla, ayak gevşek kalsın.', 'nl': 'Kick in kwarten: één per tel. Begin op 60 BPM, de voet blijft los.', 'en': 'Kick in quarter notes: one per beat. Start at 60 BPM, keep the foot loose.'},
+                      'ex': {'ts': '4/4', 'sub': 2, 'bpm': 60, 'lines': [{'bars': [{'BD': 'x-x-x-x-'}]}]}},
+                     {'t': 'ex', 'anim': 'pedal', 'cap': {'tr': 'İki ayak: kick 1 ve 3’te, hi-hat ayağı 2 ve 4’te.', 'nl': 'Twee voeten: kick op 1 en 3, de hi-hatvoet op 2 en 4.', 'en': 'Both feet: kick on 1 and 3, the hi-hat foot on 2 and 4.'},
+                      'ex': {'ts': '4/4', 'sub': 2, 'bpm': 60, 'lines': [{'bars': [{'BD': 'x---x---', 'HF': '--x---x-'}]}]}}]}
+
 t = json.load(open(TJ))
-t['lessons'] = [OTURUS if l['id'] == 'oturus' else l for l in t['lessons']]
+NEWL = {'oturus': OTURUS, 'bas-davul-teknigi': PEDALS}
+t['lessons'] = [NEWL.get(l['id'], l) for l in t['lessons']]
+# the three Başlangıç lessons last in the theory list, in the topic's order (prev / next follow it)
+B3 = ['oturus', 'bas-davul-teknigi', 'baget-tutusu']
+t['lessons'] = [l for l in t['lessons'] if l['id'] not in B3] + [next(l for l in t['lessons'] if l['id'] == i) for i in B3]
 json.dump(t, open(TJ, 'w'), ensure_ascii=False, indent=1)
 
 d = json.load(open(EJ))
@@ -93,4 +162,4 @@ d['topics'] = [x for x in d['topics'] if x['id'] != 'baslangic']
 i = next(k for k, x in enumerate(d['topics']) if x['cat'] == 'rudiment')
 d['topics'].insert(i, TOPIC)
 json.dump(d, open(EJ, 'w'), ensure_ascii=False, indent=1)
-print('basics: lesson oturus', len(OTURUS_STEPS), 'steps; topic baslangic')
+print('basics: oturus', len(OTURUS_STEPS), 'steps, pedals', len(PEDAL_STEPS), 'steps; topic baslangic')
