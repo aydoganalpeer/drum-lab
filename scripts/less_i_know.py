@@ -9,10 +9,12 @@ chorus 1 20, verse 2 16, chorus 2 8, bridge 16, outro 13. Checked against the su
 verse 2, chorus 2 and the outro start where this form puts them, at ~116 BPM.
 Sync: tameimpalaVEVO "(Audio)" 2SUwOgmvzK4 (official audio). Measured 15 Dec (Alper: "senkron sorunlu") in the app's
 browser on his Mac (in-page capture, calibration bias ~0): beats tracked through the record (~117 BPM, 0.51 s a beat),
-one map point a bar in scripts/less_i_know_map.json. The sound starts at 0.66 s; the beat grid (1.34, 1.86, 2.38, 2.89 s
-...) puts bar 0 at 0.84 s, bar 1 at 2.891 s. The kick/snare profile fits the chart on the beat (kick 1 and 3, snare 2
-and 4); the sung lines start 2 beats before the verse and chorus bars of this form (12, 32, 52, 68, 76, 92). The 14 Dec
-line (bar 0 at 0 s, 2.069 s a bar) was 0.8 s early at the start and 1 s late at the end.
+one map point a bar in scripts/less_i_know_map.json. The kick/snare profile fits the chart on the beat (kick 1 and 3,
+snare 2 and 4), which leaves two places for the bar line. 15 Dec morning the bar was put at the first sound (0.84 s);
+Alper (iPhone screen recording, then "2 beat kayık, ölçü yanlış") heard the bars 2 beats off. Moved by 2 beats: bar 0
+starts at -0.186 s, so the record comes in on beat 3 of bar 0 (a pickup at 0.66 s, beat 3 at 0.83, beat 4 at 1.34) and
+bar 1 is the kick at 1.866 s. Now the sung lines start right on the verse and chorus bars of this form (12.06, 32.3,
+52.3, 68.4, 92.8), as they should. The 14 Dec line (bar 0 at 0 s, 2.069 s a bar) drifted by a second.
 Run from the repo root: python3 scripts/less_i_know.py   (safe to run twice), then musescore.py apply, levels6.py and
 easier.py"""
 import json
