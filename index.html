@@ -932,6 +932,7 @@ function roadRuns(l){
   if(cur){const lb=seq[seq.length-1].bi;cur.end=reps(B[lb]).includes('fine')&&lb<B.length-1?'Fine ■':T('rdEnd')+' ■'}
   return runs;
 }
+const CUEN=2,CUEC='#2f7de1';   // cymbal change: bars drawn blue, and the colour (the same blue as the label)
 function prep(ex){
   const G0=grid(ex.ts,ex.sub,ex.grp),{res}=G0;
   // a bar may be a multi-bar rest {mr:n}: drawn once, played as n silent bars;
@@ -950,7 +951,8 @@ function prep(ex){
     return {bars,st:String(l.st||''),name:l.name||null,map,meas:map.length,len:map.length*R,G,tsChange,auto:!!order&&order!==l.road};
   }).filter(l=>l.bars.length);
   // songs: where the right hand moves between hi-hat and ride, that bar gets a cue (spec, Alper 15 Dec 2026)
-  if(ex.song){let last=null;L.forEach(l=>l.bars.forEach(b=>{if(b.mr)return;const hh=b.HH&&b.HH.some(v=>v),rd=b.RD&&b.RD.some(v=>v),st=rd&&!hh?'RD':hh&&!rd?'HH':null;if(st&&last&&st!==last)b.cue=st;if(st)last=st}))}
+  // ... and the cymbal it moves to is drawn blue in the first CUEN written bars (Alper 15 Dec: "so the change really shows")
+  if(ex.song){let last=null,left=0;L.forEach(l=>l.bars.forEach(b=>{if(b.mr)return;const hh=b.HH&&b.HH.some(v=>v),rd=b.RD&&b.RD.some(v=>v),st=rd&&!hh?'RD':hh&&!rd?'HH':null;if(st&&last&&st!==last){b.cue=st;left=CUEN}if(st&&st!==last&&!b.cue)left=0;if(st&&left>0&&!b.sim){b.cueHi=st;left--}if(st)last=st}))}
   L.forEach(l=>{l.acc=new Set(INST.filter(i=>l.bars.some(b=>b[i.k].some(ACC))).map(i=>i.k))});
   const used=INST.filter(i=>L.some(l=>l.bars.some(b=>b[i.k].some(v=>v))));
   const out=Object.assign({},ex,G0,{ts:ex.ts||'4/4',L,used,bpm:ex.bpm||60,level:Math.min(6,Math.max(1,ex.level||1))});
@@ -1092,6 +1094,7 @@ function mkNote(VF,ex,bar,hit,s,len,dir,multi,dd){
     else if(dg.length){const gn=[0,1].map(()=>new VF.GraceNote({keys:dg.map(i=>i.key),duration:'16',stem_direction:1,auto_stem:false}));n.addModifier(new VF.GraceNoteGroup(gn,false).beamNotes(),0)}
   }
   if(ex.colors&&keys)keys.forEach((i,ki)=>{const c=COL[i.k];if(c)n.setKeyStyle(ki,{fillStyle:c,strokeStyle:c})});
+  if(bar.cueHi&&keys)keys.forEach((i,ki)=>{if(i.k===bar.cueHi)n.setKeyStyle(ki,{fillStyle:CUEC,strokeStyle:CUEC})});
   n._s=s;if(keys&&keys.some(i=>bar[i.k][s]===9))n._tie=true;return n;
 }
 function voiceNotes(VF,ex,bar,ins,dir,multi){
