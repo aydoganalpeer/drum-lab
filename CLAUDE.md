@@ -56,6 +56,8 @@ ayrıntısı ve tarihçesi `docs/notes.md`'de: bir şeye dokunmadan önce orada 
   Test: `tests/test_drill.py`.
 - Moeller figürü: `MOE` (3D model, notalardan Down/Up/Tap), `pl.clock()` (oynatıcının salt okunur saati), egzersizde `anim: 'moeller'`;
   konu videosu `vidBox` (`media/`). Veri `scripts/moeller.py`. Test: `tests/test_moeller.py`.
+- Başlangıç dersleri: `LES` (MOE modeli + standart set, adım adım çizim), teori bloğu `{t:'fig', steps}`, konu `baslangic`
+  (`lessons` listesi), çocukta `basCard`. Veri `scripts/basics.py`. Test: `tests/test_basics.py`.
 
 ## Bekleyenler (Alper'den)
 - "Super Simple Beginner Songs" (5-10 çok kolay şarkı), çocuk şarkılarının 4. seviye notaları, Stiller/Ataklar notaları.

@@ -1613,12 +1613,273 @@
   },
   {
    "id": "oturus",
-   "soon": true,
    "title": {
     "tr": "Oturuş ve set düzeni",
     "nl": "Zithouding en opstelling",
     "en": "Posture and kit setup"
-   }
+   },
+   "intro": {
+    "tr": "Önce oturuşu kur, sonra seti sana göre yerleştir. Adım adım, üç yönden.",
+    "nl": "Eerst je houding, dan het drumstel om je heen. Stap voor stap, van drie kanten.",
+    "en": "First your posture, then the kit around you. Step by step, from three sides."
+   },
+   "blocks": [
+    {
+     "t": "fig",
+     "steps": [
+      {
+       "view": "side",
+       "fit": "body",
+       "h": {
+        "tr": "Tabure yüksekliği",
+        "nl": "Hoogte van de kruk",
+        "en": "Throne height"
+       },
+       "p": {
+        "tr": "Önce sadece tabureye otur, ayakların yerde. Kalça dizden biraz yüksek olsun: uyluklar dize doğru hafif aşağı iner, diz 90°’den biraz açık. Bu yükseklik pedallar ve trampet için başlangıç noktası.",
+        "nl": "Ga eerst alleen op de kruk zitten, voeten op de grond. Je heupen iets hoger dan je knieën: je dijen lopen licht naar beneden, je knie iets ruimer dan 90°. Vanaf deze hoogte zet je de pedalen en de snare.",
+        "en": "First sit on the throne alone, feet on the floor. Hips a little higher than the knees: the thighs slope slightly down, the knee a little more open than 90°. This height is the starting point for the pedals and the snare."
+       },
+       "notes": [
+        "hipKnee",
+        "knee"
+       ],
+       "hide": [
+        "snare",
+        "kick",
+        "pedals",
+        "tom",
+        "ftom",
+        "ride",
+        "crash",
+        "hh"
+       ],
+       "rest": true
+      },
+      {
+       "view": "front",
+       "fit": "body",
+       "h": {
+        "tr": "Dört destek",
+        "nl": "Vier steunpunten",
+        "en": "Four supports"
+       },
+       "p": {
+        "tr": "İki ayak ve iki oturma kemiği. Ağırlığını bu dördüne dengeli dağıt: ne pedallara yüklen ne geriye kaykıl. Kalça kaslarını gevşek bırak; sıkınca yükselirsin ve gövden daha az döner.",
+        "nl": "Twee voeten en twee zitbotjes. Verdeel je gewicht gelijk over deze vier: hang niet op de pedalen en zak niet naar achteren. Houd je bilspieren los; span je ze aan, dan kom je omhoog en draai je minder makkelijk.",
+        "en": "Two feet and two sit bones. Spread your weight evenly over these four: don’t lean into the pedals or slump back. Keep your glutes relaxed; squeeze them and you rise up and turn less easily."
+       },
+       "notes": [
+        "supports"
+       ],
+       "hide": [
+        "snare",
+        "kick",
+        "pedals",
+        "tom",
+        "ftom",
+        "ride",
+        "crash",
+        "hh"
+       ],
+       "rest": true
+      },
+      {
+       "view": "side",
+       "fit": "body",
+       "h": {
+        "tr": "Dik ve rahat",
+        "nl": "Rechtop en ontspannen",
+        "en": "Upright and relaxed"
+       },
+       "p": {
+        "tr": "Taburenin ön yarısına otur, sırtını dayama. Gövden kalçanın tam üstünde: tam kambur ile tam dik arasındaki rahat orta nokta. Çene değil göğüs yukarı, sanki yakandan hafifçe çekiliyorsun. Omuzlar aşağıda.",
+        "nl": "Zit op de voorste helft van de kruk, zonder rugleuning. Je romp recht boven je heupen: het ontspannen midden tussen helemaal krom en helemaal recht. Niet je kin maar je borst omhoog, alsof je zachtjes aan je kraag omhoog wordt getrokken. Schouders laag.",
+        "en": "Sit on the front half of the throne, no backrest. Your trunk right over your hips: the relaxed middle between fully slumped and fully straight. Not your chin but your chest goes up, as if your collar were gently pulled up. Shoulders down."
+       },
+       "notes": [
+        "back",
+        "chest"
+       ],
+       "hide": [
+        "snare",
+        "kick",
+        "pedals",
+        "tom",
+        "ftom",
+        "ride",
+        "crash",
+        "hh"
+       ],
+       "rest": true
+      },
+      {
+       "view": "top",
+       "fit": "kit",
+       "h": {
+        "tr": "Önce pedallar",
+        "nl": "Eerst de pedalen",
+        "en": "Pedals first"
+       },
+       "p": {
+        "tr": "Pedalları ayağının kendiliğinden durduğu yere koy, sonra davulları onlara getir. Kick sağ ayağın, hi-hat pedalı sol ayağın altında. İkisi de dizinin biraz önünde ve aşağı yukarı simetrik: gövden bir yana burulmasın.",
+        "nl": "Zet de pedalen waar je voeten vanzelf staan en breng dan de trommels naar ze toe. De kick onder je rechtervoet, het hi-hatpedaal onder je linker. Allebei iets voor je knie en ongeveer symmetrisch: je romp draait niet naar één kant.",
+        "en": "Put the pedals where your feet fall naturally, then bring the drums to them. Kick under the right foot, hi-hat pedal under the left. Both a little in front of the knee and roughly symmetrical, so your trunk doesn’t twist to one side."
+       },
+       "notes": [
+        "pedals"
+       ],
+       "hide": [
+        "snare",
+        "tom",
+        "ftom",
+        "ride",
+        "crash"
+       ],
+       "rest": true
+      },
+      {
+       "view": "side",
+       "fit": "snare",
+       "h": {
+        "tr": "Trampet",
+        "nl": "Snare",
+        "en": "Snare"
+       },
+       "p": {
+        "tr": "Trampet bacaklarının arasında, dizlerinin hemen önünde ve düz; derisi uyluk hizasının 2–5 cm üstünde. Bagetler ortasına rahatça uzanmalı: ne kollarını uzatmalısın ne dirseklerini sıkıştırmalısın.",
+        "nl": "De snare tussen je benen, vlak voor je knieën en vlak; het vel 2–5 cm boven je dijen. De stokken komen makkelijk bij het midden: je strekt je armen niet en je drukt je ellebogen niet in.",
+        "en": "The snare between your legs, just in front of the knees, and flat; its head 1–2 in above the thighs. The sticks reach the centre easily: no stretched arms, no squeezed elbows."
+       },
+       "notes": [
+        "snareH"
+       ],
+       "hide": [
+        "tom",
+        "ftom",
+        "ride",
+        "crash",
+        "hh"
+       ]
+      },
+      {
+       "view": "front",
+       "fit": "hh",
+       "h": {
+        "tr": "Hi-hat",
+        "nl": "Hi-hat",
+        "en": "Hi-hat"
+       },
+       "p": {
+        "tr": "Hi-hat trampetin solunda, yaklaşık 20 cm (bagetin yarısı kadar) yukarıda. Sağ el hi-hat’e uzanınca eller çaprazlanır; sol el altta trampete rahat vurabilmeli.",
+        "nl": "De hi-hat links van de snare, ongeveer 20 cm (een halve stok) hoger. Speelt je rechterhand de hi-hat, dan kruisen je handen; je linkerhand moet er onderdoor makkelijk de snare raken.",
+        "en": "The hi-hat left of the snare, about 8 in (half a stick) higher. When the right hand plays the hi-hat the hands cross; the left hand must reach the snare easily underneath."
+       },
+       "notes": [
+        "hhH"
+       ],
+       "hide": [
+        "ride",
+        "crash",
+        "ftom",
+        "tom",
+        "kick"
+       ]
+      },
+      {
+       "view": "top",
+       "fit": "kit",
+       "h": {
+        "tr": "Tomlar ve ziller",
+        "nl": "Toms en bekkens",
+        "en": "Toms and cymbals"
+       },
+       "p": {
+        "tr": "Gövdeni sağa sola çevir: bagetin ucunun çizdiği yay senin rahat bölgen. Tom, floor tom, ride ve crash bu yayın üstünde ya da hemen yanında olmalı. Eğilip uzanmak zorundaysan çalgıyı taşı, kendini değil.",
+        "nl": "Draai je romp naar links en rechts: de boog die de stokpunt maakt is je comfortzone. Tom, floor tom, ride en crash staan op of vlak bij die boog. Moet je leunen of reiken, verplaats dan het instrument, niet jezelf.",
+        "en": "Turn your trunk left and right: the arc the stick tip draws is your comfort zone. Tom, floor tom, ride and crash sit on or just beside that arc. If you have to lean or reach, move the instrument, not yourself."
+       },
+       "notes": [
+        "window",
+        "names"
+       ],
+       "hide": [],
+       "anim": "yaw"
+      },
+      {
+       "view": "side",
+       "fit": "upper",
+       "h": {
+        "tr": "Kollar",
+        "nl": "Armen",
+        "en": "Arms"
+       },
+       "p": {
+        "tr": "Omuzlar aşağıda ve gevşek, dirsekler gövdenin yanında. Baget trampetin ortasına vurduğunda dirsek 90–110° arası. Baget derinin hemen üstünde, ucu hafif aşağıda.",
+        "nl": "Schouders laag en los, ellebogen naast je romp. Raakt de stok het midden van de snare, dan staat je elleboog tussen 90 en 110°. De stok vlak boven het vel, de punt iets naar beneden.",
+        "en": "Shoulders down and loose, elbows by your sides. When the stick hits the centre of the snare, the elbow is between 90 and 110°. The stick just above the head, its tip slightly down."
+       },
+       "notes": [
+        "elbow"
+       ],
+       "hide": [
+        "tom",
+        "ftom",
+        "ride",
+        "crash",
+        "hh"
+       ]
+      },
+      {
+       "view": "side",
+       "fit": "body",
+       "h": {
+        "tr": "Denge testi",
+        "nl": "Balanstest",
+        "en": "Balance test"
+       },
+       "p": {
+        "tr": "Taburede otururken iki ayağını pedallardan hafifçe kaldır. Öne ya da arkaya düşmüyorsan ağırlığın taburenin ortasında. Düşüyorsan oturduğun yeri ayarla.",
+        "nl": "Til op de kruk allebei je voeten een beetje van de pedalen. Val je niet naar voren of naar achteren, dan zit je gewicht midden op de kruk. Val je wel, verschuif dan waar je zit.",
+        "en": "Sitting on the throne, lift both feet a little off the pedals. If you don’t tip forward or back, your weight is over the middle of the throne. If you do, adjust where you sit."
+       },
+       "notes": [
+        "balance"
+       ],
+       "hide": [
+        "snare",
+        "kick",
+        "pedals",
+        "tom",
+        "ftom",
+        "ride",
+        "crash",
+        "hh"
+       ],
+       "rest": true,
+       "anim": "lift"
+      },
+      {
+       "view": "front",
+       "fit": "all",
+       "h": {
+        "tr": "Tam set",
+        "nl": "Het hele drumstel",
+        "en": "The whole kit"
+       },
+       "p": {
+        "tr": "Sıra: önce tabure, sonra pedallar, trampet, hi-hat, en son tomlar ve ziller. Seti vücuduna göre kur, vücudunu sete göre değil. Çalmaya başlamadan omuzlarını bir kez gevşet ve bu duruşa dön.",
+        "nl": "De volgorde: eerst de kruk, dan de pedalen, de snare, de hi-hat, als laatste toms en bekkens. Bouw het drumstel om je lichaam heen, niet je lichaam om het drumstel. Laat voor je begint je schouders even zakken en kom terug in deze houding.",
+        "en": "The order: throne first, then pedals, snare, hi-hat, toms and cymbals last. Fit the kit to your body, not your body to the kit. Before you play, let your shoulders drop once and come back to this position."
+       },
+       "notes": [
+        "names"
+       ],
+       "hide": []
+      }
+     ]
+    }
+   ]
   }
  ]
 }

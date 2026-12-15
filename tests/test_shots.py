@@ -26,6 +26,9 @@ PAGES = [  # name, hash, what to do before the picture
     ('drill', '#drill-1', None),             # daily drill (its cards follow the date: fixed below)
     ('moeller', '#e-moe-du-r', None),        # the play-along figure (at rest)
     ('moeller-konu', '#d-moeller', None),    # topic page: patience box, video, steps
+    ('moeller-hh', '#e-moe-grv', None),     # the figure on the hi-hat, groove (spec 5)
+    ('baslangic', '#d-baslangic', None),     # topic with lessons (spec 6)
+    ('oturus', '#t-oturus', None),           # posture lesson: the drawing stepper, step 1
     ('cocuk', '#cocuk', 'kid'),
     ('minik', '#minik', 'mini'),
 ]

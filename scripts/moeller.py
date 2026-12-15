@@ -40,6 +40,22 @@ def ex(kind, key, hand, label):
 
 EXS = [ex(kind, key, hand, label) for kind in ('du', 'dtu') for key, hand, label in HANDS]
 
+# hi-hat (Alper 15 Dec 2026): the same eighths moved from the snare to the hi-hat, then inside a groove
+TIP_HH = {'tr': 'Trampetteki hareketin aynısı, sağ el hi-hat’te: vuruşta Down (aksanı bagetin omzuyla hi-hat’in kenarına bırak), “ve”de Up (uçla üstüne hafif, kol kalkar). Sol el trampetin üstünde gevşek bekler. Önce “Yavaş izle”.',
+          'nl': 'Dezelfde beweging als op de snare, nu met rechts op de hi-hat: op de tel Down (laat het accent met de schouder van de stok op de rand vallen), op “en” Up (zacht met de punt bovenop, de arm gaat omhoog). Links wacht los boven de snare. Eerst “Langzaam kijken”.',
+          'en': 'The same motion as on the snare, now with the right hand on the hi-hat: on the beat, Down (drop the accent onto the edge with the shoulder of the stick), on the “and”, Up (softly with the tip on top, the arm lifts). The left hand waits loosely above the snare. First “Watch slowly”.'}
+TIP_GRV = {'tr': 'Sağ el hi-hat’te Down–Up’a devam ediyor; kick 1 ve 3’te, sol el 2 ve 4’te trampete tam vuruş. Önce sadece hi-hat ile kick, sonra trampeti ekle. Hi-hat aksanları groove’a hareket katar ama trampetten yüksek olmasın.',
+           'nl': 'Rechts speelt Down–Up door op de hi-hat; kick op 1 en 3, links een volle slag op de snare op 2 en 4. Eerst alleen hi-hat en kick, voeg dan de snare toe. De hi-hataccenten geven de groove beweging, maar blijven zachter dan de snare.',
+           'en': 'The right hand keeps playing Down–Up on the hi-hat; kick on 1 and 3, the left hand a full stroke on the snare on 2 and 4. First just hi-hat and kick, then add the snare. The hi-hat accents give the groove movement but stay below the snare.'}
+HH = [{'id': 'moe-hh-r', 'cat': 'rudiment', 'level': 1, 'ts': '4/4', 'sub': 2, 'bpm': 60, 'goal': 110, 'anim': 'moeller',
+       'title': {'tr': 'Down–Up hi-hat’te: sağ el', 'nl': 'Down–Up op de hi-hat: rechterhand', 'en': 'Down–Up on the hi-hat: right hand'},
+       'tip': TIP_HH, 'lines': [{'bars': [{'HH': 'XxXxXxXx'}], 'st': 'RRRRRRRR'}], 'easy': []},
+      {'id': 'moe-grv', 'cat': 'rudiment', 'level': 2, 'ts': '4/4', 'sub': 2, 'bpm': 60, 'goal': 120, 'anim': 'moeller',
+       'title': {'tr': 'Down–Up groove içinde', 'nl': 'Down–Up in een groove', 'en': 'Down–Up inside a groove'},
+       'tip': TIP_GRV, 'lines': [{'bars': [{'HH': 'XxXxXxXx', 'SN': '--x---x-', 'BD': 'x---x---'}] * 2}],
+       'easy': ['moe-hh-r'], 'songs': ['bj-beat-a']}]
+EXS = EXS[:3] + HH + EXS[3:]
+
 CH = [(3.6, {'tr': 'Oturuş', 'nl': 'Houding', 'en': 'Posture'}), (16.6, {'tr': 'Kamçı', 'nl': 'Zweep', 'en': 'The whip'}),
       (27.1, {'tr': 'Down–Up', 'nl': 'Down–Up', 'en': 'Down–Up'}), (49.1, {'tr': 'Down–Tap–Up', 'nl': 'Down–Tap–Up', 'en': 'Down–Tap–Up'}),
       (60.7, {'tr': 'Triplet', 'nl': 'Triolen', 'en': 'Triplets'}), (83.1, {'tr': 'Dikkat', 'nl': 'Let op', 'en': 'Watch out'})]
@@ -55,13 +71,19 @@ TOPIC = {
             'p': {'tr': 'Günde 5–10 dakika yeter. İlk haftalar yavaş gelir, bu normal. Yavaş tempoda, gevşek ve düzenli çalışırsan birkaç ayda oturur.',
                   'nl': '5–10 minuten per dag is genoeg. De eerste weken gaat het langzaam, dat is normaal. Speel langzaam, ontspannen en regelmatig, en binnen een paar maanden zit het erin.',
                   'en': '5–10 minutes a day is enough. The first weeks feel slow, and that is normal. Play slowly, loosely and every day, and within a few months it settles.'}},
+    'boxes': [{'h': {'tr': 'Neden hi-hat?', 'nl': 'Waarom de hi-hat?', 'en': 'Why the hi-hat?'},
+               'p': {'tr': 'Hi-hat groove’un saati: neredeyse her beat’te en çok çalınan şey o. Sekizlikleri Moeller’le çalarsan tempo yükseldiğinde de el gevşek kalır, aksanlar kendiliğinden düzgün gelir ve groove canlanır. Sıra: önce trampette, sonra aynı hareket hi-hat’te, en son groove’un içinde.',
+                     'nl': 'De hi-hat is de klok van de groove: in bijna elke beat speel je hem het meest. Speel je de achtsten met Moeller, dan blijft je hand ook in hoge tempo’s los, komen de accenten vanzelf gelijk en gaat de groove leven. De volgorde: eerst op de snare, dan dezelfde beweging op de hi-hat, als laatste in de groove.',
+                     'en': 'The hi-hat is the clock of the groove: in almost every beat it is what you play most. Play the eighths with Moeller and your hand stays loose when the tempo goes up, the accents come out even by themselves and the groove comes alive. The order: first on the snare, then the same motion on the hi-hat, last inside the groove.'}}],
     'video': {'src': 'media/moeller.mp4', 'poster': 'media/moeller.jpg', 'chapters': [[t, n] for t, n in CH]},
     'steps': [{'ex': e['id']} for e in EXS],
 }
 
 d['exercises'] = [e for e in d['exercises'] if not e['id'].startswith('moe-')] + EXS
 d['topics'] = [t for t in d['topics'] if t['id'] != 'moeller']
-i = next(k for k, t in enumerate(d['topics']) if t['cat'] == 'rudiment')
+# after 'baslangic' (scripts/basics.py) when it is there, else first in the category
+ids = [t['id'] for t in d['topics']]
+i = ids.index('baslangic') + 1 if 'baslangic' in ids else next(k for k, t in enumerate(d['topics']) if t['cat'] == 'rudiment')
 d['topics'].insert(i, TOPIC)
 json.dump(d, open(P, 'w'), ensure_ascii=False, indent=1)
 print('moeller:', [e['id'] for e in EXS])

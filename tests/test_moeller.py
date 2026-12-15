@@ -5,22 +5,32 @@
 - the figure follows the player's clock: its beat runs smoothly at the tempo (no freeze and jump between steps)
 - at every note the playing hand's stick tip is on the head (under 0.3 in); between two notes of a hand it is in the air;
   an accent comes from above (the tip is high just before it)
-- the front view is mirrored by default"""
+- the front view is mirrored by default
+- hi-hat (Alper 15 Dec 2026): after Down–Up on the snare the same eighths on the hi-hat (right hand crossed over), then
+  inside a groove (hi-hat right, backbeat left, kick 1 and 3); the topic says why the hi-hat matters; the same contact
+  checks with the tip measured from the hi-hat's top cymbal"""
 import json, re
 from playwright.sync_api import sync_playwright
 from common import BY_ID, EX, Report, launch, page, server
 
-BPM = {'moe-du-r': 90, 'moe-dtu-rl': 70}
+BPM = {'moe-du-r': 90, 'moe-dtu-rl': 70, 'moe-hh-r': 90, 'moe-grv': 80}
 HOOK = ("window.__an=[];window.__dlAnim=(u,r,l)=>__an.push([u,r,l,performance.now()]);"
-        "localStorage.setItem('dp.bpm.moe-du-r','90');localStorage.setItem('dp.bpm.moe-dtu-rl','70');")
+        "localStorage.setItem('dp.bpm.moe-du-r','90');localStorage.setItem('dp.bpm.moe-dtu-rl','70');localStorage.setItem('dp.bpm.moe-hh-r','90');localStorage.setItem('dp.bpm.moe-grv','80');")
 
 
 def notes(ex):
     """per hand ('R'/'L'): [(beat, accent)], and the loop length in beats"""
-    l = ex['lines'][0]; sn, st, sub = ''.join(b['SN'] for b in l['bars']), l['st'], ex['sub']
+    l, sub = ex['lines'][0], ex['sub']
+    row = lambda k: ''.join(b.get(k, '-' * len(next(iter(b.values())))) for b in l['bars'])
+    sn, hh, st = row('SN'), row('HH'), l.get('st')
     out = {'R': [], 'L': []}
-    for i, c in enumerate(sn):
-        if c in 'xX': out[st[i]].append((i / sub, c == 'X'))
+    for i in range(len(sn)):
+        if st:  # one line with its sticking (snare or hi-hat)
+            c = sn[i] if sn[i] in 'xX' else hh[i]
+            if c in 'xX': out[st[i]].append((i / sub, c == 'X'))
+        else:   # groove: hi-hat right, the backbeat left (a full stroke)
+            if hh[i] in 'xX': out['R'].append((i / sub, hh[i] == 'X'))
+            if sn[i] in 'xX': out['L'].append((i / sub, True))
     return out, len(sn) / sub
 
 
@@ -82,19 +92,22 @@ def run(quick=False):
         pg = page(b, '', errors=errs)
         pg.goto(url + '#k-rudiment'); pg.wait_for_timeout(1200)
         first = pg.locator('.tops li h2').first.inner_text()
-        R.check('Moeller' in first, f'Teknik bölümünde ilk konu: {first.splitlines()[0]}')
+        tops = pg.locator('.tops li h2').all_inner_texts()
+        R.check('Başlangıç' in tops[0] and 'Moeller' in tops[1], f'Teknik bölümünde ilk iki konu: {tops[0].splitlines()[0]}, {tops[1].splitlines()[0]}')
         pg.goto(url + '#d-moeller'); pg.wait_for_timeout(1500)
         R.check(pg.locator('.first').count() == 1, '"Önce bu" etiketi')
         R.check('Günde 5–10 dakika' in pg.locator('.tip').first.inner_text(), 'sabır kutusu')
+        R.check('Neden hi-hat?' in pg.locator('.tip').nth(1).inner_text(), 'hi-hat kutusu: neden önemli')
         src = pg.locator('.vidb video').get_attribute('src') or ''
         R.check(src.endswith('media/moeller.mp4'), f'video: {src}')
         R.check(pg.locator('.vch button').count() == 6, f'videoda {pg.locator(".vch button").count()} bölüm düğmesi')
-        steps = [x.split('\n')[-1] for x in pg.locator('.tsteps li').all_inner_texts()]
+        steps = [x for x in pg.locator('.tsteps li').all_inner_texts() if not x.startswith('↓')]  # '↓': the easier topic before it
         want = [BY_ID[s['ex']]['title']['tr'] for s in next(t for t in EX['topics'] if t['id'] == 'moeller')['steps']]
-        R.check(want[0].startswith('Down–Up: sağ') and want[3].startswith('Down–Tap–Up: sağ') and len(steps) == 6,
-                f'adımlar: {", ".join(w.split(":")[0] + ":" + w.split(":")[1].split()[0] for w in want)}')
+        ids = [s['ex'] for s in next(t for t in EX['topics'] if t['id'] == 'moeller')['steps']]
+        R.check(ids == ['moe-du-r', 'moe-du-l', 'moe-du-rl', 'moe-hh-r', 'moe-grv', 'moe-dtu-r', 'moe-dtu-l', 'moe-dtu-rl'] and len(steps) == 8,
+                f'adımlar: trampette Down–Up, hi-hat’te, groove içinde, sonra Down–Tap–Up ({len(steps)})')
         pg.close()
-        for eid, secs in (('moe-du-r', 7), ('moe-dtu-rl', 8)):
+        for eid, secs in (('moe-du-r', 7), ('moe-dtu-rl', 8), ('moe-hh-r', 7), ('moe-grv', 8)):
             q = page(b, HOOK, errors=errs)
             q.goto(url + '#e-' + eid); q.wait_for_timeout(1500)
             if eid == 'moe-du-r':

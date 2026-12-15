@@ -43467,6 +43467,95 @@
    ]
   },
   {
+   "id": "moe-hh-r",
+   "cat": "rudiment",
+   "level": 2,
+   "ts": "4/4",
+   "sub": 2,
+   "bpm": 60,
+   "goal": 110,
+   "anim": "moeller",
+   "title": {
+    "tr": "Down–Up hi-hat’te: sağ el",
+    "nl": "Down–Up op de hi-hat: rechterhand",
+    "en": "Down–Up on the hi-hat: right hand"
+   },
+   "tip": {
+    "tr": "Trampetteki hareketin aynısı, sağ el hi-hat’te: vuruşta Down (aksanı bagetin omzuyla hi-hat’in kenarına bırak), “ve”de Up (uçla üstüne hafif, kol kalkar). Sol el trampetin üstünde gevşek bekler. Önce “Yavaş izle”.",
+    "nl": "Dezelfde beweging als op de snare, nu met rechts op de hi-hat: op de tel Down (laat het accent met de schouder van de stok op de rand vallen), op “en” Up (zacht met de punt bovenop, de arm gaat omhoog). Links wacht los boven de snare. Eerst “Langzaam kijken”.",
+    "en": "The same motion as on the snare, now with the right hand on the hi-hat: on the beat, Down (drop the accent onto the edge with the shoulder of the stick), on the “and”, Up (softly with the tip on top, the arm lifts). The left hand waits loosely above the snare. First “Watch slowly”."
+   },
+   "lines": [
+    {
+     "bars": [
+      {
+       "HH": "XxXxXxXx"
+      }
+     ],
+     "st": "RRRRRRRR"
+    }
+   ],
+   "easy": [
+    {
+     "e": "moe-du-rl",
+     "k": "prev"
+    },
+    {
+     "e": "moe-du-r",
+     "k": "base"
+    }
+   ]
+  },
+  {
+   "id": "moe-grv",
+   "cat": "rudiment",
+   "level": 3,
+   "ts": "4/4",
+   "sub": 2,
+   "bpm": 60,
+   "goal": 120,
+   "anim": "moeller",
+   "title": {
+    "tr": "Down–Up groove içinde",
+    "nl": "Down–Up in een groove",
+    "en": "Down–Up inside a groove"
+   },
+   "tip": {
+    "tr": "Sağ el hi-hat’te Down–Up’a devam ediyor; kick 1 ve 3’te, sol el 2 ve 4’te trampete tam vuruş. Önce sadece hi-hat ile kick, sonra trampeti ekle. Hi-hat aksanları groove’a hareket katar ama trampetten yüksek olmasın.",
+    "nl": "Rechts speelt Down–Up door op de hi-hat; kick op 1 en 3, links een volle slag op de snare op 2 en 4. Eerst alleen hi-hat en kick, voeg dan de snare toe. De hi-hataccenten geven de groove beweging, maar blijven zachter dan de snare.",
+    "en": "The right hand keeps playing Down–Up on the hi-hat; kick on 1 and 3, the left hand a full stroke on the snare on 2 and 4. First just hi-hat and kick, then add the snare. The hi-hat accents give the groove movement but stay below the snare."
+   },
+   "lines": [
+    {
+     "bars": [
+      {
+       "HH": "XxXxXxXx",
+       "SN": "--x---x-",
+       "BD": "x---x---"
+      },
+      {
+       "HH": "XxXxXxXx",
+       "SN": "--x---x-",
+       "BD": "x---x---"
+      }
+     ]
+    }
+   ],
+   "easy": [
+    {
+     "e": "moe-hh-r",
+     "k": "prev"
+    },
+    {
+     "e": "moe-du-r",
+     "k": "base"
+    }
+   ],
+   "songs": [
+    "bj-beat-a"
+   ]
+  },
+  {
    "id": "moe-dtu-r",
    "cat": "rudiment",
    "level": 2,
@@ -43497,7 +43586,7 @@
    ],
    "easy": [
     {
-     "e": "moe-du-rl",
+     "e": "moe-grv",
      "k": "prev"
     },
     {
@@ -45850,6 +45939,35 @@
    ]
   },
   {
+   "id": "baslangic",
+   "cat": "rudiment",
+   "no": -1,
+   "mark": "1",
+   "first": true,
+   "level": 1,
+   "badge": {
+    "tr": "1. adım",
+    "nl": "Stap 1",
+    "en": "Step 1"
+   },
+   "title": {
+    "tr": "Başlangıç: oturuş, pedallar, tutuş",
+    "nl": "Begin: zitten, pedalen, grip",
+    "en": "Getting started: posture, pedals, grip"
+   },
+   "intro": {
+    "tr": "Davula oturmak, pedallara basmak ve bageti tutmak: her şeyin temeli. Üç ders, her biri adım adım çizimle ve ölçüleriyle.",
+    "nl": "Zitten, de pedalen spelen en de stokken vasthouden: de basis van alles. Drie lessen, elk stap voor stap met tekening en maten.",
+    "en": "Sitting, playing the pedals and holding the sticks: the base of everything. Three lessons, each step by step with drawings and measures."
+   },
+   "lessons": [
+    "oturus",
+    "bas-davul-teknigi",
+    "baget-tutusu"
+   ],
+   "steps": []
+  },
+  {
    "id": "moeller",
    "cat": "rudiment",
    "no": 0,
@@ -45878,6 +45996,20 @@
      "en": "5–10 minutes a day is enough. The first weeks feel slow, and that is normal. Play slowly, loosely and every day, and within a few months it settles."
     }
    },
+   "boxes": [
+    {
+     "h": {
+      "tr": "Neden hi-hat?",
+      "nl": "Waarom de hi-hat?",
+      "en": "Why the hi-hat?"
+     },
+     "p": {
+      "tr": "Hi-hat groove’un saati: neredeyse her beat’te en çok çalınan şey o. Sekizlikleri Moeller’le çalarsan tempo yükseldiğinde de el gevşek kalır, aksanlar kendiliğinden düzgün gelir ve groove canlanır. Sıra: önce trampette, sonra aynı hareket hi-hat’te, en son groove’un içinde.",
+      "nl": "De hi-hat is de klok van de groove: in bijna elke beat speel je hem het meest. Speel je de achtsten met Moeller, dan blijft je hand ook in hoge tempo’s los, komen de accenten vanzelf gelijk en gaat de groove leven. De volgorde: eerst op de snare, dan dezelfde beweging op de hi-hat, als laatste in de groove.",
+      "en": "The hi-hat is the clock of the groove: in almost every beat it is what you play most. Play the eighths with Moeller and your hand stays loose when the tempo goes up, the accents come out even by themselves and the groove comes alive. The order: first on the snare, then the same motion on the hi-hat, last inside the groove."
+     }
+    }
+   ],
    "video": {
     "src": "media/moeller.mp4",
     "poster": "media/moeller.jpg",
@@ -45943,6 +46075,12 @@
      "ex": "moe-du-rl"
     },
     {
+     "ex": "moe-hh-r"
+    },
+    {
+     "ex": "moe-grv"
+    },
+    {
      "ex": "moe-dtu-r"
     },
     {
@@ -45950,6 +46088,11 @@
     },
     {
      "ex": "moe-dtu-rl"
+    }
+   ],
+   "easy": [
+    {
+     "d": "baslangic"
     }
    ]
   },
