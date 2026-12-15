@@ -515,6 +515,23 @@ body.hasfab{padding-bottom:86px}
 .gchips button.none{opacity:.5}
 .libq{width:100%;max-width:420px;min-height:46px;padding:0 14px;margin:0 0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Archivo,sans-serif}
 .gtag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;background:var(--red);color:#fff}
+/* günlük drill */
+.drh1{margin:4px 0 2px;font-size:26px;line-height:1.15}.drsub{margin:0 0 14px;color:#bdbdc1}
+.drtag{display:flex;gap:12px;align-items:center;margin:-6px 0 16px}.drtag span{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);border:1px solid var(--line);border-radius:10px;padding:2px 8px}
+.drl .cat.cur{border:2px solid var(--red)}
+.stand .drs button{background:transparent;color:#f3f3f3;border-color:#4a4a50}
+.stand .drs button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.stand .drs button.dn{color:#7fd38a;border-color:#3d6b45}
+.drh{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px}
+.drh .n{flex:none;width:32px;height:32px;border-radius:16px;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center}
+.drh h2{margin:0;font-size:20px}.drh p{margin:2px 0 0;color:#d6d6da;font-size:16px;max-width:60ch}.drh .drk{color:#bdbdc1;font-weight:600;font-size:14px;margin-top:6px}
+.drtm{display:flex;align-items:center;gap:12px}.drtm .pbar{flex:1;height:8px;border-radius:4px;background:#3a3a40}
+.drtm b{font-variant-numeric:tabular-nums;font-size:18px;min-width:44px}
+.drmsg{margin:6px 0 10px;min-height:20px;color:#bdbdc1;font-size:14px}
+.drnx{display:block;width:100%;min-height:54px;margin:16px 0 4px;border:0;border-radius:27px;background:var(--red);color:#fff;font-weight:800;font-size:17px}
+.drdone{text-align:center;padding:20px 0 8px}.drdone .big{font-size:56px;line-height:1}.drdone h2{margin:10px 0 6px;font-size:26px}
+.drdone .fire{font-size:20px;font-weight:800;color:#ffb347;margin:0 0 6px}.drdone p{margin:0 0 16px;color:#d6d6da}.drdone .hwb{justify-content:center}
+.drdone .hwb button{background:#fff;color:#111;border-color:#fff}.drdone .hwb a.drn2{background:transparent;border-color:#55555b;color:#f3f3f3}
 .newr{min-height:44px;padding:0 18px;border-radius:22px;border:0;background:#fff;color:#111;font-weight:800;font-size:15px}
 .songinfo{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0 0 14px;color:#c9d6ff;font-size:15px}
 .songinfo b{color:#fff;font-weight:600}
@@ -964,7 +981,7 @@ Promise.all([
   fetch('theory.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)
 ]).then(([d,t])=>{
   RAWX=Object.fromEntries((d.exercises||[]).map(e=>[e.id,e]));
-  DB={cats:d.categories||[],topics:d.topics||[],ex:(d.exercises||[]).map(e=>e.builder==='fills'?Object.assign({},e,makeFills(e,fillState(e))):e.builder==='form'?Object.assign({},e,(()=>{const f=formState();return makeForm(f.o,f.len,f)})()):e.builder==='form1'?Object.assign({},e,(()=>{const f=fill1State();return makeForm(fill1Step(f),f.len)})()):e.builder==='groove'?Object.assign({},e,makeGroove(grooveState())):e.builder==='read'?Object.assign({},e,makeRead(e.gen,e.nb||8,hashStr(e.id))):e.builder==='rhythm'?Object.assign({},e,makeRhythm(rhyState(e),e)):e.variants?Object.assign({},e,e.variants[0],{variants:e.variants}):e).map(prep).filter(e=>e.L.length),paths:d.paths||{}};
+  DB={cats:d.categories||[],topics:d.topics||[],drills:d.drills||[],ex:(d.exercises||[]).map(e=>e.builder==='fills'?Object.assign({},e,makeFills(e,fillState(e))):e.builder==='form'?Object.assign({},e,(()=>{const f=formState();return makeForm(f.o,f.len,f)})()):e.builder==='form1'?Object.assign({},e,(()=>{const f=fill1State();return makeForm(fill1Step(f),f.len)})()):e.builder==='groove'?Object.assign({},e,makeGroove(grooveState())):e.builder==='read'?Object.assign({},e,makeRead(e.gen,e.nb||8,hashStr(e.id))):e.builder==='rhythm'?Object.assign({},e,makeRhythm(rhyState(e),e)):e.variants?Object.assign({},e,e.variants[0],{variants:e.variants}):e).map(prep).filter(e=>e.L.length),paths:d.paths||{}};
   TH=t&&Array.isArray(t.lessons)?t:{lessons:[]};
   route();
 }).catch(err=>{console.error(err);view.replaceChildren(h('section',{class:'band'},h('p',{class:'err',text:T('err')})))});
@@ -1918,6 +1935,8 @@ function route(keep){
   if(id==='okuma-k')return viewKidRead();
   if(id.startsWith('r-')){const st=(DB.paths.kidread||[]).find(x=>'r-'+x.id===id);return st?viewRStep(st):viewMsg()}
   if(id==='davul')return viewKit();
+  if(id==='drill')return viewDrills();
+  if(id.startsWith('drill-')){const D=DB.drills.find(x=>'drill-'+x.id===id);return D?viewDrill(D):viewMsg()}
   if(id.startsWith('e-')){const [eid,lv,bp]=id.slice(2).split('--'),ex=DB.ex.find(x=>x.id===eid);return ex?viewEx(ex,parseInt(lv,10)||0,parseInt(bp,10)||0):viewMsg()}
   if(id.startsWith('k-')){const c=DB.cats.find(x=>'k-'+x.id===id);return c?viewCat(c):viewMsg()}
   if(id==='listeler')return viewLists();
@@ -2489,6 +2508,116 @@ function viewEx(ex,lvWant,bpWant){
         h('p',{class:'note',text:T('silent')}),homework()),
       pnav(pv&&[nxHref(pv),tx(pv.title)],nx&&[nxHref(nx),tx(nx.title)]))));
   loadSounds();
+}
+/* Günlük drill (trial, Alper 15 Dec 2026, scripts/drills.py): 5 minutes a day for beginners, three blocks in a row
+   (clap and count, read on the snare, play a beat). The cards change every day (seed: drill, block, local date; "↻" gives
+   another). A block's time runs only while it plays; when it is up, the block stops at the end of its 4 bars and the next
+   one is one tap away. Done days are kept on this device (drill.days) for the "days in a row" count. */
+const DRT={
+ h:{tr:'Günlük drill',nl:'Dagelijkse drill',en:'Daily drill'},
+ p:{tr:'Her gün 5 dakika: önce alkışla ve say, sonra trampette oku, sonra bir ritim çal. Kartlar her gün değişir.',nl:'Elke dag 5 minuten: eerst klappen en tellen, dan lezen op de snare, dan een beat spelen. De kaarten wisselen elke dag.',en:'5 minutes a day: clap and count, read on the snare, then play a beat. The cards change every day.'},
+ trial:{tr:'Deneme sürümü',nl:'Proefversie',en:'Trial version'},
+ clap:{tr:'Alkışla ve say',nl:'Klap en tel',en:'Clap and count'},
+ clapP:{tr:"Sayımı sesli söyle, notalarda alkışla. Sus'ta sadece say.",nl:'Tel hardop en klap op de noten. Bij een rust tel je alleen.',en:'Count out loud and clap the notes. On a rest, just count.'},
+ read:{tr:'Trampette oku',nl:'Lees op de snare',en:'Read on the snare'},
+ readP:{tr:'Yeni bir kart: trampette sağ-sol sırayla çal, saymaya devam et.',nl:'Een nieuwe kaart: speel op de snare, rechts-links om en om, en blijf tellen.',en:'A new card: play it on the snare, right-left in turn, and keep counting.'},
+ beat:{tr:'Ritmi çal',nl:'Speel de beat',en:'Play the beat'},
+ kick:{tr:'Kick',nl:'Bassdrum',en:'Kick'},
+ part:{tr:'Parça',nl:'Deel',en:'Part'},
+ wait:{tr:"Çal'a bas: süre çalarken akar.",nl:'Druk op play: de tijd loopt tijdens het spelen.',en:'Press play: the time runs while you play.'},
+ up:{tr:'Süre doldu: bu tur bitince durur.',nl:'Tijd is om: stopt na deze ronde.',en:'Time is up: stops after this round.'},
+ next:{tr:'Sonraki',nl:'Volgende',en:'Next'},
+ newC:{tr:'Başka kart',nl:'Andere kaart',en:'Another card'},
+ done:{tr:"Bugünün drill'i bitti!",nl:'De drill van vandaag is klaar!',en:"Today's drill is done!"},
+ days:{tr:n=>n+' gün üst üste',nl:n=>n+(n===1?' dag':' dagen')+' op rij',en:n=>n+(n===1?' day':' days')+' in a row'},
+ tmrw:{tr:'Yarın yeni kartlar gelir.',nl:'Morgen komen er nieuwe kaarten.',en:'New cards tomorrow.'},
+ again:{tr:'Bir daha',nl:'Nog een keer',en:'Again'},
+ all:{tr:"Bütün drill'ler",nl:'Alle drills',en:'All drills'},
+ today:{tr:'bugün yapıldı',nl:'vandaag gedaan',en:'done today'},
+ min:{tr:'5 dk',nl:'5 min',en:'5 min'},
+ card:{tr:'Bugünün kartı',nl:'Kaart van vandaag',en:"Today's card"},
+ card2:{tr:'Bugünün ritmi',nl:'Beat van vandaag',en:"Today's beat"},
+};
+const dT=(k,...a)=>{const v=tx(DRT[k]);return typeof v==='function'?v(...a):v};
+const dayKey=(t=new Date())=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function drillDays(){const a=LS.get('drill.days',[]);return Array.isArray(a)?a:[]}
+function drillStreak(){const s=new Set(drillDays()),t=new Date();if(!s.has(dayKey(t)))t.setDate(t.getDate()-1);let n=0;while(s.has(dayKey(t))){n++;t.setDate(t.getDate()-1)}return n}
+function drillParts(D,i,v){const b=D.blocks[i];return b.parts[(hashStr('drill'+D.id+'.'+dayKey())+v)%b.parts.length]}
+function drillEx(D,i,v){
+  const b=D.blocks[i],seed=hashStr('drill'+D.id+'.'+i+'.'+dayKey()+'.'+v);
+  const base={id:'drill-'+D.id+'-'+'abc'[i],cat:b.k==='beat'?'temel':b.k==='clap'?'solfej':'okuma',ts:'4/4',level:+D.id||1,bpm:b.bpm,goal:b.goal,title:DRT[b.k==='beat'?'card2':'card']};
+  if(b.k==='clap')return prep(Object.assign(base,{notation:'read',nb:b.nb},makeRhythm({f:b.f.slice(),ts:'4/4',nb:b.nb,tie:false,snd:'clap',seed},{fnew:b.fnew})));
+  if(b.k==='read')return prep(Object.assign(base,{notation:'read',nb:b.nb},makeRead(b.gen,b.nb,seed)));
+  const pr=drillParts(D,i,v);return prep(Object.assign(base,makeGroove({a:pr[0],b:pr[1],hh:b.hh})));
+}
+function viewDrills(){
+  document.title=dT('h')+' · '+T('app');
+  const cur=LS.get('drill.cur','1'),did=drillDays().includes(dayKey()),n=drillStreak();
+  view.replaceChildren(h('section',{class:'band'},h('div',{class:'wrap'},
+    h('h1',{class:'drh1',text:dT('h')}),h('p',{class:'secp',text:dT('p')}),
+    h('p',{class:'drtag'},h('span',{text:dT('trial')}),n?h('b',{text:'🔥 '+dT('days',n)}):null),
+    h('ol',{class:'cats drl'},DB.drills.map(D=>h('li',{},h('a',{class:'cat'+(D.id===cur?' cur':''),href:'#drill-'+D.id},
+      h('span',{class:'no',text:D.id}),h('div',{},h('h2',{text:'Drill '+D.id+' · '+tx(D.title)}),h('p',{text:tx(D.desc)})),
+      h('span',{class:'ct',text:D.id===cur&&did?'✓':dT('min')}))))))));
+}
+let DRILL_T=0;
+function viewDrill(D){
+  clearInterval(DRILL_T);
+  document.title='Drill '+D.id+' · '+T('app');
+  LS.set('drill.cur',D.id);
+  const left=D.blocks.map(b=>b.sec),fin=D.blocks.map(()=>false),ver=D.blocks.map(()=>0);
+  let cur=0,pl=null,over=0,last=performance.now(),ui={};
+  const chips=h('div',{class:'gchips drs',role:'group'}),card=h('div',{class:'drb'});
+  const paintChips=()=>chips.replaceChildren(...D.blocks.map((b,i)=>h('button',{type:'button','aria-pressed':String(i===cur&&fin.includes(false)),class:fin[i]?'dn':null,onclick:()=>go(i,false)},(fin[i]?'✓ ':(i+1)+' · ')+dT(b.k),h('small',{text:mmss(left[i])}))));
+  const paintTime=()=>{const b=D.blocks[cur];if(!ui.bar)return;ui.bar.style.width=(left[cur]/b.sec*100)+'%';ui.t.textContent=mmss(left[cur]);
+    ui.msg.textContent=left[cur]<=0?dT('up'):pl&&pl.on()?'':dT('wait');const s=chips.children[cur]&&chips.children[cur].querySelector('small');if(s)s.textContent=mmss(left[cur])};
+  function go(i,play){cur=i;over=0;mount(play);paintChips()}
+  function mount(play){
+    if(ACTIVE)ACTIVE.stop();OBS.forEach(o=>o.disconnect());OBS=[];
+    const b=D.blocks[cur];
+    pl=makePlayer(drillEx(D,cur,ver[cur]),true,'pro',{onLoop:()=>{if(left[cur]<=0)blockEnd()}});ACTIVE=pl;
+    const pr=b.k==='beat'?drillParts(D,cur,ver[cur]):null;
+    ui={bar:h('i'),t:h('b'),msg:h('p',{class:'drmsg'})};
+    card.replaceChildren(
+      h('div',{class:'drh'},h('span',{class:'n',text:cur+1}),h('div',{},h('h2',{text:dT(b.k)}),h('p',{text:b.k==='clap'?dT('clapP'):b.k==='read'?dT('readP'):tx(b.tip)}),
+        pr&&h('p',{class:'drk',text:dT('part')+' '+pr[0]+' + '+pr[1]+' · '+dT('kick')+': '+kickWords(G24[pr[0]-1]+G24[pr[1]-1])}))),
+      h('div',{class:'drtm'},h('div',{class:'pbar'},ui.bar),ui.t,h('button',{class:'newr',type:'button',text:'↻ '+dT('newC'),onclick:()=>{ver[cur]++;mount(pl&&pl.on())}})),
+      ui.msg,
+      ...[pl.modeBar,pl.video,pl.sheet,pl.tp].filter(Boolean));
+    paintTime();
+    if(play)setTimeout(()=>{if(ACTIVE===pl&&!pl.on())pl.toggle()},350);
+  }
+  function blockEnd(){
+    if(fin[cur]&&!pl.on())return;
+    fin[cur]=true;pl.stop();paintChips();
+    const nx=fin.findIndex(f=>!f);
+    if(nx<0)return finish();
+    card.append(h('button',{class:'drnx',type:'button',onclick:()=>go(nx,true)},'✓ '+dT('next')+': '+dT(D.blocks[nx].k)+' →'));
+    card.lastChild.scrollIntoView({block:'nearest'});
+  }
+  function finish(){
+    clearInterval(DRILL_T);if(ACTIVE)ACTIVE.stop();
+    const days=drillDays(),k=dayKey();if(!days.includes(k)){days.push(k);LS.set('drill.days',days.slice(-120))}
+    const n=drillStreak(),nx=DB.drills[DB.drills.indexOf(D)+1];
+    card.replaceChildren(h('div',{class:'drdone'},h('div',{class:'big',text:'🎉'}),h('h2',{text:dT('done')}),
+      h('p',{class:'fire',text:'🔥 '+dT('days',n)}),h('p',{text:dT('tmrw')}),
+      h('div',{class:'hwb'},h('button',{type:'button',text:'↻ '+dT('again'),onclick:()=>viewDrill(D)}),
+        nx&&h('a',{class:'drn2',href:'#drill-'+nx.id,text:'Drill '+nx.id+' →'}),h('a',{class:'drn2',href:'#drill',text:dT('all')}))));
+    paintChips();
+  }
+  DRILL_T=setInterval(()=>{
+    if(!document.contains(chips)){clearInterval(DRILL_T);return}
+    const now=performance.now(),dt=Math.min(1,(now-last)/1000);last=now;
+    if(!pl||!pl.on())return paintTime();
+    if(left[cur]>0){left[cur]=Math.max(0,left[cur]-dt);paintTime()}
+    else if((over+=dt)>30)blockEnd();   // a long round: stop anyway
+  },250);
+  view.replaceChildren(h('section',{class:'band stand'},h('div',{class:'wrap'},
+    h('a',{class:'crumb',href:'#drill',text:'← '+dT('h')}),
+    h('h1',{class:'drh1',text:'Drill '+D.id+' · '+tx(D.title)}),h('p',{class:'drsub',text:tx(D.desc)}),
+    chips,card)));
+  go(0,false);loadSounds();
 }
 // “Zor mu geldi?” box: easier versions written by scripts/easier.py into `easy`; older data: the step before and the topic's lesson
 let EZP=null;

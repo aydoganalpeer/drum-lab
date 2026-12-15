@@ -23,6 +23,7 @@ PAGES = [  # name, hash, what to do before the picture
     ('rehber', '#rehber', None),              # the notation key: drums and strokes
     ('atak', '#e-form-builder', None),
     ('teori', '#t-shuffle', None),
+    ('drill', '#drill-1', None),             # daily drill (its cards follow the date: fixed below)
     ('cocuk', '#cocuk', 'kid'),
     ('minik', '#minik', 'mini'),
 ]
@@ -38,6 +39,7 @@ def shoot(url, dest):
         for name, hsh, mode in PAGES:
             init = "localStorage.setItem('dp.songMode',JSON.stringify(false));" + (f"localStorage.setItem('dp.mode',JSON.stringify('{mode}'));" if mode else '')
             pg = page(b, init, scale=1)
+            if hsh.startswith('#drill'): pg.clock.set_fixed_time('2026-12-15T12:00:00')
             pg.goto(url + hsh); pg.wait_for_timeout(2500)
             pg.add_style_tag(content='*{animation:none!important;transition:none!important;caret-color:transparent!important}')
             pg.screenshot(path=str(dest / f'{name}.png'), full_page=True)

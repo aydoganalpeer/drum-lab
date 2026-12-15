@@ -52,6 +52,8 @@ ayrıntısı ve tarihçesi `docs/notes.md`'de: bir şeye dokunmadan önce orada 
 - `outLat()`: cihazın ses gecikmesi; sesler bu kadar erken planlanır.
 - Şarkı etiketleri: `prep` ölçüye `cue` ('RD'/'HH': sağ el hi-hat ↔ ride geçişi) koyar; `drawLineG` bölüm adını ve "Ride"/"Hi-hat"
   etiketini `.blab` olarak çizer (etiketli satıra 20 px üst bant, `.row.lab`). Test: `tests/test_labels.py`.
+- Günlük drill (deneme): `#drill`, `#drill-N` (`viewDrills`, `viewDrill`, `drillEx`); veri `drills` (`scripts/drills.py`).
+  Test: `tests/test_drill.py`.
 
 ## Bekleyenler (Alper'den)
 - "Super Simple Beginner Songs" (5-10 çok kolay şarkı), çocuk şarkılarının 4. seviye notaları, Stiller/Ataklar notaları.

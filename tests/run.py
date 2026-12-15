@@ -8,7 +8,7 @@
 Needs Python with Playwright and Pillow, and npm (VexFlow is fetched once into tests/.cache)."""
 import os, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(__file__))
-import test_data, test_labels, test_play, test_shots, test_sync
+import test_data, test_drill, test_labels, test_play, test_shots, test_sync
 from common import ENGINE
 
 quick = '--quick' in sys.argv
@@ -19,6 +19,7 @@ if '--approve-shots' in sys.argv:
 else:
     reports.append(test_shots.run())
 reports.append(test_labels.run())
+reports.append(test_drill.run())
 if not quick:
     reports.append(test_sync.run())
 reports.append(test_play.run(quick))
