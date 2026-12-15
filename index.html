@@ -532,7 +532,7 @@ body.hasfab{padding-bottom:86px}
 .drdone{text-align:center;padding:20px 0 8px}.drdone .big{font-size:56px;line-height:1}.drdone h2{margin:10px 0 6px;font-size:26px}
 .drdone .fire{font-size:20px;font-weight:800;color:#ffb347;margin:0 0 6px}.drdone p{margin:0 0 16px;color:#d6d6da}.drdone .hwb{justify-content:center}
 .drdone .hwb button{background:#fff;color:#111;border-color:#fff}.drdone .hwb a.drn2{background:transparent;border-color:#55555b;color:#f3f3f3}
-.moew{margin:0 0 14px}.moecv{display:block;width:100%;border-radius:14px;background:#1b1b1f}
+.moew{margin:0 0 14px}.doc .moew{background:var(--hw);color:#f3f3f3;border-radius:16px;padding:10px}.moecv{display:block;width:100%;border-radius:14px;background:#1b1b1f}
 .moec{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
 .first span{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--red);border-radius:12px;padding:3px 10px}
 .firstb{margin-left:8px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#fff;background:var(--red);border-radius:10px;padding:2px 8px;vertical-align:middle}
@@ -2543,6 +2543,13 @@ const MOE=(()=>{
     K.forEach(k=>{k.t=((k.t%Lb)+Lb)%Lb;if(!k.hit&&hs!==1){k.h*=hs;k.d=[k.d[0],k.d[1]*hs,k.d[2]]}});K.sort((a,b)=>a.t-b.t);
     return {K,Lb};
   }
+  // full strokes (lesson 3, the clean stroke): from about 8 in, touch the head and come straight back up
+  function fullKeys(notes,Lb){
+    const n=notes.length;if(!n)return null;const K=[],HI={d:[.6,3.2,-.8],sw:16,h:8};
+    for(let i=0;i<n;i++){const t=notes[i].t,t2=notes[(i+1)%n].t+(i+1===n?Lb:0),g=t2-t;
+      K.push({t,d:[0,-.3,0],sw:0,h:0,hit:'F'},Object.assign({t:t+Math.min(.4*g,.45)},HI));
+      if(g>1)K.push(Object.assign({t:t2-Math.min(.35*g,.4)},HI))}
+    K.forEach(k=>{k.t=((k.t%Lb)+Lb)%Lb});K.sort((a,b)=>a.t-b.t);return {K,Lb}}
   const col=(k,c)=>c<3?k.d[c]:c===3?k.sw:c===4?k.h:k.pi;
   function interp(P,u){
     if(!P)return LOW;
@@ -2573,6 +2580,7 @@ const MOE=(()=>{
         else{if(hh){R[1].push({t,acc:hh===2});on[1]='hh'}
           // the backbeat: a full stroke from up high
           if(sn)R[hh||ln.bars.some(b=>b.HH&&b.HH.some(v=>v))?-1:1].push({t,acc:true})}}}
+    if(ex.stroke==='full'){const P={1:fullKeys(R[1],ln.map.length*X.res/X.sub),'-1':fullKeys(R[-1],ln.map.length*X.res/X.sub)};[1,-1].forEach(k=>{if(P[k])P[k].on='sn'});return P}
     const Lb=ln.map.length*X.res/X.sub,grv=!ln.st&&on[1]==='hh',P={1:on[1]==='hh'&&R[1].length?hhKeys(R[1],Lb):handKeys(R[1],Lb,1),'-1':handKeys(R[-1],Lb,grv?.65:1)};
     [1,-1].forEach(k=>{if(P[k])P[k].on=on[k]});P.hh=on[1]==='hh';
     return P;
@@ -2847,8 +2855,155 @@ const LES=(()=>{
     count(g,V,m,hide,st){if(m.beat==null)return;const n=Math.floor(m.beat)%4,w=30,x0=V.W-4*w+4,y=26;
       for(let k=0;k<4;k++){const on=k===n,hit=st.anim==='chick'?k%2===1:true;g.font=(on?'800 22px':'700 17px')+' system-ui,sans-serif';g.textAlign='center';
         g.fillStyle=on?(hit?NC:'#f3f3f3'):hit?'rgba(108,198,255,.55)':'#6a6a72';g.fillText(String(k+1),x0+k*w,y)}g.textAlign='left'},
+    strokeLab(g,V,m,hide,st){const ok=st.stroke==='full',T0=ok?{tr:'değ ve bırak: geri seker ✓',nl:'raak en laat los: hij stuitert terug ✓',en:'touch and let go: it bounces back ✓'}:st.stroke==='press'?{tr:'deriye bastırmak: ses boğulur ✗',nl:'in het vel drukken: de klank smoort ✗',en:'pressing into the head: the sound chokes ✗'}:{tr:'sıkı tutmak: geri sekemez ✗',nl:'te vast: hij kan niet terugstuiteren ✗',en:'squeezing: it can’t bounce back ✗'};
+      g.font='700 15px system-ui,sans-serif';const w=g.measureText(tx(T0)).width;g.fillStyle='rgba(12,12,14,.8)';g.fillRect(10,V.H-38,w+10,24);g.fillStyle=ok?NC:'#ff6b66';g.fillText(tx(T0),15,V.H-20)},
     balance(g,V,m){const A=V.p([0,B.seat,HIP[2]]);g.beginPath();g.moveTo(A[0],A[1]+8);g.lineTo(A[0],A[1]+80);g.strokeStyle=NC;g.lineWidth=3;g.setLineDash([6,6]);g.stroke();g.setLineDash([]);lab(g,tx({tr:'ağırlık taburenin ortasında',nl:'gewicht midden op de kruk',en:'weight over the middle of the throne'}),A[0]+12,A[1]+60)},
   };
+  // ---- the hand (lesson 3, spec 6): a right hand holding a stick, in its own frame: X from the wrist to the knuckles,
+  // Y the back of the hand, Z toward the thumb (inches). Fingers bend toward -Y. The stick lies across the palm from the
+  // heel of the hand to between the thumb and the first joint of the index finger: the fulcrum HF, a third from the butt.
+  // Grips turn the whole hand about the forearm: German palm down (0), American 45, French thumb up (90).
+  const HSR=.29,HF=[4.0,-1.55,1.15],HSD=unit([3,-.4,2]),HB=sub(HF,mul(HSD,16/3)),HT=add(HF,mul(HSD,16-16/3));
+  const FING=[{m:[3.4,-.15,.95],L:[1.75,1.05,.8],r:[.37,.34,.3],sp:.12},{m:[3.55,-.15,.3],L:[1.95,1.2,.85],r:[.39,.35,.31],sp:0},
+    {m:[3.35,-.15,-.35],L:[1.8,1.1,.85],r:[.37,.33,.3],sp:-.1},{m:[3.0,-.15,-.95],L:[1.4,.85,.75],r:[.33,.3,.27],sp:-.22}];
+  function segLine(a,b,p,d){ // distance between segment a-b and the line through p along d
+    const u=sub(b,a),w=sub(a,p),A=dot(u,u),Bq=dot(u,d),C=dot(d,d),Dd=dot(u,w),Ee=dot(d,w),den=A*C-Bq*Bq;
+    let s=den>1e-9?(Bq*Ee-C*Dd)/den:0;s=Math.max(0,Math.min(1,s));const q=add(a,mul(u,s)),t=dot(sub(q,p),d)/C;return len(sub(q,add(p,mul(d,t))))}
+  function fingerPts(f,a1,a2,a3){const d0=unit([1,0,f.sp]),dir=t=>add(mul(d0,Math.cos(t)),[0,-Math.sin(t),0]);
+    const P0=f.m,P1=add(P0,mul(dir(a1),f.L[0])),P2=add(P1,mul(dir(a1+a2),f.L[1])),P3=add(P2,mul(dir(a1+a2+a3),f.L[2]));return [P0,P1,P2,P3]}
+  // bend each finger until the given phalanx rests on the stick (gap: how loose); the others stay clear of it
+  function fingers(gap,tight){return FING.map((f,k)=>{const want=k===0?1:2;let best=null;
+    for(let a1=0;a1<=95;a1+=2.5)for(let a2=10;a2<=110;a2+=2.5){const a3=(tight?.9:.7)*a2,P=fingerPts(f,a1*D,a2*D,a3*D);
+      const ds=[0,1,2].map(j=>segLine(P[j],P[j+1],HF,HSD)-HSR-f.r[j]),g=k===0?0:gap;
+      if(ds.some((x,j)=>j!==want&&x<-.02))continue;
+      const mq=mul(add(P[want],P[want+1]),.5),tq=dot(sub(mq,HF),HSD),sp=add(HF,mul(HSD,tq));if(mq[1]>sp[1]-.1)continue;
+      const e=Math.abs(ds[want]-g)+(tight?0:.004*Math.abs(a1-.85*a2)+.001*(a1+a2));if(!best||e<best.e)best={e,P}}
+    return best?best.P:fingerPts(f,.6,1,.7)})}
+  function thumbPts(){const n=unit(sub([0,.75,.65],mul(HSD,dot([0,.75,.65],HSD)))),C=[.95,-.35,1.1];
+    const T2=add(add(HF,mul(HSD,-.45)),mul(n,HSR+.33)),T3=add(add(HF,mul(HSD,.65)),mul(n,HSR+.3));
+    const d=sub(T2,C),dl=len(d),a=unit(d),L1=1.7,L2=1.25,al=(L1*L1-L2*L2+dl*dl)/(2*dl),rad=Math.sqrt(Math.max(0,L1*L1-al*al));
+    const pole=unit(sub([0,1,.3],mul(a,dot([0,1,.3],a))));return [C,add(add(C,mul(a,al)),mul(pole,rad)),T2,add(T2,mul(unit(sub(T3,T2)),1.1))]}
+  const HAND0={f:fingers(.06,false),t:thumbPts()},HANDT={f:fingers(-.02,true),t:thumbPts()};
+  const rollX=(q,a)=>{const c=Math.cos(a),s=Math.sin(a);return [q[0],q[1]*c-q[2]*s,q[1]*s+q[2]*c]};
+  // the hand drawn into a list (painter's order), turned by roll (rad), in a camera given by az/el (deg)
+  function camView(az,el,W,Hh,pts,mirX){
+    const A=az*D,E=el*D,fw=[Math.cos(E)*Math.sin(A),Math.sin(E),Math.cos(E)*Math.cos(A)],rt=unit(cross([0,1,0],fw)),up=cross(fw,rt);
+    const raw=q=>[(mirX?-1:1)*dot(q,rt),-dot(q,up),1],ps=pts.map(raw);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+    ps.forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});
+    const k=Math.min((W-28)/(x1-x0),(Hh-48)/(y1-y0)),ox=W/2-k*(x0+x1)/2,oy=(Hh+20)/2-k*(y0+y1)/2;
+    return {kind:'cam',p:q=>{const r=raw(q);return [ox+k*r[0],oy+k*r[1],k]},cam:()=>fw,dep:q=>dot(q,fw),W,H:Hh,k}}
+  const HC={R:'#ff7a1a',Ro:'#a34a0c',bad:'#e5322d'};
+  function handList(V,roll,hd,opt){
+    const L=[],T=q=>rollX(q,roll),o=opt||{},oc=o.oc||HC.Ro;let d0=1e9,d1=-1e9;
+    // skin shaded by depth: nearer is lighter
+    const skin=d=>{const a=Math.max(0,Math.min(1,(d-d0)/Math.max(1e-6,d1-d0)));return 'rgb('+Math.round(214+41*a)+','+Math.round(92+58*a)+','+Math.round(18+40*a)+')'};
+    const cap2=(a,b,r,c,oc2)=>{const d=(V.dep(T(a))+V.dep(T(b)))/2;if(!c){d0=Math.min(d0,d);d1=Math.max(d1,d)}
+      L.push({d,f:g=>{const A=V.p(T(a)),Bq=V.p(T(b));g.lineCap='round';
+      g.strokeStyle=oc2||oc;g.lineWidth=r*2*A[2]+3;g.beginPath();g.moveTo(A[0],A[1]);g.lineTo(Bq[0],Bq[1]);g.stroke();
+      g.strokeStyle=c||skin(d);g.lineWidth=r*2*A[2];g.stroke()}})};
+    // stick in short pieces (each with its own depth)
+    for(let i=0;i<14;i++){const a=add(HB,mul(sub(HT,HB),i/14)),b=add(HB,mul(sub(HT,HB),(i+1)/14));cap2(a,b,HSR,M.STICK,'#b89a6a')}
+    // forearm and palm
+    const fa=o.arm==null?4:o.arm;for(let i=0;i<fa;i++)cap2([-1.75*fa+i*1.75,-.15,0],[-1.75*fa+(i+1)*1.75,-.15,0],1.05-.04*(i+4-fa));
+    const pal=[];[[.2,.9],[.2,-.9],[3.4,1.1],[3.6,.3],[3.4,-.4],[3.05,-1.05],[1.1,-1.05],[1.3,1.25]].forEach(([x,z])=>[.3,-.6].forEach(y=>pal.push([x,y,z])));
+    pal.push([1.1,-.85,-.75],[1.3,-.8,.95]);
+    const pd=V.dep(T([1.8,-.15,0]));L.push({d:pd,f:g=>{const P=hull(pal.map(q=>V.p(T(q))));polyPath(g,P);g.fillStyle=skin(pd);g.fill();g.lineWidth=2;g.strokeStyle=oc;g.stroke()}});
+    hd.f.forEach((P,k)=>[0,1,2].forEach(j=>cap2(P[j],P[j+1],FING[k].r[j])));
+    const t=hd.t;cap2(t[0],t[1],.52);cap2(t[1],t[2],.42);cap2(t[2],t[3],.37);
+    return L;
+  }
+  // hand steps: close-up of the right hand (view 'hand': cam [az, el] in degrees, roll, tight), the three grips side by
+  // side (view 'grips'), the balance point (view 'balance': three sticks bouncing, held at the back, a third, the middle)
+  const HL={fulcrum:{tr:'denge noktası',nl:'balanspunt',en:'balance point'},thumb:{tr:'başparmak',nl:'duim',en:'thumb'},
+    index:{tr:'işaret parmağının ilk boğumu',nl:'eerste kootje van de wijsvinger',en:'first joint of the index finger'},
+    loose:{tr:'gevşek, sıkmadan',nl:'los, niet knijpen',en:'loose, no squeezing'},butt:{tr:'arka uç avucun etli kısmında',nl:'achtereind in de muis van je hand',en:'butt end in the heel of the hand'},
+    gap:{tr:'küçük boşluk: sorun değil',nl:'kleine opening: geen probleem',en:'a small gap is fine'},good:{tr:'gevşek ✓',nl:'los ✓',en:'loose ✓'},bad:{tr:'sıkı ✗',nl:'te vast ✗',en:'too tight ✗'}};
+  const handPts=(hd,wide)=>[[-2.5,0,0],[0,.4,0],[0,-.9,0],...FING.map(f=>f.m),...hd.f.map(P=>P[3]),hd.t[3],hd.t[1],add(HF,mul(HSD,wide?6:2.5)),sub(HF,mul(HSD,wide?6:4.2)),[3.5,.6,0]];
+  function drawHand(g,st,t,W,Hh){
+    const tight=st.anim==='tight'?(Math.floor(t/2.2)%2===1):!!st.tight,hd=tight?HANDT:HAND0,roll=(st.roll||45)*D;
+    const V=camView(st.cam[0],st.cam[1],W,Hh,handPts(hd,st.wide).map(q=>rollX(q,roll)),false);
+    handList(V,roll,hd,Object.assign({arm:1},tight&&st.anim==='tight'?{oc:HC.bad}:{})).sort((a,b)=>a.d-b.d).forEach(x=>x.f(g));
+    const P=q=>V.p(rollX(q,roll)),mid=(a,b)=>mul(add(a,b),.5),at={fulcrum:HF,thumb:hd.t[3],index:mid(hd.f[0][1],hd.f[0][2]),loose:hd.f[2][3],butt:HB,gap:mid(hd.t[1],hd.f[0][0])};
+    (st.notes||[]).forEach(n=>{if(n==='state'){const ok=!tight;lab(g,tx(ok?HL.good:HL.bad),14,Hh-18);return}
+      const q=at[n];if(!q)return;const A=P(q);g.beginPath();g.arc(A[0],A[1],6,0,7);g.fillStyle=NC;g.fill();
+      const tx0=tx(HL[n]);g.font='700 15px system-ui,sans-serif';const w=g.measureText(tx0).width;lab(g,tx0,Math.max(8,Math.min(W-w-12,A[0]+12)),A[1]+(n==='butt'||n==='loose'?28:-12))});
+    return {tight,hd:{f:hd.f,t:hd.t,F:HF,S:HSD}};
+  }
+  // the fulcrum, drawn flat from the thumb side: the stick across, the thumb pad on it and the first joint of the index
+  // finger under it, a third from the butt; the other fingers hang loosely under the stick
+  function drawFulcrum(g,W,Hh){
+    const y=Hh*.56,x0=22,x1=W-22,xf=x0+(x1-x0)/3,sk=11,sh=(c,o)=>{g.fillStyle=c;g.strokeStyle=o||HC.Ro;g.lineWidth=2};
+    const blob=(pts,c)=>{sh(c);g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i+=3)g.bezierCurveTo(...pts[i],...pts[i+1],...pts[i+2]);g.closePath();g.fill();g.stroke()};
+    const hook=(a,b,c,d,w,col)=>{g.lineCap='round';g.strokeStyle=HC.Ro;g.lineWidth=w+4;g.beginPath();g.moveTo(...a);g.bezierCurveTo(...b,...c,...d);g.stroke();g.strokeStyle=col;g.lineWidth=w;g.stroke()};
+    // fingers behind the stick (middle, ring, little)
+    [[58,'#d9661a',22],[86,'#cf5f16',21],[110,'#c55813',19]].forEach(([dx,c,w])=>hook([xf-dx+8,y-58],[xf-dx+42,y-30],[xf-dx+30,y+36],[xf-dx-4,y+30],w,c));
+    // the stick
+    g.lineCap='round';g.strokeStyle='#b89a6a';g.lineWidth=sk*2+3;g.beginPath();g.moveTo(x0,y);g.lineTo(x1,y);g.stroke();g.strokeStyle=M.STICK;g.lineWidth=sk*2;g.stroke();
+    g.fillStyle=M.BEAD;g.beginPath();g.ellipse(x1+2,y,9,11,0,0,7);g.fill();
+    // back of the hand, then the index finger hooked under the stick, then the thumb lying on it
+    blob([[x0+4,y-36],[x0+30,y-92],[xf-70,y-104],[xf-12,y-74],[xf+4,y-62],[xf-6,y-40],[xf-30,y-34],[xf-60,y-30],[x0+40,y-14],[x0+4,y-36]],'#f08a2e');
+    hook([xf-26,y-60],[xf+20,y-46],[xf+24,y+26],[xf-14,y+24],24,'#ff9a3c');
+    blob([[xf-92,y-40],[xf-60,y-34],[xf-10,y-30],[xf+44,y-24],[xf+62,y-22],[xf+62,y-10],[xf+44,y-10],[xf-20,y-12],[xf-70,y-14],[xf-92,y-40]],'#ffa64d');
+    g.fillStyle='#ffd2a6';g.beginPath();g.ellipse(xf+48,y-17,9,5,0,0,7);g.fill();
+    // the balance point and the third
+    g.beginPath();g.arc(xf,y,7,0,7);g.fillStyle=NC;g.fill();
+    g.strokeStyle=NC;g.lineWidth=2;g.setLineDash([5,5]);g.beginPath();g.moveTo(x0,y+84);g.lineTo(xf,y+84);g.stroke();g.setLineDash([]);
+    [x0,xf].forEach(x=>{g.beginPath();g.moveTo(x,y+76);g.lineTo(x,y+92);g.stroke()});
+    lab(g,'⅓',(x0+xf)/2-6,y+110);
+    lab(g,tx(HL.thumb),xf+70,y-36);lab(g,tx(HL.fulcrum),xf+30,y+30);lab(g,tx(HL.index),Math.min(xf+30,W-250),y+56);
+  }
+  // the three grips, seen from the front as the drummer looks at the back of the hand: how far the hand turns
+  function drawGrips(g,W,Hh){
+    const G3=[[0,'German',{tr:'avuç aşağı · güç',nl:'handpalm omlaag · kracht',en:'palm down · power'}],[45,'American',{tr:'ikisinin arası · bizim',nl:'ertussenin · onze keuze',en:'in between · ours'}],[90,'French',{tr:'başparmak yukarı · kontrol',nl:'duim omhoog · controle',en:'thumb up · control'}]];
+    const cw=W/3,cy=Hh*.4;
+    G3.forEach(([r,nm,ds],k)=>{const cx=cw*k+cw/2,a=r*D,on=k===1;g.save();g.translate(cx,cy);
+      // the drum head below, for the horizon
+      g.strokeStyle='#55555e';g.lineWidth=3;g.beginPath();g.moveTo(-cw*.4,Hh*.24);g.lineTo(cw*.4,Hh*.24);g.stroke();
+      g.rotate(a);
+      // the hand from the front: back of the hand (rounded), the thumb on the thumb side, the stick coming at you
+      const hw=Math.min(46,cw*.36),hh2=24;g.fillStyle=on?'#ff9a3c':'#e07a28';g.strokeStyle=HC.Ro;g.lineWidth=2;
+      g.beginPath();g.roundRect(-hw,-hh2,hw*2,hh2*2,14);g.fill();g.stroke();
+      g.beginPath();g.ellipse(-hw-4,6,10,16,-.5,0,7);g.fill();g.stroke();
+      g.fillStyle=M.STICK;g.strokeStyle='#b89a6a';g.beginPath();g.arc(-hw*.35,hh2+4,10,0,7);g.fill();g.stroke();
+      // the palm side, with an arrow
+      g.strokeStyle=NC;g.fillStyle=NC;g.lineWidth=2.5;g.beginPath();g.moveTo(hw*.35,hh2);g.lineTo(hw*.35,hh2+26);g.stroke();
+      g.beginPath();g.moveTo(hw*.35-6,hh2+19);g.lineTo(hw*.35,hh2+28);g.lineTo(hw*.35+6,hh2+19);g.fill();
+      g.restore();
+      g.textAlign='center';g.font='800 15px system-ui,sans-serif';g.fillStyle=on?'#fff':'#c9c9cf';g.fillText(nm+(r?' · '+r+'°':' · 0°'),cx,Hh*.74);
+      g.font='600 12px system-ui,sans-serif';g.fillStyle=on?NC:'#9a9aa3';tx(ds).split(' · ').forEach((x,j)=>g.fillText(x,cx,Hh*.74+18+j*16));g.textAlign='left'});
+    lab(g,tx({tr:'↓ avucun baktığı yön · arkadan bakış',nl:'↓ waar je handpalm naar wijst · van achteren',en:'↓ where the palm faces · seen from behind'}),10,24);
+  }
+  // the balance point: the same stick dropped onto the head held at three places; it bounces most from a third
+  function drawBalance(g,t,W,Hh){
+    const rows=[[.12,.55,{tr:'arka uçtan',nl:'bij het achtereind',en:'at the butt end'}],[1/3,.82,{tr:'üçte birden ✓',nl:'op een derde ✓',en:'a third up ✓'}],[.5,.45,{tr:'ortadan',nl:'in het midden',en:'in the middle'}]];
+    const rh=(Hh-30)/3,sl=W*.8,x0=W*.1;
+    rows.forEach(([f,e,nm],k)=>{const y0=30+k*rh,hy=y0+rh*.78,fx=x0+sl*f,py=hy-rh*.2;
+      // bounces: each lower and quicker than the one before, until they die out
+      const T=(t%4.4)-.2;let a=0,tt=T,amp=1,n=0;if(T<0)a=1;else{for(;n<30&&amp>.03;n++){const p=.55*Math.sqrt(amp);if(tt<p){a=amp*Math.sin(Math.PI*tt/p);break}tt-=p;amp*=e}}
+      const ang=Math.atan2(py-(hy-6),sl*(1-f))*(1-a)+(-.5)*a*0;const tipY=hy-6-a*rh*.38,tipX=x0+sl;
+      g.fillStyle='#e6e6ea';g.fillRect(x0+sl*.6,hy,sl*.5,4);
+      g.strokeStyle=M.STICK;g.lineWidth=6;g.lineCap='round';const bx=fx-(tipX-fx)*(f/(1-f)),by=py-(tipY-py)*(f/(1-f));
+      g.beginPath();g.moveTo(bx,by);g.lineTo(tipX,tipY);g.stroke();
+      g.fillStyle=k===1?NC:'#9a9aa3';g.beginPath();g.moveTo(fx,py+4);g.lineTo(fx-8,py+18);g.lineTo(fx+8,py+18);g.closePath();g.fill();
+      g.font=(k===1?'800 ':'700 ')+'14px system-ui,sans-serif';g.fillStyle=k===1?NC:'#c9c9cf';g.fillText(tx(nm),x0,y0+14);
+      const how=k===1?{tr:'çok seker',nl:'stuitert veel',en:'bounces a lot'}:{tr:'az seker',nl:'stuitert weinig',en:'bounces little'};
+      g.font='600 12px system-ui,sans-serif';g.fillStyle=k===1?NC:'#9a9aa3';g.textAlign='right';g.fillText(tx(how),W-14,y0+14);g.textAlign='left'});
+  }
+  // the stroke on the snare, from the side: 'full' (drop from ~8 in, it touches and comes back up), 'press' (pressed into
+  // the head), 'tight' (squeezed: it can't bounce back). A cycle of 1.6 s; t in seconds
+  function strokeArm(kind,t){
+    const E=x=>x<=0?0:x>=1?1:x*x*(3-2*x),q=t%1.6,hi=[.6,3.2,-.8],lo=[0,0,0],L=(a,b,s)=>add(a,mul(sub(b,a),s));
+    let h=8,d=hi,sw=16,hit=null;
+    if(q<.25){}else if(q<.55){const s=Math.pow((q-.25)/.3,2);h=8*(1-s);d=L(hi,lo,s);sw=16*(1-s)}
+    else{const a=q-.55;hit=a;
+      if(kind==='full'){const s=E(a/.38);h=8*s;d=L(lo,hi,s);sw=16*s}
+      else if(kind==='press'){if(a<.7){h=0;d=[0,-.45,0];sw=0}else{const s=E((a-.7)/.3);h=8*s;d=L([0,-.45,0],hi,s);sw=16*s}}
+      else{if(a<.12){h=1.2*Math.sin(Math.PI*a/.24);d=lo;sw=0}else if(a<.55){h=1.2;d=[0,.1,0];sw=2}else{const s=E((a-.55)/.45);h=1.2+6.8*s;d=L([0,.1,0],hi,s);sw=16*s}}}
+    return {arm:M.arm(d,sw,h,1),hit,h};
+  }
+  function rings(g,V,kind,hit){if(hit==null)return;const life=kind==='full'?.9:kind==='press'?.18:.35,n=kind==='full'?3:kind==='press'?1:2;if(hit>life)return;
+    const C=V.p([0,.2,0]);for(let i=0;i<n;i++){const a=hit/life,r=12+i*14+a*40;g.beginPath();g.arc(C[0],C[1]-4,r,Math.PI*1.15,Math.PI*1.85);
+      g.strokeStyle=kind==='full'?'rgba(108,198,255,'+(1-a)*.9+')':'rgba(229,50,45,'+(1-a)*.9+')';g.lineWidth=3;g.stroke()}}
   const FIT={
     all:m=>[B.head,[0,B.head[1]+5,0],[0,FL,HIP[2]-8],[0,FL,24],[-20,0,0],[30,0,0],KIT.crash.c],
     body:m=>[add(B.head,[0,5,0]),[0,FL,HIP[2]-8],[0,FL,9],[0,0,-30],[12,0,8]],
@@ -2877,9 +3032,12 @@ const LES=(()=>{
     function draw(){
       if(!W)return;const st=S[i],g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#1b1b1f';g.fillRect(0,0,W,Hh);
       const t=(performance.now()-t0)/1000,yaw=st.anim==='yaw'?Math.sin(t*2*Math.PI/4)*35*D:0,lift=st.anim==='lift'?(.5-.5*Math.cos(t*2*Math.PI/3))*10*D:0;
+      if(st.view==='hand'||st.view==='grips'||st.view==='balance'||st.view==='fulcrum'){const info=st.view==='hand'?drawHand(g,st,t,W,Hh):st.view==='grips'?drawGrips(g,W,Hh):st.view==='fulcrum'?drawFulcrum(g,W,Hh):drawBalance(g,t,W,Hh);
+        if(window.__dlLes)window.__dlLes(i,st,{special:st.view,info,t},KIT);return}
       const ped=st.ped?pedStep(st,t):null,m=model(yaw,lift,!!st.rest,ped&&ped.ps);if(ped)m.beat=ped.beat;
+      const sk=st.stroke?strokeArm(st.stroke,t):null;if(sk){m.R['1']=sk.arm;m.stroke=sk}
       const hide=new Set(st.hide||[]),V=makeView(st.view||'side',st.view==='top'?true:mir(),W,Hh,(FIT[st.fit||'all']||FIT.all)(m));
-      build(V,m,hide).sort((a,b)=>a.d-b.d).forEach(x=>x.f(g));
+      build(V,m,hide).sort((a,b)=>a.d-b.d).forEach(x=>x.f(g));if(sk)rings(g,V,st.stroke,sk.hit);
       (st.notes||[]).forEach(n=>N[n]&&N[n](g,V,m,hide,st));
       g.font='700 11px system-ui,sans-serif';g.fillStyle='#9a9aa3';g.fillText(({front:T('moeFront')+(mir()?' · '+T('moeMir'):''),side:T('moeSide'),sideL:T('lesLeft'),top:T('lesTop')}[st.view||'side']||'').toUpperCase(),12,20);
       if(window.__dlLes)window.__dlLes(i,st,m,KIT);
@@ -3181,7 +3339,7 @@ function viewLesson(ls){
     else if(b.t==='songs'){const es=(b.items||[]).map(exById).filter(Boolean);if(es.length)doc.append(h('ol',{class:'tsteps'},es.map(e=>stepCard(e,e.yt?'♪':'→',null,tx(e.title)))))}
     else if(b.t==='fig'){doc.append(LES.make(b).el)}
     else if(b.t==='key'||b.t==='symbols'){const f=h('div',{class:'keyfig'});doc.append(f);keys.push([f,b.t])}
-    else if(b.t==='ex'&&b.ex){const ex=prep(b.ex);if(!ex.L.length)return;const pl=makePlayer(ex,false),fg=b.anim==='pedal'?LES.live(ex,pl):null;doc.append(h('figure',{class:'fig'},b.cap&&h('figcaption',{text:tx(b.cap)}),fg&&fg.el,pl.sheet,pl.tp))}
+    else if(b.t==='ex'&&b.ex){const ex=prep(b.ex);if(!ex.L.length)return;const pl=makePlayer(ex,false),fg=b.anim==='pedal'?LES.live(ex,pl):b.anim==='moeller'?MOE.make(ex):null;if(fg&&fg.attach)fg.attach(pl);doc.append(h('figure',{class:'fig'},b.cap&&h('figcaption',{text:tx(b.cap)}),fg&&fg.el,pl.sheet,pl.tp))}
   });
   const dm=demoBox(ls.demo);if(dm)doc.prepend(dm);
   doc.append(pnav(pv&&['#t-'+pv.id,tx(pv.title)],nx&&['#t-'+nx.id,tx(nx.title)]));

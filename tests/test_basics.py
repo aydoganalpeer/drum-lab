@@ -13,13 +13,17 @@
   (the heel on the plate); the leg lifts before a stroke and the board is down at the note; release lets the beater off
   the head at once, bury keeps it there; the hi-hat pedal closes and opens, and in "2 and 4" closes only on 2 and 4;
   under it two play-along exercises whose feet follow the player: the beater on the head and the hi-hat closed at their
-  notes, off between them"""
+  notes, off between them
+- Lesson 3, holding the sticks and the basic stroke (Alper 15 Dec: before Moeller): 9 drawings; the clean stroke comes
+  back up high after it touches the head, pressing keeps it on the head, squeezing lets it bounce only a little; the
+  hand step shows loose and tight in turn; under it R L R L quarter notes with the figure: the stick on the head at its
+  notes and up high between them"""
 import math
 from playwright.sync_api import sync_playwright
 from common import EX, Report, launch, page, server
 
-HOOK = ("window.__ls=[];window.__dlLes=(i,st,m,K)=>{window.__kit=K;__ls.push({i,t:performance.now(),yaw:m.yaw,rest:m.rest,legs:{R:m.legs[1],L:m.legs[-1]},R:m.R['1'],Lh:m.R['-1'],"
-        "beat:m.beat,feet:m.feet&&{R:{p:m.feet[1].p,heel:m.feet[1].heel,plate:m.feet[1].b.at(1.2,.35)},L:{p:m.feet[-1].p}}})};"
+HOOK = ("window.__ls=[];window.__dlLes=(i,st,m,K)=>{window.__kit=K;__ls.push({i,t:performance.now(),yaw:m.yaw,rest:m.rest,legs:m.legs&&{R:m.legs[1],L:m.legs[-1]},R:m.R&&m.R['1'],Lh:m.R&&m.R['-1'],"
+        "beat:m.beat,sp:m.special||null,tight:m.info&&m.info.tight,stroke:m.stroke&&{h:m.stroke.h,hit:m.stroke.hit},feet:m.feet&&{R:{p:m.feet[1].p,heel:m.feet[1].heel,plate:m.feet[1].b.at(1.2,.35)},L:{p:m.feet[-1].p}}})};"
         "window.__pd=[];window.__dlPed=(u,a,c)=>__pd.push([u,a,c]);")
 
 
@@ -40,8 +44,8 @@ def run():
         pg = page(b, HOOK, errors=errs, scale=1)
         pg.goto(url + '#d-baslangic'); pg.wait_for_selector('.tsteps')
         items = pg.eval_on_selector_all('.tsteps li > *', 'e=>e.map(x=>[x.tagName,x.getAttribute("href"),x.textContent])')
-        R.check(len(items) == 3 and items[0][1] == '#t-oturus' and items[1][1] == '#t-bas-davul-teknigi' and items[2][0] == 'DIV' and 'Yakında' in items[2][2],
-                f'konu sayfası: oturuş ve pedal dersleri açık, tutuş "Yakında" ({[i[1] for i in items]})')
+        R.check([i[1] for i in items] == ['#t-oturus', '#t-bas-davul-teknigi', '#t-baget-tutusu'],
+                f'konu sayfası: üç ders de açık ({[i[1] for i in items]})')
         R.check(pg.locator('.first').count() == 1, 'konu sayfasında "Önce bu"')
 
         pg.goto(url + '#t-oturus'); pg.wait_for_selector('.lescv'); pg.wait_for_timeout(400)
@@ -91,6 +95,7 @@ def run():
         pg.close()
 
         pedals(R, b, url, errs)
+        grip(R, b, url, errs)
         kd = page(b, "localStorage.setItem('dp.mode',JSON.stringify('kid'));", errors=errs, scale=1)
         kd.goto(url + '#'); kd.wait_for_selector('.kcard')
         R.check(kd.locator('a.kcard[href="#d-baslangic"]').count() == 1, 'çocuk ana sayfasında Başlangıç kartı')
@@ -149,6 +154,43 @@ def pedals(R, b, url, errs):
         if not lo or lo[col] > lim or d4(lo[0], note) > .05: bad.append(f'{note + 1}: değmiyor')
         if far and min(x[col] for x in far) < air: bad.append(f'{other + 1}: havada değil')
     R.check(len(pd) > 100 and not bad, f'birlikte çalma: tokmak 1 ve 3’te deride, hi-hat 2 ve 4’te kapalı, aralarda açık ({len(pd)} kare) {bad}')
+    pg.close()
+
+
+def grip(R, b, url, errs):
+    pg = page(b, HOOK + "window.__an=[];window.__dlAnim=(u,r,l)=>__an.push([u,r,l]);", errors=errs, scale=1)
+    pg.goto(url + '#t-baget-tutusu'); pg.wait_for_selector('.lescv'); pg.wait_for_timeout(400)
+    dots = pg.locator('.les').first.locator('.lesdots button'); n = dots.count()
+    R.check(n == 9, f'tutuş dersi 9 adım ({n})')
+    seen, blank = {}, []
+    for i in range(n):
+        dots.nth(i).click(); pg.wait_for_timeout(300 if i not in (4, 6, 7, 8) else 4800 if i == 4 else 3400)
+        seen[i] = pg.evaluate('__ls.filter(x=>x.i==%d)' % i)
+        px = pg.evaluate("(()=>{const c=document.querySelector('.lescv'),g=c.getContext('2d'),d=g.getImageData(0,0,c.width,c.height).data;let n=0;for(let k=0;k<d.length;k+=4*37)if(Math.abs(d[k]-27)+Math.abs(d[k+1]-27)+Math.abs(d[k+2]-31)>30)n++;return n/(d.length/4/37)})()")
+        if px < .04: blank.append(i + 1)
+    R.check(not blank, f'her adım çiziliyor (boş adım: {blank or "yok"})')
+    tt = {f['tight'] for f in seen[4]}
+    R.check(tt == {True, False}, 'sıkma adımı: gevşek ve sıkı sırayla')
+
+    def after(fr, a, b2):
+        return [f['stroke']['h'] for f in fr if f['stroke'] and f['stroke']['hit'] is not None and a <= f['stroke']['hit'] < b2]
+    full, press, tight = after(seen[6], .3, .45), after(seen[7], .05, .5), after(seen[8], .05, .5)
+    R.check(full and min(full) > 6, f'temiz vuruş: değince geri sekiyor ({min(full or [0]):.1f} in)')
+    R.check(press and max(press) < .1, 'bastırmak: baget deride kalıyor')
+    R.check(tight and max(tight) < 2, f'sıkmak: az sekiyor (en çok {max(tight or [9]):.1f} in)')
+    # play-along: R L R L quarter notes, full strokes
+    fig = pg.locator('figure.fig').first; fig.scroll_into_view_if_needed()
+    R.check(fig.locator('.moecv').count() == 1, 'dörtlüklerde birlikte çalan figür')
+    fig.locator('button.play').first.click(); pg.wait_for_timeout(8500); fig.locator('button.play').first.click()
+    an = pg.evaluate('__an'); i0 = next((k for k, x in enumerate(an) if x[0] >= .5), len(an)); an = an[i0:]
+    d4 = lambda u, n: min(abs(u % 4 - n), abs(u % 4 - n - 4), abs(u % 4 - n + 4))
+    bad = []
+    for note, col, other in ((0, 1, 1), (2, 1, 3), (1, 2, 2), (3, 2, 0)):
+        near = [x for x in an if d4(x[0], note) < .1]; far = [x for x in an if d4(x[0], other) < .05]
+        lo = min(near, key=lambda x: x[col]) if near else None
+        if not lo or lo[col] > .6 or d4(lo[0], note) > .05: bad.append(f'{note + 1}: değmiyor')
+        if far and min(x[col] for x in far) < 5: bad.append(f'{other + 1}: yukarıda değil')
+    R.check(len(an) > 100 and not bad, f'dörtlükler: baget notasında deride, arada yukarıda ({len(an)} kare) {bad}')
     pg.close()
 
 

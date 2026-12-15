@@ -143,7 +143,73 @@ PEDALS = {'id': 'bas-davul-teknigi', 'title': {'tr': 'Bas davul ve hi-hat pedal�
                       'ex': {'ts': '4/4', 'sub': 2, 'bpm': 60, 'lines': [{'bars': [{'BD': 'x---x---', 'HF': '--x---x-'}]}]}}]}
 
 t = json.load(open(TJ))
-NEWL = {'oturus': OTURUS, 'bas-davul-teknigi': PEDALS}
+def Hd(view, h, p, notes=(), anim=None, **kw):
+    st = {'view': view, 'h': h, 'p': p, 'notes': list(notes)}
+    if anim: st['anim'] = anim
+    st.update(kw)
+    return st
+
+
+GRIP_STEPS = [
+    Hd('balance', {'tr': 'Bagetin dengesi', 'nl': 'De balans van de stok', 'en': 'The balance of the stick'},
+       {'tr': 'Bageti iki parmağının arasında gevşek tut ve trampete düşür. Arka uçtan ya da ortadan tutarsan az seker. Yaklaşık üçte birden tutunca en çok seker: denge noktası burası. Kendi bagetinle dene, en çok sektiği yeri bul.',
+        'nl': 'Houd de stok los tussen twee vingers en laat hem op de snare vallen. Houd je hem bij het achtereind of in het midden vast, dan stuitert hij weinig. Op ongeveer een derde stuitert hij het meest: daar ligt het balanspunt. Probeer het met je eigen stok en zoek de plek waar hij het meest stuitert.',
+        'en': 'Hold the stick loosely between two fingers and drop it on the snare. Held at the butt end or in the middle it bounces little. About a third up it bounces the most: that is the balance point. Try it with your own stick and find the spot where it bounces most.'},
+       anim='bounce'),
+    Hd('fulcrum', {'tr': 'Başparmak ve işaret parmağı', 'nl': 'Duim en wijsvinger', 'en': 'Thumb and index finger'},
+       {'tr': 'Denge noktasında bageti başparmağının iç yüzü ile işaret parmağının ilk boğumu arasında tut. Burası menteşe: baget burada döner. Sadece tut, sıkma.',
+        'nl': 'Houd de stok op het balanspunt tussen de binnenkant van je duim en het eerste kootje van je wijsvinger. Dat is het scharnier: hier draait de stok. Alleen vasthouden, niet knijpen.',
+        'en': 'At the balance point, hold the stick between the pad of your thumb and the first joint of your index finger. This is the hinge: the stick pivots here. Just hold it, don’t squeeze.'},
+       ),
+    Hd('hand', {'tr': 'Diğer parmaklar', 'nl': 'De andere vingers', 'en': 'The other fingers'},
+       {'tr': 'Orta, yüzük ve serçe parmak bagetin etrafına gevşekçe sarılır. Bagete değerler ama onu sıkmazlar; baget aralarında rahatça dönebilmeli.',
+        'nl': 'Middel-, ring- en pink liggen los om de stok. Ze raken hem, maar knijpen niet; de stok moet er vrij tussen kunnen draaien.',
+        'en': 'The middle, ring and little fingers wrap loosely around the stick. They touch it but don’t squeeze; the stick must be free to pivot between them.'},
+       ['loose'], cam=[146, -18], roll=0),
+    Hd('hand', {'tr': 'Arka uç avuçta', 'nl': 'Het achtereind in je hand', 'en': 'The butt end in your palm'},
+       {'tr': 'Bagetin arka ucu avucunun etli kısmında, serçe parmak tarafında durur ve biraz dışarı çıkar. Bileğini bükünce baget onunla birlikte hareket eder.',
+        'nl': 'Het achtereind ligt in het vlezige deel van je hand, aan de kant van je pink, en steekt er een stukje uit. Buig je je pols, dan beweegt de stok mee.',
+        'en': 'The butt end sits in the fleshy heel of your hand, on the little-finger side, and sticks out a little. When you bend your wrist the stick moves with it.'},
+       ['butt'], cam=[-150, 20], roll=0),
+    Hd('hand', {'tr': 'Sıkma', 'nl': 'Niet knijpen', 'en': 'Don’t squeeze'},
+       {'tr': 'Başparmak ile işaret parmağı arasında küçük bir boşluk olabilir, sorun değil. Asıl sorun bageti sıkmak: parmaklar kilitlenir, baget sekemez, ses boğulur, el çabuk yorulur. Bageti düşürmeyecek kadar tut, fazlasını değil.',
+        'nl': 'Een kleine opening tussen duim en wijsvinger is geen probleem. Het probleem is knijpen: je vingers zitten vast, de stok kan niet stuiteren, de klank smoort en je hand wordt snel moe. Houd hem net vast genoeg om hem niet te laten vallen, niet meer.',
+        'en': 'A small gap between thumb and index finger is fine. The problem is squeezing: the fingers lock, the stick can’t bounce, the sound chokes and your hand tires quickly. Hold it just enough not to drop it, no more.'},
+       ['state'], 'tight', cam=[146, -18], roll=0),
+    Hd('grips', {'tr': 'Üç tutuş', 'nl': 'Drie grepen', 'en': 'Three grips'},
+       {'tr': 'Elin dönüşüne göre üç tutuş var. German: avuç aşağı, bilekten güç. French: başparmak yukarı, parmaklarla kontrol. American: ikisinin arası, yaklaşık 45°. Biz American ile başlıyoruz; diğerlerini sonra, ses ve tempo isteyince kullanırsın.',
+        'nl': 'Hoe je je hand draait geeft drie grepen. German: handpalm omlaag, kracht uit de pols. French: duim omhoog, controle met de vingers. American: ertussenin, ongeveer 45°. We beginnen met American; de andere gebruik je later, als klank en tempo erom vragen.',
+        'en': 'How you turn your hand gives three grips. German: palm down, power from the wrist. French: thumb up, control with the fingers. American: in between, about 45°. We start with American; you use the others later, when the sound and tempo call for them.'}),
+    Hd('side', {'tr': 'Temiz ses: geri sekme', 'nl': 'Een schone klank: terugstuiteren', 'en': 'A clean sound: the rebound'},
+       {'tr': 'Bageti yukarıdan bırak; deriye değsin ve geri seksin, elin bagetin geri dönüşünü takip etsin. Ses açık ve temiz çıkar. Vurmuyorsun, bırakıyorsun.',
+        'nl': 'Laat de stok van boven vallen; hij raakt het vel en stuitert terug, je hand volgt hem omhoog. De klank is open en schoon. Je slaat niet, je laat vallen.',
+        'en': 'Let the stick fall from up high; it touches the head and bounces back, and your hand follows it up. The sound is open and clean. You don’t hit, you let go.'},
+       ['strokeLab'], 'stroke', stroke='full', fit='upper', hide=['tom', 'ftom', 'ride', 'crash', 'hh']),
+    Hd('side', {'tr': 'Yanlış: bastırmak', 'nl': 'Fout: drukken', 'en': 'Wrong: pressing'},
+       {'tr': 'Vurduktan sonra bageti deride tutma, deriye bastırma: ses boğulur ve kısa çıkar. Değ ve bırak.',
+        'nl': 'Houd de stok na de slag niet op het vel en druk hem er niet in: de klank smoort en wordt kort. Raak en laat los.',
+        'en': 'Don’t keep the stick on the head after the stroke and don’t press it in: the sound chokes and is short. Touch and let go.'},
+       ['strokeLab'], 'stroke', stroke='press', fit='upper', hide=['tom', 'ftom', 'ride', 'crash', 'hh']),
+    Hd('side', {'tr': 'Yanlış: sıkmak', 'nl': 'Fout: knijpen', 'en': 'Wrong: squeezing'},
+       {'tr': 'Bageti sıkı tutunca geri sekemez; onu kolunla kaldırman gerekir. Ses sert ve kısa olur, kol çabuk yorulur.',
+        'nl': 'Knijp je de stok, dan kan hij niet terugstuiteren en moet je hem met je arm optillen. De klank wordt hard en kort, je arm wordt snel moe.',
+        'en': 'Squeeze the stick and it can’t bounce back; you have to lift it with your arm. The sound is harsh and short, and the arm tires quickly.'},
+       ['strokeLab'], 'stroke', stroke='tight', fit='upper', hide=['tom', 'ftom', 'ride', 'crash', 'hh']),
+]
+
+GRIP = {'id': 'baget-tutusu', 'title': {'tr': 'Baget tutuşu ve temel vuruş', 'nl': 'Stokken vasthouden en de basisslag', 'en': 'Holding the sticks and the basic stroke'},
+        'intro': {'tr': 'Bagetin dengesi, doğru tutuş ve temiz ses: Moeller’den ve her şeyden önce.',
+                  'nl': 'De balans van de stok, de juiste greep en een schone klank: vóór Moeller en al het andere.',
+                  'en': 'The balance of the stick, the right grip and a clean sound: before Moeller and everything else.'},
+        'blocks': [{'t': 'fig', 'steps': GRIP_STEPS},
+                   {'t': 'h', 'text': {'tr': 'Yavaş dörtlükler', 'nl': 'Langzame kwarten', 'en': 'Slow quarter notes'}},
+                   {'t': 'p', 'text': {'tr': 'Sağ sol sağ sol, her vuruş aynı yükseklikten ve aynı sesle. 60 BPM’de başla; 40–60 BPM’de tamamen düzgün olunca hızlan. Figürle birlikte çal.',
+                                       'nl': 'Rechts links rechts links, elke slag van dezelfde hoogte en met dezelfde klank. Begin op 60 BPM; ga pas sneller als het op 40–60 BPM helemaal gelijk is. Speel mee met de figuur.',
+                                       'en': 'Right left right left, every stroke from the same height with the same sound. Start at 60 BPM; go faster only once it is completely even at 40–60 BPM. Play along with the figure.'}},
+                   {'t': 'ex', 'anim': 'moeller', 'cap': {'tr': 'Dörtlükler: R L R L', 'nl': 'Kwarten: R L R L', 'en': 'Quarter notes: R L R L'},
+                    'ex': {'ts': '4/4', 'sub': 1, 'bpm': 60, 'stroke': 'full', 'lines': [{'bars': [{'SN': 'xxxx'}], 'st': 'RLRL'}]}}]}
+
+NEWL = {'oturus': OTURUS, 'bas-davul-teknigi': PEDALS, 'baget-tutusu': GRIP}
 t['lessons'] = [NEWL.get(l['id'], l) for l in t['lessons']]
 # the three Başlangıç lessons last in the theory list, in the topic's order (prev / next follow it)
 B3 = ['oturus', 'bas-davul-teknigi', 'baget-tutusu']
@@ -162,4 +228,4 @@ d['topics'] = [x for x in d['topics'] if x['id'] != 'baslangic']
 i = next(k for k, x in enumerate(d['topics']) if x['cat'] == 'rudiment')
 d['topics'].insert(i, TOPIC)
 json.dump(d, open(EJ, 'w'), ensure_ascii=False, indent=1)
-print('basics: oturus', len(OTURUS_STEPS), 'steps, pedals', len(PEDAL_STEPS), 'steps; topic baslangic')
+print('basics: oturus', len(OTURUS_STEPS), 'steps, pedals', len(PEDAL_STEPS), 'steps, grip', len(GRIP_STEPS), 'steps; topic baslangic')

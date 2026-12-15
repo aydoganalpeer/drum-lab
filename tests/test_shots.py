@@ -30,6 +30,7 @@ PAGES = [  # name, hash, what to do before the picture
     ('baslangic', '#d-baslangic', None),     # topic with lessons (spec 6)
     ('oturus', '#t-oturus', None),           # posture lesson: the drawing stepper, step 1
     ('pedallar', '#t-bas-davul-teknigi', None),  # pedal lesson: step 1 and the two play-along feet figures
+    ('tutus', '#t-baget-tutusu', None),       # grip lesson: the balance step, the quarter notes with the figure
     ('cocuk', '#cocuk', 'kid'),
     ('minik', '#minik', 'mini'),
 ]
