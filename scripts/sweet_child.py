@@ -1,6 +1,6 @@
 """Sweet Child O' Mine (Guns N' Roses): full song from the chart screenshots Alper sent (3 pages, 14 Dec 2026; the
-chart's source and transcriber are not named on the site). 146 bars in play order (the chart's repeats and 1st/2nd
-endings written out); eighth grid, the intro and the ending lines on the fine grid (sixteenth triplets on the ride in
+chart's source and transcriber are not named on the site). 178 bars in play order (the chart's repeats and 1st/2nd endings written out,
+sections added and one bar left out to follow the record, see below); eighth grid, the intro and the ending lines on the fine grid (sixteenth triplets on the ride in
 the intro, quarter-note triplets in the ending).
 Verses: eighths on the hi-hat, kick 1, 2&, 3, 4&, snare 2 and 4. Choruses and solos: the ride with crashes on 1 and
 2&, kick 1, 2&, 3&. Interlude: the ride bell on the beats, the ride on the &s. Bridge 1: the hi-hat with a cross-stick on
@@ -8,12 +8,28 @@ Verses: eighths on the hi-hat, kick 1, 2&, 3, 4&, snare 2 and 4. Choruses and so
 Ride bell (`b` on the ride: intro, interlude) and cross-stick (`c` on the snare: bridge 1 on 2 and 4, bridge 2 on 2),
 the app's own strokes since 14 Dec 2026.
 Chart as written: the turnaround bars 24, 40 and 48 have the snare on the & of 1 (kept).
-Form against the record (sung lines, lrclib, times only): verse 1 (bar 16), chorus 1 (32), verse 2 (48) and chorus 2
-(64) fit a straight line at ~125.6 BPM with bar 0 at 15.4 s; the outro's first sung line falls at the start of the
-ending (bar 137). The record (5:56) runs ~60 s past the chart's last bar: the chart's ending is shorter than the
-record's. The record's intro before bar 0 (~15 s of guitar) is not in the chart.
-Sync: Topic audio oMfMUfgjiLg (Guns N' Roses - Topic, album version). NOT MEASURED from the audio: the straight line
-above. Measure it (notes.md, method) or have Alper send a screen recording with the click on.
+Form against the record (15 Dec, Alper: "senkron sorunlu"; measured in the app's browser on his Mac, in-page capture,
+calibration bias ~0; one map point a bar in scripts/sweet_child_map.json, beats tracked through the record, ~125.6 BPM):
+the riff starts on beat 4 (0.006 s); the snare sits on 2 and 4 of bars that start at 0.47 s, so bar 0 = 0.47 s. Chart
+bar k is now record bar k all through (178 bars):
+- Giriş 16: the chart's 8 rests are the riff alone, its hits on 1 (bars 8-13) and the two fills (14-15) are in the
+  record there.
+- Giriş 2 (new, 8): the record plays the verse groove 8 bars before the singing (bars 16-23); the chart had none.
+- Kıta 1, Nakarat 1, Ara, Kıta 2: as charted (sung lines at 24, 40, 56).
+- Nakarat 2 (8): the chart's chorus once (1st ending); sung lines 72-80.
+- Gitar solosu 1 (new, 16): bars 80-95, no singing; the chorus groove (Q1) with the QF turnaround (not charted).
+- Nakarat 3 (16): the chart's chorus with its repeat and the 2nd-ending fills, which the record has at bars 110-111;
+  sung lines 95-112.
+- Gitar solosu 2 (17, the chart's first EG.Solo): its two fill bars are at 127-128 in the record.
+- Gitar solosu 3 (16 + 1): the chart's second EG.Solo; the crash quarters on 3-4 every 4th bar fall at 132, 136, 140,
+  144. Then one more bar (S145) where the band stops on beat 3 before the quiet bridge.
+- Köprü 1 (8): the quiet bars 146-153. Köprü 2 (7): loud from 154; the record has one bar fewer than the chart: the
+  chart's bar 90 (K90) is left out (fills at 157 and 159-160). Köprü 3 (8): crash quarters at 164 and 168.
+- Bitiş (9): the quarter-note triplet bar is bar 172 in the record; the last crash at 177, then the band holds the
+  chord (to ~181) with no drums.
+The 14 Dec map (a straight line from the sung lines, bar 0 at 15.4 s) had the chart 8 bars late in the intro, a third
+of a second early, and the second half of the song missing 26 bars.
+Audio: Topic oMfMUfgjiLg (Guns N' Roses - Topic, album version).
 Run from the repo root: python3 scripts/sweet_child.py   (safe to run twice), then musescore.py apply, levels6.py and
 easier.py"""
 import json
@@ -99,32 +115,32 @@ def L(tr_, nl, en, bars, **kw):
 V1 = [VC, V, V, V20, V, V, V, V24]
 V2 = [VC, V, V, V20, V, V, V47, V24]
 C2a = [Q1, Q1, Q3, Q4, Q1, Q1]
+S145 = bar(rd=(0, 1, 2, 3), sn=(2,), bd=(0, 3))                             # the band stops on 3 (record)
 lines = [
   L('Giriş', 'Intro', 'Intro', [{"mr": 8}, I1, I2, I1, I2, I1, I2, fine(F1), fine(F2)], sub=24),
+  L('Giriş 2', 'Intro 2', 'Intro 2', V1),
   L('Kıta 1', 'Couplet 1', 'Verse 1', V1 * 2),
   L('Nakarat 1', 'Refrein 1', 'Chorus 1', [Q1, Q2, Q3, Q4, Q1, Q1, Q3, QF]),
   L('Ara', 'Tussenstuk', 'Interlude', [B33, B34, B34, B36, B36, B36, B39, B40]),
   L('Kıta 2', 'Couplet 2', 'Verse 2', V2 * 2),
-  L('Nakarat 2', 'Refrein 2', 'Chorus 2', C2a + [Q3, QF] + C2a + [F1, F4]),
-  L('Gitar solosu 1', 'Gitaarsolo 1', 'Guitar solo 1', [Q1] * 15 + [F1, F3]),
-  L('Gitar solosu 2', 'Gitaarsolo 2', 'Guitar solo 2', ([Q1] * 3 + [QE]) * 4),
+  L('Nakarat 2', 'Refrein 2', 'Chorus 2', C2a + [Q3, QF]),
+  L('Gitar solosu 1', 'Gitaarsolo 1', 'Guitar solo 1', [Q1] * 15 + [QF]),
+  L('Nakarat 3', 'Refrein 3', 'Chorus 3', C2a + [Q3, QF] + C2a + [F1, F4]),
+  L('Gitar solosu 2', 'Gitaarsolo 2', 'Guitar solo 2', [Q1] * 15 + [F1, F3]),
+  L('Gitar solosu 3', 'Gitaarsolo 3', 'Guitar solo 3', ([Q1] * 3 + [QE]) * 4 + [S145]),
   L('Köprü 1', 'Brug 1', 'Bridge 1', [K77, K78, K78, K80, K78, K78, K78, K80]),
-  L('Köprü 2', 'Brug 2', 'Bridge 2', [K85, K85, K85, K88, K89, K90, K91, K92]),
+  L('Köprü 2', 'Brug 2', 'Bridge 2', [K85, K85, K85, K88, K89, K91, K92]),
   L('Köprü 3', 'Brug 3', 'Bridge 3', ([Q1] * 3 + [QE]) * 2),
   L('Bitiş', 'Slot', 'Ending', [fQ1, fQ1, Q103, QT, fQ1, Q106, E107, E108, E109], sub=24),
 ]
-n = sum(b.get('mr', 1) for l in lines for b in l['bars']); assert n == 146, n
+n = sum(b.get('mr', 1) for l in lines for b in l['bars']); assert n == 178, n
 for l in lines:
     R = 96 if l.get('sub') == 24 else 8
     for b in l['bars']:
         for k, v in b.items():
             if k not in ('sim', 'mr'): assert len(v) == R, (l['name']['en'], k, len(v))
-# provisional map: straight line through the verse and chorus starts the sung lines give
-pts = [(16, 46.12), (32, 76.29), (48, 107.01), (64, 137.78)]
-mx = sum(p for p, _ in pts) / len(pts); my = sum(t for _, t in pts) / len(pts)
-k = sum((p - mx) * (t - my) for p, t in pts) / sum((p - mx) ** 2 for p, _ in pts)
-t0 = my - k * mx
-M = [[0, round(t0, 3)], [n, round(t0 + k * n, 3)]]
+M = json.load(open('scripts/sweet_child_map.json'))   # measured 15 Dec, one point a bar (see the docstring)
+assert len(M) == n + 1, len(M)
 ex = {
   "id": "sweet-child", "cat": "sarki", "artist": "Guns N' Roses", "genre": "rock", "song": True, "start": 0,
   "level": 3, "ts": "4/4", "sub": 2, "bpm": 96, "goal": 126, "songBpm": 126,
@@ -141,4 +157,4 @@ if ex['id'] in ids: E[ids.index(ex['id'])] = ex
 else:
     last = max(i for i, e in enumerate(E) if e.get('cat') == 'sarki'); E.insert(last + 1, ex)
 json.dump(d, open(FILE, 'w'), ensure_ascii=False, indent=1)
-print('ok', n, 'bars, map (not measured)', M, f'{240 / k:.2f} BPM')
+print('ok', n, 'bars, map', M[0], M[-1], f'{240 * n / (M[-1][1] - M[0][1]):.1f} BPM')

@@ -10,9 +10,12 @@ guitar solo 15, ending 5. The verse lines sit 8 bars apart (verse 1 to 2), 30 (t
 form has them. The solo: the chart's 2-bar repeat says "7X", which would make the song ~15 s longer than the record;
 3 times (6 bars) fits the record's length. Not checked against the audio: measure it.
 Sync: Topic audio E-KQz4ZSvOk ("Provided to YouTube by Warner Records", The Studio Album Collection 1991-2011; the
-Stadium Arcadium upload could not be reached from here). NOT MEASURED from the audio: a straight line through the verse
-starts that the sung lines give (bar 6 at 15.66 s ... bar 62 at 155.96 s, ~95.7 BPM). Measure it (notes.md, method) or
-have Alper send a screen recording with the click on.
+Stadium Arcadium upload could not be reached from here). Measured 15 Dec (Alper: "senkron sorunlu") in the app's browser
+on his Mac (in-page capture of the audio, calibration bias ~0): beats tracked through the whole record (~96 BPM, a live
+drummer, bars 2.42-2.58 s), one map point a bar in scripts/dani_california_map.json. Bar 0 = 0.401 s, the first beat;
+the kick/snare profile of every 4-bar window fits the chart's groove on the beat (kick 1, 1&, 3, 3&; snare 2 and 4),
+and the loud chorus bars start where the form puts them (23, 45, 73, 82). The 14 Dec straight line from the sung lines
+had bar 0 at 0.649 s: a quarter of a second late, and drifting.
 Run from the repo root: python3 scripts/dani_california.py   (safe to run twice), then musescore.py apply, levels6.py and
 easier.py"""
 import json
@@ -86,12 +89,8 @@ lines = [
   L('Bitiş', 'Slot', 'Ending', [E1, E1, E1, E4, END], sub=24),
 ]
 n = sum(b.get('mr', 1) for l in lines for b in l['bars']); assert n == 111, n
-# provisional map: straight line through the verse starts the sung lines give (verse lines start ~0.5 s after the bar)
-pts = [(6, 15.66), (14, 35.68), (36, 91.04), (62, 155.96)]
-mx = sum(p for p, _ in pts) / len(pts); my = sum(t for _, t in pts) / len(pts)
-k = sum((p - mx) * (t - my) for p, t in pts) / sum((p - mx) ** 2 for p, _ in pts)
-t0 = my - k * mx
-M = [[0, round(t0, 3)], [n, round(t0 + k * n, 3)]]
+M = json.load(open('scripts/dani_california_map.json'))   # measured 15 Dec, one point a bar (see the docstring)
+assert len(M) == n + 1, len(M)
 ex = {
   "id": "dani-california", "cat": "sarki", "artist": "Red Hot Chili Peppers", "genre": "rock", "song": True, "start": 0,
   "level": 3, "ts": "4/4", "sub": 4, "bpm": 76, "goal": 96, "songBpm": 96,
@@ -108,4 +107,4 @@ if ex['id'] in ids: E[ids.index(ex['id'])] = ex
 else:
     last = max(i for i, e in enumerate(E) if e.get('cat') == 'sarki'); E.insert(last + 1, ex)
 json.dump(d, open(FILE, 'w'), ensure_ascii=False, indent=1)
-print('ok', n, 'bars, map (not measured)', M, f'{240 / k:.2f} BPM')
+print('ok', n, 'bars, map', M[0], M[-1], f'{240 * n / (M[-1][1] - M[0][1]):.1f} BPM')

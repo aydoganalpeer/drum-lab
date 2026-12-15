@@ -7,9 +7,12 @@ and 2, snare 3 and 4. The last bar: crash and kick on 1, held.
 Form (the chart's labels; the verse label sits one bar later than the chart's own line break): intro 12, verse 1 20,
 chorus 1 20, verse 2 16, chorus 2 8, bridge 16, outro 13. Checked against the sung lines (lrclib, times only): verse 1,
 verse 2, chorus 2 and the outro start where this form puts them, at ~116 BPM.
-Sync: tameimpalaVEVO "(Audio)" 2SUwOgmvzK4 (official audio). NOT MEASURED from the audio: the drums start at ~0 s,
-then a straight line at the tempo the sung lines give (2.069 s a bar, ~116 BPM). Measure it (notes.md, method) or
-have Alper send a screen recording with the click on.
+Sync: tameimpalaVEVO "(Audio)" 2SUwOgmvzK4 (official audio). Measured 15 Dec (Alper: "senkron sorunlu") in the app's
+browser on his Mac (in-page capture, calibration bias ~0): beats tracked through the record (~117 BPM, 0.51 s a beat),
+one map point a bar in scripts/less_i_know_map.json. The sound starts at 0.66 s; the beat grid (1.34, 1.86, 2.38, 2.89 s
+...) puts bar 0 at 0.84 s, bar 1 at 2.891 s. The kick/snare profile fits the chart on the beat (kick 1 and 3, snare 2
+and 4); the sung lines start 2 beats before the verse and chorus bars of this form (12, 32, 52, 68, 76, 92). The 14 Dec
+line (bar 0 at 0 s, 2.069 s a bar) was 0.8 s early at the start and 1 s late at the end.
 Run from the repo root: python3 scripts/less_i_know.py   (safe to run twice), then musescore.py apply, levels6.py and
 easier.py"""
 import json
@@ -56,8 +59,8 @@ lines = [
   L('Çıkış', 'Outro', 'Outro', ([A] * 3 + [B]) * 3 + [F]),
 ]
 n = sum(b.get('mr', 1) for l in lines for b in l['bars']); assert n == 105, n
-BAR = 2.069                    # from the sung lines (verse 1, verse 2, chorus 2, outro), not measured
-M = [[0, 0.0], [n, round(BAR * n, 3)]]
+M = json.load(open('scripts/less_i_know_map.json'))   # measured 15 Dec, one point a bar (see the docstring)
+assert len(M) == n + 1, len(M)
 ex = {
   "id": "less-i-know", "cat": "sarki", "artist": "Tame Impala", "genre": "rock", "song": True, "start": 0,
   "level": 1, "ts": "4/4", "sub": 2, "bpm": 90, "goal": 116, "songBpm": 116,
@@ -74,4 +77,4 @@ if ex['id'] in ids: E[ids.index(ex['id'])] = ex
 else:
     last = max(i for i, e in enumerate(E) if e.get('cat') == 'sarki'); E.insert(last + 1, ex)
 json.dump(d, open(FILE, 'w'), ensure_ascii=False, indent=1)
-print('ok', n, 'bars, map (not measured)', M, f'{240 / BAR:.1f} BPM')
+print('ok', n, 'bars, map', M[0], M[-1], f'{240 * n / (M[-1][1] - M[0][1]):.1f} BPM')
