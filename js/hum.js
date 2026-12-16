@@ -93,7 +93,7 @@ const HH3 = { c: [-11.5, 8.5, 3], r: 7 }, PX = { 1: 9.4, '-1': -10.2 }, AXLE = [
 function kit(scene) {
   // all two-sided: the mirrored views turn the faces round
   const DS = THREE.DoubleSide, S = {}, metal = new THREE.MeshStandardMaterial({ color: 0xc4c7cf, metalness: .45, roughness: .35, side: DS });
-  const shell = new THREE.MeshStandardMaterial({ color: 0x3a3d48, metalness: .3, roughness: .45, side: DS });
+  const shell = new THREE.MeshPhysicalMaterial({ color: 0x55607a, metalness: .25, roughness: .4, clearcoat: .7, clearcoatRoughness: .25, side: DS }); // lacquered
   const headM = new THREE.MeshStandardMaterial({ color: 0xeeeeea, roughness: .55, side: DS });
   const brass = new THREE.MeshStandardMaterial({ color: 0xe2bd66, metalness: .2, roughness: .42, side: DS });
   const dark = new THREE.MeshStandardMaterial({ color: 0x26262b, roughness: .8, side: DS });
@@ -233,7 +233,7 @@ export async function create(canvas, base) {
     const m0 = new THREE.Matrix4().makeBasis(f0, n0, a0), m1 = new THREE.Matrix4().makeBasis(f, n, a);
     return new THREE.Quaternion().setFromRotationMatrix(m1.multiply(m0.transpose()));
   }
-  const wristAt = {}, gripAt = {}, poleAt = {};
+  const wristAt = {}, gripAt = {}, poleAt = {}, openAt = {}, tipAt = {}, G3At = {};
   // fingers round the stick: the index's first joint under it, the others loosely, the thumb along it
   function curls(s, f = 1) { // f: 1 round the stick, less for a relaxed empty hand
     const H = hand[s], c = (b, ang) => { const bn = D.bones[b]; if (bn) bn.quaternion.copy(new THREE.Quaternion().setFromAxisAngle(H.ac, ang * f * (s === 'R' ? 1 : -1))) };
@@ -269,7 +269,7 @@ export async function create(canvas, base) {
     // arms: the hand along the stick, palm turned down and in (American grip, 45 deg); the wrist where that puts the
     // grip on the stick; the elbow toward the 2D figure's elbow
     [['R', st.R, -1], ['L', st.L, 1]].forEach(([s, A, inw]) => {
-      const butt = X(A.butt), tip = X(A.tip), sd = tip.clone().sub(butt).normalize(), Gp = X(A.G);
+      let butt = X(A.butt), tip = X(A.tip); const sd = tip.clone().sub(butt).normalize(), Gp = X(A.G);
       // American grip, the back of the hand up and out 45 deg; the stick lies in the hand as the grip has it, the wrist
       // where that puts the fulcrum on the grip point. Without the grip data: the older hand frame below.
       // the palm down and in (70 deg from down: American grip, toward French), for both hands alike: H.n is the back of the right hand but the palm of the left
@@ -284,31 +284,36 @@ export async function create(canvas, base) {
       P.follow('clavicle.' + s); P.follow('shoulder01.' + s);
       const S0 = P.headPos('upperarm01.' + s);
       if (gr) {
-        // the hand's turn about the stick: American, the back of the hand 45 deg between up and out, give or take 10
-        // deg, whichever keeps the wrist straightest (the hand in line with the forearm, as in a relaxed grip)
+        // American grip: the back of the hand 45 deg between up and out; the elbow 15 deg further out than the 2D
+        // figure's, about the shoulder-wrist line. Both stay put, so the wrist itself bends as the stick goes up and down.
         const b0 = gr.back.clone().sub(gr.u.clone().multiplyScalar(gr.back.dot(gr.u))).normalize(), w0 = new THREE.Vector3().crossVectors(gr.u, b0);
-        // and the elbow swung a little about the shoulder-wrist line from the 2D figure's (the forearm then meets the
-        // hand straight; elbows a little out, as with the American grip)
-        let best = null; const E2 = X(A.E);
-        for (let deg = 35; deg <= 55; deg += 5) {
-          const r = deg * Math.PI / 180, bw = V3(0, Math.cos(r), 0).add(V3(inw * Math.sin(r), 0, 0)); bw.sub(sd.clone().multiplyScalar(bw.dot(sd))).normalize();
-          const q = frameQ(gr.u, b0, w0, sd, bw, new THREE.Vector3().crossVectors(sd, bw)), wt = Gp.clone().sub(gr.p.clone().applyQuaternion(q)), hx = H.f.clone().applyQuaternion(q);
-          const ax = wt.clone().sub(S0).normalize();
-          for (let sw = -45; sw <= 45; sw += 7.5) {
-            const pole = E2.clone().sub(S0).applyAxisAngle(ax, sw * Math.PI / 180 * -inw).add(S0);
-            const e = ik2(S0, wt, LA, LB, pole), fd = wt.clone().sub(e).normalize();
-            const bend = Math.acos(Math.max(-1, Math.min(1, fd.dot(hx)))) * 180 / Math.PI, c = bend + Math.abs(deg - 45) + .25 * Math.abs(sw);
-            if (!best || c < best.c) best = { c, q, wt, deg, sw, bend, pole };
-          }
-        }
-        qh = best.q; wristT = best.wt; poleAt[s] = best.pole; (window.__dlRoll = window.__dlRoll || {})[s] = [best.deg, best.sw, Math.round(best.bend)];
+        const RA = 25 * Math.PI / 180; // back of the hand 25° from up, toward the outside (American grip, as in the photos)
+        const qOf = dir => { const bw = V3(0, Math.cos(RA), 0).add(V3(inw * Math.sin(RA), 0, 0)); bw.sub(dir.clone().multiplyScalar(bw.dot(dir))).normalize();
+          return frameQ(gr.u, b0, w0, dir, bw, new THREE.Vector3().crossVectors(dir, bw)) };
+        // The hand turns about the wrist with its stick (the 2D figure turns the stick about the grip point, so its
+        // forearm would go up and down instead of the wrist bending): the wrist sits where the fulcrum is the 2D grip
+        // point when the stick is neutral to the forearm (6 deg below its line); then the stick's pitch is found again so
+        // that its tip is where the 2D figure has it (the strokes land as before).
+        const TL = tip.distanceTo(Gp), FL = Gp.distanceTo(butt), hz = V3(sd.x, 0, sd.z).normalize();
+        const dirOf = ph => hz.clone().multiplyScalar(Math.cos(ph)).add(V3(0, Math.sin(ph), 0));
+        const fd = X(A.W).sub(X(A.E)).normalize(), phN = Math.asin(Math.max(-1, Math.min(1, fd.y))) - 6 * Math.PI / 180;
+        const W3 = Gp.clone().sub(gr.p.clone().applyQuaternion(qOf(dirOf(phN)))), ty = tip.y;
+        let ph = Math.asin(Math.max(-1, Math.min(1, sd.y))), G3 = Gp;
+        for (let k = 0; k < 6; k++) { G3 = W3.clone().add(gr.p.clone().applyQuaternion(qOf(dirOf(ph)))); ph = Math.asin(Math.max(-1, Math.min(1, (ty - G3.y) / TL))) }
+        const dir = dirOf(ph); qh = qOf(dir); G3 = W3.clone().add(gr.p.clone().applyQuaternion(qh));
+        butt = G3.clone().sub(dir.clone().multiplyScalar(FL)); tip = G3.clone().add(dir.clone().multiplyScalar(TL)); wristT = W3;
+        poleAt[s] = X(A.E).sub(S0).applyAxisAngle(W3.clone().sub(S0).normalize(), 15 * Math.PI / 180 * -inw).add(S0);
+        openAt[s] = Math.max(0, Math.min(1, (ph - phN) / .6)); tipAt[s] = Math.abs(tip.y - ty); G3At[s] = G3;
       }
-      wristAt[s] = wristT; gripAt[s] = gr && { q: qh.clone(), p: gr.p }; if (!gr) poleAt[s] = null;
+      wristAt[s] = wristT; gripAt[s] = gr && { q: qh.clone(), p: gr.p, G: G3At[s] }; if (!gr) poleAt[s] = null;
       const el = ik2(S0, wristT, LA, LB, poleAt[s] || X(A.E));
       P.aim('upperarm01.' + s, el.clone().sub(S0), 0, 'lowerarm01.' + s); P.follow('upperarm02.' + s);
       const E0 = P.headPos('lowerarm01.' + s); P.aim('lowerarm01.' + s, wristT.clone().sub(E0), 0, 'wrist.' + s); P.follow('lowerarm02.' + s);
       P.setWorld('wrist.' + s, qh);
-      if (gr && sticks) { const k = st.tight && s === 'R' ? 1.15 : 1; gr.rot.forEach(([n, q]) => { const b = D.bones[n]; if (b) b.quaternion.copy(k === 1 ? q : scaleQ(q, k)) }) }
+      // the grip; squeezed (tight) further, and as the tip rises the back three fingers ease off a little (they close
+      // again into the stroke)
+      if (gr && sticks) { const k = st.tight && s === 'R' ? 1.15 : 1, ko = 1 - .14 * (openAt[s] || 0);
+        gr.rot.forEach(([n, q]) => { const b = D.bones[n]; if (!b) return; const kk = k * (/^finger[345]-/.test(n) ? ko : 1); b.quaternion.copy(kk === 1 ? q : scaleQ(q, kk)) }) }
       else curls(s, sticks ? (st.tight && s === 'R' ? 1.22 : 1) : .45);
       { const w = P.headPos('wrist.' + s), e = P.headPos('lowerarm01.' + s), fa = w.clone().sub(e).normalize(), ac = H.ac.clone().applyQuaternion(qh);
         ac.sub(fa.clone().multiplyScalar(ac.dot(fa))).normalize();
@@ -337,7 +342,7 @@ export async function create(canvas, base) {
     [['R', st.R], ['L', st.L]].forEach(([s, A]) => {
       // the hand's fulcrum (the grip's point between thumb and index finger) on the stick's third
       const g = gripAt[s], f = g ? P.headPos('wrist.' + s).add(g.p.clone().applyQuaternion(g.q)) : P.headPos('finger2-1.' + s).add(P.headPos('finger1-2.' + s)).multiplyScalar(.5);
-      fit[s] = { stick: f.distanceTo(X(A.G)), reach: P.headPos('wrist.' + s).distanceTo(wristAt[s]), d: P.headPos('upperarm01.' + s).distanceTo(wristAt[s]), L: LA + LB };
+      fit[s] = { stick: f.distanceTo(g && g.G ? g.G : X(A.G)), tip: tipAt[s] || 0, reach: P.headPos('wrist.' + s).distanceTo(wristAt[s]), d: P.headPos('upperarm01.' + s).distanceTo(wristAt[s]), L: LA + LB };
     });
     fit.feet = [1, -1].map(k => show[k > 0 ? 'legR' : 'legL'] === false ? null : P.headPos('foot.' + (k > 0 ? 'R' : 'L')).distanceTo(X(st.legs[k].ankle)));
     return fit;
@@ -347,13 +352,15 @@ export async function create(canvas, base) {
     R.setScissorTest(true); R.setViewport(0, 0, o.W, o.H); R.setScissor(0, 0, o.W, o.H); R.clear();
     // front
     const hf = o.Hf, wide = !!o.wide;
-    camF.aspect = o.W / hf; camF.fov = wide ? 40 : 33; camF.position.set(wide ? 3 : 0, 24, 62); camF.lookAt(wide ? 3.5 : 0, 7, -10); camF.updateProjectionMatrix();
+    // from about 9 ft away at head height, a long lens: little perspective, the arms bend and the forearms come toward
+    // the camera as they do (a close, high camera made the arms hang and the drum look like a bucket)
+    camF.aspect = o.W / hf; camF.fov = wide ? 27 : 22; camF.position.set(wide ? 3 : 0, 20, 108); camF.lookAt(wide ? 3.5 : 0, 7, -12); camF.updateProjectionMatrix();
     world.scale.x = o.mir ? -1 : 1; // the drummer's right on the right, as in a mirror
     R.setViewport(0, o.H - hf, o.W, hf); R.setScissor(0, o.H - hf, o.W, hf); R.render(scene, camF);
     world.scale.x = 1;
     // side, from the drummer's right
     const sh = o.H - hf - 6;
-    camS.aspect = o.W / sh; camS.fov = 30; camS.position.set(-80, 8, -10); camS.lookAt(0, 4, -10); camS.updateProjectionMatrix();
+    camS.aspect = o.W / sh; camS.fov = 30; camS.position.set(-92, 9, -10); camS.lookAt(0, 5.5, -10); camS.updateProjectionMatrix();
     R.setViewport(0, 0, o.W, sh); R.setScissor(0, 0, o.W, sh); R.render(scene, camS);
     R.setScissorTest(false);
   }

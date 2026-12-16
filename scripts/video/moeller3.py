@@ -99,8 +99,9 @@ class Front:
 
 
 VIEWS = {
-    'wide': (Front(620, WPX / 2, FY0 + 225), Side(11.0, WPX / 2 + 70, SY0 + 345)),
-    'close': (Front(1100, WPX / 2, FY0 + 318), Side(17.5, WPX / 2 + 150, SY0 + 528)),
+    # front: from about 9 ft at head height (long lens; 16 Dec 2026, a camera 40 in away made the drum look like a bucket)
+    'wide': (Front(1700, WPX / 2, FY0 + 140, zc=105.0, yc=20.0), Side(11.0, WPX / 2 + 70, SY0 + 345)),
+    'close': (Front(2480, WPX / 2, FY0 + 176, zc=105.0, yc=20.0), Side(17.5, WPX / 2 + 150, SY0 + 528)),
 }
 
 

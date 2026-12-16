@@ -2338,9 +2338,9 @@
         "en": "Three grips"
        },
        "p": {
-        "tr": "Elin dönüşüne göre üç tutuş var. German: avuç aşağı, bilekten güç. French: başparmak yukarı, parmaklarla kontrol. American: ikisinin arası, yaklaşık 45°. Biz American ile başlıyoruz; diğerlerini sonra, ses ve tempo isteyince kullanırsın.",
-        "nl": "Hoe je je hand draait geeft drie grepen. German: handpalm omlaag, kracht uit de pols. French: duim omhoog, controle met de vingers. American: ertussenin, ongeveer 45°. We beginnen met American; de andere gebruik je later, als klank en tempo erom vragen.",
-        "en": "How you turn your hand gives three grips. German: palm down, power from the wrist. French: thumb up, control with the fingers. American: in between, about 45°. We start with American; you use the others later, when the sound and tempo call for them."
+        "tr": "Elin dönüşüne göre üç tutuş var. German: avuç aşağı, bilekten güç. French: başparmak yukarı, parmaklarla kontrol. American: ikisinin arası; elin sırtı çoğunlukla yukarıda, biraz dışa dönük. Biz American ile başlıyoruz; diğerlerini sonra, ses ve tempo isteyince kullanırsın.",
+        "nl": "Hoe je je hand draait geeft drie grepen. German: handpalm omlaag, kracht uit de pols. French: duim omhoog, controle met de vingers. American: ertussenin; de rug van je hand vooral naar boven, iets naar buiten gedraaid. We beginnen met American; de andere gebruik je later, als klank en tempo erom vragen.",
+        "en": "How you turn your hand gives three grips. German: palm down, power from the wrist. French: thumb up, control with the fingers. American: in between; the back of the hand mostly up, turned a little outwards. We start with American; you use the others later, when the sound and tempo call for them."
        },
        "notes": []
       },
@@ -2362,6 +2362,33 @@
        "anim": "stroke",
        "stroke": "full",
        "fit": "upper",
+       "hide": [
+        "tom",
+        "ftom",
+        "ride",
+        "crash",
+        "hh"
+       ]
+      },
+      {
+       "view": "top",
+       "h": {
+        "tr": "Hep ortaya, hep aynı yere",
+        "nl": "Altijd in het midden, op dezelfde plek",
+        "en": "Always the centre, the same spot"
+       },
+       "p": {
+        "tr": "İki bagetin ucu da trampetin ortasına, her seferinde aynı noktaya düşsün. Ortası en dolu ve en net sesi verir; kenara kaydıkça ses incelir ve değişir. Hep aynı yere vurursan her vuruş aynı sesi verir: düzgün çalmanın temeli bu. Kulağınla kontrol et: ses değişiyorsa vuruş yerin kayıyordur.",
+        "nl": "Laat de punten van beide stokken in het midden van de snare vallen, elke keer op dezelfde plek. Het midden geeft de volste en helderste klank; naar de rand toe wordt de klank dunner en anders. Speel je steeds op dezelfde plek, dan klinkt elke slag hetzelfde: dat is de basis van gelijk spelen. Controleer het met je oren: verandert de klank, dan verschuift je slagplek.",
+        "en": "Let the tips of both sticks land in the centre of the snare, on the same spot every time. The centre gives the fullest, clearest sound; towards the rim the sound gets thinner and changes. Play the same spot every time and every stroke sounds the same: that is the base of even playing. Check it with your ears: if the sound changes, your spot is drifting."
+       },
+       "notes": [
+        "center"
+       ],
+       "anim": "stroke",
+       "stroke": "full",
+       "alt": true,
+       "fit": "center",
        "hide": [
         "tom",
         "ftom",
@@ -2435,9 +2462,9 @@
     {
      "t": "p",
      "text": {
-      "tr": "Sağ sol sağ sol, her vuruş aynı yükseklikten ve aynı sesle. 60 BPM’de başla; 40–60 BPM’de tamamen düzgün olunca hızlan. Figürle birlikte çal.",
-      "nl": "Rechts links rechts links, elke slag van dezelfde hoogte en met dezelfde klank. Begin op 60 BPM; ga pas sneller als het op 40–60 BPM helemaal gelijk is. Speel mee met de figuur.",
-      "en": "Right left right left, every stroke from the same height with the same sound. Start at 60 BPM; go faster only once it is completely even at 40–60 BPM. Play along with the figure."
+      "tr": "Sağ sol sağ sol, her vuruş aynı yükseklikten, trampetin ortasına, hep aynı yere ve aynı sesle. 60 BPM’de başla; 40–60 BPM’de tamamen düzgün olunca hızlan. Figürle birlikte çal.",
+      "nl": "Rechts links rechts links, elke slag van dezelfde hoogte, in het midden van de snare, steeds op dezelfde plek en met dezelfde klank. Begin op 60 BPM; ga pas sneller als het op 40–60 BPM helemaal gelijk is. Speel mee met de figuur.",
+      "en": "Right left right left, every stroke from the same height, in the centre of the snare, on the same spot and with the same sound. Start at 60 BPM; go faster only once it is completely even at 40–60 BPM. Play along with the figure."
      }
     },
     {

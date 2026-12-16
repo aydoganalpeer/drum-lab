@@ -8,7 +8,7 @@ TXT = {
  'p2': {'en': 'Hips a little above the knees: the thighs slope slightly down.', 'tr': 'Kalça dizden biraz yüksek: uyluklar hafifçe aşağı iner.', 'nl': 'Heupen iets hoger dan de knieën: de dijen lopen licht naar beneden.'},
  'p3': {'en': 'Snare flat, about 2 in (5 cm) above the thighs.', 'tr': 'Trampet düz, uyluğun yaklaşık 5 cm üstünde.', 'nl': 'Snare vlak, ongeveer 5 cm boven de dijen.'},
  'p4': {'en': 'Elbow 90–110° when the stick hits the centre (here {a}°).', 'tr': 'Baget ortaya vurduğunda dirsek 90–110° (burada {a}°).', 'nl': 'Elleboog 90–110° als de stok het midden raakt (hier {a}°).'},
- 'p5': {'en': 'Sticks make a V of about 60°, tips near the centre.', 'tr': 'Bagetler yaklaşık 60°’lik bir V yapar, uçlar ortaya yakın.', 'nl': 'De stokken maken een V van ongeveer 60°, de punten bij het midden.'},
+ 'p5': {'en': 'Sticks make a V of about 60°; tips in the centre, always the same spot.', 'tr': 'Bagetler yaklaşık 60°’lik bir V yapar; uçlar ortada, hep aynı yerde.', 'nl': 'De stokken maken een V van ongeveer 60°; de punten in het midden, steeds op dezelfde plek.'},
  'p6': {'en': 'Hold each stick a third of the way from the butt end.', 'tr': 'Her bageti arka ucundan üçte bir mesafeden tut.', 'nl': 'Houd elke stok vast op een derde vanaf het achtereind.'},
  'hip': {'en': 'hip', 'tr': 'kalça', 'nl': 'heup'},
  'knee': {'en': 'knee', 'tr': 'diz', 'nl': 'knie'},

@@ -23,7 +23,7 @@ from playwright.sync_api import sync_playwright
 from common import EX, Report, launch, page, server
 
 HOOK = ("window.__dl2D=1;window.__ls=[];window.__dlLes=(i,st,m,K)=>{window.__kit=K;__ls.push({i,t:performance.now(),yaw:m.yaw,rest:m.rest,legs:m.legs&&{R:m.legs[1],L:m.legs[-1]},R:m.R&&m.R['1'],Lh:m.R&&m.R['-1'],"
-        "beat:m.beat,sp:m.special||null,tight:m.info&&m.info.tight,stroke:m.stroke&&{h:m.stroke.h,hit:m.stroke.hit},feet:m.feet&&{R:{p:m.feet[1].p,heel:m.feet[1].heel,plate:m.feet[1].b.at(1.2,.35)},L:{p:m.feet[-1].p}}})};"
+        "beat:m.beat,sp:m.special||null,tight:m.info&&m.info.tight,stroke:m.stroke&&{h:m.stroke.h,hit:m.stroke.hit},strokeL:m.strokeL&&{h:m.strokeL.h,hit:m.strokeL.hit},feet:m.feet&&{R:{p:m.feet[1].p,heel:m.feet[1].heel,plate:m.feet[1].b.at(1.2,.35)},L:{p:m.feet[-1].p}}})};"
         "window.__pd=[];window.__dlPed=(u,a,c)=>__pd.push([u,a,c]);")
 
 
@@ -161,10 +161,10 @@ def grip(R, b, url, errs):
     pg = page(b, HOOK + "window.__an=[];window.__dlAnim=(u,r,l)=>__an.push([u,r,l]);", errors=errs, scale=1)
     pg.goto(url + '#t-baget-tutusu'); pg.wait_for_selector('.lescv'); pg.wait_for_timeout(400)
     dots = pg.locator('.les').first.locator('.lesdots button'); n = dots.count()
-    R.check(n == 9, f'tutuş dersi 9 adım ({n})')
+    R.check(n == 10, f'tutuş dersi 10 adım ({n})')
     seen, blank = {}, []
     for i in range(n):
-        dots.nth(i).click(); pg.wait_for_timeout(300 if i not in (4, 6, 7, 8) else 4800 if i == 4 else 3400)
+        dots.nth(i).click(); pg.wait_for_timeout(300 if i not in (4, 6, 7, 8, 9) else 4800 if i == 4 else 3400)
         seen[i] = pg.evaluate('__ls.filter(x=>x.i==%d)' % i)
         px = pg.evaluate("(()=>{const c=document.querySelector('.lescv'),g=c.getContext('2d'),d=g.getImageData(0,0,c.width,c.height).data;let n=0;for(let k=0;k<d.length;k+=4*37)if(Math.abs(d[k]-27)+Math.abs(d[k+1]-27)+Math.abs(d[k+2]-31)>30)n++;return n/(d.length/4/37)})()")
         if px < .04: blank.append(i + 1)
@@ -174,7 +174,13 @@ def grip(R, b, url, errs):
 
     def after(fr, a, b2):
         return [f['stroke']['h'] for f in fr if f['stroke'] and f['stroke']['hit'] is not None and a <= f['stroke']['hit'] < b2]
-    full, press, tight = after(seen[6], .3, .45), after(seen[7], .05, .5), after(seen[8], .05, .5)
+    full, press, tight = after(seen[6], .3, .45), after(seen[8], .05, .5), after(seen[9], .05, .5)
+    # "always the centre, the same spot": both hands, one after the other, the tips land in the target in the middle
+    hitR = [f['R']['tip'] for f in seen[7] if f['stroke'] and f['stroke']['hit'] is not None and f['stroke']['hit'] < .06]
+    hitL = [f['Lh']['tip'] for f in seen[7] if f['strokeL'] and f['strokeL']['hit'] is not None and f['strokeL']['hit'] < .06]
+    off = [(x * x + z * z) ** .5 for x, y, z in hitR + hitL if y < 1.2]
+    R.check(hitR and hitL and len(off) == len(hitR + hitL) and max(off) < 1.7,
+            f'hep ortaya: iki el sırayla, uç ortadaki hedefte (en uzak {max(off or [9]):.1f} in, {len(hitR)}+{len(hitL)} vuruş)')
     R.check(full and min(full) > 6, f'temiz vuruş: değince geri sekiyor ({min(full or [0]):.1f} in)')
     R.check(press and max(press) < .1, 'bastırmak: baget deride kalıyor')
     R.check(tight and max(tight) < 2, f'sıkmak: az sekiyor (en çok {max(tight or [9]):.1f} in)')

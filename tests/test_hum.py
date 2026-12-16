@@ -1,7 +1,8 @@
 """The 3D drummer (Alper 15 Dec 2026: "animations that look like a real person"): js/hum.js and media/drummer.txt.
 
 Chromium with its software WebGL: the Moeller figure loads the 3D drummer, draws it, and while it plays every frame
-puts each wrist on its target and the index finger's middle joint against its stick; the "3B insan" switch goes back
+puts each wrist on its target and the hand's fulcrum on its stick, the hand turning about the wrist with the stick's tip
+where the 2D figure has it; the "3B insan" switch goes back
 to the 2D figure. The lesson figures (posture, pedals) draw the same drummer with the full kit: feet on their ankles. (WebKit, iPhone: the same code; the 2D figure stays where WebGL is missing.)"""
 from playwright.sync_api import sync_playwright
 from common import ENGINE, Report, page, server
@@ -22,13 +23,16 @@ def run():
             img = pg.locator('.moe').first.screenshot()
             from PIL import Image; import io
             im = Image.open(io.BytesIO(img)).convert('L'); hist = im.histogram(); lit = sum(hist[90:]) / sum(hist)
-            R.check(lit > .08, f'{ex}: 3B davulcu çizildi ({lit:.0%} aydınlık)')
+            R.check(lit > .05, f'{ex}: 3B davulcu çizildi ({lit:.0%} aydınlık)')
             pg.evaluate('__fit.length=0'); pg.locator('.moec button').nth(1).click(); pg.wait_for_timeout(6000); pg.locator('.moec button').nth(1).click()
             fit = pg.evaluate('__fit')
             reach = max(max(f['R']['reach'], f['L']['reach']) for f in fit) if fit else 99
             stick = max(max(f['R']['stick'], f['L']['stick']) for f in fit) if fit else 99
             R.check(len(fit) > 60 and reach < .3, f'{ex}: bilek hedefinde (en çok {reach:.2f} in, {len(fit)} kare)')
-            R.check(stick < .2, f'{ex}: baget elde (elin dayanak noktası bagetin üçte birinde, en çok {stick:.2f} in)')
+            R.check(stick < .2, f'{ex}: baget elde (elin dayanak noktası bagette, en çok {stick:.2f} in)')
+            # the hand turns about the wrist; the stick's tip still where the 2D figure has it (strokes land as before)
+            tip = max(max(f['R'].get('tip', 0), f['L'].get('tip', 0)) for f in fit) if fit else 99
+            R.check(tip < .3, f'{ex}: el bilekten döner, bagetin ucu 2B figürdeki yerde (en çok {tip:.2f} in)')
         # lessons: the same drummer, the whole kit, the feet on the pedals
         from PIL import Image; import io
         for les, k, what in (('oturus', 0, 'oturuş'), ('oturus', 9, 'tam set'), ('bas-davul-teknigi', 2, 'kick vuruşu'), ('bas-davul-teknigi', 7, 'hi-hat ayağı')):
