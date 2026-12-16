@@ -315,7 +315,7 @@ def posture_notes(t):
                 a = al['back']; p0, p1 = VS.p(R.add(B.hip, (0, -1, 0)))[0], VS.p(R.add((0, R.SHY, B.zs), (0, 9, 1.3)))[0]
                 ctx.set_dash([8, 8]); seg(ctx, p0, p1, lw, C, a); ctx.set_dash([])
                 v1 = VS.p((0, R.SHY + 8, B.hip[2]))[0]; ctx.set_dash([4, 8]); seg(ctx, p0, v1, 2, (1, 1, 1), .35 * a); ctx.set_dash([])
-                text(ctx, '8°', p1[0] + 26, p1[1] + 30, 28, C, True, 'c', a)
+                text(ctx, '8°', p1[0] + (-34 if F3D else 26), p1[1] + (6 if F3D else 30), 28, C, True, 'c', a)
             if 'thigh' in on:
                 a = al['thigh']; p0, p1 = VS.p(B.hipj[1])[0], VS.p(B.knee[1])[0]
                 seg(ctx, p0, p1, lw, C, a); ctx.set_source_rgba(*C, a)

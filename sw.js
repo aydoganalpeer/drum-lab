@@ -14,7 +14,7 @@ self.addEventListener('fetch',e=>{
   if(own&&/\.(mp4|webm|m4a)$/.test(u.pathname))return; // videos: straight to the network (Safari asks for byte ranges)
   const put=res=>{if(res&&(res.ok||res.type==='opaque')){const cp=res.clone();caches.open(C).then(c=>c.put(r,cp))}return res};
   if(own){
-    const fresh=r.mode==='navigate'||u.pathname.endsWith('/')||/\.(html|json|js|webmanifest)$/.test(u.pathname);
+    const fresh=r.mode==='navigate'||u.pathname.endsWith('/')||/\.(html|json|js|txt|webmanifest)$/.test(u.pathname);
     e.respondWith(fetch(fresh?new Request(u.href,{cache:'no-cache',credentials:'same-origin'}):r).then(put).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||(r.mode==='navigate'?caches.match('./'):null)).then(m=>m||Response.error())));
   }else{
     e.respondWith(caches.match(r).then(m=>{const net=fetch(r).then(put).catch(()=>m||Response.error());return m||net}));

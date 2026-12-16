@@ -532,7 +532,7 @@ body.hasfab{padding-bottom:86px}
 .drdone{text-align:center;padding:20px 0 8px}.drdone .big{font-size:56px;line-height:1}.drdone h2{margin:10px 0 6px;font-size:26px}
 .drdone .fire{font-size:20px;font-weight:800;color:#ffb347;margin:0 0 6px}.drdone p{margin:0 0 16px;color:#d6d6da}.drdone .hwb{justify-content:center}
 .drdone .hwb button{background:#fff;color:#111;border-color:#fff}.drdone .hwb a.drn2{background:transparent;border-color:#55555b;color:#f3f3f3}
-.moew{margin:0 0 14px}.moe{position:relative}.moe3{position:absolute;left:0;top:0;width:100%;display:none;border-radius:inherit}.moe.is3d .moe3{display:block}.doc .moew{background:var(--hw);color:#f3f3f3;border-radius:16px;padding:10px}.moecv{display:block;width:100%;border-radius:14px;background:#1b1b1f}
+.moew{margin:0 0 14px}.moe{position:relative}.doc .moew{background:var(--hw);color:#f3f3f3;border-radius:16px;padding:10px}.moecv{display:block;width:100%;border-radius:14px;background:#1b1b1f}
 .moec{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
 .first span{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--red);border-radius:12px;padding:3px 10px}
 .firstb{margin-left:8px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#fff;background:var(--red);border-radius:10px;padding:2px 8px;vertical-align:middle}
@@ -2644,25 +2644,26 @@ const MOE=(()=>{
   function stickHand(g,P,A,c,al){line(g,P,A.butt,A.tip,.3,STICK,al);dotp(g,P,A.tip,.42,BEAD,al);line(g,P,A.W,A.G,1.45,c,al);dotp(g,P,mul(add(A.W,A.G),.5),1.75,c,al)}
   const NAME={D:'DOWN',U:'UP',T:'TAP',F:'FULL'};
   function make(ex){
-    const cv=h('canvas',{class:'moecv'}),cv3=h('canvas',{class:'moe3'}),box=h('div',{class:'moe'},cv3,cv);
+    const cv=h('canvas',{class:'moecv'}),box=h('div',{class:'moe'},cv);
     // the lit 3D drummer (js/hum.js) when the device can draw it; the 2D figure until it has loaded, and as the fallback
-    let H3=null,X3=null,on3=LS.get('moe.3d',true),slow3=0,n3=0;
-    const set3=()=>{H3=on3?X3:null;box.classList.toggle('is3d',!!H3);last=''};
-    hum3d().then(m=>m&&m.create(cv3,'')).then(x=>{if(!x)return;X3=x;set3();box3.style.display=''}).catch(()=>{});
-    const box3=h('label',{class:'opt moem3',style:'display:none'},h('input',{type:'checkbox',checked:on3?true:null,onchange:e=>{on3=e.target.checked;LS.set('moe.3d',on3);set3()}}),h('span',{text:T('moe3d')}));
+    let H3=null,X3=null;
+    const set3=()=>{H3=on3d()?X3:null;box.classList.toggle('is3d',!!H3);box3.style.display=X3&&!SLOW3?'':'none';last=''};
+    stage3().then(x=>{if(!x)return;X3=x;set3()});
+    const box3=h('label',{class:'opt moem3',style:'display:none'},h('input',{type:'checkbox',checked:LS.get('moe.3d',true)?true:null,onchange:e=>{LS.set('moe.3d',e.target.checked);set3()}}),h('span',{text:T('moe3d')}));
     let mir=LS.get('moe.mirror',true),hands=null,hl=-1,pl=null,raf=0,last='',W=0,Hh=0,dpr=1;
     const mirBtn=h('label',{class:'opt moem'},h('input',{type:'checkbox',checked:mir?true:null,onchange:e=>{mir=e.target.checked;LS.set('moe.mirror',mir);last=''}}),h('span',{text:T('moeMir')}));
-    const ro=new ResizeObserver(()=>{const w=cv.clientWidth;if(w&&Math.abs(w-W)>1){dpr=Math.min(2,devicePixelRatio||1);W=w;Hh=Math.round(w*1.26);cv.width=W*dpr;cv.height=Hh*dpr;cv.style.height=Hh+'px';cv3.style.height=Hh+'px';last=''}});
+    const ro=new ResizeObserver(()=>{const w=cv.clientWidth;if(w&&Math.abs(w-W)>1){dpr=Math.min(2,devicePixelRatio||1);W=w;Hh=Math.round(w*1.26);cv.width=W*dpr;cv.height=Hh*dpr;cv.style.height=Hh+'px';last=''}});
     ro.observe(cv);OBS.push(ro);
     function draw(u){
       const g=cv.getContext('2d');if(!W)return;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#1b1b1f';g.fillRect(0,0,W,Hh);
       const ps=u==null?{1:LOW,'-1':LOW}:{1:interp(hands[1],u),'-1':interp(hands[-1],u)},hh=!!(hands&&hands.hh);
       const R=arm(ps[1].d,ps[1].sw,ps[1].h,1,hh?'hh':'sn',ps[1].pi),Lh=arm(ps[-1].d,ps[-1].sw,ps[-1].h,-1);
       const Hf=Math.round(W*.8);
-      if(H3){g.clearRect(0,0,W,Hh);
+      if(H3&&SLOW3)set3();
+      if(H3){
         const fit=H3.pose({hip:HIP,shoulders:[0,SHY,ZS],seat:B.seat,R,L:Lh,hh,curlSign:1,legs:{1:{knee:B.knee(1),ankle:B.ankle(1),toe:B.toe(1)},'-1':{knee:B.knee(-1),ankle:B.ankle(-1),toe:B.toe(-1)}}});
-        const t0=performance.now();H3.render({W,H:Hh,Hf,mir,wide:hh});if(window.__dlHum)window.__dlHum(u,fit);
-        if(u!=null&&!window.__dlKeep3D){const dt=performance.now()-t0;slow3=slow3*.9+dt*.1;if(++n3>40&&slow3>45){X3=null;set3();box3.style.display='none'}}g.fillStyle='#141417';g.fillRect(0,Hf,W,6);
+        const t0=performance.now();H3.render({W,H:Hh,Hf,mir,wide:hh,dpr});g.drawImage(H3.canvas,0,0,W,Hh);if(window.__dlHum)window.__dlHum(u,fit);
+        if(u!=null)time3(performance.now()-t0);g.fillStyle='#141417';g.fillRect(0,Hf,W,6);
         g.font='700 11px system-ui,sans-serif';g.fillStyle='#c9c9cf';g.fillText(T('moeSide').toUpperCase(),10,Hf+24);
       }else{
       g.save();g.beginPath();g.rect(0,0,W,Hf);g.clip();
@@ -2706,6 +2707,13 @@ let HUMP=null;
 function hum3d(){if(HUMP)return HUMP;
   let ok=false;try{const c=document.createElement('canvas');ok=!!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){}
   return HUMP=(!ok||window.__dl2D)?Promise.resolve(null):import('./js/hum.js').catch(()=>null)}
+// one 3D stage for every figure (one WebGL context; a figure copies the picture into its own canvas and draws its notes
+// over it). On unless the "3B insan" switch ('moe.3d') is off; a device that draws it too slowly (over 45 ms a frame on
+// average after 40 frames) goes back to the 2D drawings for the rest of the visit
+let SLOW3=false;const S3={a:0,n:0};
+const stage3=()=>hum3d().then(m=>m&&m.stage('')).catch(()=>null);
+const on3d=()=>!SLOW3&&LS.get('moe.3d',true);
+function time3(dt){if(window.__dlKeep3D)return;S3.a=S3.a*.9+dt*.1;if(++S3.n>40&&S3.a>45)SLOW3=true}
 const LES=(()=>{
   const M=MOE.lib,{add,sub,mul,dot,cross,len,unit,arm,SH,HIP,B,SHY,ZS,W0,SNR,SND}=M;
   const FL=-24,D=Math.PI/180;
@@ -2792,7 +2800,7 @@ const LES=(()=>{
     const p=q=>{const r=raw(q);return [ox+k*r[0],oy+k*r[1],k*r[2]]};const W0_=W,H0_=Hh;
     const cam=kind==='front'?q=>sub([0,yc,zc],q):kind==='side'?()=>[1,0,0]:kind==='sideL'?()=>[-1,0,0]:()=>[0,1,0];
     const dep=kind==='front'?q=>q[2]:kind==='side'?q=>q[0]:kind==='sideL'?q=>-q[0]:q=>q[1];
-    return {kind,p,cam,dep,W:W0_,H:H0_};
+    return {kind,p,cam,dep,W:W0_,H:H0_,c3:{kind,mir,k,ox,oy,zc,yc}};
   }
   // ---- primitives (collected with a depth, drawn far to near)
   function cap(L,V,a,b,r,c,al){L.push({d:(V.dep(a)+V.dep(b))/2,f:g=>{const A=V.p(a),Bq=V.p(b);g.globalAlpha=al==null?1:al;g.strokeStyle=c;g.lineCap='round';g.lineWidth=Math.max(1,r*(A[2]+Bq[2]));g.beginPath();g.moveTo(A[0],A[1]);g.lineTo(Bq[0],Bq[1]);g.stroke();g.globalAlpha=1}})}
@@ -2847,6 +2855,16 @@ const LES=(()=>{
       cap(L,V,A.W,A.G,1.45,col);ball(L,V,mul(add(A.W,A.G),.5),1.75,col)});
     return L;
   }
+  // ---- the same moment for the 3D stage (js/hum.js): body, legs and feet, what shows, pedal boards and beater
+  function st3(m,hide){const sh={body:!hide.has('body'),legR:!hide.has('legR'),legL:!hide.has('legL')};
+    Object.keys(KIT).forEach(k=>{sh[k]=!hide.has(k)});['pedR','pedL'].forEach(k=>{sh[k]=!hide.has('pedals')&&!hide.has(k)});
+    const legs={},ped={};[1,-1].forEach(s=>{const l=m.legs[s],f=m.feet&&m.feet[s],b=f?f.b:board(s,0);
+      legs[s]={knee:l.knee,ankle:l.ankle,ball:l.ball,toe:l.toe};ped[s]={at0:b.at(0),a:b.a,bb:s>0?beaterAt(f?f.p:0)[1]:null}});
+    return {hip:HIP,shoulders:[0,SHY,ZS],seat:B.seat,yaw:m.yaw,R:m.R['1'],L:m.R['-1'],legs,show:sh,ped,sticks:!m.rest,hhTop:m.feet?hhTop(m.feet[-1].p):KIT.hh.c[1]}}
+  // the picture: the 3D stage when it is there and on, else the 2D drawing
+  function paint(g,V,m,hide,W,Hh,dpr,S3D){
+    if(S3D&&on3d()){const fit=S3D.pose(st3(m,hide));if(window.__dlLes3)window.__dlLes3(fit);const t0=performance.now();S3D.view(V.c3,W,Hh,dpr);g.drawImage(S3D.canvas,0,0,W,Hh);time3(performance.now()-t0);return true}
+    build(V,m,hide).sort((a,b)=>a.d-b.d).forEach(x=>x.f(g));return false}
   // ---- notes drawn over the picture
   const NC='#6cc6ff';
   function lab(g,t,x,y,al){g.font='700 15px system-ui,sans-serif';const w=g.measureText(t).width;g.fillStyle='rgba(12,12,14,.78)';g.fillRect(x-4,y-15,w+8,21);g.fillStyle=NC;g.fillText(t,x,y)}
@@ -2950,13 +2968,20 @@ const LES=(()=>{
     loose:{tr:'gevşek, sıkmadan',nl:'los, niet knijpen',en:'loose, no squeezing'},butt:{tr:'arka uç avucun etli kısmında',nl:'achtereind in de muis van je hand',en:'butt end in the heel of the hand'},
     gap:{tr:'küçük boşluk: sorun değil',nl:'kleine opening: geen probleem',en:'a small gap is fine'},good:{tr:'gevşek ✓',nl:'los ✓',en:'loose ✓'},bad:{tr:'sıkı ✗',nl:'te vast ✗',en:'too tight ✗'}};
   const handPts=(hd,wide)=>[[-2.5,0,0],[0,.4,0],[0,-.9,0],...FING.map(f=>f.m),...hd.f.map(P=>P[3]),hd.t[3],hd.t[1],add(HF,mul(HSD,wide?6:2.5)),sub(HF,mul(HSD,wide?6:4.2)),[3.5,.6,0]];
-  function drawHand(g,st,t,W,Hh){
+  function drawHand(g,st,t,W,Hh,S3D,dpr){
     const tight=st.anim==='tight'?(Math.floor(t/2.2)%2===1):!!st.tight,hd=tight?HANDT:HAND0,roll=(st.roll||45)*D;
-    const V=camView(st.cam[0],st.cam[1],W,Hh,handPts(hd,st.wide).map(q=>rollX(q,roll)),false);
-    handList(V,roll,hd,Object.assign({arm:1},tight&&st.anim==='tight'?{oc:HC.bad}:{})).sort((a,b)=>a.d-b.d).forEach(x=>x.f(g));
-    const P=q=>V.p(rollX(q,roll)),mid=(a,b)=>mul(add(a,b),.5),at={fulcrum:HF,thumb:hd.t[3],index:mid(hd.f[0][1],hd.f[0][2]),loose:hd.f[2][3],butt:HB,gap:mid(hd.t[1],hd.f[0][0])};
+    let pos;
+    if(S3D&&on3d()&&window.__dlHand3){ // the 3D drummer's own right hand on its stick, close up (in the works: the 2D hand until the 3D fingers wrap the stick well)
+      const m=model(0,0,false,null),s3=st3(m,new Set(Object.keys(KIT).concat(['pedals','legR','legL'])));s3.tight=tight;S3D.pose(s3);
+      const cm=window.__dlHandCam||st.cam3||st.cam,t0=performance.now(),sc=S3D.hand3({az:cm[0],el:cm[1],dist:cm[2]},m.R['1'],W,Hh,dpr);g.drawImage(S3D.canvas,0,0,W,Hh);time3(performance.now()-t0);pos=n=>sc[n];
+      if(tight&&st.anim==='tight'){g.strokeStyle=HC.bad;g.lineWidth=4;g.strokeRect(2,2,W-4,Hh-4)}
+    }else{
+      const V=camView(st.cam[0],st.cam[1],W,Hh,handPts(hd,st.wide).map(q=>rollX(q,roll)),false);
+      handList(V,roll,hd,Object.assign({arm:1},tight&&st.anim==='tight'?{oc:HC.bad}:{})).sort((a,b)=>a.d-b.d).forEach(x=>x.f(g));
+      const P=q=>V.p(rollX(q,roll)),mid=(a,b)=>mul(add(a,b),.5),at={fulcrum:HF,thumb:hd.t[3],index:mid(hd.f[0][1],hd.f[0][2]),loose:hd.f[2][3],butt:HB,gap:mid(hd.t[1],hd.f[0][0])};
+      pos=n=>at[n]&&P(at[n])}
     (st.notes||[]).forEach(n=>{if(n==='state'){const ok=!tight;lab(g,tx(ok?HL.good:HL.bad),14,Hh-18);return}
-      const q=at[n];if(!q)return;const A=P(q);g.beginPath();g.arc(A[0],A[1],6,0,7);g.fillStyle=NC;g.fill();
+      const A=pos(n);if(!A)return;g.beginPath();g.arc(A[0],A[1],6,0,7);g.fillStyle=NC;g.fill();
       const tx0=tx(HL[n]);g.font='700 15px system-ui,sans-serif';const w=g.measureText(tx0).width;lab(g,tx0,Math.max(8,Math.min(W-w-12,A[0]+12)),A[1]+(n==='butt'||n==='loose'?28:-12))});
     return {tight,hd:{f:hd.f,t:hd.t,F:HF,S:HSD}};
   }
@@ -3058,17 +3083,18 @@ const LES=(()=>{
     const cv=h('canvas',{class:'lescv'}),hd=h('h3'),pp=h('p'),dots=h('div',{class:'lesdots'});
     const prev=h('button',{type:'button',class:'newr',text:'← '+T('prev')}),next=h('button',{type:'button',class:'newr'});
     const box=h('div',{class:'les'},cv,h('div',{class:'lestx'},hd,pp),dots,h('div',{class:'lesnav'},prev,next));
-    const S=blk.steps||[];let i=0,W=0,Hh=0,dpr=1,raf=0,t0=performance.now();
+    const S=blk.steps||[];let i=0,W=0,Hh=0,dpr=1,raf=0,t0=performance.now(),L3=null;
+    stage3().then(x=>{if(!x)return;L3=x;if(!raf)raf=requestAnimationFrame(loop)});
     const mir=()=>LS.get('moe.mirror',true);
     function draw(){
       if(!W)return;const st=S[i],g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#1b1b1f';g.fillRect(0,0,W,Hh);
       const t=window.__dlStill?0:(performance.now()-t0)/1000,yaw=st.anim==='yaw'?Math.sin(t*2*Math.PI/4)*35*D:0,lift=st.anim==='lift'?(.5-.5*Math.cos(t*2*Math.PI/3))*10*D:0;
-      if(st.view==='hand'||st.view==='grips'||st.view==='balance'||st.view==='fulcrum'){const info=st.view==='hand'?drawHand(g,st,t,W,Hh):st.view==='grips'?drawGrips(g,W,Hh):st.view==='fulcrum'?drawFulcrum(g,W,Hh):drawBalance(g,t,W,Hh);
+      if(st.view==='hand'||st.view==='grips'||st.view==='balance'||st.view==='fulcrum'){const info=st.view==='hand'?drawHand(g,st,t,W,Hh,L3,dpr):st.view==='grips'?drawGrips(g,W,Hh):st.view==='fulcrum'?drawFulcrum(g,W,Hh):drawBalance(g,t,W,Hh);
         if(window.__dlLes)window.__dlLes(i,st,{special:st.view,info,t},KIT);return}
       const ped=st.ped?pedStep(st,t):null,m=model(yaw,lift,!!st.rest,ped&&ped.ps);if(ped)m.beat=ped.beat;
       const sk=st.stroke?strokeArm(st.stroke,t):null;if(sk){m.R['1']=sk.arm;m.stroke=sk}
       const hide=new Set(st.hide||[]),V=makeView(st.view||'side',st.view==='top'?true:mir(),W,Hh,(FIT[st.fit||'all']||FIT.all)(m));
-      build(V,m,hide).sort((a,b)=>a.d-b.d).forEach(x=>x.f(g));if(sk)rings(g,V,st.stroke,sk.hit);
+      paint(g,V,m,hide,W,Hh,dpr,L3);if(sk)rings(g,V,st.stroke,sk.hit);
       (st.notes||[]).forEach(n=>N[n]&&N[n](g,V,m,hide,st));
       g.font='700 11px system-ui,sans-serif';g.fillStyle='#9a9aa3';g.fillText(({front:T('moeFront')+(mir()?' · '+T('moeMir'):''),side:T('moeSide'),sideL:T('lesLeft'),top:T('lesTop')}[st.view||'side']||'').toUpperCase(),12,20);
       if(window.__dlLes)window.__dlLes(i,st,m,KIT);
@@ -3088,7 +3114,8 @@ const LES=(()=>{
   // Test hook window.__dlPed(beat, beater gap to the head, hi-hat gap), in inches
   function live(ex,pl){
     const cv=h('canvas',{class:'lescv'}),box=h('div',{class:'les lesl'},cv);
-    let W=0,Hh=0,dpr=1,raf=0,hl=-1,NT=null,last='';
+    let W=0,Hh=0,dpr=1,raf=0,hl=-1,NT=null,last='',L3=null;
+    stage3().then(x=>{if(x){L3=x;last=''}});
     const has=(b,k)=>b[k]&&b[k].some(v=>v),sides=[-1,1].filter(s=>ex.L.some(l=>l.bars.some(b=>has(b,s>0?'BD':'HF'))));
     function notes(li){const ln=ex.L[li],X=ln.x||ex,R={1:[],'-1':[]};
       for(let m=0;m<ln.map.length;m++){const bar=ln.bars[ln.map[m]];if(!bar)continue;
@@ -3104,7 +3131,7 @@ const LES=(()=>{
       sides.forEach((s,k)=>{g.save();g.translate(k*pw,0);g.beginPath();g.rect(0,0,pw,Hh);g.clip();
         const V=makeView(s>0?'side':'sideL',true,pw,Hh,(s>0?FIT.kickleg:FIT.hhleg)(m));
         const hide=new Set(['snare','tom','ftom','ride','crash',s>0?'legL':'legR',s>0?'pedL':'pedR',s>0?'hh':'kick']);
-        build(V,m,hide).sort((a,b)=>a.d-b.d).forEach(x=>x.f(g));
+        paint(g,V,m,hide,pw,Hh,dpr,L3);
         if(s<0)N.hhState(g,V,m);
         g.font='700 11px system-ui,sans-serif';g.fillStyle='#9a9aa3';g.fillText((s>0?'Kick':'Hi-hat').toUpperCase()+' · '+T(s>0?'lesRF':'lesLF').toUpperCase(),12,20);
         g.restore()});

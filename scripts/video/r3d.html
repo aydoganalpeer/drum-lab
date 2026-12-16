@@ -1,0 +1,33 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#111">
+<script type="module">
+// renders the 3D drummer for the Moeller video: front panel (perspective) over side panel (orthographic), with the
+// cameras that reproduce moeller3.py's Front/Side projections exactly, so its 2D notes sit on the 3D picture
+import * as THREE from './js/three.module.min.js';
+import { create } from './js/hum.js';
+const cv = document.createElement('canvas'); document.body.append(cv);
+try {
+  const H = await create(cv, './'), { R, scene, world } = H.three;
+  let cfg = null;
+  const camF = new THREE.PerspectiveCamera(), camS = new THREE.OrthographicCamera();
+  window.setup = c => { cfg = c; R.setPixelRatio(1); R.setSize(c.w, c.hf + c.hs, false); R.setClearColor(new THREE.Color(c.bg), 1); return true };
+  window.go = (st, v) => {
+    H.pose(st); world.scale.x = 1;
+    const c = cfg, n = 1, f = 400;
+    // front: camera at (0, yc, zc) of the rig (x is mirrored into three), looking toward the player
+    camF.position.set(0, v.yc, v.zc); camF.quaternion.identity(); camF.updateMatrixWorld(true);
+    camF.projectionMatrix.makePerspective((c.x0 - v.fox) / v.F * n, (c.x0 + c.w - v.fox) / v.F * n, (v.foy - c.fy0) / v.F * n, (v.foy - c.fy0 - c.hf) / v.F * n, n, f);
+    camF.projectionMatrixInverse.copy(camF.projectionMatrix).invert();
+    // side: from the player's right (rig +x, three -x), z to the right of the screen
+    camS.position.set(-200, 0, 0); camS.up.set(0, 1, 0); camS.lookAt(0, 0, 0); camS.updateMatrixWorld(true);
+    camS.left = (c.x0 - v.sox) / v.K; camS.right = (c.x0 + c.w - v.sox) / v.K; camS.top = (v.soy - c.sy0) / v.K; camS.bottom = (v.soy - c.sy0 - c.hs) / v.K;
+    camS.near = 1; camS.far = 400; camS.updateProjectionMatrix();
+    R.setScissorTest(true);
+    R.setViewport(0, 0, c.w, c.hf + c.hs); R.setScissor(0, 0, c.w, c.hf + c.hs); R.clear();
+    R.setViewport(0, c.hs, c.w, c.hf); R.setScissor(0, c.hs, c.w, c.hf); R.render(scene, camF);
+    R.setViewport(0, 0, c.w, c.hs); R.setScissor(0, 0, c.w, c.hs); R.render(scene, camS);
+    R.setScissorTest(false);
+    return cv.toDataURL('image/jpeg', .92);
+  };
+  window.done = 1;
+} catch (e) { window.err = String(e && e.stack || e) }
+</script>
