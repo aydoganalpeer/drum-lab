@@ -251,11 +251,12 @@ export async function create(canvas, base) {
     // grip on the stick; the elbow toward the 2D figure's elbow
     [['R', st.R, -1], ['L', st.L, 1]].forEach(([s, A, inw]) => {
       const butt = X(A.butt), tip = X(A.tip), sd = tip.clone().sub(butt).normalize(), Gp = X(A.G);
-      const down = V3(0, -1, 0), inv = V3(inw, 0, 0);
-      let n = down.clone().multiplyScalar(Math.cos(Math.PI / 4)).add(inv.multiplyScalar(Math.sin(Math.PI / 4)));
-      n.sub(sd.clone().multiplyScalar(n.dot(sd))).normalize();
-      const f = sd.clone().multiplyScalar(Math.cos(.42)).add(n.clone().multiplyScalar(Math.sin(.42))).normalize();
-      n = n.clone().sub(f.clone().multiplyScalar(n.dot(f))).normalize();
+      // the palm down and in (65 deg from down: American grip), for both hands alike: H.n is the back of the right hand but the palm of the left
+      // one (mirror hands), so the right hand's H.n goes up and out
+      const PA = 65 * Math.PI / 180, pw = V3(0, -Math.cos(PA), 0).add(V3(-inw * Math.sin(PA), 0, 0));
+      pw.sub(sd.clone().multiplyScalar(pw.dot(sd))).normalize();
+      const f = sd.clone().multiplyScalar(Math.cos(.42)).add(pw.clone().multiplyScalar(Math.sin(.42))).normalize();
+      let n = pw.clone().multiplyScalar(s === 'R' ? -1 : 1); n = n.sub(f.clone().multiplyScalar(n.dot(f))).normalize();
       const H = hand[s], a = new THREE.Vector3().crossVectors(f, n).normalize().multiplyScalar(Math.sign(H.ac.dot(new THREE.Vector3().crossVectors(H.f, H.n))) || 1);
       const qh = frameQ(H.f, H.n, H.ac, f, n, a);
       const wristT = Gp.clone().sub(H.gp.clone().applyQuaternion(qh)); wristAt[s] = wristT;
