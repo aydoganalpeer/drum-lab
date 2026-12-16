@@ -11,9 +11,14 @@ const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 
 // ---- the model file (our own GLB: positions, normals, colours, joints, weights, a bone tree with offsets only)
 let MODEL = null;
+// the app's wait between heavy steps (Drum Lab rule 1: the sound never waits for the screen): the app makes it wait
+// while something plays and hands the sound ahead first; without it a step follows at once
+let YIELD = () => Promise.resolve();
+export function setYield(f) { YIELD = f }
 async function loadModel(url) {
-  const b = atob((await (await fetch(url)).text()).trim()), u8 = new Uint8Array(b.length);
-  for (let i = 0; i < b.length; i++) u8[i] = b.charCodeAt(i);
+  const txt = (await (await fetch(url)).text()).trim(); await YIELD();
+  const b = atob(txt), u8 = new Uint8Array(b.length); await YIELD();
+  for (let i = 0; i < b.length; i++) { u8[i] = b.charCodeAt(i); if ((i & 262143) === 262143) await YIELD() }
   const buf = u8.buffer, dv = new DataView(buf);
   const jl = dv.getUint32(12, true), js = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 20, jl)));
   const bin = 20 + jl + 8;
@@ -27,8 +32,8 @@ async function loadModel(url) {
   g.setAttribute('color', new THREE.BufferAttribute(acc(pr.attributes.COLOR_0), 3, js.accessors[pr.attributes.COLOR_0].normalized));
   g.setAttribute('skinIndex', new THREE.BufferAttribute(acc(pr.attributes.JOINTS_0), 4));
   g.setAttribute('skinWeight', new THREE.BufferAttribute(acc(pr.attributes.WEIGHTS_0), 4));
-  g.setIndex(new THREE.BufferAttribute(acc(pr.indices), 1));
-  g.computeVertexNormals();
+  g.setIndex(new THREE.BufferAttribute(acc(pr.indices), 1)); await YIELD();
+  g.computeVertexNormals(); await YIELD();
   const joints = js.skins[0].joints, nodes = js.nodes;
   return { g, joints, nodes, tails: js.extras.tails };
 }
@@ -196,6 +201,7 @@ export async function create(canvas, base) {
   try { const g = window.__dlGripData || await (await fetch(base + 'media/grip.json')).json();
     GR = {}; ['R', 'L'].forEach(s => { const o = g[s]; GR[s] = { p: V3(...o.p), u: V3(...o.u).normalize(), back: V3(...o.back), rot: Object.entries(o.rot).map(([n, q]) => [n, new THREE.Quaternion(...q)]) } });
   } catch (e) { GR = null }
+  await YIELD();
   const R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, preserveDrawingBuffer: !!window.__dlStill });
   R.outputColorSpace = THREE.SRGBColorSpace; R.setClearColor(0x1b1b1f, 1); R.autoClear = false;
   R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 1.0; // film-like light and colour
@@ -414,5 +420,7 @@ export async function create(canvas, base) {
     return { fulcrum: scr(G), thumb: scr(hp('finger1-3.R')), index: scr(hp('finger2-2.R')), loose: scr(hp('finger4-3.R')), butt: scr(X(A.butt)),
       gap: scr(hp('finger1-2.R').add(hp('finger2-1.R')).multiplyScalar(.5)) };
   }
+  // the shaders are compiled now, while nothing plays (the app waits for that), not at the first frame of a play
+  await YIELD(); try { R.compile(scene, camF) } catch (e) { }
   return { pose, render, view, hand3, canvas, three: { scene, D, R, world, K } };
 }

@@ -18,6 +18,11 @@ ayrıntısı ve tarihçesi `docs/notes.md`'de: bir şeye dokunmadan önce orada 
 4. Canlı siteyi curl ile kontrol et (GitHub Pages ~40 s).
 5. Alper'e kısa sonuç + test satırı.
 
+## Kural 1 (Alper, 16 Aralık 2026): her şeyden önce
+Senkron tıkır tıkır, hiç glitch yok, ses hiç kaybolmaz, uygulama akar. Her zaman, her cihazda. Hiçbir özellik bundan önce gelmez;
+bozan özellik yayınlanmaz. "Çalışıyor" ancak testler ölçünce denir (SPEC.md değişmez 1-9, `test_play`, `test_sync`, `test_glitch`).
+Telefonda görülen her takılma bir teste döner. Motoru ya da ağır bir çizimi (3B) değiştiren her işten sonra bütün testler.
+
 ## Kurallar (Alper'in istekleri)
 - Mesaj ya da e-posta göndermeden önce mutlaka Alper'e sor.
 - Şarkılarda klip değil, **resmi audio / albüm sesi** kullan. Senkronu ofsetle değil, ölçü haritasını (`yt.map`) sesten doğru
@@ -50,6 +55,12 @@ ayrıntısı ve tarihçesi `docs/notes.md`'de: bir şeye dokunmadan önce orada 
   göre), `frame` + `show` (ışık ve kaydırma), `showLine` / `peek` / `bgStep` (bölümler), `preRoll` (davulla başlayan şarkıda
   sayım), `vtime` (YouTube saatini düzgünleştirir), `stop` / `cutBus`.
 - `outLat()`: cihazın ses gecikmesi; sesler bu kadar erken planlanır.
+- Kural 1 motoru (16 Aralık): `feedOn`/`feedOff`/`feedAll` (çalan her zamanlayıcı kendi 25 ms zamanlayıcısı, ekran kareleri ve her
+  3B kareden önce beslenir; şarkıda da `feedY`), `LOOK` uyarlanır (0,35 s; son takılmanın 2 katı, en çok 1 s; `brace`), `watchAudio`
+  (çalarken ses sistemi durursa geri açar), `readySounds`/`prepSounds` (sayfa açılınca hepsi yüklenir; gelmeyen dosya 3 kez,
+  her çalmada yeniden denenir), 3B sahnesi sadece hiçbir şey çalmazken ve adım adım kurulur (`quiet`, hum.js `setYield`).
+  Çalma kaydı `DIAG` (geç, kayıp, en uzun takılma, ses durması, gelmeyen dosya, senkron, hız): çalardan sonra `.dgw` uyarısı,
+  sayfa `#teshis`, test kancası `window.__dlDiag()`. Test: `tests/test_glitch.py`.
 - `wake()`: her çalmada sesi açar: iPhone'da ses oturumu "playback" (`audioSession`; yoksa sessiz `<audio>` döngüsü), durmuş
   sesi yeniden başlatır; sistem sesi durdurursa (`onstatechange`), sayfa dönünce ve dokununca kendiliğinden. Test: `tests/test_audio.py`.
 - Şarkı etiketleri: `prep` ölçüye `cue` ('RD'/'HH': sağ el hi-hat ↔ ride geçişi) koyar; `drawLineG` bölüm adını ve "Ride"/"Hi-hat"

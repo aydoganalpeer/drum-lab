@@ -3,6 +3,12 @@
 Kısa kurallar CLAUDE.md'de, değişmezler SPEC.md'de. Bu dosya her özelliğin ve şarkının ayrıntısını tutar: bir şarkıya ya da
 özelliğe dokunmadan önce burada adını ara (id, şarkı adı ya da fonksiyon adı). 14 Aralık 2026'ya kadar bu metin CLAUDE.md idi.
 
+## Kural 1 (16 Aralık 2026): senkron tıkır tıkır, glitch yok, her zaman
+- Alper (14:11): "Ya uygulamada hâlâ glitch'ler var. Mesela ses bazen gelmiyor falan. Bunların olmaması lazım. Uygulamanın en önemli
+  konusu senkronize olayların çok tıkır tıkır çalışıyor olması lazım. Ve glitch'ler olmamalı. Yani çok akıyor olması lazım
+  uygulamanın. Bunları olduğundan emin olmamız lazım. Çalıştığından gerçekten. Her zaman. Bunu not et, her yere yaz bunu. Spec'e de yaz."
+- Yazıldı: SPEC.md (Kural 1, değişmez 7-9), CLAUDE.md, bu dosya, spec belgesi (Claude Docs), Claude'un hafızası.
+
 ## 14 Aralık 2026: spec, testler, akıcılık
 - Alper spec'i onayladı (SPEC.md). Testler `tests/` altında (`python3 tests/run.py`), her yayından önce.
 - Ölçüm (6 kat yavaş işlemci): bölüm geçişinde 0,2-0,4 s donma, "Sadece davul"da sesler 143 ms'ye kadar geç. Nedenler: sıradaki

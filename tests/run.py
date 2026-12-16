@@ -8,7 +8,7 @@
 Needs Python with Playwright and Pillow, and npm (VexFlow is fetched once into tests/.cache)."""
 import os, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(__file__))
-import test_audio, test_basics, test_hum, test_data, test_drill, test_labels, test_moeller, test_play, test_shots, test_sync
+import test_audio, test_basics, test_glitch, test_hum, test_data, test_drill, test_labels, test_moeller, test_play, test_shots, test_sync
 from common import ENGINE
 
 quick = '--quick' in sys.argv
@@ -26,6 +26,7 @@ reports.append(test_audio.run())
 reports.append(test_hum.run())
 if not quick:
     reports.append(test_sync.run())
+    reports.append(test_glitch.run())   # Kural 1: the sound never goes, never late (3D, stalls, a failed file, audio stops)
 reports.append(test_play.run(quick))
 for r in reports: r.show()
 bad = sum(r.failed for r in reports)

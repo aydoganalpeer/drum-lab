@@ -2,6 +2,15 @@
 
 Alper onayladı: 14 Aralık 2026. Okunabilir hali (yorumlar, sorular): https://claude.ai/artifact/TSQe42uuFZv2oSUtoAvDpe
 
+## Kural 1 (Alper, 16 Aralık 2026)
+
+> "Uygulamanın en önemli konusu senkronize olayların çok tıkır tıkır çalışıyor olması lazım. Ve glitch'ler olmamalı. Yani çok
+> akıyor olması lazım uygulamanın. Bunları olduğundan emin olmamız lazım. Çalıştığından gerçekten. Her zaman."
+
+Yani: ses hiç kaybolmaz, hiç geç kalmaz, şarkıyla tıkır tıkır senkron, ekran hiç takılmaz. Her cihazda, her sayfada, her zaman.
+Hiçbir özellik (3B davulcu, animasyon, yeni görünüm) bundan önce gelmez: bir özellik bunu bozuyorsa yayınlanmaz ya da kapatılır.
+"Çalışıyor" demek testlerin bunu ölçmesi demek; ölçülmeyen şey için "çalışıyor" denmez. Telefonda görülen her takılma bir teste döner.
+
 Drum Lab'in temeli zamanlama. Aşağıdaki değişmezler her yeni özellikten önce gelir. Bir özellik bunlardan birini bozuyorsa
 özellik bekler. Bir değişmezi değiştirmek Alper'in kararıdır.
 
@@ -15,6 +24,9 @@ Drum Lab'in temeli zamanlama. Aşağıdaki değişmezler her yeni özellikten ö
 | 4 | Nota ile ses aynı | Çalınan vuruşlar exercises.json'da yazılanla bire bir | `test_play` ("Sadece davul") |
 | 5 | Başlama ve devam | Sayım doğru, ilk vuruş zamanında; durdurup devam edince aynı yerden, sayımsız | `test_sync` |
 | 6 | İçerik motoru bozmaz | Şarkı/egzersiz eklemek sadece veriye dokunur; bağlantılar, haritalar, nota yazımı tutarlı | `test_data` |
+| 7 | Ses kaybolmaz | Planlanan her ses duyulur: yüklenemeyen ses dosyası yeniden denenir, çalma sesler hazır olmadan başlamaz; çalarken ses sistemi durursa (iPhone: arama, kilit, başka uygulama) kendiliğinden ya da ilk dokunuşta geri gelir; şarkıyla çalarken atlanan vuruş 0 | `test_glitch`, `test_audio` |
+| 8 | Çizim sesi bozmaz | 3B davulcu ve bütün çizimler ne kadar yavaş olursa olsun ses zamanında: 3B açık, 4 kat yavaş işlemci, sayfa açılır açılmaz çalınca da geç ses 0; araya giren uzun donmalarda (300 ms'ye kadar) da geç ya da kayıp ses 0 | `test_glitch` |
+| 9 | Teşhis | Her çalma kendi kaydını tutar (geç ses, kayıp ses, en uzun donma, ses kesintisi, yüklenemeyen ses); Alper telefonda görür ve ekran görüntüsüyle gönderir | `test_glitch` |
 
 Ekranda istenmeden bir şey değişmez: `test_shots` 14 temel sayfayı onaylı resimlerle karşılaştırır.
 
@@ -34,6 +46,7 @@ ayarlanır. iPhone ve iPad'de varsayılan +0,05 s (14 Aralık: Alper'in iPhone'u
 ```
 python3 tests/run.py                  # hepsi, Chromium ve WebKit (Safari, iPhone), yaklaşık 7 dakika: motor değişince şart
 python3 tests/run.py --quick          # veri, resimler, şarkı etiketleri, günlük drill, Moeller figürü, oturuş dersi, iki çalma: sadece içerik (şarkı, metin) değiştiyse
+# test_glitch (değişmez 7-9) tam çalıştırmada: 3B + yavaş işlemci, açılır açılmaz çalma, 280 ms ve 1,2 s donmalar, gelmeyen ses dosyası, duran ses sistemi
 python3 tests/run.py --approve-shots  # istenen bir görünüm değişikliğinden sonra yeni resimler onaylı olur
 ```
 
@@ -45,7 +58,13 @@ kare süreleri ekran kayıtlarından ölçülür. Biri kırmızıysa yayın yok.
 - **Çalarken çizim yok.** Şarkı bölümleri boş anlarda, satır satır önceden çizilir (`bgStep`, `drawLineG` her satırdan sonra
   durur). Çalarken sadece sıradaki iki bölüm hazırlanır. Sıradaki bölümün ilk satırı (`peek`) çalarken o anda çizilmez.
 - **Bölüm sahneye gelince satırları kare kare açılır** (`showLine`: ilk 3 satır hemen, gerisi `.later` ile birer karede).
-- **Sesler 0,3 s önceden hazırlanır** (`LOOK`); bir donma bu kadar sürmedikçe ses geç kalmaz.
+- **Sesler en az 0,35 s önceden hazırlanır** (`LOOK`); son zamanlarda görülen en uzun takılmanın iki katına kadar (en çok 1 s)
+  büyür. Çalan her zamanlayıcı kendi zamanlayıcısından, ekran karelerinden ve her ağır çizimden (3B) hemen önce beslenir
+  (`feedAll`); şarkıyla çalarken de (sadece ekran karesine bağlı değil).
+- **Ağır hazırlık çalarken yapılmaz:** 3B davulcunun modeli ve gölgelendiricileri sadece hiçbir şey çalmazken, küçük adımlarla
+  kurulur; o zamana kadar figür 2B. Sesler sayfa açılınca yüklenir; gelmeyen dosya yeniden istenir.
+- **Her çalma kaydını tutar** (`#teshis`): geç ses, kayıp ses, en uzun takılma, ses sisteminin durması, gelmeyen dosya, senkron
+  ayarı, hız. Takılma olan çalmadan sonra çaların altında kısa bir uyarı çıkar.
 - **Bütün sesler tek bir yoldan geçer** (`bus()`); durdurmak ya da başka bölüme atlamak önceden hazırlanmış sesleri keser
   (`cutBus`). Müziğin doğal sonu kesmez.
 - **Tekrar edilen aralığın sonundan sonrası planlanmaz** (`schedY` içinde `cap`).
