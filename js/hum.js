@@ -340,6 +340,7 @@ export async function create(canvas, base) {
   // wrist to the knuckles, y the back of the hand, z the thumb side), around the grip point; everything of the body
   // but the hand cut away (clipping box), the kit and the other stick hidden. Returns the screen points of the notes.
   const camH = new THREE.PerspectiveCamera(32, 1, .5, 200), clip = [0, 1, 2, 3, 4, 5].map(() => new THREE.Plane());
+  const head = new THREE.DirectionalLight(0xffffff, 0); scene.add(head); // a light from the camera, for the close-ups
   R.localClippingEnabled = true;
   function hand3(o, A, W, H, dpr) {
     size(W, H, dpr); R.setScissorTest(false); R.setViewport(0, 0, W, H); R.clear();
@@ -353,7 +354,8 @@ export async function create(canvas, base) {
     const keep = [];
     scene.traverse(x => { if (x.isMesh && x.visible && x !== D.mesh && x.parent !== sR && x !== bands.R) { keep.push(x); x.visible = false } });
     D.mesh.material.clippingPlanes = clip; bands.R.material.clippingPlanes = clip;
-    R.render(scene, camH);
+    head.position.copy(camH.position.clone().add(Yh.clone().multiplyScalar(6))); head.target.position.copy(C); head.target.updateMatrixWorld(); head.intensity = 1.3;
+    R.render(scene, camH); head.intensity = 0;
     D.mesh.material.clippingPlanes = null; bands.R.material.clippingPlanes = null; keep.forEach(x => { x.visible = true });
     const scr = v => { const p = v.clone().project(camH); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H] }, hp = n => P.headPos(n);
     return { fulcrum: scr(G), thumb: scr(hp('finger1-3.R')), index: scr(hp('finger2-2.R')), loose: scr(hp('finger4-3.R')), butt: scr(X(A.butt)),
