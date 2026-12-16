@@ -68,5 +68,7 @@ ayrıntısı ve tarihçesi `docs/notes.md`'de: bir şeye dokunmadan önce orada 
 ## Bekleyenler (Alper'den)
 - "Super Simple Beginner Songs" (5-10 çok kolay şarkı), çocuk şarkılarının 4. seviye notaları, Stiller/Ataklar notaları.
 - iPhone'da sesli ekran kaydıyla deneme (senkron, kasma, davulla başlayan şarkıda sayım).
+- 3B davulcu iPhone'da: hız ve görünüm (dersler, Moeller, video); el yakın çekimleri 3B'ye geçsin mi (`hand3`, şimdilik
+  `__dlHand3` ile kapalı: 3B parmaklar bageti henüz doğru sarmıyor, `docs/notes.md`).
 - Kalan kendi ses kayıtları (sayım heceleri), Seven Nation Army beat egzersizi / çocuk şarkısı yeniden kurulsun mu,
   çocuk Billie Jean haritası yeni haritayla güncellensin mi, Radioactive giriş esi.
