@@ -129,6 +129,95 @@ for i in range(len(used)):
     else: c = SKIN
     C[i] = c
 
+# --- hands: one Loop subdivision (the fingers bend a lot round the stick and the base mesh is coarse there), then
+# fingernails. Region: the triangles whose three corners all lean on a hand bone (the wrist and below). Inside it new
+# edge points and corners move by Loop's masks; its border edges are split straight and its border corners stay put,
+# and the triangles just outside that share a split edge are split too (in 2 or 3), so the mesh stays closed.
+def hand_bones():
+    out = set()
+    for k in order:
+        n = k
+        while n is not None:
+            if n in ('wrist.L', 'wrist.R'): out.add(bi[k]); break
+            n = bones[n]['parent']
+    return out
+def subdivide(P, T, JN, WT, C):
+    HB = hand_bones(); nv = len(P)
+    wh = np.array([sum(WT[i, k] for k in range(4) if JN[i, k] in HB) for i in range(nv)])
+    reg = np.all(wh[T] > .02, axis=1)
+    edges = {}
+    for fi, (a, b, c) in enumerate(T):
+        for x, y, z in ((a, b, c), (b, c, a), (c, a, b)):
+            edges.setdefault((min(x, y), max(x, y)), []).append((fi, z))
+    border = set(); nbr = [set() for _ in range(nv)]
+    for e, lst in edges.items():
+        r = [z for fi, z in lst if reg[fi]]
+        if not r: continue
+        if len(r) == 1 or len(r) < len(lst): border.update(e)
+        nbr[e[0]].add(e[1]); nbr[e[1]].add(e[0])
+    newP, newW, newC, mid = [], [], [], {}
+    def wsum(parts):  # parts: [(vertex, factor)] -> top-4 weights
+        d = {}
+        for v, f in parts:
+            for k in range(4):
+                if WT[v, k] > 0: d[JN[v, k]] = d.get(JN[v, k], 0) + f * WT[v, k]
+        top = sorted(d.items(), key=lambda x: -x[1])[:4]; t = sum(w for _, w in top)
+        return [(j, w / t) for j, w in top]
+    for e, lst in edges.items():
+        r = [z for fi, z in lst if reg[fi]]
+        if not r: continue
+        a, b = e
+        if len(r) == 2 and len(lst) == 2: parts = [(a, .375), (b, .375), (r[0], .125), (r[1], .125)]
+        else: parts = [(a, .5), (b, .5)]
+        mid[e] = nv + len(newP)
+        newP.append(sum(P[v] * f for v, f in parts)); newC.append(sum(C[v] * f for v, f in parts)); newW.append(wsum(parts))
+    P2 = P.copy()
+    for v in range(nv):
+        if wh[v] <= .02 or v in border or not nbr[v]: continue
+        n = len(nbr[v]); be = 3 / 16 if n == 3 else 3 / (8 * n)
+        P2[v] = (1 - n * be) * P[v] + be * sum(P[u] for u in nbr[v])
+    tris = []
+    M = lambda x, y: mid.get((min(x, y), max(x, y)))
+    for fi, (a, b, c) in enumerate(T):
+        ab, bc, ca = M(a, b), M(b, c), M(c, a)
+        if reg[fi]: tris += [(a, ab, ca), (ab, b, bc), (ca, bc, c), (ab, bc, ca)]; continue
+        sp = [x is not None for x in (ab, bc, ca)]
+        if not any(sp): tris.append((a, b, c))
+        elif sum(sp) == 1:   # one split edge: two triangles from its midpoint to the far corner
+            if ab is not None: tris += [(a, ab, c), (ab, b, c)]
+            elif bc is not None: tris += [(a, b, bc), (a, bc, c)]
+            else: tris += [(a, b, ca), (ca, b, c)]
+        elif sum(sp) == 2:
+            if ab is None: tris += [(a, b, ca), (b, bc, ca), (ca, bc, c)]
+            elif bc is None: tris += [(a, ab, ca), (ab, b, ca), (b, c, ca)]
+            else: tris += [(a, ab, c), (ab, bc, c), (ab, b, bc)]
+        else: tris += [(a, ab, ca), (ab, b, bc), (ca, bc, c), (ab, bc, ca)]
+    JN2 = np.zeros((nv + len(newP), 4), np.uint16); WT2 = np.zeros((nv + len(newP), 4), np.float32); JN2[:nv] = JN; WT2[:nv] = WT
+    for i, ws in enumerate(newW):
+        for k, (j, w) in enumerate(ws): JN2[nv + i, k] = j; WT2[nv + i, k] = w
+    return np.vstack([P2, np.array(newP)]), np.array(tris), JN2, WT2, np.vstack([C, np.array(newC, np.float32)])
+nv0 = len(P)
+P, T, JN, WT, C = subdivide(P, T, JN, WT, C)
+used = np.arange(len(P)); vpart = np.concatenate([vpart, np.array(['body'] * (len(P) - nv0), object)])
+# fingernails on the back of each last phalanx (the thumb's faces away from the index finger), lighter at the free edge
+NAIL, NAILTIP = (0.86, 0.66, 0.62), (0.94, 0.86, 0.82)
+for side in 'LR':
+    X = head[f'finger3-1.{side}'] - head[f'wrist.{side}']; X /= np.linalg.norm(X)
+    Z = head[f'finger2-1.{side}'] - head[f'finger5-1.{side}']; Z -= X * (Z @ X); Z /= np.linalg.norm(Z)
+    back = np.cross(X, Z) * (1 if side == 'R' else -1)
+    for k in '12345':
+        n = f'finger{k}-3.{side}'
+        if n not in bi: continue
+        h0, t0 = head[n], tail[n]; d = t0 - h0; L = np.linalg.norm(d); d /= L
+        if k == '1':
+            q = head[f'finger2-1.{side}'] - h0; q -= d * (q @ d); dor = -q / np.linalg.norm(q)
+        else: dor = back - d * (back @ d); dor /= np.linalg.norm(dor)
+        lat = np.cross(d, dor)
+        for i in np.where(JN[:, 0] == bi[n])[0]:
+            v = P[i] - h0; sp = (v @ d) / L; r = v - d * (v @ d); rl = np.linalg.norm(r) + 1e-9
+            if .42 < sp < 1.05 and (r @ dor) / rl > .5 and abs(r @ lat) / rl < .8:
+                C[i] = NAILTIP if sp > .9 else NAIL
+
 # --- normals
 N = np.zeros_like(P)
 fn = np.cross(P[T[:, 1]] - P[T[:, 0]], P[T[:, 2]] - P[T[:, 0]])
@@ -169,7 +258,7 @@ gltf = {'asset': {'version': '2.0', 'generator': 'Drum Lab build_human.py (MakeH
         'materials': [{'pbrMetallicRoughness': {'baseColorFactor': [1, 1, 1, 1], 'metallicFactor': 0, 'roughnessFactor': .75}}],
         'skins': [{'joints': [1 + k for k in range(len(order))], 'inverseBindMatrices': ibma, 'skeleton': roots[0]}],
         'accessors': accs, 'bufferViews': views, 'buffers': [{'byteLength': sum(len(b) for b in bufs)}],
-        'extras': {'tails': {n: [float(x) for x in tail[n]] for n in order}}}
+        'extras': {'ao': False, 'tails': {n: [float(x) for x in tail[n]] for n in order}}}   # ao: scripts/bake_ao.py done
 js = json.dumps(gltf, separators=(',', ':')).encode(); js += b' ' * ((-len(js)) % 4)
 bin_ = b''.join(bufs)
 glb = struct.pack('<III', 0x46546C67, 2, 12 + 8 + len(js) + 8 + len(bin_)) + struct.pack('<II', len(js), 0x4E4F534A) + js \

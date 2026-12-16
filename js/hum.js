@@ -39,7 +39,9 @@ function drummer(M) {
   M.joints.forEach(ni => { const n = M.nodes[ni], b = new THREE.Bone(); b.name = n.name; b.position.fromArray(n.translation || [0, 0, 0]); bones[n.name] = b; list.push(b) });
   M.joints.forEach(ni => (M.nodes[ni].children || []).forEach(c => bones[M.nodes[ni].name].add(bones[M.nodes[c].name])));
   const root = list.find(b => !b.parent);
-  const mesh = new THREE.SkinnedMesh(M.g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .72, metalness: 0, side: THREE.DoubleSide }));
+  // skin and cloth: a soft sheen at grazing angles (velvety, as skin and cotton look), little specular
+  const mesh = new THREE.SkinnedMesh(M.g, new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: .62, metalness: 0, sheen: .15, sheenRoughness: .6,
+    sheenColor: new THREE.Color(0xffd2bf), specularIntensity: .35, side: THREE.DoubleSide }));
   mesh.add(root); mesh.bind(new THREE.Skeleton(list)); mesh.frustumCulled = false;
   // rest positions in the world (the mesh sits at the origin, no rotation)
   const restHead = {}, restDir = {};
@@ -93,7 +95,7 @@ function kit(scene) {
   const DS = THREE.DoubleSide, S = {}, metal = new THREE.MeshStandardMaterial({ color: 0xc4c7cf, metalness: .45, roughness: .35, side: DS });
   const shell = new THREE.MeshStandardMaterial({ color: 0x3a3d48, metalness: .3, roughness: .45, side: DS });
   const headM = new THREE.MeshStandardMaterial({ color: 0xeeeeea, roughness: .55, side: DS });
-  const brass = new THREE.MeshStandardMaterial({ color: 0xd9b25a, metalness: .4, roughness: .38, side: DS });
+  const brass = new THREE.MeshStandardMaterial({ color: 0xe2bd66, metalness: .2, roughness: .42, side: DS });
   const dark = new THREE.MeshStandardMaterial({ color: 0x26262b, roughness: .8, side: DS });
   const reso = new THREE.MeshStandardMaterial({ color: 0x202026, roughness: .6, side: DS });
   const plate = new THREE.MeshStandardMaterial({ color: 0x8a8a94, metalness: .5, roughness: .4, side: DS });
@@ -161,14 +163,20 @@ function kit(scene) {
   return S;
 }
 function stick() {
-  const g = new THREE.Group(), wood = new THREE.MeshStandardMaterial({ color: 0xe7c999, roughness: .55, side: THREE.DoubleSide });
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(.27, .3, 1, 14), wood); g.add(body);
-  const bead = new THREE.Mesh(new THREE.SphereGeometry(.34, 14, 10), wood); bead.scale.set(1, 1.5, 1); g.add(bead);
-  g.userData = { body, bead };
+  // a real drumstick's shape (turned: round butt, straight body, a taper into a thin neck, an oval tip), 16 in, with
+  // a faint wood grain along it
+  const pr = [[0, 0], [.2, .02], [.27, .08], [.29, .3], [.29, 11.6], [.28, 12.6], [.24, 13.7], [.18, 14.7], [.135, 15.25], [.15, 15.45], [.19, 15.68],
+    [.18, 15.86], [.12, 15.96], [0, 16]].map(([r, y]) => new THREE.Vector2(r, y));
+  const gc = document.createElement('canvas'); gc.width = 64; gc.height = 512; const gg = gc.getContext('2d');
+  gg.fillStyle = '#e8c999'; gg.fillRect(0, 0, 64, 512);
+  for (let i = 0; i < 46; i++) { const x = Math.random() * 64, w = .6 + Math.random() * 1.6; gg.fillStyle = `rgba(150,105,55,${.06 + Math.random() * .12})`; gg.fillRect(x, 0, w, 512) }
+  const tex = new THREE.CanvasTexture(gc); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = THREE.RepeatWrapping;
+  const wood = new THREE.MeshStandardMaterial({ map: tex, roughness: .5, side: THREE.DoubleSide });
+  const body = new THREE.Mesh(new THREE.LatheGeometry(pr, 20), wood), g = new THREE.Group(); g.add(body);
+  g.userData = { body };
   g.set = (butt, tip) => { // from butt to tip (three coordinates)
     const d = tip.clone().sub(butt), L = d.length(), u = d.clone().normalize();
-    body.scale.set(1, L - .4, 1); body.position.copy(butt.clone().add(u.clone().multiplyScalar((L - .4) / 2)));
-    body.quaternion.setFromUnitVectors(V3(0, 1, 0), u); bead.position.copy(tip.clone().sub(u.clone().multiplyScalar(.25))); bead.quaternion.copy(body.quaternion);
+    body.scale.set(1, L / 16, 1); body.position.copy(butt); body.quaternion.setFromUnitVectors(V3(0, 1, 0), u);
   };
   return g;
 }
@@ -190,8 +198,9 @@ export async function create(canvas, base) {
   } catch (e) { GR = null }
   const R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, preserveDrawingBuffer: !!window.__dlStill });
   R.outputColorSpace = THREE.SRGBColorSpace; R.setClearColor(0x1b1b1f, 1); R.autoClear = false;
+  R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 1.0; // film-like light and colour
   const scene = new THREE.Scene();
-  scene.add(new THREE.HemisphereLight(0xf4f1ea, 0x2a2a33, 1.25));
+  scene.add(new THREE.HemisphereLight(0xf4f1ea, 0x2a2a33, 1.0));
   const key = new THREE.DirectionalLight(0xffffff, 2.1); key.position.set(-30, 60, 70); scene.add(key);
   const rim = new THREE.DirectionalLight(0xbfd6ff, .9); rim.position.set(40, 30, -60); scene.add(rim);
   const fill = new THREE.DirectionalLight(0xffffff, .55); fill.position.set(70, 25, 10); scene.add(fill);
@@ -224,7 +233,7 @@ export async function create(canvas, base) {
     const m0 = new THREE.Matrix4().makeBasis(f0, n0, a0), m1 = new THREE.Matrix4().makeBasis(f, n, a);
     return new THREE.Quaternion().setFromRotationMatrix(m1.multiply(m0.transpose()));
   }
-  const wristAt = {}, gripAt = {};
+  const wristAt = {}, gripAt = {}, poleAt = {};
   // fingers round the stick: the index's first joint under it, the others loosely, the thumb along it
   function curls(s, f = 1) { // f: 1 round the stick, less for a relaxed empty hand
     const H = hand[s], c = (b, ang) => { const bn = D.bones[b]; if (bn) bn.quaternion.copy(new THREE.Quaternion().setFromAxisAngle(H.ac, ang * f * (s === 'R' ? 1 : -1))) };
@@ -272,15 +281,30 @@ export async function create(canvas, base) {
       const H = hand[s], a = new THREE.Vector3().crossVectors(f, n).normalize().multiplyScalar(Math.sign(H.ac.dot(new THREE.Vector3().crossVectors(H.f, H.n))) || 1);
       let qh = frameQ(H.f, H.n, H.ac, f, n, a), wristT = Gp.clone().sub(H.gp.clone().applyQuaternion(qh));
       const gr = GR && GR[s];
-      if (gr) {
-        const bw = V3(0, Math.cos(Math.PI / 4), 0).add(V3(inw * Math.sin(Math.PI / 4), 0, 0)); bw.sub(sd.clone().multiplyScalar(bw.dot(sd))).normalize();
-        const b0 = gr.back.clone().sub(gr.u.clone().multiplyScalar(gr.back.dot(gr.u))).normalize();
-        qh = frameQ(gr.u, b0, new THREE.Vector3().crossVectors(gr.u, b0), sd, bw, new THREE.Vector3().crossVectors(sd, bw));
-        wristT = Gp.clone().sub(gr.p.clone().applyQuaternion(qh));
-      }
-      wristAt[s] = wristT; gripAt[s] = gr && { q: qh.clone(), p: gr.p };
       P.follow('clavicle.' + s); P.follow('shoulder01.' + s);
-      const S0 = P.headPos('upperarm01.' + s), el = ik2(S0, wristT, LA, LB, X(A.E));
+      const S0 = P.headPos('upperarm01.' + s);
+      if (gr) {
+        // the hand's turn about the stick: American, the back of the hand 45 deg between up and out, give or take 10
+        // deg, whichever keeps the wrist straightest (the hand in line with the forearm, as in a relaxed grip)
+        const b0 = gr.back.clone().sub(gr.u.clone().multiplyScalar(gr.back.dot(gr.u))).normalize(), w0 = new THREE.Vector3().crossVectors(gr.u, b0);
+        // and the elbow swung a little about the shoulder-wrist line from the 2D figure's (the forearm then meets the
+        // hand straight; elbows a little out, as with the American grip)
+        let best = null; const E2 = X(A.E);
+        for (let deg = 35; deg <= 55; deg += 5) {
+          const r = deg * Math.PI / 180, bw = V3(0, Math.cos(r), 0).add(V3(inw * Math.sin(r), 0, 0)); bw.sub(sd.clone().multiplyScalar(bw.dot(sd))).normalize();
+          const q = frameQ(gr.u, b0, w0, sd, bw, new THREE.Vector3().crossVectors(sd, bw)), wt = Gp.clone().sub(gr.p.clone().applyQuaternion(q)), hx = H.f.clone().applyQuaternion(q);
+          const ax = wt.clone().sub(S0).normalize();
+          for (let sw = -45; sw <= 45; sw += 7.5) {
+            const pole = E2.clone().sub(S0).applyAxisAngle(ax, sw * Math.PI / 180 * -inw).add(S0);
+            const e = ik2(S0, wt, LA, LB, pole), fd = wt.clone().sub(e).normalize();
+            const bend = Math.acos(Math.max(-1, Math.min(1, fd.dot(hx)))) * 180 / Math.PI, c = bend + Math.abs(deg - 45) + .25 * Math.abs(sw);
+            if (!best || c < best.c) best = { c, q, wt, deg, sw, bend, pole };
+          }
+        }
+        qh = best.q; wristT = best.wt; poleAt[s] = best.pole; (window.__dlRoll = window.__dlRoll || {})[s] = [best.deg, best.sw, Math.round(best.bend)];
+      }
+      wristAt[s] = wristT; gripAt[s] = gr && { q: qh.clone(), p: gr.p }; if (!gr) poleAt[s] = null;
+      const el = ik2(S0, wristT, LA, LB, poleAt[s] || X(A.E));
       P.aim('upperarm01.' + s, el.clone().sub(S0), 0, 'lowerarm01.' + s); P.follow('upperarm02.' + s);
       const E0 = P.headPos('lowerarm01.' + s); P.aim('lowerarm01.' + s, wristT.clone().sub(E0), 0, 'wrist.' + s); P.follow('lowerarm02.' + s);
       P.setWorld('wrist.' + s, qh);
@@ -375,7 +399,7 @@ export async function create(canvas, base) {
     const keep = [];
     scene.traverse(x => { if (x.isMesh && x.visible && x !== D.mesh && x.parent !== sR && x !== bands.R) { keep.push(x); x.visible = false } });
     D.mesh.material.clippingPlanes = clip; bands.R.material.clippingPlanes = clip;
-    head.position.copy(camH.position.clone().add(Yh.clone().multiplyScalar(6))); head.target.position.copy(C); head.target.updateMatrixWorld(); head.intensity = 1.3;
+    head.position.copy(camH.position.clone().add(Yh.clone().multiplyScalar(6))); head.target.position.copy(C); head.target.updateMatrixWorld(); head.intensity = .7;
     R.render(scene, camH); head.intensity = 0;
     D.mesh.material.clippingPlanes = null; bands.R.material.clippingPlanes = null; keep.forEach(x => { x.visible = true });
     const scr = v => { const p = v.clone().project(camH); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H] }, hp = n => P.headPos(n);

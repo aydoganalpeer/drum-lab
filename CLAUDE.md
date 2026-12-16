@@ -62,6 +62,7 @@ ayrıntısı ve tarihçesi `docs/notes.md`'de: bir şeye dokunmadan önce orada 
   tek sahne `stage()` (bir WebGL bağlamı; figür resmi kendi tuvaline kopyalar, notları üstüne çizer), `stage3()`/`on3d()`/`time3()`.
   MOE figürü ve LES dersleri (`paint`, `st3`, kamera `makeView().c3`) 3B; "3B insan" anahtarı `moe.3d`; yavaş cihazda 2B. Test: `tests/test_hum.py`.
   Baget kavrayışı `media/grip.json` ← `scripts/grip.py` (derili ağda çözülür); el yakın çekimi `hand3` (adımda `cam3`).
+  Model değişince sırayla: `build_human.py` → `grip.py` → `bake_ao.py` (el kıvrımlarının gölgesi, renklere işlenir).
 - Başlangıç dersleri: `LES` (MOE modeli + standart set, adım adım çizim; pedallar `PD`/`foot`/`stroke`, `LES.live` ayaklar;
   el `drawHand`/`drawFulcrum`/`drawGrips`/`drawBalance`, vuruş `strokeArm`), teori bloğu `{t:'fig', steps}`, ders `ex` bloğunda
   `anim: 'pedal' | 'moeller'`, konu `baslangic` (`lessons` listesi), çocukta `basCard`. Veri `scripts/basics.py`. Test: `tests/test_basics.py`.

@@ -107,22 +107,45 @@ def cost(x, verbose=False):
     for tq in np.linspace(-FUL + .5, 2.5, 9):
         q = p + tq * u
         if .3 < q[0] < 4.6: c += 20 * max(0, q[1] + 1.25) ** 2
+    # the thumb lies along the stick (nearly straight, pointing to the tip), its pad on the stick's back-and-thumb side
+    hd = lambda n: B @ (R[bi[n]] @ rdir(n))
+    tu = [float(hd(n) @ u) for n in ('finger1-2.R', 'finger1-3.R')]
+    c += 12 * max(0, .75 - tu[0]) ** 2 + 16 * max(0, .9 - tu[1]) ** 2
+    Yp = np.array([0, 1., 0]) - u * u[1]; Yp /= np.linalg.norm(Yp); Zp = np.array([0, 0, 1.]) - u * u[2]; Zp /= np.linalg.norm(Zp)
+    m = GI['thu'] & on
+    if m.any():
+        q = Lv[m][np.argmin(rad[m])] - p; q -= u * (q @ u); q /= np.linalg.norm(q) + 1e-9
+        side = float(q @ (.7 * Yp + .7 * Zp) / np.linalg.norm(.7 * Yp + .7 * Zp)); c += 10 * max(0, .7 - side) ** 2; info['thside'] = round(side, 2)
+    # fingers wrap round it: each fingertip past the stick's middle on the far side from the palm (the pads under it)
+    wrap = {}
+    for k, need in (('2', .3), ('3', .3), ('4', .25), ('5', .1)):
+        n = f'finger{k}-3.R'; tp = (Hh[bi[n]] + R[bi[n]] @ (T0[bi[n]] - H0[bi[n]]) - w0) @ B.T
+        d = tp - p; d -= u * (d @ u); wy = float(-(d @ Yp)); wrap[k] = round(wy, 2); c += 8 * max(0, need - wy) ** 2
+        # ... and close to it (curled round, not hooked out past it), the last phalanx across the stick, not along it
+        tr = float(np.linalg.norm(d)); c += 10 * max(0, tr - (RS + (.55 if k == '5' else .45))) ** 2
+        c += 6 * max(0, abs(float(hd(n) @ u)) - .45) ** 2
+    info['wrap'] = wrap; info['thumb'] = [round(v, 2) for v in tu]
     c += .02 * np.sum(x[:17] ** 2)
     if verbose: info.update(pen=round(float(pen), 4), butt=butt.round(2), tipdist=[round(float(np.linalg.norm(tips[a] - tips[b])), 2) for a, b in (('2', '3'), ('3', '4'), ('4', '5'))]); return c + pen, info
     return c + pen
 
 # start: fingers half curled, the stick from the heel (pinky side, palm side) to under the index finger's middle phalanx
 p0 = np.array([5.1, -1.9, 1.5]); h = np.array([.9, -1.6, -1.4]); u0 = p0 - h; u0 /= np.linalg.norm(u0)
-x0 = np.array([.5, 0, 1.0] * 4 + [0, 0, 0, .2, .2] + list(p0) + [np.arctan2(u0[2], u0[0]), np.arcsin(u0[1])])
-bounds = [(0, 1.6), (-.35, .35), (0, 1.9)] * 4 + [(-1.2, 1.2)] * 3 + [(-.4, 1.3)] * 2 + [(3.5, 6.5), (-3.5, -.5), (-.5, 3)] + [(-.2, 1.3), (-.6, .6)]
+x0 = np.array([.5, 0, 1.0] * 4 + [0, 0, 0, .1, .1] + list(p0) + [np.arctan2(u0[2], u0[0]), np.arcsin(u0[1])])
+bounds = [(0, 1.6), (-.35, .35), (0, 1.9)] * 4 + [(-1.4, 1.4)] * 3 + [(-.25, .45)] * 2 + [(3.5, 6.5), (-3.5, -.5), (-.5, 3)] + [(-.2, 1.3), (-.6, .6)]
+# warm start: the last solution (scripts/grip_x.json), then random starts round it and round x0
+XF = f'{ROOT}/scripts/grip_x.json'
+try: xw = np.array(json.load(open(XF)))
+except Exception: xw = x0
 best = None
-for trial in range(int(sys.argv[1]) if len(sys.argv) > 1 else 6):
-    rng = np.random.default_rng(trial); xs = x0 + (rng.normal(0, .15, len(x0)) if trial else 0)
+for trial in range(int(sys.argv[1]) if len(sys.argv) > 1 else 12):
+    rng = np.random.default_rng(trial); base = xw if trial % 2 == 0 else x0
+    xs = base + (rng.normal(0, .25 if trial > 1 else 0, len(x0)))
     xs = np.clip(xs, [b[0] for b in bounds], [b[1] for b in bounds])
     r = minimize(cost, xs, method='L-BFGS-B', bounds=bounds, options={'maxiter': 600})
     c, info = cost(r.x, True); print(trial, round(c, 4), info, flush=True)
     if best is None or c < best[0]: best = (c, r.x)
-x = best[1]
+x = best[1]; json.dump([round(float(v), 5) for v in x], open(XF, 'w'))
 print('x', np.round(x, 3).tolist())
 
 # ---- out: local turns of the hand's bones (bones have no rest rotation, so these are turns about world axes at
