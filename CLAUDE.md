@@ -61,6 +61,7 @@ ayrıntısı ve tarihçesi `docs/notes.md`'de: bir şeye dokunmadan önce orada 
 - 3B davulcu: `js/hum.js` (three.js `js/three.module.min.js`, model `media/drummer.txt` ← `scripts/build_human.py`, MakeHuman CC0),
   tek sahne `stage()` (bir WebGL bağlamı; figür resmi kendi tuvaline kopyalar, notları üstüne çizer), `stage3()`/`on3d()`/`time3()`.
   MOE figürü ve LES dersleri (`paint`, `st3`, kamera `makeView().c3`) 3B; "3B insan" anahtarı `moe.3d`; yavaş cihazda 2B. Test: `tests/test_hum.py`.
+  Baget kavrayışı `media/grip.json` ← `scripts/grip.py` (derili ağda çözülür); el yakın çekimi `hand3` (adımda `cam3`).
 - Başlangıç dersleri: `LES` (MOE modeli + standart set, adım adım çizim; pedallar `PD`/`foot`/`stroke`, `LES.live` ayaklar;
   el `drawHand`/`drawFulcrum`/`drawGrips`/`drawBalance`, vuruş `strokeArm`), teori bloğu `{t:'fig', steps}`, ders `ex` bloğunda
   `anim: 'pedal' | 'moeller'`, konu `baslangic` (`lessons` listesi), çocukta `basCard`. Veri `scripts/basics.py`. Test: `tests/test_basics.py`.
@@ -68,7 +69,6 @@ ayrıntısı ve tarihçesi `docs/notes.md`'de: bir şeye dokunmadan önce orada 
 ## Bekleyenler (Alper'den)
 - "Super Simple Beginner Songs" (5-10 çok kolay şarkı), çocuk şarkılarının 4. seviye notaları, Stiller/Ataklar notaları.
 - iPhone'da sesli ekran kaydıyla deneme (senkron, kasma, davulla başlayan şarkıda sayım).
-- 3B davulcu iPhone'da: hız ve görünüm (dersler, Moeller, video); el yakın çekimleri 3B'ye geçsin mi (`hand3`, şimdilik
-  `__dlHand3` ile kapalı: 3B parmaklar bageti henüz doğru sarmıyor, `docs/notes.md`).
+- 3B davulcu iPhone'da: hız ve görünüm (dersler, Moeller, video, yeni baget kavrayışı).
 - Kalan kendi ses kayıtları (sayım heceleri), Seven Nation Army beat egzersizi / çocuk şarkısı yeniden kurulsun mu,
   çocuk Billie Jean haritası yeni haritayla güncellensin mi, Radioactive giriş esi.

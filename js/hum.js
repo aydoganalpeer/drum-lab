@@ -182,6 +182,12 @@ export function stage(base) { return STAGE || (STAGE = create(document.createEle
 export async function create(canvas, base) {
   if (!MODEL) MODEL = loadModel(base + 'media/drummer.txt');
   const M = await MODEL, D = drummer(M), P = poser(D);
+  // the grip (scripts/grip.py, on this mesh): each hand's finger and thumb turns round the stick, the stick's line in
+  // the hand (a point at the fulcrum from the wrist, the direction butt -> tip) and the back of the hand, at rest
+  let GR = null;
+  try { const g = window.__dlGripData || await (await fetch(base + 'media/grip.json')).json();
+    GR = {}; ['R', 'L'].forEach(s => { const o = g[s]; GR[s] = { p: V3(...o.p), u: V3(...o.u).normalize(), back: V3(...o.back), rot: Object.entries(o.rot).map(([n, q]) => [n, new THREE.Quaternion(...q)]) } });
+  } catch (e) { GR = null }
   const R = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, preserveDrawingBuffer: !!window.__dlStill });
   R.outputColorSpace = THREE.SRGBColorSpace; R.setClearColor(0x1b1b1f, 1); R.autoClear = false;
   const scene = new THREE.Scene();
@@ -212,11 +218,13 @@ export async function create(canvas, base) {
   const lenOf = (a, b) => D.restHead[a].distanceTo(D.restHead[b]);
   const LA = lenOf('upperarm01.R', 'lowerarm01.R'), LB = lenOf('lowerarm01.R', 'wrist.R');
   const LT = lenOf('upperleg01.R', 'lowerleg01.R'), LS = lenOf('lowerleg01.R', 'foot.R');
+  const scaleQ = (q, k) => { const w = Math.max(-1, Math.min(1, q.w)), an = 2 * Math.acos(w), sn = Math.sqrt(1 - w * w); // the same turn, k times as far
+    return sn < 1e-6 ? q.clone() : new THREE.Quaternion().setFromAxisAngle(V3(q.x / sn, q.y / sn, q.z / sn), an * k) };
   function frameQ(f0, n0, a0, f, n, a) { // the turn that takes the rest frame onto the wanted one
     const m0 = new THREE.Matrix4().makeBasis(f0, n0, a0), m1 = new THREE.Matrix4().makeBasis(f, n, a);
     return new THREE.Quaternion().setFromRotationMatrix(m1.multiply(m0.transpose()));
   }
-  const wristAt = {};
+  const wristAt = {}, gripAt = {};
   // fingers round the stick: the index's first joint under it, the others loosely, the thumb along it
   function curls(s, f = 1) { // f: 1 round the stick, less for a relaxed empty hand
     const H = hand[s], c = (b, ang) => { const bn = D.bones[b]; if (bn) bn.quaternion.copy(new THREE.Quaternion().setFromAxisAngle(H.ac, ang * f * (s === 'R' ? 1 : -1))) };
@@ -253,6 +261,8 @@ export async function create(canvas, base) {
     // grip on the stick; the elbow toward the 2D figure's elbow
     [['R', st.R, -1], ['L', st.L, 1]].forEach(([s, A, inw]) => {
       const butt = X(A.butt), tip = X(A.tip), sd = tip.clone().sub(butt).normalize(), Gp = X(A.G);
+      // American grip, the back of the hand up and out 45 deg; the stick lies in the hand as the grip has it, the wrist
+      // where that puts the fulcrum on the grip point. Without the grip data: the older hand frame below.
       // the palm down and in (70 deg from down: American grip, toward French), for both hands alike: H.n is the back of the right hand but the palm of the left
       // one (mirror hands), so the right hand's H.n goes up and out
       const PA = 70 * Math.PI / 180, pw = V3(0, -Math.cos(PA), 0).add(V3(-inw * Math.sin(PA), 0, 0));
@@ -260,14 +270,22 @@ export async function create(canvas, base) {
       const f = sd.clone().multiplyScalar(Math.cos(.42)).add(pw.clone().multiplyScalar(Math.sin(.42))).normalize();
       let n = pw.clone().multiplyScalar(s === 'R' ? -1 : 1); n = n.sub(f.clone().multiplyScalar(n.dot(f))).normalize();
       const H = hand[s], a = new THREE.Vector3().crossVectors(f, n).normalize().multiplyScalar(Math.sign(H.ac.dot(new THREE.Vector3().crossVectors(H.f, H.n))) || 1);
-      const qh = frameQ(H.f, H.n, H.ac, f, n, a);
-      const wristT = Gp.clone().sub(H.gp.clone().applyQuaternion(qh)); wristAt[s] = wristT;
+      let qh = frameQ(H.f, H.n, H.ac, f, n, a), wristT = Gp.clone().sub(H.gp.clone().applyQuaternion(qh));
+      const gr = GR && GR[s];
+      if (gr) {
+        const bw = V3(0, Math.cos(Math.PI / 4), 0).add(V3(inw * Math.sin(Math.PI / 4), 0, 0)); bw.sub(sd.clone().multiplyScalar(bw.dot(sd))).normalize();
+        const b0 = gr.back.clone().sub(gr.u.clone().multiplyScalar(gr.back.dot(gr.u))).normalize();
+        qh = frameQ(gr.u, b0, new THREE.Vector3().crossVectors(gr.u, b0), sd, bw, new THREE.Vector3().crossVectors(sd, bw));
+        wristT = Gp.clone().sub(gr.p.clone().applyQuaternion(qh));
+      }
+      wristAt[s] = wristT; gripAt[s] = gr && { q: qh.clone(), p: gr.p };
       P.follow('clavicle.' + s); P.follow('shoulder01.' + s);
       const S0 = P.headPos('upperarm01.' + s), el = ik2(S0, wristT, LA, LB, X(A.E));
       P.aim('upperarm01.' + s, el.clone().sub(S0), 0, 'lowerarm01.' + s); P.follow('upperarm02.' + s);
       const E0 = P.headPos('lowerarm01.' + s); P.aim('lowerarm01.' + s, wristT.clone().sub(E0), 0, 'wrist.' + s); P.follow('lowerarm02.' + s);
       P.setWorld('wrist.' + s, qh);
-      curls(s, sticks ? (st.tight && s === 'R' ? 1.22 : 1) : .45);
+      if (gr && sticks) { const k = st.tight && s === 'R' ? 1.15 : 1; gr.rot.forEach(([n, q]) => { const b = D.bones[n]; if (b) b.quaternion.copy(k === 1 ? q : scaleQ(q, k)) }) }
+      else curls(s, sticks ? (st.tight && s === 'R' ? 1.22 : 1) : .45);
       { const w = P.headPos('wrist.' + s), e = P.headPos('lowerarm01.' + s), fa = w.clone().sub(e).normalize(), ac = H.ac.clone().applyQuaternion(qh);
         ac.sub(fa.clone().multiplyScalar(ac.dot(fa))).normalize();
         const b = bands[s]; b.position.copy(w.clone().sub(fa.clone().multiplyScalar(1.15)));
@@ -293,8 +311,9 @@ export async function create(canvas, base) {
     D.mesh.updateMatrixWorld(true);
     const fit = {};
     [['R', st.R], ['L', st.L]].forEach(([s, A]) => {
-      const b = X(A.butt), t = X(A.tip), u = t.clone().sub(b).normalize(), f = P.headPos('finger2-1.' + s).add(P.headPos('finger1-2.' + s)).multiplyScalar(.5).sub(b);
-      fit[s] = { stick: f.clone().sub(u.multiplyScalar(f.dot(u))).length(), reach: P.headPos('wrist.' + s).distanceTo(wristAt[s]), d: P.headPos('upperarm01.' + s).distanceTo(wristAt[s]), L: LA + LB };
+      // the hand's fulcrum (the grip's point between thumb and index finger) on the stick's third
+      const g = gripAt[s], f = g ? P.headPos('wrist.' + s).add(g.p.clone().applyQuaternion(g.q)) : P.headPos('finger2-1.' + s).add(P.headPos('finger1-2.' + s)).multiplyScalar(.5);
+      fit[s] = { stick: f.distanceTo(X(A.G)), reach: P.headPos('wrist.' + s).distanceTo(wristAt[s]), d: P.headPos('upperarm01.' + s).distanceTo(wristAt[s]), L: LA + LB };
     });
     fit.feet = [1, -1].map(k => show[k > 0 ? 'legR' : 'legL'] === false ? null : P.headPos('foot.' + (k > 0 ? 'R' : 'L')).distanceTo(X(st.legs[k].ankle)));
     return fit;

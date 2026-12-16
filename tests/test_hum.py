@@ -28,7 +28,7 @@ def run():
             reach = max(max(f['R']['reach'], f['L']['reach']) for f in fit) if fit else 99
             stick = max(max(f['R']['stick'], f['L']['stick']) for f in fit) if fit else 99
             R.check(len(fit) > 60 and reach < .3, f'{ex}: bilek hedefinde (en çok {reach:.2f} in, {len(fit)} kare)')
-            R.check(stick < 1.3, f'{ex}: baget elde (başparmağın kökü ile işaret parmağının kökü arası bagete en çok {stick:.2f} in)')
+            R.check(stick < .2, f'{ex}: baget elde (elin dayanak noktası bagetin üçte birinde, en çok {stick:.2f} in)')
         # lessons: the same drummer, the whole kit, the feet on the pedals
         from PIL import Image; import io
         for les, k, what in (('oturus', 0, 'oturuş'), ('oturus', 9, 'tam set'), ('bas-davul-teknigi', 2, 'kick vuruşu'), ('bas-davul-teknigi', 7, 'hi-hat ayağı')):

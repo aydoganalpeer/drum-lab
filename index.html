@@ -2971,9 +2971,9 @@ const LES=(()=>{
   function drawHand(g,st,t,W,Hh,S3D,dpr){
     const tight=st.anim==='tight'?(Math.floor(t/2.2)%2===1):!!st.tight,hd=tight?HANDT:HAND0,roll=(st.roll||45)*D;
     let pos;
-    if(S3D&&on3d()&&window.__dlHand3){ // the 3D drummer's own right hand on its stick, close up (in the works: the 2D hand until the 3D fingers wrap the stick well)
+    if(S3D&&on3d()&&st.cam3){ // the 3D drummer's own right hand on its stick, close up (the grip of media/grip.json)
       const m=model(0,0,false,null),s3=st3(m,new Set(Object.keys(KIT).concat(['pedals','legR','legL'])));s3.tight=tight;S3D.pose(s3);
-      const cm=window.__dlHandCam||st.cam3||st.cam,t0=performance.now(),sc=S3D.hand3({az:cm[0],el:cm[1],dist:cm[2]},m.R['1'],W,Hh,dpr);g.drawImage(S3D.canvas,0,0,W,Hh);time3(performance.now()-t0);pos=n=>sc[n];
+      const cm=window.__dlHandCam||st.cam3,t0=performance.now(),sc=S3D.hand3({az:cm[0],el:cm[1],dist:cm[2]},m.R['1'],W,Hh,dpr);g.drawImage(S3D.canvas,0,0,W,Hh);time3(performance.now()-t0);pos=n=>sc[n];
       if(tight&&st.anim==='tight'){g.strokeStyle=HC.bad;g.lineWidth=4;g.strokeRect(2,2,W-4,Hh-4)}
     }else{
       const V=camView(st.cam[0],st.cam[1],W,Hh,handPts(hd,st.wide).map(q=>rollX(q,roll)),false);
