@@ -223,9 +223,11 @@ export async function create(canvas, base) {
     [['2', [.65, 1.25, .7]], ['3', [.85, 1.25, .75]], ['4', [.95, 1.2, .75]], ['5', [1.05, 1.15, .7]]].forEach(([k, a3]) => a3.forEach((g, j) => c(`finger${k}-${j + 1}.${s}`, g)));
     c(`finger1-2.${s}`, .25); c(`finger1-3.${s}`, .2);
   }
-  // where the stick goes through the curled hand, from the wrist, in the rest frame
+  // where the stick goes through the curled hand, from the wrist, in the rest frame: between the thumb's base joint and
+  // the index finger's knuckle, so it lies in the hand (from between thumb and index finger out under the heel), not
+  // in the fingertips
   P.reset(); ['R', 'L'].forEach(s => { curls(s); D.mesh.updateMatrixWorld(true);
-    const ip = P.headPos('finger2-2.' + s), th = P.headPos('finger1-3.' + s), w = D.restHead['wrist.' + s];
+    const ip = P.headPos('finger2-1.' + s), th = P.headPos('finger1-2.' + s), w = D.restHead['wrist.' + s];
     hand[s].gp = ip.clone().add(th).multiplyScalar(.5).sub(w) });
   P.reset();
   const ALL = ['snare', 'kick', 'tom', 'ftom', 'hh', 'ride', 'crash', 'pedR', 'pedL'];
@@ -251,9 +253,9 @@ export async function create(canvas, base) {
     // grip on the stick; the elbow toward the 2D figure's elbow
     [['R', st.R, -1], ['L', st.L, 1]].forEach(([s, A, inw]) => {
       const butt = X(A.butt), tip = X(A.tip), sd = tip.clone().sub(butt).normalize(), Gp = X(A.G);
-      // the palm down and in (65 deg from down: American grip), for both hands alike: H.n is the back of the right hand but the palm of the left
+      // the palm down and in (70 deg from down: American grip, toward French), for both hands alike: H.n is the back of the right hand but the palm of the left
       // one (mirror hands), so the right hand's H.n goes up and out
-      const PA = 65 * Math.PI / 180, pw = V3(0, -Math.cos(PA), 0).add(V3(-inw * Math.sin(PA), 0, 0));
+      const PA = 70 * Math.PI / 180, pw = V3(0, -Math.cos(PA), 0).add(V3(-inw * Math.sin(PA), 0, 0));
       pw.sub(sd.clone().multiplyScalar(pw.dot(sd))).normalize();
       const f = sd.clone().multiplyScalar(Math.cos(.42)).add(pw.clone().multiplyScalar(Math.sin(.42))).normalize();
       let n = pw.clone().multiplyScalar(s === 'R' ? -1 : 1); n = n.sub(f.clone().multiplyScalar(n.dot(f))).normalize();
@@ -291,7 +293,7 @@ export async function create(canvas, base) {
     D.mesh.updateMatrixWorld(true);
     const fit = {};
     [['R', st.R], ['L', st.L]].forEach(([s, A]) => {
-      const b = X(A.butt), t = X(A.tip), u = t.clone().sub(b).normalize(), f = P.headPos('finger2-2.' + s).add(P.headPos('finger1-3.' + s)).multiplyScalar(.5).sub(b);
+      const b = X(A.butt), t = X(A.tip), u = t.clone().sub(b).normalize(), f = P.headPos('finger2-1.' + s).add(P.headPos('finger1-2.' + s)).multiplyScalar(.5).sub(b);
       fit[s] = { stick: f.clone().sub(u.multiplyScalar(f.dot(u))).length(), reach: P.headPos('wrist.' + s).distanceTo(wristAt[s]), d: P.headPos('upperarm01.' + s).distanceTo(wristAt[s]), L: LA + LB };
     });
     fit.feet = [1, -1].map(k => show[k > 0 ? 'legR' : 'legL'] === false ? null : P.headPos('foot.' + (k > 0 ? 'R' : 'L')).distanceTo(X(st.legs[k].ankle)));
