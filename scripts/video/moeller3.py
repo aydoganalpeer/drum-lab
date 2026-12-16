@@ -93,15 +93,22 @@ class Side:
 
 
 class Front:
-    def __init__(self, F, ox, oy, zc=40.0, yc=12.0): self.F, self.ox, self.oy, self.zc, self.yc = F, ox, oy, zc, yc
+    # camera at (0, yc, zc), looking toward the player and tipped down by `pitch` degrees
+    def __init__(self, F, ox, oy, zc=40.0, yc=12.0, pitch=0.0):
+        self.F, self.ox, self.oy, self.zc, self.yc, self.pitch = F, ox, oy, zc, yc, pitch
+        a = math.radians(pitch); self.sa, self.ca = math.sin(a), math.cos(a)
     def p(self, q):
-        s = self.F / (self.zc - q[2]); return (self.ox - s * q[0], self.oy - s * (q[1] - self.yc)), s
+        dy, dz = q[1] - self.yc, q[2] - self.zc
+        depth = -dy * self.sa - dz * self.ca; up = dy * self.ca - dz * self.sa
+        s = self.F / depth; return (self.ox - s * q[0], self.oy - s * up), s
 
 
 VIEWS = {
-    # front: from about 9 ft at head height (long lens; 16 Dec 2026, a camera 40 in away made the drum look like a bucket)
-    'wide': (Front(1700, WPX / 2, FY0 + 140, zc=105.0, yc=20.0), Side(11.0, WPX / 2 + 70, SY0 + 345)),
-    'close': (Front(2480, WPX / 2, FY0 + 176, zc=105.0, yc=20.0), Side(17.5, WPX / 2 + 150, SY0 + 528)),
+    # front: from about 9 ft, long lens (16 Dec 2026, a camera 40 in away made the drum look like a bucket), from above
+    # like a lesson filmed standing (16°: the backs of the hands, the sticks meeting in the middle of the head, as in
+    # Alper's photos); oy keeps the snare where the level camera had it
+    'wide': (Front(1700, WPX / 2, FY0 + 140 + 160, zc=105.0, yc=42.0, pitch=16.3), Side(11.0, WPX / 2 + 70, SY0 + 345)),
+    'close': (Front(2380, WPX / 2, FY0 + 419, zc=105.0, yc=42.0, pitch=16.3), Side(17.5, WPX / 2 + 150, SY0 + 528)),
 }
 
 

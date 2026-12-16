@@ -9,7 +9,7 @@ base = {'hip': J(B.hip), 'shoulders': J((0, R.SHY, B.zs)), 'seat': B.seat_y, 'hh
         'L': arm(M.LEFT), 'legs': {str(s): {'knee': J(B.knee[s]), 'ankle': J(B.ankle[s]), 'toe': J(B.toe[s])} for s in (1, -1)}}
 views = {}
 for k, (VF, VS) in M.VIEWS.items():
-    views[k] = {'F': VF.F, 'fox': VF.ox, 'foy': VF.oy, 'zc': VF.zc, 'yc': VF.yc, 'K': VS.K, 'sox': VS.ox, 'soy': VS.oy}
+    views[k] = {'F': VF.F, 'fox': VF.ox, 'foy': VF.oy, 'zc': VF.zc, 'yc': VF.yc, 'pitch': VF.pitch, 'K': VS.K, 'sox': VS.ox, 'soy': VS.oy}
 out = {'base': base, 'views': views, 'cfg': {'x0': 24, 'w': M.WPX - 48, 'fy0': M.FY0, 'hf': M.FY1 - M.FY0, 'sy0': M.SY0, 'hs': M.SY1 - M.SY0,
        'bg': '#1b1b1d'}, 'scenes': {}}
 for n in M.ORDER:

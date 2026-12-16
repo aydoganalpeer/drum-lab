@@ -78,6 +78,10 @@ G = {'idx': ['finger2-2.R'], 'thu': ['finger1-3.R'], 'f3': ['finger3-2.R', 'fing
 GI = {g: np.isin(dom, ns) for g, ns in G.items()}
 TGT = {'idx': (0., 30), 'thu': (0., 40), 'f3': (.02, 14), 'f4': (.05, 10), 'f5': (.1, 6), 'heel': (.06, 12)}
 
+# how far each fingertip comes back under the stick toward the palm (in), and the weight of that wish
+CURL = {'2': -.1, '3': .3, '4': .3, '5': .2}; WC = float(os.environ.get('GRIP_WC', 20))
+
+
 def softmin(v, t=.04): m = v.min(); return m - t * np.log(np.exp(-(v - m) / t).sum())
 
 def parts(x):
@@ -117,14 +121,21 @@ def cost(x, verbose=False):
         q = Lv[m][np.argmin(rad[m])] - p; q -= u * (q @ u); q /= np.linalg.norm(q) + 1e-9
         side = float(q @ (.7 * Yp + .7 * Zp) / np.linalg.norm(.7 * Yp + .7 * Zp)); c += 10 * max(0, .7 - side) ** 2; info['thside'] = round(side, 2)
     # fingers wrap round it: each fingertip past the stick's middle on the far side from the palm (the pads under it)
-    wrap = {}
+    wrap, curl = {}, {}
+    Fp = np.array([1., 0, 0]) - u * u[0]; Fp -= Yp * (Fp @ Yp); Fp /= np.linalg.norm(Fp)   # the fingers' way, across the stick
     for k, need in (('2', .3), ('3', .3), ('4', .25), ('5', .1)):
         n = f'finger{k}-3.R'; tp = (Hh[bi[n]] + R[bi[n]] @ (T0[bi[n]] - H0[bi[n]]) - w0) @ B.T
         d = tp - p; d -= u * (d @ u); wy = float(-(d @ Yp)); wrap[k] = round(wy, 2); c += 8 * max(0, need - wy) ** 2
         # ... and close to it (curled round, not hooked out past it), the last phalanx across the stick, not along it
         tr = float(np.linalg.norm(d)); c += 10 * max(0, tr - (RS + (.55 if k == '5' else .45))) ** 2
         c += 6 * max(0, abs(float(hd(n) @ u)) - .45) ** 2
-    info['wrap'] = wrap; info['thumb'] = [round(v, 2) for v in tu]
+        # ... and round it: the tip comes back under the stick toward the palm (not left hanging out in front of it).
+        # Alper 16 Dec 2026: "eller bagetleri sarsın" (seen from the front the stick looked stuck on, the fingers hanging)
+        fw = float(d @ Fp); curl[k] = round(fw, 2); c += WC * max(0, CURL[k] - (-fw)) ** 2
+    info['wrap'] = wrap; info['curl'] = curl; info['thumb'] = [round(v, 2) for v in tu]
+    # a natural curl: the middle joints bend well (round the stick), the knuckles not hooked to their limit
+    for m in (1, 2, 3):
+        c += 3 * max(0, 1.35 - x[3 * m + 2]) ** 2 + 3 * max(0, x[3 * m] - 1.2) ** 2
     c += .02 * np.sum(x[:17] ** 2)
     if verbose: info.update(pen=round(float(pen), 4), butt=butt.round(2), tipdist=[round(float(np.linalg.norm(tips[a] - tips[b])), 2) for a, b in (('2', '3'), ('3', '4'), ('4', '5'))]); return c + pen, info
     return c + pen

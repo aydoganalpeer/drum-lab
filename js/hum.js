@@ -354,7 +354,8 @@ export async function create(canvas, base) {
     const hf = o.Hf, wide = !!o.wide;
     // from about 9 ft away at head height, a long lens: little perspective, the arms bend and the forearms come toward
     // the camera as they do (a close, high camera made the arms hang and the drum look like a bucket)
-    camF.aspect = o.W / hf; camF.fov = wide ? 27 : 22; camF.position.set(wide ? 3 : 0, 20, 108); camF.lookAt(wide ? 3.5 : 0, 7, -12); camF.updateProjectionMatrix();
+    const cf = window.__dlCamF; // test hook: look from elsewhere ({pos, look, fov})
+    camF.aspect = o.W / hf; camF.fov = cf ? cf.fov : wide ? 27 : 22; camF.position.set(...(cf ? cf.pos : [wide ? 3 : 0, 42, 104])); camF.lookAt(...(cf ? cf.look : [wide ? 3.5 : 0, wide ? 6 : 8, -12])); camF.updateProjectionMatrix();
     world.scale.x = o.mir ? -1 : 1; // the drummer's right on the right, as in a mirror
     R.setViewport(0, o.H - hf, o.W, hf); R.setScissor(0, o.H - hf, o.W, hf); R.render(scene, camF);
     world.scale.x = 1;

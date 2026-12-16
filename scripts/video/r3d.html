@@ -14,7 +14,7 @@ try {
     H.pose(st); world.scale.x = 1;
     const c = cfg, n = 1, f = 400;
     // front: camera at (0, yc, zc) of the rig (x is mirrored into three), looking toward the player
-    camF.position.set(0, v.yc, v.zc); camF.quaternion.identity(); camF.updateMatrixWorld(true);
+    camF.position.set(0, v.yc, v.zc); camF.quaternion.setFromAxisAngle(new THREE.Vector3(1, 0, 0), -(v.pitch || 0) * Math.PI / 180); camF.updateMatrixWorld(true);
     camF.projectionMatrix.makePerspective((c.x0 - v.fox) / v.F * n, (c.x0 + c.w - v.fox) / v.F * n, (v.foy - c.fy0) / v.F * n, (v.foy - c.fy0 - c.hf) / v.F * n, n, f);
     camF.projectionMatrixInverse.copy(camF.projectionMatrix).invert();
     // side: from the player's right (rig +x, three -x), z to the right of the screen
