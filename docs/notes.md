@@ -8,6 +8,17 @@ Kısa kurallar CLAUDE.md'de, değişmezler SPEC.md'de. Bu dosya her özelliğin 
   konusu senkronize olayların çok tıkır tıkır çalışıyor olması lazım. Ve glitch'ler olmamalı. Yani çok akıyor olması lazım
   uygulamanın. Bunları olduğundan emin olmamız lazım. Çalıştığından gerçekten. Her zaman. Bunu not et, her yere yaz bunu. Spec'e de yaz."
 - Yazıldı: SPEC.md (Kural 1, değişmez 7-9), CLAUDE.md, bu dosya, spec belgesi (Claude Docs), Claude'un hafızası.
+- İlk tur (16 Aralık 15:20): ses dosyası bir kez gelmezse o ses sayfa boyunca susuyordu (denemede 3 trampetin 1'i duyuldu), 3B davulcu
+  sesi 38 ms'ye kadar geciktiriyordu, şarkı modunda davul sadece ekran karelerine bağlıydı. Düzeltmeler: `feedAll`, uyarlanır `LOOK`,
+  `readySounds`, 3B sadece sessizken kurulur, `watchAudio`, çalma kaydı `#teshis`. Test `test_glitch` (eski motor 3 yerde kırmızı).
+- Alper'in videosu 1 (14:36, Mac Chrome, Like a Stone, hız ~0,9): ışık şarkının sesinden ~0,19 s geride (kayıttan ölçüldü: 4'teki
+  trampet 4,82 s, "4" 5,02 s; 4& ve 1'de de aynı). Videosu 2 (16:31, Mac Chrome, Creep `kick-pop`, şarkı modu, %70, döngü ölçü 2):
+  "kasıyor" = davul notları ızgaradan ±100 ms oynuyor (kayıttaki vuruşlar); döngü çalışmıyordu (`loopSong` şarkıda ölçü döngüsü
+  yok sayılıyordu). Sebep: şarkı saati YouTube'un geç gelen her mesajında %30 düzeltiyordu. Sahte oynatıcıyla ölçüm (geç mesaj):
+  eski saat en çok 87-335 ms sapma, komşu notlar arasında 63-280 ms oynama, ortanca 32-67 ms geç; yeni saat en çok 13-28 ms,
+  oynama 1-11 ms, ortanca 10-25 ms (sahte oynatıcının en taze mesajı bile 15 ms eski). Döngü: `playM`. Yeni saatin ilk hâli tam
+  testte bir kez 53 ms verdi: en taze okuma bir pencereden düşünce eskilerle atlıyordu; artık en taze okuma saklanır (saniyede 2 ms
+  iner, 1,5 s hep altında kalan okumalarla geri alınır), geri atlama 1,5 s sürünce inanılır.
 
 ## 14 Aralık 2026: spec, testler, akıcılık
 - Alper spec'i onayladı (SPEC.md). Testler `tests/` altında (`python3 tests/run.py`), her yayından önce.

@@ -61,6 +61,12 @@ Telefonda görülen her takılma bir teste döner. Motoru ya da ağır bir çizi
   her çalmada yeniden denenir), 3B sahnesi sadece hiçbir şey çalmazken ve adım adım kurulur (`quiet`, hum.js `setYield`).
   Çalma kaydı `DIAG` (geç, kayıp, en uzun takılma, ses durması, gelmeyen dosya, senkron, hız): çalardan sonra `.dgw` uyarısı,
   sayfa `#teshis`, test kancası `window.__dlDiag()`. Test: `tests/test_glitch.py`.
+- Şarkı saati `vtime` (16 Aralık akşam): YouTube'un zamanı geç gelen mesajlarla gelir; son 2 s'nin en tazesi (bizim saate göre en
+  büyük fark) esas alınır, saatimiz ona atlamadan, en çok %4 hızlanıp yavaşlayarak yaklaşır (60 ms'den büyük fark ve 0,4 s süren
+  atlama hemen alınır). Eski düzen her mesajda %30 düzeltiyordu: Mac'te %70/%90 hızda davul 100 ms'ye kadar oynuyor, ışık geride
+  kalıyordu. Sahte oynatıcıda `mockMsg` ('late'/'step') gerçeğe benzer geç mesajlar üretir; test `test_sync` (en çok 35 ms, iki
+  komşu not arasında en çok 15 ms oynama).
+- Şarkı üstünde beat (`loopSong`) + ölçü döngüsü: şarkı atlamadan sürer, her şarkı ölçüsü döngüdeki ölçü(ler)i çalar (`playM`).
 - `wake()`: her çalmada sesi açar: iPhone'da ses oturumu "playback" (`audioSession`; yoksa sessiz `<audio>` döngüsü), durmuş
   sesi yeniden başlatır; sistem sesi durdurursa (`onstatechange`), sayfa dönünce ve dokununca kendiliğinden. Test: `tests/test_audio.py`.
 - Şarkı etiketleri: `prep` ölçüye `cue` ('RD'/'HH': sağ el hi-hat ↔ ride geçişi) koyar; `drawLineG` bölüm adını ve "Ride"/"Hi-hat"

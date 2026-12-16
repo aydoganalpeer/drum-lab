@@ -1488,6 +1488,9 @@ function makePlayer(ex,full,style,hooks){
   // a looped song may start with bars that play once (ex.pre, e.g. a pickup): the loop wraps the bars after them
   const LF=loopSong?Math.max(0,Math.min(ex.pre||0,TOT-1)):0,LN=TOT-LF;
   const wrapM=gm=>loopSong&&gm>=LF?LF+(gm-LF)%LN:gm;
+  // the bar of the notation a song bar plays. A beat over a song (loopSong) with a bar loop: the song goes on as it is
+  // (no jumps in the video), and every song bar plays the looped bar(s) (Alper 16 Dec 2026, Creep: "loop yapmıyor")
+  const playM=gm=>{const g=wrapM(gm);if(!(LP.r&&loopSong&&gm>=LF))return g;const a=M0[LP.r.li]+LP.r.m0,n=LP.r.m1-LP.r.m0+1;return a+(((g-a)%n)+n)%n};
   const BAx=m=>loopSong?(m<LF?BA[m]:BA[LF]+(BA[TOT]-BA[LF])*Math.floor((m-LF)/LN)+BA[wrapM(m)]-BA[LF]):BA[Math.min(m,TOT)];
   const segAt=(x,k)=>{let i=0;while(i<YM.length-2&&x>YM[i+1][k])i++;return i};
   const m2t=m=>{const i=segAt(m,0),a=YM[i],b=YM[i+1];return a[1]+(m-a[0])*(b[1]-a[1])/(b[0]-a[0])};
@@ -1553,7 +1556,7 @@ function makePlayer(ex,full,style,hooks){
     const b0=Math.min(LP.a.bi,hit.bi),b1=Math.max(LP.a.bi,hit.bi),bars=ex.L[hit.li].bars;
     LP.r={li:hit.li,b0,b1,m0:bars[b0].m0,m1:bars[b1].m0+bars[b1].n-1};LP.pick=0;LP.a=null;
     S.cur=hit.li;updLp();
-    if(S.on){if(Y.mode)seekLoop();else{stop();start()}}
+    if(S.on){if(Y.mode){if(!loopSong)seekLoop()}else{stop();start()}}
   },true);
   function loopT0(){const m=M0[LP.r.li]+LP.r.m0;return Math.max(0,m2t(m)-Math.min(2,m2t(m)-m2t(m-1))-Y.off)}
   function seekLoop(){Y.player.seekTo(loopT0(),true);Y.raw=null;Y.lastG=-1e9;Y.hold=performance.now()+800}
@@ -1741,7 +1744,7 @@ function makePlayer(ex,full,style,hooks){
       Y.player.setPlaybackRate(Y.rate);Y.player.playVideo()}
   }
   // the bar the student comes in on: the section (or loop) start, after any rest bars
-  const gBar=gm=>{const gl=wrapM(gm);let li=0;while(li<M0.length-1&&gl>=M0[li+1])li++;const ln=ex.L[li];return {ln,X:ln.x||ex,bar:ln.bars[ln.map[Math.min(ln.meas-1,gl-M0[li])]]}};
+  const gBar=gm=>{const gl=playM(gm);let li=0;while(li<M0.length-1&&gl>=M0[li+1])li++;const ln=ex.L[li];return {ln,X:ln.x||ex,bar:ln.bars[ln.map[Math.min(ln.meas-1,gl-M0[li])]]}};
   const hasHit=b=>!!b&&!b.mr&&!b.silent&&ex.used.some(i=>Array.from(b[i.k]||[]).some(v=>v&&!SILENT(v)));
   function cinStart(){
     if(LP.r)return M0[LP.r.li]+LP.r.m0;
@@ -1762,25 +1765,43 @@ function makePlayer(ex,full,style,hooks){
       if(P.phase==='wait'){P.clean=true;P.c1=ctx.currentTime;try{Y.player.playVideo()}catch(e){}P.phase='go'}else if(P.phase==='unlock'){applyVol();P.phase='go'}};
     P.tm=setTimeout(go,Math.max(0,(H0-lag-ctx.currentTime)*1000-60));
   }
+  /* The song's clock (Rule 1, 16 Dec 2026: Alper's Mac at 70 % and 90 %: the drums wobbled by up to 100 ms and the light
+     was 0.19 s behind the song). YouTube's time comes in messages about 4 times a second, each already a little old when
+     it arrives (and now and then up to half a second old); between messages the player may guess on by itself. So a reading
+     is never newer than the truth: the freshest reading so far (the largest offset against our clock) is the best one; it
+     is let down only 2 ms a second (the two clocks may drift a little), or at once when 1.5 s of readings all stay below it
+     (YouTube really moved its time back). Our clock runs on its own and follows it smoothly, never by a jump: at most 4 %
+     faster or slower until they agree, so the drums stay even. Behind by over 60 ms is taken at once (the start); a real
+     jump (seek, buffering) is believed when it lasts 0.4 s forward, 1.5 s back. Test: tests/test_sync.py (late messages). */
   function vtime(){
-    const p=Y.player,raw=p.getCurrentTime()||0,now=performance.now()/1000;
-    if(p.getPlayerState()!==1){Y.raw=raw;Y.t0=raw;Y.at=now;return raw}
-    // YouTube's time comes in messages about 4 times a second; now and then one arrives late and is up to half a second
-    // behind. A jump is believed only when it lasts longer than one message (a real seek); a single late one is ignored.
+    const p=Y.player,raw=p.getCurrentTime()||0,now=performance.now()/1000,r=Y.rate;
+    if(p.getPlayerState()!==1){Y.raw=raw;Y.t0=raw;Y.at=now;Y.k=1;Y.win=[];Y.top=null;return raw}
+    if(Y.raw==null||!Y.win||!Y.win.length){Y.raw=raw;Y.t0=raw;Y.at=now;Y.k=1;Y.win=[[now,raw-r*now]];Y.top=raw-r*now;Y.topT=now;Y.bad=0;return raw}
+    const est=Y.t0+(now-Y.at)*r*Y.k;
     if(raw!==Y.raw){
-      const pred=Y.raw==null?raw:Y.t0+(now-Y.at)*Y.rate,d=raw-pred;
-      if(Y.raw==null||Math.abs(d)<.25){Y.t0=Y.raw==null?raw:pred+d*.3;Y.at=now;Y.bad=0}
+      Y.raw=raw;
+      if(Math.abs(raw-est)<.25){
+        const o=raw-r*now;Y.bad=0;Y.win.push([now,o]);while(Y.win.length>1&&now-Y.win[0][0]>2)Y.win.shift();
+        let rec=-Infinity;for(const w of Y.win)if(w[1]>rec)rec=w[1];
+        Y.top=Y.top==null?o:Math.max(o,Y.top-(now-Y.topT)*.002);Y.topT=now;
+        if(Y.top-rec>.04&&now-Y.win[0][0]>1.5)Y.top=rec;
+        const e=Y.top+r*now-est;
+        Y.t0=est;Y.at=now;
+        if(e>.06||e<-.12){Y.t0=est+e;Y.k=1}              // far behind (the first readings): take it now
+        else Y.k=1+Math.max(-.04,Math.min(.04,e*1.5));   // near: lean toward it, the drums stay even
+      }
       else if(!Y.bad)Y.bad=now;
-      else if(now-Y.bad>.4){Y.t0=raw;Y.at=now;Y.bad=0}
-      Y.raw=raw}
-    return Y.t0+(now-Y.at)*Y.rate;
+      // a late message reads as a jump back, so a jump back must last 1.5 s to be believed (our own seeks start afresh)
+      else if(now-Y.bad>(raw>est?.4:1.5)){Y.t0=raw;Y.at=now;Y.k=1;Y.win=[[now,raw-r*now]];Y.top=raw-r*now;Y.topT=now;Y.bad=0}
+    }
+    return Y.t0+(now-Y.at)*r*Y.k;
   }
   // drum part and click follow the video clock: each step is timed from the bar map, scaled by the playback speed
   // the video time vt is what is heard now; our drums are heard LAT seconds after they are scheduled
   // (audio output delay, much longer with Bluetooth headphones), so they are scheduled that much earlier
   // drum notes on the grid strictly after f0 and before f1 (bars), for the play record
   function missedSteps(f0,f1){let k=0;for(let gm=Math.max(0,Math.floor(f0));gm<=Math.floor(f1)&&gm<CEND;gm++){
-      const gl=wrapM(gm);let li=0;while(li<M0.length-1&&gl>=M0[li+1])li++;const ln=ex.L[li],X=ln.x||ex,bar=ln.bars[ln.map[gl-M0[li]]];
+      const gl=playM(gm);let li=0;while(li<M0.length-1&&gl>=M0[li+1])li++;const ln=ex.L[li],X=ln.x||ex,bar=ln.bars[ln.map[gl-M0[li]]];
       if(!bar||bar.mr||bar.silent)continue;for(let s=0;s<X.res;s++){const f=gm+s/X.res;if(f>f0+1e-9&&f<f1-1e-6&&ex.used.some(i=>{const v=bar[i.k][s];return v&&!SILENT(v)}))k++}}
     return k}
   function schedY(vt){
@@ -1791,13 +1812,13 @@ function makePlayer(ex,full,style,hooks){
     if(Y.lastG>-1e8&&fNow>Y.lastG&&fNow-Y.lastG<4){if(DIAG.cur&&OPTS.sDrums&&!Y.cin)DIAG.cur.miss+=missedSteps(Y.lastG,fNow);Y.lastG=fNow-1e-6}
     const C=Y.cin;if(C)while(C.i<C.beats.length&&C.beats[C.i].f<fEnd){const bt=C.beats[C.i++];if(bt.f<fNow-1e-9)continue;const at=now+(m2t(bt.f)-vt)/Y.rate-LAT;if(at>=now)cinHit(at,bt.n)}
     for(let gm=Math.max(0,Math.floor(fNow));gm<=Math.floor(fEnd)&&gm<CEND;gm++){
-      const gl=wrapM(gm);let li=0;while(li<M0.length-1&&gl>=M0[li+1])li++;
+      const gl=playM(gm);let li=0;while(li<M0.length-1&&gl>=M0[li+1])li++;
       const ln=ex.L[li],X=ln.x||ex,bar=ln.bars[ln.map[gl-M0[li]]];
       for(let s=0;s<X.res;s++){
         const f=gm+s/X.res;if(f<=Y.lastG+1e-9||f<fNow-1e-9||f>=fEnd||f>=cap)continue;Y.lastG=f;if(C&&f<C.b)continue;
         const at=now+(m2t(f)-vt)/Y.rate-LAT;if(at<now){if(DIAG.cur&&OPTS.sDrums&&!bar.mr&&!bar.silent&&ex.used.some(i=>{const v=bar[i.k][s];return v&&!SILENT(v)}))DIAG.cur.miss++;continue}
         if(OPTS.sClick&&s%X.sub===0)click(at,s===0);
-        if(OPTS.sDrums&&!bar.mr&&!bar.silent)ex.used.forEach(i=>{const v=bar[i.k][s];if(v&&!SILENT(v)){if(window.__dlHit)window.__dlHit(i.k,v,at);if(ex.clap&&i.k==='SN')clapAt(at,v);else hit(i,v,at,ln.acc.has(i.k))}});
+        if(OPTS.sDrums&&!bar.mr&&!bar.silent)ex.used.forEach(i=>{const v=bar[i.k][s];if(v&&!SILENT(v)){if(window.__dlHit)window.__dlHit(i.k,v,at,f,LAT);if(ex.clap&&i.k==='SN')clapAt(at,v);else hit(i,v,at,ln.acc.has(i.k))}});
       }
     }
   }
@@ -1823,7 +1844,7 @@ function makePlayer(ex,full,style,hooks){
       if(ex.clip){if(performance.now()>(Y.hold||0)){Y.player.seekTo(Math.max(0,m2t(0)-.3-Y.off),true);Y.raw=null;Y.lastG=-1e9;Y.hold=performance.now()+800}}
       else{stop(true,true);Y.resume=null;S.cur=first;showLine(first);return}}
     else if(mf>=0){
-      const gm=Math.floor(mf),gl=wrapM(gm);let li=0;while(li<M0.length-1&&gl>=M0[li+1])li++;
+      const gm=Math.floor(mf),gl=playM(gm);let li=0;while(li<M0.length-1&&gl>=M0[li+1])li++;
       const l=ex.L[li],m=gl-M0[li];
       const X=l.x||ex;if(m<l.meas)show({line:li,bi:l.map[m],m,s:Math.min(X.res-1,Math.floor((mf-gm)*X.res)),loop:0});
       if(gm!==Y.lastM){if(Y.lastM!=null&&gm===Y.lastM+1&&++Y.bars%4===0&&hooks.onLoop)hooks.onLoop();Y.lastM=gm}
