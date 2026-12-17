@@ -1579,6 +1579,9 @@ function makePlayer(ex,full,style,hooks){
   const song=!!ex.song,first=song?Math.min(ex.start||0,ex.L.length-1):0;
   const S={bpm:hooks.bpm||(full?LS.get('bpm.'+ex.id,ex.bpm):ex.bpm),cur:first,lastW:0,lastKey:null,lastOn:[],lastHl:null,on:false,cin:0,pos:0,next:0,q:[],line:0,loop:0,loops:0,timer:0,raf:0,saveT:0,done:false,endT:0,vis:-1};
   const multi=ex.L.length>1,pick=multi&&!song;
+  // swung 16ths (ex.swing, a fraction of a 16th: 1/3 = triplet swing, Scar Tissue 17 Dec 2026): the e and the a of every
+  // beat sound that much later; the notation stays straight, as on the chart ("swung 16ths"). In steps of the line's grid.
+  const SWG=(X,s)=>{if(!ex.swing||X.sub%4)return 0;const q=X.sub/4,w=s%X.sub;return w%(2*q)===q?ex.swing*q:0};
   // song + video: global bar numbers, and a map bar <-> video seconds
   // a song may have a video without a bar map yet: then the map is set by tapping along (saved on this device)
   const yt=ex.yt&&ex.yt.id?ex.yt:null;let YM=null;
@@ -1924,7 +1927,7 @@ function makePlayer(ex,full,style,hooks){
       const ln=ex.L[li],X=ln.x||ex,bar=ln.bars[ln.map[gl-M0[li]]];
       for(let s=0;s<X.res;s++){
         const f=gm+s/X.res;if(f<=Y.lastG+1e-9||f<fNow-1e-9||f>=fEnd||f>=cap)continue;Y.lastG=f;if(C&&f<C.b)continue;
-        const at=now+(m2t(f)-vt)/Y.rate-LAT;if(at<now){if(DIAG.cur&&OPTS.sDrums&&!bar.mr&&!bar.silent&&ex.used.some(i=>{const v=bar[i.k][s];return v&&!SILENT(v)}))DIAG.cur.miss++;continue}
+        const at=now+(m2t(f+SWG(X,s)/X.res)-vt)/Y.rate-LAT;if(at<now){if(DIAG.cur&&OPTS.sDrums&&!bar.mr&&!bar.silent&&ex.used.some(i=>{const v=bar[i.k][s];return v&&!SILENT(v)}))DIAG.cur.miss++;continue}
         if(OPTS.sClick&&s%X.sub===0)click(at,s===0);
         if(OPTS.sDrums&&!bar.mr&&!bar.silent)ex.used.forEach(i=>{const v=bar[i.k][s];if(v&&!SILENT(v)){if(window.__dlHit)window.__dlHit(i.k,v,at,f,LAT);if(ex.clap&&i.k==='SN')clapAt(at,v);else hit(i,v,at,ln.acc.has(i.k))}});
       }
@@ -2025,8 +2028,9 @@ function makePlayer(ex,full,style,hooks){
         }
         const ln=ex.L[S.line],X=ln.x||ex,m=Math.floor(S.pos/X.res),bi=ln.map[m],s=S.pos%X.res,bar=ln.bars[bi];
         if(OPTS.click&&s%X.sub===0)click(t,s===0&&m===0);
-        DYNG=bar.dg||1;if((OPTS.drums||S.say)&&!bar.mr&&!bar.silent){const la=ln.acc;ex.used.forEach(i=>{const v=bar[i.k][s];if(v&&!SILENT(v)){if(S.say&&i.k==='SN'){sayNote(S.say,X,s,t,v);if(ex.say)return}if(!OPTS.drums)return;if(window.__dlHit)window.__dlHit(i.k,v,t);if(ex.clap&&i.k==='SN')clapAt(t,v);else hit(i,v,t,la.has(i.k))}})}
-        S.q.push({t,line:S.line,bi,m,s,loop:S.loop});S.pos++;
+        const ts=t+SWG(X,s)*60/S.bpm/X.sub;
+        DYNG=bar.dg||1;if((OPTS.drums||S.say)&&!bar.mr&&!bar.silent){const la=ln.acc;ex.used.forEach(i=>{const v=bar[i.k][s];if(v&&!SILENT(v)){if(S.say&&i.k==='SN'){sayNote(S.say,X,s,ts,v);if(ex.say)return}if(!OPTS.drums)return;if(window.__dlHit)window.__dlHit(i.k,v,ts);if(ex.clap&&i.k==='SN')clapAt(ts,v);else hit(i,v,ts,la.has(i.k))}})}
+        S.q.push({t:ts,line:S.line,bi,m,s,loop:S.loop});S.pos++;
       }
       S.next+=60/S.bpm/((ex.L[S.line]||ex.L[0]).x||ex).sub;
     }
@@ -2147,7 +2151,7 @@ function applyMode(){
    çıkmasın"). A preview while Alper tries it: #tasarim turns it on for this device, #tasarim-kapat turns it off.
    Four places (Home, Songs, Library, Guide) in a tab bar; mode and language in Settings; the home page = where you left off,
    the teacher's lists, where to start. The learning paths and first songs are not on the home page (Alper is rewriting them). */
-const ui4=()=>LS.get('ui4',false);
+const ui4=()=>LS.get('ui4',true);  // the default for everyone since 17 Dec 2026 13:10 (Alper: "böyle daha iyi olmuş eskisinden")
 const U4T={resume:{tr:'Kaldığın yerden',nl:'Verder waar je was',en:'Pick up where you left off'},
   start:{tr:'Nereden başlayalım?',nl:'Waar beginnen we?',en:'Where shall we start?'},more:{tr:'Başka bir şey çal',nl:'Iets anders spelen',en:'Play something else'},
   s1:{tr:'Davula yeni başlıyorum',nl:'Ik begin net met drummen',en:'I’m new to drums'},s1p:{tr:'Oturuş, pedallar, baget tutuşu, ilk vuruşlar',nl:'Zitten, pedalen, stokken vasthouden, de eerste slagen',en:'Sitting, pedals, holding the sticks, first strokes'},

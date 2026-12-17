@@ -3,13 +3,15 @@
 Kısa kurallar CLAUDE.md'de, değişmezler SPEC.md'de. Bu dosya her özelliğin ve şarkının ayrıntısını tutar: bir şarkıya ya da
 özelliğe dokunmadan önce burada adını ara (id, şarkı adı ya da fonksiyon adı). 14 Aralık 2026'ya kadar bu metin CLAUDE.md idi.
 
-## Yeni görünüm (ui4, 17 Aralık 2026, önizleme: `#tasarim`)
+## Yeni görünüm (ui4, 17 Aralık 2026; 13:10'dan beri herkes için varsayılan)
+Alper önizlemeye baktı: "Tamam böyle daha iyi olmuş eskisinden" → varsayılan yapıldı (`LS.get('ui4',true)`),
+eski görünüm Ayarlar → "Eski görünüme dön" (`#tasarim-kapat`) ile cihaz başına hâlâ açılabilir. test_shots resimleri yeni görünümle onaylandı.
+
 Alper: "Amatör ve kötü görünüyor. Daha anlaşılır, düzenli, profesyonel bir görünüm"; "ilk şarkılar kısmını beğenmedim,
 ilk girişte direkt çıkması hoşuma gitmedi"; Kütüphane ve Rehber iyi. Adımlar/yollar (çocuk şarkıları, ilk şarkılar) Alper
 tatilde baştan yazacak: ana sayfada öne çıkarılmaz.
 - Açma/kapama cihaz başına: `#tasarim` açar, `#tasarim-kapat` (ya da Ayarlar → "Eski görünüme dön") kapatır; LS `ui4`,
-  varsayılan kapalı. `body.ui4`; bütün kurallar `<style id="ui4css">` içinde `.ui4` ile sınırlı, eski görünüm aynen duruyor
-  (test_shots resimleri değişmez). Geniş Archivo (`wdth` ekseni) sadece ui4'te yüklenir (`#fnt4`).
+  varsayılan açık (önizlemede kapalıydı). `body.ui4`; bütün kurallar `<style id="ui4css">` içinde `.ui4` ile sınırlı, eski görünüm aynen duruyor. Geniş Archivo (`wdth` ekseni) sadece ui4'te yüklenir (`#fnt4`).
 - Dört yer: Ana sayfa, Şarkılar (`#k-sarki`), Kütüphane, Rehber. Telefonda altta sekme çubuğu, bilgisayarda (≥900 px) üst
   çubukta; `tabFor` işaretler; egzersiz sayfasında (`pg-ex`) sekme yok. Mod ve dil Ayarlar'da (`openSet`, `<dialog>`).
   Sekmeler sadece Genç & yetişkin modunda; Minik/Çocuk kendi renkleriyle.

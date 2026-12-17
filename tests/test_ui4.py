@@ -1,6 +1,6 @@
-"""The new look (ui4, preview since 17 Dec 2026; Alper: "daha anlaşılır, düzenli, profesyonel"; on with #tasarim).
+"""The new look (ui4, 17 Dec 2026; Alper: "daha anlaşılır, düzenli, profesyonel"; default for everyone since 13:10).
 
-- #tasarim turns it on for this device, #tasarim-kapat turns it off; off is the default (the old look stays as it was)
+- it is the default; #tasarim-kapat (Settings: "Eski görünüme dön") turns the old look on for this device, #tasarim back
 - one slim top bar; four places (Ana sayfa, Şarkılar, Kütüphane, Rehber): a tab bar at the bottom of a phone,
   links in the top bar on a computer; the right one is marked on every page; no tab bar on an exercise page
 - the home page: "Kaldığın yerden" with the first line of that exercise's notation, and where to start;
@@ -22,7 +22,9 @@ def run(quick=False):
         b = launch(p)
         pg = page(b, INIT, errors=errs)
         pg.goto(url + '#'); pg.wait_for_timeout(1200)
-        R.check(not pg.evaluate("document.body.classList.contains('ui4')"), 'varsayılan: eski görünüm')
+        R.check(pg.evaluate("document.body.classList.contains('ui4')"), 'varsayılan: yeni görünüm')
+        pg.goto(url + '#tasarim-kapat'); pg.wait_for_timeout(1200)
+        R.check(not pg.evaluate("document.body.classList.contains('ui4')"), '#tasarim-kapat eski görünümü açar')
         R.check(not pg.locator('#tabs4').is_visible(), 'eski görünümde sekme yok')
 
         pg.goto(url + '#tasarim'); pg.wait_for_timeout(1500)

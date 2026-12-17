@@ -90,7 +90,7 @@ def run():
         R.check(2 <= lift <= 6, f'denge testinde ayaklar {lift:.1f} in kalkıyor')
 
         # language
-        pg.get_by_role('button', name='EN', exact=True).first.click(); pg.wait_for_timeout(400)
+        pg.evaluate("document.querySelector('.langs button[data-l=en]').click()"); pg.wait_for_timeout(400)  # the header button (in the new look it sits in Settings)
         R.check(pg.locator('.lestx h3').text_content() == '1 · Throne height', 'İngilizce metin')
         pg.close()
 
@@ -135,7 +135,13 @@ def pedals(R, b, url, errs):
     hh = [f['feet']['L']['p'] for f in seen[6]]
     R.check(max(hh) > .99 and min(hh) < .01, 'hi-hat pedalı kapanıyor ve açılıyor')
     ch = seen[7]
-    on = at(ch, 'L', lambda b: b > 2.5 and int(round(b)) % 2 == 1 and abs(b - round(b)) < .012)   # beats 2 and 4 (b = 1, 3, 5…)
+    # beats 2 and 4 (b = 1, 3, 5…): for each one, the frame nearest to it (a frame a hair before the beat, still closing, made
+    # this flaky in WebKit, 17 Dec)
+    near = {}
+    for f in at(ch, 'L', lambda b: b > 2.5 and int(round(b)) % 2 == 1 and abs(b - round(b)) < .012):
+        k = int(round(f['beat']))
+        if k not in near or abs(f['beat'] - k) < abs(near[k]['beat'] - k): near[k] = f
+    on = list(near.values())
     off = at(ch, 'L', lambda b: b > 2.5 and int(round(b)) % 2 == 0 and abs(b - round(b)) < .1)
     R.check(on and off and min(f['feet']['L']['p'] for f in on) > .85 and max(f['feet']['L']['p'] for f in off) < .05,
             f'2 ve 4: hi-hat yalnız 2’de ve 4’te kapanıyor ({len(on)}/{len(off)} kare)')
