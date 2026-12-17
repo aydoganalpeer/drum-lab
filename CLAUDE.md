@@ -71,6 +71,8 @@ Telefonda görülen her takılma bir teste döner. Motoru ya da ağır bir çizi
   sesi yeniden başlatır; sistem sesi durdurursa (`onstatechange`), sayfa dönünce ve dokununca kendiliğinden. Test: `tests/test_audio.py`.
 - Şarkı etiketleri: `prep` ölçüye `cue` ('RD'/'HH': sağ el hi-hat ↔ ride geçişi) koyar; `drawLineG` bölüm adını ve "Ride"/"Hi-hat"
   etiketini `.blab` olarak çizer (etiketli satıra 20 px üst bant, `.row.lab`). Test: `tests/test_labels.py`.
+- Yeni görünüm (önizleme, 17 Aralık): `ui4()` (LS `ui4`, `#tasarim` / `#tasarim-kapat`), `applyUI`, `markTab`, sekmeler
+  `#tabs4`, Ayarlar `openSet`, ana sayfa `viewHome4`; CSS `#ui4css` (hepsi `.ui4` ile sınırlı). Test: `tests/test_ui4.py`.
 - Günlük drill (deneme): `#drill`, `#drill-N` (`viewDrills`, `viewDrill`, `drillEx`); veri `drills` (`scripts/drills.py`).
   Test: `tests/test_drill.py`.
 - Moeller figürü: `MOE` (3D model, notalardan Down/Up/Tap), `pl.clock()` (oynatıcının salt okunur saati), egzersizde `anim: 'moeller'`;
