@@ -20,6 +20,7 @@ CASES = [
     ('vultures-full', 'song', 'Giriş tekrar', 16),
     ('sweet-child', 'drums', 'Ara', 12),        # ride bell on the beats
     ('sweet-child', 'drums', 'Köprü 1', 12),    # cross-stick on 2 and 4
+    ('scar-tissue', 'drums', 'Nakarat 2', 14),  # swung 16ths: the e and the a a third of a 16th late
 ]
 # strokes with their own recordings: (drum, code) -> the sound files that must play for them
 OWN = {('RD', 12): 'ride-bell', ('SN', 13): 'snare-xs'}
@@ -111,6 +112,17 @@ def run(quick=False):
                 want = sorted(x for x in exp if x[0] <= last)
                 miss = [x for x in want if x not in got][:4]; extra = [x for x in got if x not in want][:4]
                 R.check(got == want, f'{name}: çalınan {len(got)} vuruş notayla aynı' + ('' if got == want else f' — eksik {miss}, fazla {extra}'))
+                # swung 16ths (ex.swing): the e and the a of each beat sound late by that much of a 16th, the rest on the grid
+                sw = BY_ID[eid].get('swing') or 0
+                if sw:
+                    q = sub // 4
+                    off = []
+                    for k, v, t in r['hits']:
+                        x = (t - t0) / dur; st = round(x); w = (exp[0][0] + st) % sub
+                        off.append((x - st, w, sw * q if w % (2 * q) == q else 0))
+                    bad = [(round(o, 3), w) for o, w, e in off if abs(o - e) > .06]
+                    off = [(o, w) for o, w, e in off]
+                    R.check(not bad and any(st % (2 * q) == q for _, st in off), f'{name}: swing — e ve a {sw:.2f} onaltılık geç, diğerleri yerinde' + (f' — sapan {bad[:4]}' if bad else ''))
                 # a ride bell or a cross-stick sounds as itself: one of its own recordings for each, none for anything else
                 for (k, v), f in OWN.items():
                     n_hit = sum(1 for kk, vv, _ in r['hits'] if (kk, vv) == (k, v)); n_snd = sum(1 for x in r['snd'] if x.startswith(f))

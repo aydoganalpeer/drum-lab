@@ -66,6 +66,8 @@ Telefonda görülen her takılma bir teste döner. Motoru ya da ağır bir çizi
   atlama hemen alınır). Eski düzen her mesajda %30 düzeltiyordu: Mac'te %70/%90 hızda davul 100 ms'ye kadar oynuyor, ışık geride
   kalıyordu. Sahte oynatıcıda `mockMsg` ('late'/'step') gerçeğe benzer geç mesajlar üretir; test `test_sync` (en çok 35 ms, iki
   komşu not arasında en çok 15 ms oynama).
+- Swing'li onaltılıklar (17 Aralık, Scar Tissue): egzersizde `swing` (onaltılığın kesri, 1/3 triplet); nota düz, `SWG` e ve a'yı
+  `sched`/`schedY`'de o kadar geç çalar. Test: `test_play` (Scar Tissue, sadece davul).
 - Şarkı üstünde beat (`loopSong`) + ölçü döngüsü: şarkı atlamadan sürer, her şarkı ölçüsü döngüdeki ölçü(ler)i çalar (`playM`).
 - `wake()`: her çalmada sesi açar: iPhone'da ses oturumu "playback" (`audioSession`; yoksa sessiz `<audio>` döngüsü), durmuş
   sesi yeniden başlatır; sistem sesi durdurursa (`onstatechange`), sayfa dönünce ve dokununca kendiliğinden. Test: `tests/test_audio.py`.
