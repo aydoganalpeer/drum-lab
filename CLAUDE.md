@@ -90,6 +90,8 @@ Telefonda görülen her takılma bir teste döner. Motoru ya da ağır bir çizi
   `anim: 'pedal' | 'moeller'`, konu `baslangic` (`lessons` listesi), çocukta `basCard`. Veri `scripts/basics.py`. Test: `tests/test_basics.py`.
 
 ## Bekleyenler (Alper'den)
+- Hysteria: notadaki üçgen nota başlarının anlamı ve okunamayan 16'lık atak ölçüleri (ya da net bir nota dosyası); Scar Tissue ve
+  Teen Spirit'in kolay seviyeleri (MuseScore, `Belgeler/MuseScore4/Scores/Drum Lab`).
 - "Super Simple Beginner Songs" (5-10 çok kolay şarkı), çocuk şarkılarının 4. seviye notaları, Stiller/Ataklar notaları.
 - iPhone'da sesli ekran kaydıyla deneme (senkron, kasma, davulla başlayan şarkıda sayım).
 - 3B davulcu iPhone'da: hız ve görünüm (dersler, Moeller, video, yeni baget kavrayışı).
