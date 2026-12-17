@@ -91,6 +91,16 @@ def run(quick=False):
         if e.get('clip') and m[-1][0] < e['clip']: mp.append(f"{e['id']}: harita kesitten ({e['clip']} ölçü) kısa")
     R.check(not mp, f'şarkı haritaları ileri gidiyor ve çalınanı kapsıyor ({n_map} harita)' + (f': {mp[:6]}' if mp else ''))
 
+    # points checked on a real device, independently of how the map was made (17 Dec 2026: the Scar Tissue map was made
+    # with the in-page recorder's delay left out, so the drums came 0.36 s after the song on Alper's iPhone)
+    VERIFIED = {('scar-tissue', 4): 10.82, ('senkop-3', 0): 10.82}   # Kıta 1's crash: 11 Dec measurement, Alper's iPhone recording
+    vb = []
+    for (eid, bar), t in VERIFIED.items():
+        e = next(x for x in E if x['id'] == eid)
+        got = dict(map(tuple, e['yt']['map'])).get(bar)
+        if got is None or abs(got - t) > .04: vb.append(f'{eid} ölçü {bar}: {got} s, olmalı {t} s')
+    R.check(not vb, f'haritalar cihazda doğrulanmış noktalarda ({len(VERIFIED)} nokta, ±40 ms)' + (f': {vb}' if vb else ''))
+
     # MuseScore: every notation goes out as MusicXML and comes back the same; Alper's files in notation/ are applied
     import sys
     sys.path.insert(0, str(ROOT / 'scripts'))

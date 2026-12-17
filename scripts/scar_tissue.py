@@ -16,8 +16,10 @@ chorus lines at 23.2, 44.3, 83.0, 104.1 and 153.8 s fall in the chart's sections
 Sync: album audio tpYdGgzCW-M (Red Hot Chili Peppers - Topic, 3:36; the same as the beat exercise senkop-3). The map, one
 point a bar, in scripts/scar_tissue_map.json, measured 17 Dec in the app's browser on Alper's Mac (in-page capture of the
 record, calibration from the player clock, spread 3 ms): each bar's written kick, snare and crash (with the swing) against
-the record's onsets, all bars at once with a smooth tempo (a Viterbi path), ~89.2 BPM, bar 4 (verse 1, crash) = 11.187 s.
-Against the grid an eighth note away the kick and snare fit 3 times worse. Bars 0-2 (guitar alone) continue the tempo
+the record's onsets, all bars at once with a smooth tempo (a Viterbi path), ~89.2 BPM, bar 4 (verse 1, crash) = 10.823 s.
+Against the grid an eighth note away the kick and snare fit 3 times worse. The capture first left out the recorder's own delay
+(0.364 s; Alper's iPhone recording of 17 Dec: the drums came that much after the song); the map file is corrected, and
+agrees with the separate 11 Dec measurement of the verse (tests/test_data.py checks bar 4). Bars 0-2 (guitar alone) continue the tempo
 backwards; bar 77 (the fermata) gets 2.75 s.
 Run from the repo root: python3 scripts/scar_tissue.py   (safe to run twice), then musescore.py apply, levels6.py and
 easier.py"""

@@ -12,7 +12,8 @@ closed hi-hat eighths, kick 1, 1&, 3, 3&, snare 2 and 4, open on 4& every second
 beat with open hi-hat (PA: a crash on 1). Fills: the intro fill (bar 4: flam on the snare, kick, open hi-hat, kick on each
 beat), snare 16ths from the & of 3 (FA), snare and kick 16ths (FB). After each chorus 4 bars with a 16th-note triplet on the
 kick and floor tom (its own line, 24 steps a beat).
-Sync: album audio, map in scripts/teen_spirit_map.json (measured from the record).
+Sync: album audio, map in scripts/teen_spirit_map.json (measured from the record; moved 0.364 s earlier on 17 Dec:
+the recorder's delay had been left out, as in Scar Tissue).
 Run from the repo root: python3 scripts/teen_spirit.py   (safe to run twice), then musescore.py apply, levels6.py and
 easier.py"""
 import json
