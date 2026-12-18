@@ -24,7 +24,7 @@ def run():
             from PIL import Image; import io
             im = Image.open(io.BytesIO(img)).convert('L'); hist = im.histogram(); lit = sum(hist[90:]) / sum(hist)
             R.check(lit > .05, f'{ex}: 3B davulcu çizildi ({lit:.0%} aydınlık)')
-            pg.evaluate('__fit.length=0'); pg.locator('.moec button').nth(1).click(); pg.wait_for_timeout(6000); pg.locator('.moec button').nth(1).click()
+            pg.evaluate('__fit.length=0'); pg.locator('.moec button').nth(1).click(); pg.wait_for_timeout(9000); pg.locator('.moec button').nth(1).click()  # 9 s: the software renderer gives ~8 frames a second while the other tests run
             fit = pg.evaluate('__fit')
             reach = max(max(f['R']['reach'], f['L']['reach']) for f in fit) if fit else 99
             stick = max(max(f['R']['stick'], f['L']['stick']) for f in fit) if fit else 99

@@ -140,9 +140,8 @@ ex = {
   "yt": {"id": "tpYdGgzCW-M", "map": M},
   "lines": lines,
 }
-# the beat exercise senkop-3 (the first verse in a loop, its bar k = our bar k + 4) uses the same record: its old map
-# (11 Dec) was an eighth note early (0.36 s): the pickup snares on 4e and 4& sound at 10.73 and 10.85 s and the crash and
-# kick of verse 1 at 11.18 s, where this measurement puts them. It takes the measured bars now.
+# the beat exercise senkop-3 (the first verse in a loop, its bar k = our bar k + 4) uses the same record and takes the
+# measured bars (they agree with its own 11 Dec measurement; see the note on the recorder's delay above).
 if 'senkop-3' in ids and len(M) > 20:
     S3 = E[ids.index('senkop-3')]
     S3['yt']['map'] = [[m - 4, t] for m, t in M if 3 <= m <= 22]
