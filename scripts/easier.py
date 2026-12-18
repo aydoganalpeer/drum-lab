@@ -186,7 +186,7 @@ HAND = {
     'rud-flam-para': ['paradiddle'], 'rud-flam-pdd': ['rud-pdd'], 'rud-dp1': ['paradiddle'], 'rud-dp2': ['rud-dp1'],
     'the-reason': ['blok-the-reason-11'], '21-guns': ['blok-21-guns-12'], 'radioactive': ['blok-radioactive-3313'],
     'livin-on-a-prayer': ['blok-livin-on-a-prayer-31'], 'sunflower': ['blok-sunflower-38'], 'roxanne': ['roxanne-verse'],
-    'senkop-3-orig': ['senkop-3'], 'groove-builder': ['g24-1'], 'offbeat-1': ['beat-a'], 'kid-2': ['kid-1'], 'kid-3': ['kid-2'],
+    'senkop-3-orig': ['senkop-3'], 'groove-builder': ['g24-1'], 'offbeat-b': ['offbeat-a'], 'offbeat-1': ['offbeat-b', 'beat-a'], 'kid-2': ['kid-1'], 'kid-3': ['kid-2'],
     'kick-1and': ['beat-a'], 'last-nite': ['beat-a'], 'faded': ['beat-a'], 'dani-california': ['kick-1and', 'beat-a'], 'less-i-know': ['beat-a'], 'californication': ['beat-a'], 'circles': ['beat-a'], 'sweet-child': ['beat-c', 'beat-g'], 'scar-tissue': ['senkop-3', 'beat-a'], 'teen-spirit': ['kick-1and', 'beat-a'], 'vultures-full': ['vultures', 'beat-a'], 'seven-nation-army': ['beat-a'], 'blind-128': ['bb-128'], 'nem-68': ['bb-68'],
     # no easier groove: the lesson on how the bar is counted (Alper, 12 Dec)
     'bb-68': ['olcu-isaretleri'], 'bb-128': ['olcu-isaretleri'], 'bb-shuffle': ['shuf-intro', 'shuffle'],

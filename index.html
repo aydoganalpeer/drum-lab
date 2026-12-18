@@ -1453,7 +1453,7 @@ function* drawLineG(VF,ex,line,li,host,showTs,Wc0){
         geo.push({xs,hl,cnt:[],stk:[],row,x0:(j?x:st.getNoteStartX()-8)*sc,x1:(x+w)*sc});continue;
       }
       const vs=groups.map(gp=>{const notes=voiceNotes(VF,ex,bar,gp.ins,gp.dir,two);
-        const beams=VF.Beam.generateBeams(notes,{groups:Array.isArray(ex.grp)?ex.grp.map(n=>new VF.Fraction(n,8)):[ex.tup?new VF.Fraction(1,4):new VF.Fraction(ex.sub*ex.six,16)],stem_direction:gp.dir,beam_rests:!!(ex.tup||ex.fine),beam_middle_only:true});
+        const beams=VF.Beam.generateBeams(notes,{groups:Array.isArray(ex.grp)?ex.grp.map(n=>new VF.Fraction(n,8)):[ex.tup?new VF.Fraction(1,4):new VF.Fraction(ex.sub*ex.six,16)],stem_direction:gp.dir,beam_rests:!!(ex.tup||ex.fine),beam_middle_only:true,flat_beams:ex.voices===1});
         return {notes,beams,tup:notes.tuplets||[],v:new VF.Voice({num_beats:ex.TN,beat_value:ex.TD}).addTickables(notes)}});
       new VF.Formatter().joinVoices(vs.map(o=>o.v)).formatToStave(vs.map(o=>o.v),st);
       vs.forEach(o=>{o.v.draw(c,st);o.beams.forEach(b=>b.setContext(c).draw());o.tup.forEach(t=>t.setContext(c).draw())});

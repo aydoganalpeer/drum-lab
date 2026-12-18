@@ -38639,6 +38639,80 @@
    ]
   },
   {
+   "id": "offbeat-a",
+   "cat": "temel",
+   "level": 1,
+   "ts": "4/4",
+   "sub": 2,
+   "bpm": 70,
+   "goal": 110,
+   "title": {
+    "tr": "Off-beat: önce sadece hi-hat",
+    "nl": "Off-beat: eerst alleen de hi-hat",
+    "en": "Off-beat: the hi-hat alone first"
+   },
+   "tip": {
+    "tr": "Sadece hi-hat, vuruşların arasında. Yüksek sesle “1 ve 2 ve 3 ve 4 ve” say ve hi-hat’i yalnızca “ve”lerde vur; sayılarda el bekler.",
+    "nl": "Alleen de hi-hat, tussen de tellen. Tel hardop “1 en 2 en 3 en 4 en” en sla de hi-hat alleen op de “en”; op de tellen wacht je hand.",
+    "en": "Just the hi-hat, between the beats. Count “1 and 2 and 3 and 4 and” out loud and hit the hi-hat only on the “and”s; on the numbers your hand waits."
+   },
+   "lines": [
+    {
+     "bars": [
+      {
+       "HH": "-x-x-x-x"
+      }
+     ]
+    }
+   ],
+   "voices": 1,
+   "grp": [
+    4,
+    4
+   ],
+   "easy": []
+  },
+  {
+   "id": "offbeat-b",
+   "cat": "temel",
+   "level": 1,
+   "ts": "4/4",
+   "sub": 2,
+   "bpm": 70,
+   "goal": 110,
+   "title": {
+    "tr": "Off-beat: trampeti ekle",
+    "nl": "Off-beat: de snare erbij",
+    "en": "Off-beat: add the snare"
+   },
+   "tip": {
+    "tr": "Hi-hat yine “ve”lerde, trampet 2’de ve 4’te. Sağ el hi-hat, sol el trampet: eller sırayla çalıyor, hiç aynı anda değil.",
+    "nl": "De hi-hat blijft op de “en”, de snare op 2 en 4. Rechterhand hi-hat, linkerhand snare: de handen spelen om de beurt, nooit tegelijk.",
+    "en": "The hi-hat stays on the “and”s, the snare goes on 2 and 4. Right hand hi-hat, left hand snare: the hands take turns, never together."
+   },
+   "lines": [
+    {
+     "bars": [
+      {
+       "HH": "-x-x-x-x",
+       "SN": "--x---x-"
+      }
+     ]
+    }
+   ],
+   "voices": 1,
+   "grp": [
+    4,
+    4
+   ],
+   "easy": [
+    {
+     "e": "offbeat-a",
+     "k": "try"
+    }
+   ]
+  },
+  {
    "id": "offbeat-1",
    "cat": "temel",
    "level": 2,
@@ -38647,9 +38721,9 @@
    "bpm": 70,
    "goal": 110,
    "title": {
-    "tr": "Hi-hat sadece “ve”lerde",
-    "nl": "Hi-hat alleen op de “en”",
-    "en": "Hi-hat only on the “and”s"
+    "tr": "Off-beat: kick’i ekle",
+    "nl": "Off-beat: de kick erbij",
+    "en": "Off-beat: add the kick"
    },
    "tip": {
     "tr": "Vuruşlarda kick ve trampet, aralarda (“ve”lerde) hi-hat: ayak ya da sol el, sonra sağ el; ikisi hiç aynı anda çalmıyor. Yüksek sesle “1 ve 2 ve” say, hi-hat’i “ve”lerde vur.",
@@ -38669,9 +38743,22 @@
    ],
    "easy": [
     {
+     "e": "offbeat-b",
+     "k": "try"
+    },
+    {
      "e": "beat-a",
      "k": "try"
+    },
+    {
+     "e": "offbeat-a",
+     "k": "base"
     }
+   ],
+   "voices": 1,
+   "grp": [
+    4,
+    4
    ]
   },
   {
@@ -38712,7 +38799,16 @@
     {
      "e": "offbeat-1",
      "k": "step"
+    },
+    {
+     "e": "offbeat-a",
+     "k": "base"
     }
+   ],
+   "voices": 1,
+   "grp": [
+    4,
+    4
    ]
   },
   {
@@ -38753,6 +38849,11 @@
      "e": "offbeat-2",
      "k": "prev"
     }
+   ],
+   "voices": 1,
+   "grp": [
+    4,
+    4
    ]
   },
   {
@@ -48137,11 +48238,17 @@
     "en": "Off-beat hi-hat grooves"
    },
    "intro": {
-    "tr": "Hi-hat vuruşların arasına, “ve”lere geçiyor; kick ve trampet vuruşlarda kalıyor. Disko ve dans müziğinin tipik sesi. Eller ve ayak sırayla çalıştığı için koordinasyonu güzel geliştirir. Her beat’i önce 70 BPM’de dört kez temiz çal, sonra 5’er BPM artır.",
-    "nl": "De hi-hat schuift naar tussen de tellen, op de “en”; kick en snare blijven op de tellen. Het typische geluid van disco en dance. Omdat handen en voet om de beurt spelen, is het goed voor je coördinatie. Speel elke beat eerst vier keer netjes op 70 BPM en ga dan in stappen van 5 BPM omhoog.",
-    "en": "The hi-hat moves between the beats, onto the “and”s; kick and snare stay on the beats. The typical sound of disco and dance music. Since hands and foot take turns, it’s great for coordination. Play each beat cleanly four times at 70 BPM first, then go up in steps of 5 BPM."
+    "tr": "Hi-hat vuruşların arasına, “ve”lere geçiyor; kick ve trampet vuruşlarda kalıyor. Disko ve dans müziğinin tipik sesi. Adım adım kur: önce sadece hi-hat, sonra trampet, en son kick. Eller ve ayak sırayla çalıştığı için koordinasyonu güzel geliştirir. Her beat’i önce 70 BPM’de dört kez temiz çal, sonra 5’er BPM artır.",
+    "nl": "De hi-hat schuift naar tussen de tellen, op de “en”; kick en snare blijven op de tellen. Het typische geluid van disco en dance. Bouw het stap voor stap op: eerst alleen de hi-hat, dan de snare, als laatste de kick. Omdat handen en voet om de beurt spelen, is het goed voor je coördinatie. Speel elke beat eerst vier keer netjes op 70 BPM en ga dan in stappen van 5 BPM omhoog.",
+    "en": "The hi-hat moves between the beats, onto the “and”s; kick and snare stay on the beats. The typical sound of disco and dance music. Build it up step by step: the hi-hat alone first, then the snare, the kick last. Since hands and foot take turns, it’s great for coordination. Play each beat cleanly four times at 70 BPM first, then go up in steps of 5 BPM."
    },
    "steps": [
+    {
+     "ex": "offbeat-a"
+    },
+    {
+     "ex": "offbeat-b"
+    },
     {
      "ex": "offbeat-1"
     },

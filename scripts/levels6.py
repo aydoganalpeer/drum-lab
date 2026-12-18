@@ -24,7 +24,7 @@ LV = {
     'beat-a': 1, 'beat-b': 2, 'beat-c': 3, 'beat-d': 3, 'beat-e': 3, 'beat-g': 3, 'beat-f': 4,
     'rock-8': 1, 'kick-and-2': 2,
     # off-beat hi-hat
-    'offbeat-1': 2, 'offbeat-3': 2, 'offbeat-2': 3,
+    'offbeat-a': 1, 'offbeat-b': 1, 'offbeat-1': 2, 'offbeat-3': 2, 'offbeat-2': 3,
     # open hi-hat
     'ohh-intro': 2, 'ohh-1': 2, 'ohh-2': 2, 'open-hh': 3, 'ohh-3': 3, 'ohh-kick-3': 3, 'ohh-kick-2': 3, 'ohh-kick-4': 3,
     'ohh-two-13': 4, 'ohh-two-34': 4,
