@@ -34407,6 +34407,449 @@
    ]
   },
   {
+   "id": "last-christmas",
+   "cat": "sarki",
+   "artist": "Ariana Grande",
+   "genre": "pop",
+   "song": true,
+   "start": 0,
+   "level": 2,
+   "ts": "4/4",
+   "sub": 4,
+   "bpm": 80,
+   "goal": 103,
+   "songBpm": 103,
+   "title": {
+    "tr": "Last Christmas",
+    "nl": "Last Christmas",
+    "en": "Last Christmas"
+   },
+   "tip": {
+    "tr": "İki groove var. İlk nakaratta ve ilk kıtada trampette cross-stick (bagetin sapı trampetin kenarında) 2 ve 4'te, kick 1'de ve 3'ün “ve”sinde. Öbür nakaratlarda trampet 2 ve 4'te, kick 1'de, 2'nin “ve”sinde ve 3'te. Hi-hat hep sekizlik. Nakarat 5 ve 6'da hi-hat açık (gevşek) çalınır, kıta 2'de ve bitişte sağ el ride çanına geçer. Köprüdeki sus ölçülerinde saymaya devam et.",
+    "nl": "Er zijn twee grooves. In het eerste refrein en het eerste couplet cross-stick (de stok op de rand van de snare) op 2 en 4, kick op 1 en 3-en. In de andere refreinen snare op 2 en 4, kick op 1, 2-en en 3. De hi-hat speelt steeds achtsten. In refrein 5 en 6 open (losse) hi-hat, in couplet 2 en het slot gaat de rechterhand naar de bel van de ride. Blijf tellen in de rustmaten van de brug.",
+    "en": "There are two grooves. In the first chorus and the first verse cross-stick (the stick across the snare rim) on 2 and 4, kick on 1 and the “and” of 3. In the other choruses snare on 2 and 4, kick on 1, the “and” of 2 and 3. The hi-hat plays eighths throughout. Choruses 5 and 6 on a loose open hi-hat, verse 2 and the ending move the right hand to the ride bell. Keep counting through the rest bars of the bridge."
+   },
+   "ytq": "Ariana Grande Last Christmas",
+   "lines": [
+    {
+     "name": {
+      "tr": "Giriş",
+      "nl": "Intro",
+      "en": "Intro"
+     },
+     "bars": [
+      {
+       "mr": 3
+      },
+      {
+       "HH": "x---x---x---x---"
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Nakarat 1",
+      "nl": "Refrein 1",
+      "en": "Chorus 1"
+     },
+     "bars": [
+      {
+       "CR": "x---------------",
+       "HH": "--x-x-x-x-x-x-x-",
+       "SN": "----c-------c---",
+       "BD": "x---------x-----"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----c-------c---",
+       "BD": "x---------x-----"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "HH": "x-x-o-----------",
+       "SN": "----c-----------",
+       "BD": "x---------------"
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Nakarat 2",
+      "nl": "Refrein 2",
+      "en": "Chorus 2"
+     },
+     "bars": [
+      {
+       "CR": "x---------------",
+       "HH": "--x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "x-----x-x-------"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "x-----x-x-------"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "HH": "x-x-x-x-x-------",
+       "SN": "----x-----------",
+       "T2": "----------x-----",
+       "FT": "------------x---",
+       "BD": "x-----x---------"
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Kıta 1",
+      "nl": "Couplet 1",
+      "en": "Verse 1"
+     },
+     "bars": [
+      {
+       "CR": "x---------------",
+       "HH": "--x-x-x-x-x-x-x-",
+       "SN": "----c-------c---",
+       "BD": "x---------x-----"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----c-------c---",
+       "BD": "x---------x-----"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "HH": "--------x-------",
+       "CR": "------------x---",
+       "SN": "------------x---",
+       "BD": "----------x-----"
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Nakarat 3",
+      "nl": "Refrein 3",
+      "en": "Chorus 3"
+     },
+     "bars": [
+      {
+       "CR": "x---------------",
+       "HH": "--x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "x-----x-x-------"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "x-----x-x-------"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "HH": "x-x-x-x-x-x-o---",
+       "SN": "----x-------x-xx",
+       "BD": "x-----x-x-------"
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Nakarat 4",
+      "nl": "Refrein 4",
+      "en": "Chorus 4"
+     },
+     "bars": [
+      {
+       "CR": "x---------------",
+       "HH": "--x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "x-----x-x-------"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "x-----x-x-------"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "HH": "x-x-x-x-x-x-o---",
+       "SN": "----x-------x---",
+       "BD": "x-----x-x-------"
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Köprü",
+      "nl": "Brug",
+      "en": "Bridge"
+     },
+     "bars": [
+      {
+       "CR": "x---------------",
+       "BD": "x---------------"
+      },
+      {
+       "mr": 5
+      },
+      {
+       "HH": "x---x---x---x---"
+      },
+      {
+       "CR": "x-----------x---",
+       "SN": "--x-x-x-x-x-x---",
+       "T1": "--x-x-x-x-x-----",
+       "BD": "x---------------"
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Nakarat 5",
+      "nl": "Refrein 5",
+      "en": "Chorus 5"
+     },
+     "bars": [
+      {
+       "CR": "x---------------",
+       "HH": "--o-o-o-o-o-o-o-",
+       "SN": "----x-------x---",
+       "BD": "x-----x-x-------"
+      },
+      {
+       "HH": "o-o-o-o-o-o-o-o-",
+       "SN": "----x-------x---",
+       "BD": "x-----x-x-------"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "HH": "o-o-o-o-o-o-o---",
+       "SN": "----x-------x-xx",
+       "BD": "x-----x-x-------"
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Nakarat 6",
+      "nl": "Refrein 6",
+      "en": "Chorus 6"
+     },
+     "bars": [
+      {
+       "CR": "x---------------",
+       "HH": "--o-o-o-o-o-o-o-",
+       "SN": "----x-------x---",
+       "BD": "x-----x-x-------"
+      },
+      {
+       "HH": "o-o-o-o-o-o-o-o-",
+       "SN": "----x-------x---",
+       "BD": "x-----x-x-------"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "HH": "o-o-o-o-o-o-o---",
+       "SN": "----x-------x-xx",
+       "BD": "x-----x-x-------"
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Kıta 2",
+      "nl": "Couplet 2",
+      "en": "Verse 2"
+     },
+     "bars": [
+      {
+       "CR": "x---------------",
+       "RD": "--b-b-b-b-b-b-b-",
+       "SN": "----x-------x---",
+       "BD": "x-----x-x-------"
+      },
+      {
+       "RD": "b-b-b-b-b-b-b-b-",
+       "SN": "----x-------x---",
+       "BD": "x-----x-x-------"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      },
+      {
+       "RD": "b-b-b-b-b-b-b---",
+       "SN": "----x-------x-xx",
+       "BD": "x-----x-x-------"
+      }
+     ]
+    },
+    {
+     "name": {
+      "tr": "Bitiş (sesi kısılır)",
+      "nl": "Slot (fade-out)",
+      "en": "Ending (fade-out)"
+     },
+     "bars": [
+      {
+       "CR": "x---------------",
+       "RD": "--b-b-b-b-b-b-b-",
+       "SN": "----x-------x---",
+       "BD": "x-----x-x-------"
+      },
+      {
+       "RD": "b-b-b-b-b-b-b-b-",
+       "SN": "----x-------x---",
+       "BD": "x-----x-x-------"
+      },
+      {
+       "sim": true
+      },
+      {
+       "sim": true
+      }
+     ]
+    }
+   ],
+   "yt": {
+    "id": "ReK9MVrOq0w",
+    "map": [
+     [
+      0,
+      9.478
+     ],
+     [
+      80,
+      195.886
+     ]
+    ]
+   },
+   "easy": [
+    {
+     "e": "beat-a",
+     "k": "try"
+    },
+    {
+     "e": "g44-3-1",
+     "k": "beat"
+    },
+    {
+     "e": "g24-3",
+     "k": "parts"
+    }
+   ]
+  },
+  {
    "id": "beat-a",
    "cat": "temel",
    "level": 1,
