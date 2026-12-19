@@ -8,7 +8,7 @@
 Needs Python with Playwright and Pillow, and npm (VexFlow is fetched once into tests/.cache)."""
 import os, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(__file__))
-import test_audio, test_volume, test_basics, test_ui4, test_glitch, test_hum, test_data, test_drill, test_labels, test_moeller, test_play, test_shots, test_sync
+import test_ads, test_audio, test_volume, test_basics, test_ui4, test_glitch, test_hum, test_data, test_drill, test_labels, test_moeller, test_play, test_shots, test_sync
 from common import ENGINE
 
 quick = '--quick' in sys.argv
@@ -24,6 +24,7 @@ reports.append(test_moeller.run())
 reports.append(test_basics.run())
 reports.append(test_audio.run())
 reports.append(test_volume.run())   # drums, music, metronome volume (19 Dec)
+reports.append(test_ads.run())   # a YouTube ad first: nothing before the song itself plays (20 Dec)
 reports.append(test_hum.run())
 reports.append(test_ui4.run())   # the new look (preview, #tasarim)
 if not quick:

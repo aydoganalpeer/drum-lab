@@ -63,6 +63,9 @@ Telefonda görülen her takılma bir teste döner. Motoru ya da ağır bir çizi
   göre), `frame` + `show` (ışık ve kaydırma), `showLine` / `peek` / `bgStep` (bölümler), `preRoll` (davulla başlayan şarkıda
   sayım), `vtime` (YouTube saatini düzgünleştirir), `stop` / `cutBus`.
 - `outLat()`: cihazın ses gecikmesi; sesler bu kadar erken planlanır.
+- Reklamlar (20 Aralık): `track` şarkının gerçekten çaldığını izler (durum 1, `isAd` değil: `getVideoData`/`getDuration`, saat
+  ilerliyor); `Y.cont` yoksa `schedY` ve `frameY` bekler. Sayımlı başlangıçta `preCheck` (açma sırasında şarkı görülmeli, istenince
+  başlamalı), yoksa `adHold`, şarkı gelince `afterAd` baştan başlatır. Sahte oynatıcıda `mockAd` ('frozen:MS' | 'dur:MS'). Test: `tests/test_ads.py`.
 - Ses seviyeleri (19 Aralık): `VOL` (LS `vol`: d davul, c metronom = tık + sesli sayım, m müzik; 0-100, 75 eski seviye, kazanç
   `(v/75)²`), `bus(k)` her türe ayrı kazanç, `setVol`; çalarda "Ses seviyesi" düğmesi (`.volb`) ve panel `.mix` (LS `mixOpen`).
   Müzik `Y.player.setVolume` (`applyVol`); iPhone/iPad'de müzik kaydırıcısı davulu+metronomu yükseltir (`balG`), 0'da susturur.

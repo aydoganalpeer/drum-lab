@@ -377,3 +377,15 @@ Alper'in (Amsterdam'da davul öğretmeni) öğrencileri için davul pratik uygul
 - WebKit testi bir kez: "sayfa açılır açılmaz çal"da 3B sahnesinin son adımı çalmanın 58 ms içine düştü (ses geç kalmadı). Sebep:
   her adım sessizliği bekleyip sonra bir `setTimeout(0)` bekliyordu; çal'a o arada basılırsa adım çalarken çalışıyordu.
   `quiet3` sessizliği zamanlayıcıdan sonra, adımdan hemen önce aynı görevde yeniden kontrol eder.
+
+## YouTube reklamı (20 Aralık 2026 gece, Alper: "reklam çıkınca ilk bastığımda şarkı çalmadan önce davul partisi başlamış oluyor ... reklam bittikten sonra başlasın her şey")
+- Sebep 1: davulla başlayan şarkıda (Billie Jean gibi, sayım bizim saatimizde, `preRoll`) davul, YouTube'un tam zamanında başlayacağı
+  varsayımıyla bizim saatimizle planlanıyordu; reklam çıkınca şarkı başlamıyor, davul başlıyordu. Sayım bitince şarkı hâlâ
+  "açılmamışsa" bile devam ediliyordu.
+- Sebep 2: bir reklam "çalıyor" diyip şarkının saatini durdurabilir; `vtime` saati kendi ilerletiyordu, davul çalıyordu.
+- Çözüm: şarkı ancak oynatıcı çalıyor derken, bu video (reklam başka kimlikli ve daha kısa bir video) ve saati ilerliyorken
+  "çalıyor" sayılır (`track`). Sayımlı başlangıçta açma (sessiz çalma) sırasında şarkı ilerlerken görülmeden durdurulmaz; reklam
+  anlaşılırsa (başka video: hemen; saat 1 s ilerlemiyor) her şey kesilir, düğme yanıp söner, reklam sesli oynar; şarkı gelince
+  sayımla baştan başlar. Şarkının ortasında saat 1,2 s durursa davul da durur (planlananlar kesilir), saat yürüyünce devam eder.
+- Gerçek YouTube'un reklamda tam ne dediğini bilmiyoruz (API belgelemiyor): iki hali de sahte oynatıcıda deniyoruz (`mockAd`).
+  Gerçekte de iPhone'da denemek lazım.

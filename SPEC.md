@@ -73,6 +73,10 @@ kare süreleri ekran kayıtlarından ölçülür. Biri kırmızıysa yayın yok.
   planlanır. Müzik YouTube'un kendi sesi (`setVolume`); iPhone/iPad'de sayfa bunu ayarlayamaz: orada müzik kaydırıcısı davulu ve
   metronomu müziğin üstüne çıkarır (en çok ×2,5), 0'da müzik susar. Test: `test_volume`.
 - **Ses hiç taşmaz:** limiter'dan sonra yumuşak kırpıcı (`outChain`); en yüksek ayarlarda bile tepe 0,95.
+- **Şarkı gerçekten çalmadan davul yok (20 Aralık, reklamlar):** oynatıcı "çalıyor" demeli, bu video olmalı (reklam başka, daha
+  kısa bir video) ve şarkının saati ilerlemeli (`track`, `Y.cont`); o zamana kadar hiçbir şey planlanmaz, ışık bekler. Davulla
+  başlayan şarkıda (sayım bizim saatimizde) şarkı sayım bitmeden bir kez çalmış görülmeli ve istenince başlamalı; olmazsa her şey
+  durur (`adHold`) ve şarkının kendisi çalınca sayımla baştan başlar (`afterAd`). Test: `test_ads`.
 - **Şarkıyla Çal hiç kaybolmaz:** YouTube ya da sesler hazır değilse düğme "yükleniyor" gösterir, hazır olunca başlar (`songGo`).
 - **Tekrar edilen aralığın sonundan sonrası planlanmaz** (`schedY` içinde `cap`).
 - **Boş sayım etiketi yapılmaz** (ince ızgarada ölçü başına 96 boş etiket sayfayı yavaşlatıyordu).

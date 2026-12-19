@@ -1886,14 +1886,15 @@ function makePlayer(ex,full,style,hooks){
       onReady:()=>{Y.ready=true;Y.asked=performance.now();Y.player.setPlaybackRate(Y.rate);applyVol()},
       onPlaybackRateChange:e=>{const r=+e.data;if(!r)return;if(Math.abs(r-Y.rate)>.001&&performance.now()-(Y.asked||0)<1500)Y.fine=false;Y.rate=r;Y.raw=null;showRate()},
       onStateChange:e=>{if(!Y.mode)return;
-        const P=Y.pre;if(P&&P.phase!=='run'){if(e.data===1){if(P.phase==='unlock'){try{Y.player.pauseVideo();Y.player.seekTo(0,true)}catch(x){}applyVol();P.phase='wait'}else if(P.phase==='go'){P.phase='run';P.t1=performance.now();Y.raw=null;Y.lastG=-1e9}}return}
-        if(e.data===1&&!S.on)beginSong(false);else if((e.data===2||e.data===0)&&S.on){stop(true,e.data===0);if(e.data===0)Y.resume=null}}}});
+        const P=Y.pre;if(P&&P.phase!=='run'){if(e.data===1){if(P.phase==='unlock')P.s1=P.s1||performance.now();else if(P.phase==='go'){if(isAd())adHold();else{P.phase='run';P.t1=performance.now();Y.raw=null;Y.lastG=-1e9}}}return}
+        if(e.data===1&&!S.on)beginSong(false);else if((e.data===2||e.data===0)&&S.on&&Y.seen&&!Y.hold2){stop(true,e.data===0);if(e.data===0)Y.resume=null}}}});
   }
   function seekSec(i){const m=M0[i];Y.player.seekTo((i===0&&!ex.clip)||!YM?0:Math.max(0,m2t(m)-2-Y.off),true);Y.raw=null;Y.lastG=-1e9}
   function beginSong(seek){
     if(!Y.ready)return;
     if(ACTIVE&&ACTIVE!==api)ACTIVE.stop();ACTIVE=api;
     Object.assign(S,{on:true,lastKey:null,q:[]});Y.sec=S.cur;Y.raw=null;Y.lastG=-1e9;Y.bars=0;Y.lastM=null;loopEl.textContent='';
+    Object.assign(Y,{mv:null,cont:false,seen:false,hold2:false,restart:false,frz:false});
     wake();if(SND.some(n=>!BUF[n]))prepSounds();applyVol();
     diagStart(ex.id,'song',Y.rate);feedOn(feedY);S.raf=requestAnimationFrame(frameY);setIcon(true);
     if(seek){
@@ -1916,6 +1917,7 @@ function makePlayer(ex,full,style,hooks){
         }
         else if(LP.r)seekLoop();else seekSec(S.cur)}
       Y.player.setPlaybackRate(Y.rate);Y.player.playVideo()}
+    if(!Y.pre&&!Y.cont)busy(true);   // until the song's time is seen moving (an ad, a slow start)
   }
   // the bar the student comes in on: the section (or loop) start, after any rest bars
   const gBar=gm=>{const gl=playM(gm);let li=0;while(li<M0.length-1&&gl>=M0[li+1])li++;const ln=ex.L[li];return {ln,X:ln.x||ex,bar:ln.bars[ln.map[Math.min(ln.meas-1,gl-M0[li])]]}};
@@ -1936,9 +1938,48 @@ function makePlayer(ex,full,style,hooks){
     // set again for the last stretch, and the moment of the call is noted: what is learned is YouTube's own delay
     // (from the call to the sound), not the timer's (14 Dec: the count's last beat to the song's first was 16-64 ms off)
     const go=()=>{if(Y.pre!==P||!S.on)return;const rest=H0-lag-ctx.currentTime;if(rest>.003){P.tm=setTimeout(go,Math.max(0,rest*1000-1));return}
-      if(P.phase==='wait'){P.clean=true;P.c1=ctx.currentTime;try{Y.player.playVideo()}catch(e){}P.phase='go'}else if(P.phase==='unlock'){applyVol();P.phase='go'}};
+      if(P.phase==='wait'){P.clean=true;P.c1=ctx.currentTime;try{Y.player.playVideo()}catch(e){}P.phase='go'}else if(P.phase==='unlock')adHold()};
     P.tm=setTimeout(go,Math.max(0,(H0-lag-ctx.currentTime)*1000-60));
   }
+  /* YouTube ads (Alper 19 Dec 2026: "reklam çıkınca şarkı çalmadan önce davul partisi başlamış oluyor ... reklam bittikten sonra
+     başlasın her şey"). The song counts as playing only when the player says so, it is this video (an ad is another, shorter
+     one: getVideoData, getDuration) and its time really moves (an ad can say "playing" while the song's time stands still).
+     Until then nothing is scheduled and the light waits (track, Y.cont). With the count on our clock (preRoll) the song must
+     have been seen playing before the count ends, and must start when asked; if not, everything holds (adHold) and starts
+     again, count and all, once the song itself plays (afterAd). Test: tests/test_ads.py (the fake player's mockAd). */
+  const MAPEND=YM?yt.map[yt.map.length-1][1]:0;
+  function isAd(){const p=Y.player;
+    try{const d=p.getVideoData&&p.getVideoData();if(d&&d.video_id&&d.video_id!==yt.id)return true}catch(e){}
+    try{const D=p.getDuration&&p.getDuration();if(D>0&&D<MAPEND-1)return true}catch(e){}
+    return false}
+  function track(){
+    const p=Y.player,n=performance.now();let st=-1,raw=0;try{st=p.getPlayerState();raw=p.getCurrentTime()||0}catch(e){}
+    const M=Y.mv;
+    if(st!==1)Y.mv=null;
+    else if(!M)Y.mv={r:raw,t:n,ok:false};
+    else if(Math.abs(raw-M.r)>1e-4){M.ok=true;M.r=raw;M.t=n}
+    else if(n-M.t>1200)M.ok=false;
+    const on=st===1&&!!Y.mv&&Y.mv.ok&&!isAd(),was=Y.cont,P=Y.pre;Y.cont=on;
+    if(on){
+      if(!Y.seen){Y.seen=true;if(!P)busy(false)}
+      if(Y.frz){Y.frz=false;Y.raw=null}
+      if(P&&P.phase==='run')P.ok=true;
+      if(Y.hold2&&!Y.restart){Y.restart=true;setTimeout(afterAd,0)}}
+    // the song's time stopped while "playing" (an ad in the middle, a stall): what was scheduled ahead stops too
+    else if(was&&st===1&&!(P&&P.phase!=='run')){cutBus();Y.lastG=-1e9;Y.frz=true}
+    return on}
+  // the checks of the count on our clock: the song must play before the count ends (then it is paused and waits), and must
+  // start when asked
+  function preCheck(P){
+    if(P.phase==='unlock'){
+      if(Y.cont){try{Y.player.pauseVideo();Y.player.seekTo(0,true)}catch(x){}applyVol();P.phase='wait'}
+      else if(P.s1&&(isAd()||performance.now()-P.s1>1000))adHold()}
+    else if(P.phase==='go'&&P.c1!=null&&ctx.currentTime-P.c1>P.lag+1)adHold()}
+  function adHold(){
+    if(Y.hold2||!S.on)return;Y.hold2=true;cutBus();const P=Y.pre;if(P){clearTimeout(P.tm);Y.pre=null}
+    Y.cin=null;Y.lastG=-1e9;busy(true);ci.classList.remove('show');
+    try{applyVol();if(Y.player.getPlayerState()!==1)Y.player.playVideo()}catch(e){}}
+  function afterAd(){if(!Y.restart||!S.on||!Y.mode)return;stop(true);Y.resume=null;beginSong(true)}
   /* The song's clock (Rule 1, 16 Dec 2026: Alper's Mac at 70 % and 90 %: the drums wobbled by up to 100 ms and the light
      was 0.19 s behind the song). YouTube's time comes in messages about 4 times a second, each already a little old when
      it arrives (and now and then up to half a second old); between messages the player may guess on by itself. So a reading
@@ -1980,6 +2021,7 @@ function makePlayer(ex,full,style,hooks){
     return k}
   function schedY(vt){
     if(!YM||!ctx||!(OPTS.sDrums||OPTS.sClick||Y.cin)||Y.player.getPlayerState()!==1)return;
+    {const Pg=Y.pre;if(Y.hold2||!(Pg&&Pg.phase!=='run')&&!Y.cont)return}   // not before the song itself plays (ads)
     const now=ctx.currentTime,LAT=outLat(),fNow=t2m(vt+LAT*Y.rate),fEnd=t2m(vt+(LAT+LOOK)*Y.rate);
     const cap=LP.r&&!loopSong?M0[LP.r.li]+LP.r.m1+1:OPTS.loopSec&&song?M0[Y.sec]+ex.L[Y.sec].meas:Infinity;
     if(fNow<Y.lastG-.5)Y.lastG=fNow-1e-6;
@@ -1998,9 +2040,13 @@ function makePlayer(ex,full,style,hooks){
   }
   // the song's drums are fed by the timer as well as by the screen's frames (a long frame or a page in the background
   // must not leave a gap in the drums)
-  function feedY(){if(!S.on||TAP.on||!YM||!Y.ready)return;const P=Y.pre;schedY(P&&P.phase!=='run'?P.v0+(ctx.currentTime-P.A)*Y.rate:vtime()+Y.off)}
+  function feedY(){if(!S.on||TAP.on||!YM||!Y.ready)return;track();if(Y.hold2)return;let P=Y.pre;if(P&&P.phase!=='run'){preCheck(P);if(Y.hold2)return;P=Y.pre}
+    schedY(P&&P.phase!=='run'?P.v0+(ctx.currentTime-P.A)*Y.rate:vtime()+Y.off)}
   function frameY(){
     if(!S.on)return;feedAll();
+    if(!S.on)return;
+    if(!TAP.on&&YM&&Y.ready){const P0=Y.pre;   // waiting for the song itself (an ad, the start, a stall): the light waits too
+      if(Y.hold2||!(P0&&P0.phase!=='run')&&!track()){if(P0&&P0.phase==='run'&&!P0.ok&&performance.now()-P0.t1>1500)adHold();S.raf=requestAnimationFrame(frameY);return}}
     const P=Y.pre,vt=P&&P.phase!=='run'?P.v0+(ctx.currentTime-P.A)*Y.rate:vtime()+Y.off;
     if(TAP.on||!YM){S.raf=requestAnimationFrame(frameY);return}
     const mf=t2m(vt);
@@ -2155,7 +2201,7 @@ function makePlayer(ex,full,style,hooks){
     if(Y.mode&&Y.ready&&!keepVideo)try{Y.player.pauseVideo()}catch(e){}
     if(!S.on)return;
     if(Y.mode&&Y.ready){let t=null;try{t=Y.player.getCurrentTime()}catch(e){}Y.resume=Y.pre&&Y.pre.phase!=='run'?null:{cur:S.cur,lp:LP.r,t}}
-    if(Y.pre){clearTimeout(Y.pre.tm);if(Y.pre.phase!=='run')applyVol();Y.pre=null}Y.cin=null;
+    if(Y.pre){clearTimeout(Y.pre.tm);if(Y.pre.phase!=='run')applyVol();Y.pre=null}Y.cin=null;Y.hold2=false;Y.restart=false;busy(false);
     S.on=false;feedOff(sched);feedOff(feedY);diagShow(diagEnd());cancelAnimationFrame(S.raf);if(ctx)choke(ctx.currentTime);if(!ended)cutBus();S.dKey=null;
     ci.classList.remove('show');
     lines.forEach((o,i)=>{o.el.classList.remove('dim');o.el.setAttribute('aria-pressed',String(i===S.cur))});loopEl.textContent='';
