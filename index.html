@@ -655,6 +655,12 @@ body.ui4{background:var(--page)}
 .ui4.m-pro .gtag{background:none;color:var(--ink);border:1px solid var(--line);font-weight:600}
 .ui4.m-pro .exc p.meta{margin:0}
 .ui4.m-pro .stand .seg{border-color:var(--line)}
+/* a song's levels (19 Dec): readable on the light page, one row of buttons; on a phone the buttons say only the number */
+.ui4.m-pro .stand .songinfo{color:var(--mut)}.ui4.m-pro .stand .songinfo b{color:var(--ink)}
+.ui4.m-pro .stand .lvseg .sdesc{color:var(--mut);min-height:0;margin:8px 0 0}
+.ui4.m-pro .lvseg .steps{align-items:center}.ui4.m-pro .lvseg .seg{flex-wrap:nowrap}.ui4.m-pro .lvseg .seg button{white-space:nowrap}
+.lvl0{display:none}
+@media (max-width:560px){.ui4.m-pro .lvseg .lvw{display:none}.ui4.m-pro .lvseg .lvl0{display:inline-flex;align-items:center;margin-right:10px;color:var(--mut);font-size:15px}.ui4.m-pro .lvseg .seg button{min-width:52px}}
 .ui4 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
 </style>
 <main id="view" aria-live="polite"><section class="band"><div class="wrap"><p class="note">…</p></div></section></main>
@@ -1101,7 +1107,7 @@ Promise.all([
   fetch('theory.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null)
 ]).then(([d,t])=>{
   RAWX=Object.fromEntries((d.exercises||[]).map(e=>[e.id,e]));
-  DB={cats:d.categories||[],topics:d.topics||[],drills:d.drills||[],ex:(d.exercises||[]).map(e=>e.builder==='fills'?Object.assign({},e,makeFills(e,fillState(e))):e.builder==='form'?Object.assign({},e,(()=>{const f=formState();return makeForm(f.o,f.len,f)})()):e.builder==='form1'?Object.assign({},e,(()=>{const f=fill1State();return makeForm(fill1Step(f),f.len)})()):e.builder==='groove'?Object.assign({},e,makeGroove(grooveState())):e.builder==='read'?Object.assign({},e,makeRead(e.gen,e.nb||8,hashStr(e.id))):e.builder==='rhythm'?Object.assign({},e,makeRhythm(rhyState(e),e)):e.variants?Object.assign({},e,e.variants[0],{variants:e.variants}):e).map(prep).filter(e=>e.L.length),paths:d.paths||{}};
+  DB={cats:d.categories||[],topics:d.topics||[],drills:d.drills||[],ex:(d.exercises||[]).map(e=>e.builder==='fills'?Object.assign({},e,makeFills(e,fillState(e))):e.builder==='form'?Object.assign({},e,(()=>{const f=formState();return makeForm(f.o,f.len,f)})()):e.builder==='form1'?Object.assign({},e,(()=>{const f=fill1State();return makeForm(fill1Step(f),f.len)})()):e.builder==='groove'?Object.assign({},e,makeGroove(grooveState())):e.builder==='read'?Object.assign({},e,makeRead(e.gen,e.nb||8,hashStr(e.id))):e.builder==='rhythm'?Object.assign({},e,makeRhythm(rhyState(e),e)):e.variants?Object.assign({},e,e.variants.find(v=>v.lv===e.lvDef)||e.variants[0],{variants:e.variants}):e).map(prep).filter(e=>e.L.length),paths:d.paths||{}};
   TH=t&&Array.isArray(t.lessons)?t:{lessons:[]};
   route();
 }).catch(err=>{console.error(err);view.replaceChildren(h('section',{class:'band'},h('p',{class:'err',text:T('err')})))});
@@ -3524,12 +3530,12 @@ function viewEx(ex,lvWant,bpWant){
   }
   else if(ex.builder==='rhythm'){const st=rhyState(ex),gen=()=>prep(Object.assign({},ex,makeRhythm(st,ex)));controls=rhyControls(st,()=>{LS.set('rhy2.'+ex.id,st);mount(gen())},ex);mount(gen())}
   else if(ex.variants){
-    // one song, several levels: easiest first
-    const vs=ex.variants;let cur=Math.max(0,vs.findIndex(v=>v.lv===lvWant));lvNow=vs[cur].lv;
+    // one song, several levels: easiest first; a full song opens at its own level (lvDef: as on the record) unless the link names one
+    const vs=ex.variants;let cur=vs.findIndex(v=>v.lv===lvWant);if(cur<0)cur=Math.max(0,vs.findIndex(v=>v.lv===ex.lvDef));lvNow=vs[cur].lv;
     const gen=()=>prep(Object.assign({},ex,vs[cur],{variants:vs,id:ex.id+'-'+vs[cur].lv}));
-    const seg=h('div',{class:'seg',role:'group','aria-label':T('lvl')},vs.map((v,i)=>h('button',{'aria-pressed':String(i===cur),text:T('lvl')+' '+v.lv,title:tx(v.name),onclick:()=>{if(i===cur)return;cur=i;lvNow=vs[i].lv;seg.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));lvName.textContent=tx(vs[i].name);mount(gen());if(EZP)EZP()}})));
+    const seg=h('div',{class:'seg',role:'group','aria-label':T('lvl')},vs.map((v,i)=>h('button',{'aria-pressed':String(i===cur),title:tx(v.name),'aria-label':T('lvl')+' '+v.lv,onclick:()=>{if(i===cur)return;cur=i;lvNow=vs[i].lv;seg.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));lvName.textContent=tx(vs[i].name);mount(gen());if(EZP)EZP()}},h('span',{class:'lvw',text:T('lvl')+' '}),String(v.lv))));
     const lvName=h('p',{class:'sdesc',text:tx(vs[cur].name)});
-    controls=h('div',{class:'lvseg'},h('div',{class:'songinfo'},h('b',{text:ex.artist||''}),ex.songBpm&&h('span',{text:T('songT')+': '+ex.songBpm+' BPM'})),h('div',{class:'steps'},seg,lvName));
+    controls=h('div',{class:'lvseg'},h('div',{class:'songinfo'},h('b',{text:ex.artist||''}),ex.songBpm&&h('span',{text:T('songT')+': '+ex.songBpm+' BPM'})),h('div',{class:'steps'},h('span',{class:'lvl0',text:T('lvl')}),seg,lvName));
     mount(gen());
   }
   else mount(ex);

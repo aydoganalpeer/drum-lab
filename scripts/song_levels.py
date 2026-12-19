@@ -10,7 +10,11 @@ on the same bar map. Per beat:
            in a beat that is a fill (no cymbal, two or more snare/tom notes) the kick only on the downbeat
   level 4  the song as written
 Usage: python3 scripts/song_levels.py <id> [<id> ...] [--mscz DIR]   writes drafts/levels/<id>.json (the variants) and, with
---mscz, MuseScore files "<Title> - Seviye N.mscz" and PNG pages of each level into DIR."""
+--mscz, MuseScore files "<Title> - Seviye N.mscz" and PNG pages of each level into DIR.
+       python3 scripts/song_levels.py --write   puts the levels of the songs in IN_APP into exercises.json (variants, lvDef 4:
+the song page opens as on the record, the level buttons above it); made again from the song's own lines every time, so run it
+after a song's script (and musescore.py apply), before levels6.py and easier.py. 19 Dec 2026: Alper "uygulamaya ekle"."""
+IN_APP = ['teen-spirit', 'scar-tissue']
 import json, sys, copy, subprocess
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
@@ -151,18 +155,33 @@ def count(lines, ex):
     return sum(b.get('mr', 1) for l in lines for b in l['bars'])
 
 
+def variants(ex):
+    i = ex['id']; n0 = count(ex['lines'], ex); V = []
+    for lv in (1, 2, 3):
+        ls = level_lines(ex, lv); assert count(ls, ex) == n0, (i, lv)
+        V.append({'lv': lv, 'name': (NAMES_B if STYLE.get(i) == 'b' else NAMES)[lv], 'level': min(lv, ex.get('level', 4)), 'lines': ls})
+    V.append({'lv': 4, 'name': NAMES[4], 'level': ex.get('level', 4), 'lines': copy.deepcopy(ex['lines'])})
+    return V
+
+
+def write():
+    d = json.load(open(ROOT / 'exercises.json'))
+    for e in d['exercises']:
+        if e['id'] in IN_APP:
+            e['variants'] = variants(e); e['lvDef'] = 4
+            print(e['id'], 'seviyeler 1-4 exercises.json\'a yazıldı')
+    json.dump(d, open(ROOT / 'exercises.json', 'w'), ensure_ascii=False, indent=1)
+
+
 def main(a):
+    if '--write' in a: return write()
     ids = [x for x in a if not x.startswith('--') and (a.index(x) == 0 or a[a.index(x) - 1] != '--mscz')]
     out = Path(a[a.index('--mscz') + 1]) if '--mscz' in a else None
     d = json.load(open(ROOT / 'exercises.json')); E = {e['id']: e for e in d['exercises']}
     (ROOT / 'drafts' / 'levels').mkdir(parents=True, exist_ok=True)
     pairs = []
     for i in ids:
-        ex = E[i]; n0 = count(ex['lines'], ex); V = []
-        for lv in (1, 2, 3):
-            ls = level_lines(ex, lv); assert count(ls, ex) == n0, (i, lv)
-            V.append({'lv': lv, 'name': (NAMES_B if STYLE.get(i) == 'b' else NAMES)[lv], 'lines': ls})
-        V.append({'lv': 4, 'name': NAMES[4], 'lines': ex['lines']})
+        ex = E[i]; n0 = count(ex['lines'], ex); V = variants(ex)
         json.dump(V, open(ROOT / 'drafts' / 'levels' / f'{i}.json', 'w'), ensure_ascii=False, indent=1)
         print(i, n0, 'ölçü, 4 seviye ->', f'drafts/levels/{i}.json')
         if out:
