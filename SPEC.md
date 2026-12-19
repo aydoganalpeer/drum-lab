@@ -58,13 +58,14 @@ kare süreleri ekran kayıtlarından ölçülür. Biri kırmızıysa yayın yok.
 - **Çalarken çizim yok.** Şarkı bölümleri boş anlarda, satır satır önceden çizilir (`bgStep`, `drawLineG` her satırdan sonra
   durur). Çalarken sadece sıradaki iki bölüm hazırlanır. Sıradaki bölümün ilk satırı (`peek`) çalarken o anda çizilmez.
 - **Bölüm sahneye gelince satırları kare kare açılır** (`showLine`: ilk 3 satır hemen, gerisi `.later` ile birer karede).
-- **Sesler en az 0,35 s önceden hazırlanır** (`LOOK`); son zamanlarda görülen en uzun takılmanın iki katına kadar (en çok 1 s)
-  büyür. Çalan her zamanlayıcı kendi zamanlayıcısından, ekran karelerinden ve her ağır çizimden (3B) hemen önce beslenir
+- **Sesler en az 0,5 s önceden hazırlanır** (`LOOK`; 3B davulcu çizilirken 0,6 s); son zamanlarda görülen en uzun takılmanın iki
+  katına kadar (en çok 1 s) büyür. Her cihaz kendi takılmalarını hatırlar: son 10 çalmasındaki (sayfa öndeyken) en uzun takılmanın
+  1,4 katıyla başlar, en çok 1 s (`lkFloor`; 19 Aralık: Alper'in Mac'inde sakin çalmada tek 444 ms takılma, taban 0,35 s iken geç ses). Çalan her zamanlayıcı kendi zamanlayıcısından, ekran karelerinden ve her ağır çizimden (3B) hemen önce beslenir
   (`feedAll`); şarkıyla çalarken de (sadece ekran karesine bağlı değil).
 - **Ağır hazırlık çalarken yapılmaz:** 3B davulcunun modeli ve gölgelendiricileri sadece hiçbir şey çalmazken, küçük adımlarla
   kurulur; o zamana kadar figür 2B. Sesler sayfa açılınca yüklenir; gelmeyen dosya yeniden istenir.
 - **Her çalma kaydını tutar** (`#teshis`): geç ses, kayıp ses, en uzun takılma, ses sisteminin durması, gelmeyen dosya, senkron
-  ayarı, hız. Takılma olan çalmadan sonra çaların altında kısa bir uyarı çıkar.
+  ayarı, hız; en uzun karede ne çalıştığı (Chrome/Edge/Brave: fonksiyon, dosya, yer; ya da ekran çizimi) ve sayfanın arkada olup olmadığı. Takılma olan çalmadan sonra çaların altında kısa bir uyarı çıkar.
 - **Bütün sesler tek bir yoldan geçer** (`bus()`); durdurmak ya da başka bölüme atlamak önceden hazırlanmış sesleri keser
   (`cutBus`). Müziğin doğal sonu kesmez.
 - **Tekrar edilen aralığın sonundan sonrası planlanmaz** (`schedY` içinde `cap`).

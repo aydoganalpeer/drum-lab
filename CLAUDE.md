@@ -56,11 +56,11 @@ Telefonda görülen her takılma bir teste döner. Motoru ya da ağır bir çizi
   sayım), `vtime` (YouTube saatini düzgünleştirir), `stop` / `cutBus`.
 - `outLat()`: cihazın ses gecikmesi; sesler bu kadar erken planlanır.
 - Kural 1 motoru (16 Aralık): `feedOn`/`feedOff`/`feedAll` (çalan her zamanlayıcı kendi 25 ms zamanlayıcısı, ekran kareleri ve her
-  3B kareden önce beslenir; şarkıda da `feedY`), `LOOK` uyarlanır (0,35 s; son takılmanın 2 katı, en çok 1 s; `brace`), `watchAudio`
+  3B kareden önce beslenir; şarkıda da `feedY`), `LOOK` uyarlanır (taban 0,5 s, 3B'de 0,6 s, cihazın son 10 çalmasındaki en uzun takılmanın 1,4 katı `lkFloor`; son takılmanın 2 katı, en çok 1 s; `brace`), `watchAudio`
   (çalarken ses sistemi durursa geri açar), `readySounds`/`prepSounds` (sayfa açılınca hepsi yüklenir; gelmeyen dosya 3 kez,
   her çalmada yeniden denenir), 3B sahnesi sadece hiçbir şey çalmazken ve adım adım kurulur (`quiet`, hum.js `setYield`).
   Çalma kaydı `DIAG` (geç, kayıp, en uzun takılma, ses durması, gelmeyen dosya, senkron, hız): çalardan sonra `.dgw` uyarısı,
-  sayfa `#teshis`, test kancası `window.__dlDiag()`. Test: `tests/test_glitch.py`.
+  sayfa `#teshis` (en uzun karede ne çalıştığı: Long Animation Frames, `diagWhy`), test kancası `window.__dlDiag()`. Test: `tests/test_glitch.py`.
 - Şarkı saati `vtime` (16 Aralık akşam): YouTube'un zamanı geç gelen mesajlarla gelir; son 2 s'nin en tazesi (bizim saate göre en
   büyük fark) esas alınır, saatimiz ona atlamadan, en çok %4 hızlanıp yavaşlayarak yaklaşır (60 ms'den büyük fark ve 0,4 s süren
   atlama hemen alınır). Eski düzen her mesajda %30 düzeltiyordu: Mac'te %70/%90 hızda davul 100 ms'ye kadar oynuyor, ışık geride

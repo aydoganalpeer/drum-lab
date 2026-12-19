@@ -146,6 +146,41 @@ def run():
         R.check(st == 'running' and n1 > n0 and d.get('stops', 0) >= 1, f'ses sistemi durdu: kendiliğinden geri geldi ({st}), davul sürdü ({n1 - n0} ses), kayıtta {d.get("stops")} durma')
         pg.close()
 
+        # 8. Alper's Mac, 19 Dec: one 444 ms stall in a calm play made a late sound (the floor was 0.35 s). Now the floor is
+        # 0.5 s (0.6 s with the 3D drummer) and a device that stalled long before starts its plays with more sound ahead;
+        # the record says what filled the longest frame (Chromium: Long Animation Frames)
+        ONE = "setTimeout(()=>{const e=performance.now()+%d;while(performance.now()<e);},0)"
+
+        def single(pg, ms, secs=7, sec=None):
+            if sec:
+                pg.get_by_role('button', name=re.compile('^' + re.escape(sec) + r'\s*\d')).first.click(); pg.wait_for_timeout(800)
+            pg.evaluate('__au.length=0;__hits.length=0')
+            pg.locator('button.play').first.click(); pg.wait_for_timeout(4000)
+            look = pg.evaluate('__dg().look'); pg.evaluate(ONE % ms); pg.wait_for_timeout(int(secs * 1000) - 4000)
+            r = pg.evaluate('({au:__au})'); pg.locator('button.play').first.click(); pg.wait_for_timeout(400)
+            return heads(r), look, pg.evaluate('__dg()')
+
+        pg = open_ex(eid, errs=errs); pg.wait_for_selector('.sheet svg', timeout=60000); pg.wait_for_timeout(1200)
+        (h, late), look, g = single(pg, 450, sec=sec); d = g['list'][0] if g['list'] else {}
+        R.check(len(h) > 20 and not late and not d.get('late') and look >= .5,
+                f'sakin çalmada tek 450 ms donma (Alper’in Mac’i): {len(h)} ses, geç {len(late)}, ses payı {look} s, takılma {d.get("gap")} ms')
+        why = d.get('why') or {}
+        if ENGINE == 'chromium':
+            R.check(why.get('ms', 0) >= 400 and why.get('fms', 0) >= 400,
+                    f'kayıt en uzun kareyi yazdı: {why.get("ms")} ms, en uzun iş {why.get("fn")} {why.get("fms")} ms ({why.get("src")})')
+        pg.close()
+        pg = open_ex(eid, errs=errs, extra="localStorage.setItem('dp.lkHist','[600]');"); pg.wait_for_selector('.sheet svg', timeout=60000); pg.wait_for_timeout(1200)
+        (h, late), look, g = single(pg, 800, sec=sec); d = g['list'][0] if g['list'] else {}
+        R.check(len(h) > 20 and not late and not d.get('late') and look >= .85 and g.get('floor', 0) >= .85,
+                f'daha önce 600 ms takılan cihaz: payı {look} s ile başladı, tek 800 ms donmada geç {len(late)}')
+        pg.close()
+        pg = open_ex('moe-grv', extra='window.__dlKeep3D=1;', errs=errs, wait3d=True); pg.wait_for_timeout(1500)
+        pg.locator('button.play').first.click(); pg.wait_for_timeout(3000)
+        look = pg.evaluate('__dg().look'); is3d = pg.evaluate('!!document.querySelector(".moe.is3d")')
+        pg.locator('button.play').first.click(); pg.wait_for_timeout(400)
+        R.check(is3d and look >= .6, f'3B davulcu çizilirken ses payı {look} s (en az 0,6)')
+        pg.close()
+
         if errs: R.check(False, f'sayfa hatası {errs[:2]}')
         b.close()
     return R

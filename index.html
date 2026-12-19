@@ -1173,21 +1173,29 @@ function cutBus(){if(!BUS||!ctx)return;const b=BUS;BUS=null;try{b.gain.setTarget
      heavy drawing (the 3D drummer), so a long frame always starts with LOOK seconds of sound already handed to the
      audio device
    - LOOK grows with the longest stall seen lately (2x it, up to 1 s) and before known heavy work (brace), then comes back
-     down slowly (0.35 s when all is smooth); stopping cuts what was handed ahead (cutBus), so stop stays instant
+     down slowly to its floor; stopping cuts what was handed ahead (cutBus), so stop stays instant
+   - the floor (19 Dec 2026, Alper's Mac: one 444 ms stall in a calm play with the 3D drummer made a late sound when the
+     floor was 0.35 s): 0.5 s, 0.6 s while the 3D drummer is drawn, and each device remembers its own stalls: 1.4x the
+     longest stall of its last 10 plays (with the page in front), up to 1 s (lkFloor)
+   - the record also says what the page was doing in its longest frame (Long Animation Frames, Chrome/Edge/Brave) and
+     whether the page was in the background then
    - the audio device is watched while playing: stopped by the system (call, lock, another app) -> started again
    - every play keeps a record (DIAG, page #teshis): late sounds, missed sounds, the longest stall, audio stops, sound
      files that would not come. Test: tests/test_glitch.py */
-const FEED=new Set();const LK={g:0,t:0,last:0,boost:0,until:0,res:0};let FT=null;
+const FEED=new Set();const LK={g:0,t:0,last:0,boost:0,until:0,res:0,hid:false};let FT=null;
+const LKH=LS.get('lkHist',[]);let LK0=lkFloor();
+function lkFloor(){const m=Math.max(0,...LKH.filter(x=>x>0));return Math.min(1,Math.max(.5,m*.0014+.05))}
 function feedOn(f){if(!FEED.size){LK.last=0;FT=setInterval(feedAll,25)}FEED.add(f)}
 function feedOff(f){FEED.delete(f);if(!FEED.size&&FT){clearInterval(FT);FT=null}}
 function brace(sec){LK.boost=Math.max(LK.boost,sec||1);LK.until=performance.now()+2500;feedAll()}
 function feedAll(){
   if(!FEED.size)return;
   const n=performance.now();
-  if(LK.last){const gap=n-LK.last;if(gap>LK.g)LK.g=gap;if(DIAG.cur&&gap>DIAG.cur.gap)DIAG.cur.gap=Math.round(gap)}
+  const hid=document.hidden||LK.hid;LK.hid=document.hidden;
+  if(LK.last){const gap=n-LK.last,d=DIAG.cur;if(gap>LK.g)LK.g=gap;if(d){if(gap>d.gap){d.gap=Math.round(gap);d.gapHid=hid}if(!hid&&gap>d.gapV)d.gapV=Math.round(gap)}}
   LK.g=Math.max(0,LK.g-(n-(LK.t||n))*.025);LK.t=n;LK.last=n;
   if(n>LK.until)LK.boost=0;
-  LOOK=Math.min(1,Math.max(.35,LK.g*.002+.05,LK.boost));
+  LOOK=Math.min(1,Math.max(LK0,n-S3.live<2000?.6:0,LK.g*.002+.05,LK.boost));
   if(DIAG.cur&&LOOK>DIAG.cur.look)DIAG.cur.look=+LOOK.toFixed(2);
   if(ctx)watchAudio(n);
   FEED.forEach(f=>{try{f()}catch(e){console.error(e)}});
@@ -1201,15 +1209,24 @@ function watchAudio(n){
 }
 const DIAG={cur:null,list:LS.get('diag',[]),load:[]};
 function diagNote(k,v){if(k==='load'){if(!DIAG.load.includes(v))DIAG.load.push(v);if(DIAG.cur&&!DIAG.cur.loadN.includes(v))DIAG.cur.loadN.push(v)}}
-function diagStart(id,mode,rate){diagEnd();DIAG.cur={at:Date.now(),at0:performance.now(),id,mode,rate:rate||1,sync:+LS.get('syncDev',SYNC0)||0,late:0,lateMs:0,miss:0,gap:0,stops:0,offMs:0,offAt:0,look:0,loadN:[],d3:false}}
+function diagStart(id,mode,rate){diagEnd();DIAG.cur={at:Date.now(),at0:performance.now(),id,mode,rate:rate||1,sync:+LS.get('syncDev',SYNC0)||0,late:0,lateMs:0,miss:0,gap:0,gapV:0,gapHid:false,why:null,stops:0,offMs:0,offAt:0,look:0,loadN:[],d3:false}}
+// the longest frame of the play and what filled it: the script that ran longest (its function, file and place) or the
+// browser's own drawing; Chrome, Edge and Brave report it (Long Animation Frames), Safari does not
+try{if((PerformanceObserver.supportedEntryTypes||[]).includes('long-animation-frame'))new PerformanceObserver(l=>{const d=DIAG.cur;if(!d)return;
+  for(const e of l.getEntries()){if(e.startTime<d.at0||e.duration<=(d.why?d.why.ms:100))continue;
+    const sc=[...(e.scripts||[])].sort((a,b)=>b.duration-a.duration),t=sc[0],js=sc.reduce((a,x)=>a+x.duration,0),end=e.startTime+e.duration;
+    d.why={ms:Math.round(e.duration),js:Math.round(js),draw:e.renderStart?Math.round(end-e.renderStart):0,lay:Math.round(sc.reduce((a,x)=>a+(x.forcedStyleAndLayoutDuration||0),0)),
+      fn:t?((t.sourceFunctionName||t.invoker||'?')+'').slice(0,40):'',src:t?((t.sourceURL||'').split('/').pop().split('?')[0]||'')+':'+(t.sourceCharPosition|0):'',fms:t?Math.round(t.duration):0,hid:document.hidden}}
+}).observe({type:'long-animation-frame',buffered:false})}catch(e){}
 function diagEnd(){
   const d=DIAG.cur;if(!d)return null;DIAG.cur=null;
   if(d.offAt){d.offMs+=Math.round(performance.now()-d.offAt);d.offAt=0}
   d.at1=performance.now();d.sec=Math.round((Date.now()-d.at)/1000);d.d3=S3.live>d.at0;if(d.sec<1)return d;
   d.ok=!d.late&&!d.miss&&!d.stops&&!d.loadN.length;
+  if(d.sec>=5){LKH.unshift(d.gapV||0);LKH.length=Math.min(LKH.length,10);LS.set('lkHist',LKH);LK0=lkFloor()}
   DIAG.list.unshift(d);DIAG.list.length=Math.min(DIAG.list.length,20);LS.set('diag',DIAG.list);return d;
 }
-window.__dlDiag=()=>JSON.parse(JSON.stringify({cur:DIAG.cur,list:DIAG.list,look:LOOK,made3:S3.made||null}));  // test hook (spec 9)
+window.__dlDiag=()=>JSON.parse(JSON.stringify({cur:DIAG.cur,list:DIAG.list,look:LOOK,floor:LK0,made3:S3.made||null}));  // test hook (spec 9)
 function sample(name,t,gain){
   const b=BUF[name],d=DIAG.cur;if(!b){if(d)d.miss++;return null}if(window.__dlSnd)window.__dlSnd(name);
   if(d&&t<ctx.currentTime-.002){d.late++;d.lateMs=Math.max(d.lateMs,Math.round((ctx.currentTime-t)*1000))}
@@ -2262,16 +2279,19 @@ const DGT={warn:{tr:'Bu çalmada takılma oldu',nl:'Er haperde iets bij deze kee
   stops:{tr:n=>'ses '+n+' kez durdu',nl:n=>'geluid '+n+'× gestopt',en:n=>'sound stopped '+n+'×'},load:{tr:n=>n+' ses dosyası gelmedi',nl:n=>n+' geluid niet geladen',en:n=>n+' sound not loaded'},
   h:{tr:'Teşhis kaydı',nl:'Diagnose',en:'Diagnostics'},p:{tr:'Son çalmalar: geç ya da kayıp ses, en uzun takılma, sesin durması. Bir sorun görürsen bu sayfanın ekran görüntüsünü Alper’e gönder.',nl:'De laatste keren spelen: te late of gemiste klanken, de langste hapering, gestopt geluid. Zie je een probleem, stuur dan een screenshot van deze pagina naar Alper.',en:'Recent plays: late or missed sounds, the longest stall, the sound stopping. If you see a problem, send a screenshot of this page to Alper.'},
   sum:{tr:(a,b)=>'Son '+b+' çalmanın '+a+' tanesi temiz.',nl:(a,b)=>a+' van de laatste '+b+' keer zonder problemen.',en:(a,b)=>a+' of the last '+b+' plays were clean.'},none:{tr:'Henüz kayıt yok: bir egzersiz çal.',nl:'Nog niets: speel een oefening.',en:'Nothing yet: play an exercise.'},
-  cols:{tr:['Ne zaman','Ne','Sonuç','Takılma'],nl:['Wanneer','Wat','Resultaat','Hapering'],en:['When','What','Result','Stall']},clean:{tr:'temiz',nl:'goed',en:'clean'},
+  cols:{tr:['Ne zaman','Ne','Sonuç','Takılma'],nl:['Wanneer','Wat','Resultaat','Hapering'],en:['When','What','Result','Stall']},clean:{tr:'temiz',nl:'goed',en:'clean'},buf:{tr:'ses payı',nl:'geluidsbuffer',en:'sound buffer'},hid:{tr:'sayfa arkadaydı',nl:'pagina op de achtergrond',en:'page in the background'},paint:{tr:'ekran çizimi',nl:'scherm tekenen',en:'drawing the screen'},
   song:{tr:'şarkıyla',nl:'met nummer',en:'with song'},drums:{tr:'sadece davul',nl:'alleen drums',en:'drums only'},clear:{tr:'Kaydı sil',nl:'Wissen',en:'Clear'},sy:{tr:'senkron',nl:'synchroon',en:'sync'},dev:{tr:'Cihaz',nl:'Apparaat',en:'Device'}};
+function diagWhy(d){const w=d.why;if(d.gapHid&&d.gap>150)return tx(DGT.hid);if(!w||w.ms<150)return '';
+  const P=[];if(w.fn&&w.fms>40)P.push(w.fn+' '+w.fms+' ms');if(w.draw>40)P.push(tx(DGT.paint)+' '+w.draw+' ms');if(w.lay>40)P.push('layout '+w.lay+' ms');
+  return '↳ '+(P.join(' · ')||w.ms+' ms')+(w.src&&w.fms>40?' ('+w.src+')':'')+(w.hid?' · '+tx(DGT.hid):'')}
 function diagParts(d){const P=[];const f=(k,n)=>{if(n)P.push(tx(DGT[k])(n))};f('late',d.late);f('miss',d.miss);f('stops',d.stops);f('load',(d.loadN||[]).length);return P.join(', ')}
 function viewDiag(){
   document.title=tx(DGT.h)+' · '+T('app');
   const L=DIAG.list,ok=L.filter(d=>d.ok).length,C=tx(DGT.cols),title=id=>{const e=DB.ex.find(x=>x.id===id);return e?tx(e.title):id};
   const when=t=>{const d=new Date(t);return d.toLocaleDateString(lang,{day:'numeric',month:'short'})+' '+d.toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit'})};
   const rows=L.map(d=>h('tr',{},h('td',{text:when(d.at)}),h('td',{text:title(d.id)+' · '+tx(DGT[d.mode]||'')+(d.mode==='song'?' · ×'+d.rate+' · '+tx(DGT.sy)+' '+(d.sync>0?'+':'')+(+d.sync).toFixed(2)+' s':'')+' · '+d.sec+' s'+(d.d3?' · 3B':'')}),
-    h('td',{class:d.ok?'ok':'bad',text:d.ok?'✓ '+tx(DGT.clean):diagParts(d)}),h('td',{text:d.gap+' ms'+(d.look>.36?' · '+Math.round(d.look*1000)+' ms':'')})));
-  let dev='';try{dev=[navigator.userAgent.replace(/^Mozilla\/5\.0 /,'').slice(0,90),ctx?'audio '+ctx.sampleRate+' Hz, '+Math.round(((ctx.baseLatency||0)+(ctx.outputLatency||0))*1000)+' ms, '+ctx.state:'',navigator.audioSession?'session '+navigator.audioSession.type:'',tx(DGT.sy)+' '+(+LS.get('syncDev',SYNC0)||0).toFixed(2)+' s'].filter(Boolean).join(' · ')}catch(e){}
+    h('td',{class:d.ok?'ok':'bad',text:d.ok?'✓ '+tx(DGT.clean):diagParts(d)}),h('td',{},h('div',{text:d.gap+' ms'+(d.look>.61?' · '+Math.round(d.look*1000)+' ms':'')}),diagWhy(d)?h('div',{class:'dgd',text:diagWhy(d)}):null)));
+  let dev='';try{dev=[navigator.userAgent.replace(/^Mozilla\/5\.0 /,'').slice(0,90),ctx?'audio '+ctx.sampleRate+' Hz, '+Math.round(((ctx.baseLatency||0)+(ctx.outputLatency||0))*1000)+' ms, '+ctx.state:'',navigator.audioSession?'session '+navigator.audioSession.type:'',tx(DGT.sy)+' '+(+LS.get('syncDev',SYNC0)||0).toFixed(2)+' s',tx(DGT.buf)+' '+LK0.toFixed(2)+' s'].filter(Boolean).join(' · ')}catch(e){}
   const clr=h('button',{type:'button',class:'newr',text:tx(DGT.clear),onclick:()=>{DIAG.list.length=0;LS.set('diag',[]);viewDiag()}});
   view.replaceChildren(h('section',{class:'band'},h('div',{class:'wrap'},h('a',{class:'crumb',href:'#',text:'← '+T('home')}),h('h1',{text:tx(DGT.h)}),h('p',{class:'secp',text:tx(DGT.p)}),
     L.length?h('p',{class:'dgs',text:tx(DGT.sum)(ok,L.length)}):h('p',{class:'note',text:tx(DGT.none)}),

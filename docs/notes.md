@@ -39,6 +39,15 @@ tatilde baştan yazacak: ana sayfada öne çıkarılmaz.
   oynama 1-11 ms, ortanca 10-25 ms (sahte oynatıcının en taze mesajı bile 15 ms eski). Döngü: `playM`. Yeni saatin ilk hâli tam
   testte bir kez 53 ms verdi: en taze okuma bir pencereden düşünce eskilerle atlıyordu; artık en taze okuma saklanır (saniyede 2 ms
   iner, 1,5 s hep altında kalan okumalarla geri alınır), geri atlama 1,5 s sürünce inanılır.
+- Alper'in teşhis sayfası (19 Aralık 15:14, Intel MacBook Pro, Brave/Chrome 157, `moe-grv` 3B): 11 çalmanın 10'u temiz, biri 1 geç
+  ses; en uzun takılmalar 25-30 ms (ilk çalmalar), sonra 200-206 ms, sonra 444-447 ms (17 Aralık `atak-calisma`, 3B yok: 249-392 ms).
+  Sebep (geç ses): taban `LOOK` 0,35 s; sakin bir çalmada tek 444 ms takılma tabanı aşıyor, `LOOK` ancak takılmadan sonra büyüyor.
+  Eski motorla aynı durum test edildi: tek 450 ms donma → kayıtta 1 geç ses (125 ms), takılma 452 ms, pay 0,93 s (Alper'inkinin
+  aynısı). Düzeltme: taban 0,5 s, 3B çizilirken 0,6 s, cihaz son 10 çalmasındaki en uzun takılmanın 1,4 katıyla başlar (`lkFloor`,
+  LS `lkHist`, sadece sayfa öndeyken). Takılmanın kendisinin nedeni bilinmiyor (yerelde sızıntı yok: 3 × 60 s 3B çalmada bellek ve
+  DOM sabit; yazılımla çizilen 3B'de her kare ~200 ms `loop`). Kayıt artık en uzun karede ne çalıştığını yazıyor (Long Animation
+  Frames: fonksiyon, dosya:yer, ekran çizimi, sayfa arkada mıydı; `diagWhy`), Alper'in bir sonraki ekran görüntüsü nedeni gösterecek.
+  Test `test_glitch` 8 (eski motorda kırmızı).
 
 ## 14 Aralık 2026: spec, testler, akıcılık
 - Alper spec'i onayladı (SPEC.md). Testler `tests/` altında (`python3 tests/run.py`), her yayından önce.
