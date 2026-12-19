@@ -9,6 +9,7 @@ on the same bar map. Per beat:
   level 3  the song's own notes on the eighths (no 16ths, no ghost notes, flams and drags as plain notes, open hi-hats kept);
            in a beat that is a fill (no cymbal, two or more snare/tom notes) the kick only on the downbeat
   level 4  the song as written
+Levels 1 and 2 write every bar out, no repeat sign (19 Dec, Alper: children are learning to read, they follow the notes).
 Usage: python3 scripts/song_levels.py <id> [<id> ...] [--mscz DIR]   writes drafts/levels/<id>.json (the variants) and, with
 --mscz, MuseScore files "<Title> - Seviye N.mscz" and PNG pages of each level into DIR.
        python3 scripts/song_levels.py --write   puts the levels of the songs in IN_APP into exercises.json (variants, lvDef 4:
@@ -138,8 +139,8 @@ def level_lines(ex, lv):
             if nb is None:
                 if bars and 'mr' in bars[-1]: bars[-1]['mr'] += 1
                 else: bars.append({'mr': 1})
-            elif bars and 'mr' not in bars[-1] and not bars[-1].get('sim') and bars[-1] == nb: bars.append({'sim': True})
-            elif bars and bars[-1].get('sim') and last_real(bars) == nb: bars.append({'sim': True})
+            elif lv >= 3 and bars and 'mr' not in bars[-1] and not bars[-1].get('sim') and bars[-1] == nb: bars.append({'sim': True})
+            elif lv >= 3 and bars and bars[-1].get('sim') and last_real(bars) == nb: bars.append({'sim': True})
             else: bars.append(nb)
         nl = {k: v for k, v in l.items() if k != 'bars'}; nl['bars'] = bars
         out.append(nl)
