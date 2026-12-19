@@ -1087,6 +1087,8 @@ function prep(ex){
     bars.forEach((b,bi)=>{if(b.sim&&bi){const p=bars[bi-1];INST.forEach(i=>{b[i.k]=p[i.k].slice()});b.dg=p.dg}});
     // 2-bar repeat: this bar and the next play the two bars before them
     bars.forEach((b,bi)=>{if(b.sim2&&bi>1&&bars[bi+1]){[0,1].forEach(k=>{const p=bars[bi-2+k],q=bars[bi+k];INST.forEach(i=>{q[i.k]=p[i.k].slice()});q.dg=p.dg});bars[bi+1].sim2b=true}});
+    // a song's easy levels (noSim, 19 Dec, Alper: a child learning to read follows every note): the repeated bars drawn out
+    if(ex.noSim)bars.forEach(b=>{b.sim=b.sim2=b.sim2b=false});
     const map=[];bars.forEach((b,bi)=>{b.m0=map.length;for(let k=0;k<b.n;k++)map.push(bi)});
     const order=Array.isArray(l.road)&&l.road.every(i=>bars[i])?l.road:ex.road&&!ex.song?roadOf(bars):null;
     if(order){map.length=0;order.forEach(i=>{for(let k=0;k<bars[i].n;k++)map.push(i)});bars.forEach((b,bi)=>{b.m0=Math.max(0,map.indexOf(bi))})}
@@ -3532,7 +3534,7 @@ function viewEx(ex,lvWant,bpWant){
   else if(ex.variants){
     // one song, several levels: easiest first; a full song opens at its own level (lvDef: as on the record) unless the link names one
     const vs=ex.variants;let cur=vs.findIndex(v=>v.lv===lvWant);if(cur<0)cur=Math.max(0,vs.findIndex(v=>v.lv===ex.lvDef));lvNow=vs[cur].lv;
-    const gen=()=>prep(Object.assign({},ex,vs[cur],{variants:vs,id:ex.id+'-'+vs[cur].lv}));
+    const gen=()=>prep(Object.assign({},ex,vs[cur],{variants:vs,id:vs[cur].orig?ex.id:ex.id+'-'+vs[cur].lv}));   // the song itself keeps its id (speed, loop, record)
     const seg=h('div',{class:'seg',role:'group','aria-label':T('lvl')},vs.map((v,i)=>h('button',{'aria-pressed':String(i===cur),title:tx(v.name),'aria-label':T('lvl')+' '+v.lv,onclick:()=>{if(i===cur)return;cur=i;lvNow=vs[i].lv;seg.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));lvName.textContent=tx(vs[i].name);mount(gen());if(EZP)EZP()}},h('span',{class:'lvw',text:T('lvl')+' '}),String(v.lv))));
     const lvName=h('p',{class:'sdesc',text:tx(vs[cur].name)});
     controls=h('div',{class:'lvseg'},h('div',{class:'songinfo'},h('b',{text:ex.artist||''}),ex.songBpm&&h('span',{text:T('songT')+': '+ex.songBpm+' BPM'})),h('div',{class:'steps'},h('span',{class:'lvl0',text:T('lvl')}),seg,lvName));

@@ -1,0 +1,646 @@
+[
+ {
+  "lv": 1,
+  "name": {
+   "tr": "Dörtlük hi-hat",
+   "nl": "Hi-hat in kwarten",
+   "en": "Quarter-note hi-hat"
+  },
+  "level": 1,
+  "lines": [
+   {
+    "road": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     6,
+     7,
+     8,
+     9,
+     10,
+     10,
+     10,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     24,
+     24,
+     24,
+     24,
+     24,
+     25,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34
+    ],
+    "st": "RLRLR                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ",
+    "bars": [
+     {
+      "BD": "x---------------",
+      "HH": "x---x---x---x---",
+      "SN": "----x-------x---",
+      "sec": "Intro"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true,
+      "beg": "repeat"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true,
+      "end": "repeat"
+     },
+     {
+      "sim": true,
+      "sec": "Verse 1",
+      "beg": "repeat"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true,
+      "end": "repeat"
+     },
+     {
+      "HH": "x---x---x---x---",
+      "SN": "----x-------x---",
+      "sec": "Bridge",
+      "beg": "repeat",
+      "end": "repeat",
+      "txt": "x4"
+     },
+     {
+      "mr": 3,
+      "sec": "Pre-chorus"
+     },
+     {
+      "SN": "------------x---"
+     },
+     {
+      "BD": "x---------------",
+      "HH": "x---x---x---x---",
+      "SN": "----x-------x---",
+      "sec": "Chorus"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "BD": "x---------------",
+      "HH": "x---x-----------",
+      "SN": "----x-----------"
+     },
+     {
+      "mr": 1,
+      "sec": "Verse 2"
+     },
+     {
+      "SN": "------------x---"
+     },
+     {
+      "BD": "x---------------",
+      "HH": "x---x---x---x---",
+      "SN": "----x-------x---",
+      "beg": "repeat",
+      "end": "repeat",
+      "txt": "x6"
+     },
+     {
+      "HH": "x---x---x---x---",
+      "SN": "----x-------x---",
+      "sec": "Bridge",
+      "beg": "repeat",
+      "end": "repeat"
+     },
+     {
+      "mr": 1
+     },
+     {
+      "SN": "------------x---"
+     },
+     {
+      "BD": "x---------------",
+      "HH": "x---x---x---x---",
+      "SN": "----x-------x---",
+      "sec": "Chorus"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true,
+      "end": "end"
+     }
+    ]
+   }
+  ],
+  "noSim": true
+ },
+ {
+  "lv": 2,
+  "name": {
+   "tr": "Sekizlik groove",
+   "nl": "Groove in achtsten",
+   "en": "Eighth-note groove"
+  },
+  "level": 2,
+  "lines": [
+   {
+    "road": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     6,
+     7,
+     8,
+     9,
+     10,
+     10,
+     10,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     24,
+     24,
+     24,
+     24,
+     24,
+     25,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34
+    ],
+    "st": "RLRLR                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ",
+    "bars": [
+     {
+      "HH": "x-x---x-x-x-x-x-",
+      "SN": "----x-------x---",
+      "BD": "x-----x---------",
+      "sec": "Intro"
+     },
+     {
+      "HH": "x-x---x-x-x-x---",
+      "SN": "----x-------x---",
+      "BD": "x-----x---------"
+     },
+     {
+      "HH": "x-x---x-x-x-x-x-",
+      "SN": "----x-------x---",
+      "BD": "x-----x---------",
+      "beg": "repeat"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true,
+      "end": "repeat"
+     },
+     {
+      "sim": true,
+      "sec": "Verse 1",
+      "beg": "repeat"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true,
+      "end": "repeat"
+     },
+     {
+      "HH": "x-x---x-x-x---x-",
+      "SN": "----x-------x---",
+      "sec": "Bridge",
+      "beg": "repeat",
+      "end": "repeat",
+      "txt": "x4"
+     },
+     {
+      "mr": 3,
+      "sec": "Pre-chorus"
+     },
+     {
+      "SN": "------------x---"
+     },
+     {
+      "HH": "x-x---x-x-x-x-x-",
+      "SN": "----x-------x---",
+      "BD": "x-----x---------",
+      "sec": "Chorus"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "HH": "x-x---x---------",
+      "SN": "----x-----------",
+      "BD": "x-----x---------"
+     },
+     {
+      "mr": 1,
+      "sec": "Verse 2"
+     },
+     {
+      "SN": "------------x---"
+     },
+     {
+      "HH": "x-x---x-x-x-x-x-",
+      "SN": "----x-------x---",
+      "BD": "x-----x---------",
+      "beg": "repeat",
+      "end": "repeat",
+      "txt": "x6"
+     },
+     {
+      "HH": "x-x---x-x-x---x-",
+      "SN": "----x-------x---",
+      "sec": "Bridge",
+      "beg": "repeat",
+      "end": "repeat"
+     },
+     {
+      "mr": 1
+     },
+     {
+      "SN": "------------x---"
+     },
+     {
+      "HH": "x-x---x-x-x-x-x-",
+      "SN": "----x-------x---",
+      "BD": "x-----x---------",
+      "sec": "Chorus"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true,
+      "end": "end"
+     }
+    ]
+   }
+  ],
+  "noSim": true
+ },
+ {
+  "lv": 3,
+  "name": {
+   "tr": "Trampette senkoplar",
+   "nl": "Syncopen op de snare",
+   "en": "Syncopated snare"
+  },
+  "level": 3,
+  "lines": [
+   {
+    "road": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     6,
+     7,
+     8,
+     9,
+     10,
+     10,
+     10,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     24,
+     24,
+     24,
+     24,
+     24,
+     25,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34
+    ],
+    "st": "RLRLR                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ",
+    "bars": [
+     {
+      "HH": "xxxx--x-x-x-x-x-",
+      "SN": "----x-------x---",
+      "BD": "x-----x---------",
+      "sec": "Intro"
+     },
+     {
+      "HH": "xxxx--x-x-x-x---",
+      "SN": "----x-------x---",
+      "BD": "x-----x---------"
+     },
+     {
+      "HH": "xxxx--x-x-x-x-x-",
+      "SN": "----x-------x---",
+      "BD": "x-----x---------",
+      "beg": "repeat"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true,
+      "end": "repeat"
+     },
+     {
+      "sim": true,
+      "sec": "Verse 1",
+      "beg": "repeat"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true,
+      "end": "repeat"
+     },
+     {
+      "HH": "xxxx-xxxxxxx-xxx",
+      "SN": "----x-------x---",
+      "sec": "Bridge",
+      "beg": "repeat",
+      "end": "repeat",
+      "txt": "x4"
+     },
+     {
+      "mr": 3,
+      "sec": "Pre-chorus"
+     },
+     {
+      "SN": "------------f---"
+     },
+     {
+      "HH": "xxxx--x-x-x-x-x-",
+      "SN": "----x-------x---",
+      "BD": "x-----x---------",
+      "sec": "Chorus"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "HH": "xxxx--x---------",
+      "SN": "----x-----------",
+      "BD": "x-----x---------"
+     },
+     {
+      "mr": 1,
+      "sec": "Verse 2"
+     },
+     {
+      "SN": "------------f---"
+     },
+     {
+      "HH": "xxxx--x-x-x-x-x-",
+      "SN": "----x-------x---",
+      "BD": "x-----x---------",
+      "beg": "repeat",
+      "end": "repeat",
+      "txt": "x6"
+     },
+     {
+      "HH": "xxxx-xxxxxxx-xxx",
+      "SN": "----x-------x---",
+      "sec": "Bridge",
+      "beg": "repeat",
+      "end": "repeat"
+     },
+     {
+      "mr": 1
+     },
+     {
+      "SN": "------------f---"
+     },
+     {
+      "HH": "xxxx--x-x-x-x-x-",
+      "SN": "----x-------x---",
+      "BD": "x-----x---------",
+      "sec": "Chorus"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true,
+      "end": "end"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "lv": 4,
+  "name": {
+   "tr": "Kayıttaki gibi",
+   "nl": "Zoals op de plaat",
+   "en": "As on the record"
+  },
+  "level": 3,
+  "orig": true
+ }
+]

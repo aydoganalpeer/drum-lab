@@ -1,0 +1,381 @@
+[
+ {
+  "lv": 1,
+  "name": {
+   "tr": "Trampette senkoplar",
+   "nl": "Syncopen op de snare",
+   "en": "Syncopated snare"
+  },
+  "level": 1,
+  "lines": [
+   {
+    "name": {
+     "tr": "Giriş",
+     "nl": "Intro",
+     "en": "Intro"
+    },
+    "bars": [
+     {
+      "mr": 4
+     }
+    ]
+   },
+   {
+    "name": {
+     "tr": "Kıta 1",
+     "nl": "Couplet 1",
+     "en": "Verse 1"
+    },
+    "bars": [
+     {
+      "HH": "x-x-x-x-"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     }
+    ]
+   },
+   {
+    "name": {
+     "tr": "Ön nakarat 1",
+     "nl": "Pre-refrein 1",
+     "en": "Pre-chorus 1"
+    },
+    "bars": [
+     {
+      "HH": "x-x-x-x-",
+      "BD": "x-------"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "HH": "x-x-x-x-",
+      "BD": "x-------",
+      "SN": "----x---"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "HH": "x-x-----",
+      "BD": "x-------"
+     }
+    ]
+   },
+   {
+    "name": {
+     "tr": "Drop öncesi (2/4)",
+     "nl": "Voor de drop (2/4)",
+     "en": "Before the drop (2/4)"
+    },
+    "ts": "2/4",
+    "bars": [
+     {
+      "mr": 1
+     }
+    ]
+   },
+   {
+    "name": {
+     "tr": "Drop 1",
+     "nl": "Drop 1",
+     "en": "Drop 1"
+    },
+    "bars": [
+     {
+      "CR": "x-x-x-x-",
+      "BD": "x---x---",
+      "SN": "--x---x-"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "CR": "x-x-----",
+      "BD": "x-------",
+      "SN": "--x-xxxx"
+     },
+     {
+      "CR": "x-x-x-x-",
+      "BD": "x---x---",
+      "SN": "--x---x-"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "SN": "xx------",
+      "T1": "--xx----",
+      "T2": "----xx--",
+      "FT": "------xx"
+     },
+     {
+      "CR": "x-x-x-x-",
+      "BD": "x---x---",
+      "SN": "--x---x-"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "CR": "x-x-----",
+      "BD": "x-------",
+      "SN": "--x-xxxx"
+     },
+     {
+      "CR": "x-x-x-x-",
+      "BD": "x---x---",
+      "SN": "--x---x-"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "SN": "xx------",
+      "T1": "--xx----",
+      "T2": "----xx--",
+      "FT": "------xx"
+     }
+    ]
+   },
+   {
+    "name": {
+     "tr": "Kıta 2",
+     "nl": "Couplet 2",
+     "en": "Verse 2"
+    },
+    "bars": [
+     {
+      "CR": "x-------",
+      "BD": "x-------"
+     },
+     {
+      "HH": "x-x-x-x-"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     }
+    ]
+   },
+   {
+    "name": {
+     "tr": "Ön nakarat 2",
+     "nl": "Pre-refrein 2",
+     "en": "Pre-chorus 2"
+    },
+    "bars": [
+     {
+      "HH": "x-x-x-x-",
+      "BD": "x-------"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "HH": "x-x-x-x-",
+      "BD": "x-------",
+      "SN": "----x---"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "HH": "x-x-----",
+      "BD": "x-------",
+      "SN": "----xxxx"
+     }
+    ]
+   },
+   {
+    "name": {
+     "tr": "Drop öncesi (2/4)",
+     "nl": "Voor de drop (2/4)",
+     "en": "Before the drop (2/4)"
+    },
+    "ts": "2/4",
+    "bars": [
+     {
+      "mr": 1
+     }
+    ]
+   },
+   {
+    "name": {
+     "tr": "Drop 2",
+     "nl": "Drop 2",
+     "en": "Drop 2"
+    },
+    "bars": [
+     {
+      "CR": "x-x-x-x-",
+      "BD": "x---x---",
+      "SN": "--x---x-"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "CR": "x-x-----",
+      "BD": "x-------",
+      "SN": "--x-xxxx"
+     },
+     {
+      "CR": "x-x-x-x-",
+      "BD": "x---x---",
+      "SN": "--x---x-"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "SN": "xx------",
+      "T1": "--xx----",
+      "T2": "----xx--",
+      "FT": "------xx"
+     },
+     {
+      "CR": "x-x-x-x-",
+      "BD": "x---x---",
+      "SN": "--x---x-"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "CR": "x-x-----",
+      "BD": "x-------",
+      "SN": "--x-xxxx"
+     },
+     {
+      "CR": "x-x-x-x-",
+      "BD": "x---x---",
+      "SN": "--x---x-"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "SN": "xx------",
+      "T1": "--xx----",
+      "T2": "----xx--",
+      "FT": "------xx"
+     }
+    ]
+   },
+   {
+    "name": {
+     "tr": "Çıkış",
+     "nl": "Outro",
+     "en": "Outro"
+    },
+    "bars": [
+     {
+      "CR": "x-------",
+      "BD": "x-------"
+     },
+     {
+      "mr": 6
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "lv": 2,
+  "name": {
+   "tr": "Kayıttaki gibi",
+   "nl": "Zoals op de plaat",
+   "en": "As on the record"
+  },
+  "level": 2,
+  "orig": true
+ }
+]

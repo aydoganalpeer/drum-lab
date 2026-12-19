@@ -9,13 +9,17 @@ on the same bar map. Per beat:
   level 3  the song's own notes on the eighths (no 16ths, no ghost notes, flams and drags as plain notes, open hi-hats kept);
            in a beat that is a fill (no cymbal, two or more snare/tom notes) the kick only on the downbeat
   level 4  the song as written
-Levels 1 and 2 write every bar out, no repeat sign (19 Dec, Alper: children are learning to read, they follow the notes).
+Levels 1 and 2 show every bar written out, no repeat sign (19 Dec, Alper: children are learning to read, they follow the
+notes): the data keeps the repeat, the variant says noSim and the app draws the bar out.
+A level that comes out the same as the next one up is left out and the levels are numbered again (a song in plain eighths has
+no separate eighth level); the top level is the song itself (no lines of its own: the app uses the song's lines).
 Usage: python3 scripts/song_levels.py <id> [<id> ...] [--mscz DIR]   writes drafts/levels/<id>.json (the variants) and, with
 --mscz, MuseScore files "<Title> - Seviye N.mscz" and PNG pages of each level into DIR.
        python3 scripts/song_levels.py --write   puts the levels of the songs in IN_APP into exercises.json (variants, lvDef 4:
 the song page opens as on the record, the level buttons above it); made again from the song's own lines every time, so run it
 after a song's script (and musescore.py apply), before levels6.py and easier.py. 19 Dec 2026: Alper "uygulamaya ekle"."""
-IN_APP = ['teen-spirit', 'scar-tissue']
+IN_APP = 'songs'   # every full song (cat sarki) but SKIP
+SKIP = {'yellow-easy'}   # already an easy version of Yellow
 import json, sys, copy, subprocess
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
@@ -28,8 +32,17 @@ NAMES = {1: T('Kick + trampet', 'Kick + snare', 'Kick + snare'),
 CYM, DRUMS = ('HH', 'RD', 'CR'), ('SN', 'T1', 'T2', 'FT')
 
 
+LANES = ('SN', 'BD', 'HH', 'CR', 'FT', 'T1', 'T2', 'RD', 'HF')
+
+
 def lanes(bar):
-    return {k: v for k, v in bar.items() if k not in ('sim', 'mr', 'cue') and isinstance(v, str)}
+    return {k: v for k, v in bar.items() if k in LANES and isinstance(v, str)}
+
+
+def meta(bar):
+    """what a bar carries besides its notes (section name, repeat signs, endings, D.S./D.C., text, dynamics): kept on every level,
+    so the play order (road) and the section labels stay the same"""
+    return {k: v for k, v in bar.items() if k not in LANES and k not in ('sim', 'mr', 'cue')}
 
 
 def level_bar(bar, sub, lv):
@@ -67,12 +80,12 @@ def level_bar(bar, sub, lv):
 # Ladder B (19 Dec 2026, Alper showed a 5-level sheet of Teen Spirit: "bundan esinlen"; the method, not the sheet):
 #   B1  the groove in quarters WITH the cymbal: a quarter on the song's cymbal (open where the song's hi-hat is open on the
 #       beat: "loose"), kick + snare as level 1; a fill (the notes after the bar's last cymbal hit, three or more) in eighths
-#   B2  the groove in eighths: the song's cymbal, kick and snare on the eighths; a short fill (up to a beat and a half) as
-#       the song plays it, a longer one in eighths
+#   B2  the groove in eighths: the song's cymbal, kick and snare on the eighths; fills in eighths too (19 Dec, Alper: 16ths
+#       from level 3)
 #   B3  the song's syncopated snare too (its 16ths), the kick still only on the eighths outside fills, flams kept; in a
 #       triplet line the notes on the eighths and eighth triplets
 #   B4  the song as written
-STYLE = {'teen-spirit': 'b'}
+STYLE = {}   # ladder B for every song (19 Dec, Alper: "diğer şarkıları da bu mantıkla"); 'a' keeps ladder A
 NAMES_B = {1: T('Dörtlük hi-hat', 'Hi-hat in kwarten', 'Quarter-note hi-hat'),
            2: T('Sekizlik groove', 'Groove in achtsten', 'Eighth-note groove'),
            3: T('Trampette senkoplar', 'Syncopen op de snare', 'Syncopated snare'),
@@ -80,8 +93,8 @@ NAMES_B = {1: T('Dörtlük hi-hat', 'Hi-hat in kwarten', 'Quarter-note hi-hat'),
 # bars written by hand for one song: {id: {bar index from 0: {level: bar}}}
 OVR = {'teen-spirit': {3: {   # the snare hits before the band: snare on the beats, kick on the "and"s
     1: {'SN': 'x---x---x---x---', 'BD': '--x---x---x---x-'},
-    2: {'SN': 'x---x---x---x---', 'BD': '--x---x---x---x-', 'HH': '--o---o---o---o-'},
-    3: {'SN': 'f---f---f---f---', 'BD': '--x---x---x---x-', 'HH': '--o---o---o---o-'}}}}
+    2: {'SN': 'x---x---x---x---', 'BD': '--x---x---x---x-', 'HH': '--o---o---o-----'},
+    3: {'SN': 'f---f---f---f---', 'BD': '--x---x---x---x-', 'HH': '--o---o---o-----'}}}}
 
 
 def level_bar_b(bar, sub, lv):
@@ -101,8 +114,7 @@ def level_bar_b(bar, sub, lv):
             if i >= fill0:                                   # the fill
                 if k == 'BD' and (i if lv < 3 else i % e8): continue   # the kick in a fill: on 1 only (B3: on the eighths)
                 short = W - fill0 <= sub * 3 // 2
-                if lv == 1 and i % e8: continue
-                if lv == 2 and not short and i % e8: continue
+                if lv <= 2 and i % e8: continue                        # levels 1-2: the fill in eighths (Alper, 19 Dec)
                 put(k, i, (c if c in 'fd' and lv >= 3 else plain) if k in DRUMS else plain); continue
             if lv == 3:
                 if k == 'BD' and i % e8 and not (trip and i % (sub // 3) == 0): continue
@@ -128,20 +140,24 @@ def level_bar_b(bar, sub, lv):
 
 
 def level_lines(ex, lv):
-    out = []; st = STYLE.get(ex['id']); ov = OVR.get(ex['id'], {}); at = 0
+    out = []; st = STYLE.get(ex['id'], 'b'); ov = OVR.get(ex['id'], {}); at = 0
     for l in ex['lines']:
         sub = l.get('sub', ex.get('sub', 4)); bars = []; prev = None
         for b in l['bars']:
-            if 'mr' in b: bars.append({'mr': b['mr']}); prev = None; at += b['mr']; continue
+            m = meta(b)
+            if 'mr' in b: bars.append(dict({'mr': b['mr']}, **m)); prev = None; at += b['mr']; continue
             src = prev if b.get('sim') else b; prev = src
-            nb = ov[at][lv] if at in ov and lv in ov[at] else (level_bar_b if st == 'b' else level_bar)(src, sub, lv)
+            nb = None
+            if src is not None:
+                nb = ov[at][lv] if at in ov and lv in ov[at] else (level_bar_b if st == 'b' else level_bar)(src, sub, lv)
             at += 1
-            if nb is None:
-                if bars and 'mr' in bars[-1]: bars[-1]['mr'] += 1
-                else: bars.append({'mr': 1})
-            elif lv >= 3 and bars and 'mr' not in bars[-1] and not bars[-1].get('sim') and bars[-1] == nb: bars.append({'sim': True})
-            elif lv >= 3 and bars and bars[-1].get('sim') and last_real(bars) == nb: bars.append({'sim': True})
-            else: bars.append(nb)
+            if nb is None:                                   # a rest bar (a repeat sign right after a rest is one too)
+                if bars and 'mr' in bars[-1] and not m and not meta(bars[-1]): bars[-1]['mr'] += 1
+                else: bars.append(dict({'mr': 1}, **m))
+                continue
+            last = last_real(bars)
+            if bars and 'mr' not in bars[-1] and last is not None and lanes(last) == nb: bars.append(dict({'sim': True}, **m))
+            else: bars.append(dict(nb, **m))
         nl = {k: v for k, v in l.items() if k != 'bars'}; nl['bars'] = bars
         out.append(nl)
     return out
@@ -150,53 +166,97 @@ def level_lines(ex, lv):
 def last_real(bars):
     for b in reversed(bars):
         if not b.get('sim'): return b if 'mr' not in b else None
+    return None
 
 
 def count(lines, ex):
     return sum(b.get('mr', 1) for l in lines for b in l['bars'])
 
 
+def flatbars(lines, sub0):
+    out = []
+    for l in lines:
+        prev = None
+        for b in l['bars']:
+            if 'mr' in b: out += [None] * b['mr']; prev = None; continue
+            src = prev if b.get('sim') else b; prev = src
+            out.append(None if src is None else tuple(sorted((k, v) for k, v in lanes(src).items() if '-' * len(v) != v)))
+    return out
+
+
 def variants(ex):
-    i = ex['id']; n0 = count(ex['lines'], ex); V = []
+    i = ex['id']; n0 = count(ex['lines'], ex); sub0 = ex.get('sub', 4); st = STYLE.get(i, 'b')
+    cand = []
     for lv in (1, 2, 3):
         ls = level_lines(ex, lv); assert count(ls, ex) == n0, (i, lv)
-        V.append({'lv': lv, 'name': (NAMES_B if STYLE.get(i) == 'b' else NAMES)[lv], 'level': min(lv, ex.get('level', 4)), 'lines': ls})
-    V.append({'lv': 4, 'name': NAMES[4], 'level': ex.get('level', 4), 'lines': copy.deepcopy(ex['lines'])})
+        cand.append((lv, ls))
+    cand.append((4, ex['lines']))
+    keep = [c for j, c in enumerate(cand) if j == len(cand) - 1 or flatbars(c[1], sub0) != flatbars(cand[j + 1][1], sub0)]
+    V = []
+    for n, (src, ls) in enumerate(keep, 1):
+        v = {'lv': n, 'name': (NAMES_B if st == 'b' else NAMES)[src], 'level': min(n, ex.get('level', 4)) if src < 4 else ex.get('level', 4)}
+        if src < 4: v['lines'] = ls
+        else: v['orig'] = True
+        if src <= 2: v['noSim'] = True
+        V.append(v)
     return V
 
 
+def songs(d):
+    return [e['id'] for e in d['exercises'] if e.get('cat') == 'sarki' and e.get('lines') and e['id'] not in SKIP
+            and (e.get('ts') or '4/4') == '4/4']
+
+
 def write():
-    d = json.load(open(ROOT / 'exercises.json'))
+    d = json.load(open(ROOT / 'exercises.json')); ids = set(songs(d) if IN_APP == 'songs' else IN_APP); n = 0
     for e in d['exercises']:
-        if e['id'] in IN_APP:
-            e['variants'] = variants(e); e['lvDef'] = 4
-            print(e['id'], 'seviyeler 1-4 exercises.json\'a yazıldı')
+        if e['id'] in ids:
+            V = variants(e); e['variants'] = V; e['lvDef'] = V[-1]['lv']; n += 1
+            print(e['id'], 'seviyeler', [v['lv'] for v in V])
     json.dump(d, open(ROOT / 'exercises.json', 'w'), ensure_ascii=False, indent=1)
+    print(n, 'şarkı')
+
+
+def written_out(lines):
+    """the repeat signs replaced by the bars they repeat (what the app draws for noSim)"""
+    out = []
+    for l in lines:
+        bars, prev = [], None
+        for b in l['bars']:
+            if b.get('sim') and prev is not None: bars.append(copy.deepcopy(prev)); continue
+            bars.append(b); prev = None if 'mr' in b else b
+        nl = dict(l); nl['bars'] = bars; out.append(nl)
+    return out
 
 
 def main(a):
     if '--write' in a: return write()
-    ids = [x for x in a if not x.startswith('--') and (a.index(x) == 0 or a[a.index(x) - 1] != '--mscz')]
     out = Path(a[a.index('--mscz') + 1]) if '--mscz' in a else None
+    png = '--png' in a
     d = json.load(open(ROOT / 'exercises.json')); E = {e['id']: e for e in d['exercises']}
+    ids = [x for x in a if not x.startswith('--') and x != str(out)] or songs(d)
     (ROOT / 'drafts' / 'levels').mkdir(parents=True, exist_ok=True)
     pairs = []
     for i in ids:
         ex = E[i]; n0 = count(ex['lines'], ex); V = variants(ex)
         json.dump(V, open(ROOT / 'drafts' / 'levels' / f'{i}.json', 'w'), ensure_ascii=False, indent=1)
-        print(i, n0, 'ölçü, 4 seviye ->', f'drafts/levels/{i}.json')
+        print(i, n0, 'ölçü, seviyeler', [v['lv'] for v in V], '->', f'drafts/levels/{i}.json')
         if out:
             title = ex['title']['tr'] if isinstance(ex['title'], dict) else ex['title']
-            for v in V[:3]:
-                e2 = copy.deepcopy(ex); e2['lines'] = v['lines']; e2['id'] = f"{i}-s{v['lv']}"
+            title = ''.join(c for c in title if c.isalnum() or c in " .-_'").replace("'", '')
+            for v in V:
+                if 'lines' not in v: continue
+                e2 = copy.deepcopy(ex); e2.pop('variants', None); e2['id'] = f"{i}-s{v['lv']}"
+                e2['lines'] = written_out(v['lines']) if v.get('noSim') else v['lines']
                 e2['title'] = f"{title} - Seviye {v['lv']} ({v['name']['tr']})"
                 pairs.append((e2, out / f"{title} - Seviye {v['lv']}.mscz"))
     if out and pairs:
         import musescore
         musescore.to_mscz(pairs)
-        for e2, f in pairs:
-            subprocess.run([musescore.mscore4(), '-o', str(f.with_suffix('.png')), str(f)], capture_output=True, timeout=300)
-        print(len(pairs), '.mscz + png ->', out)
+        if png:
+            for e2, f in pairs:
+                subprocess.run([musescore.mscore4(), '-o', str(f.with_suffix('.png')), str(f)], capture_output=True, timeout=300)
+        print(len(pairs), '.mscz ->', out)
 
 
 if __name__ == '__main__':

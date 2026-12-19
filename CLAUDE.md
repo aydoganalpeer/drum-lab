@@ -40,11 +40,14 @@ Telefonda görülen her takılma bir teste döner. Motoru ya da ağır bir çizi
 - `index.html`: tek sayfalık uygulama (VexFlow 4.2.5 nota, WebAudio ses, YouTube IFrame API). Kod tek bir `{ }` bloğunun içinde.
 - `exercises.json`: egzersizler, konular, yollar. `scripts/` içindeki Python betikleri yazar; egzersiz yazan her betikten sonra
   `musescore.py apply`, `song_levels.py --write`, `levels6.py` ve `easier.py` çalıştır.
-- Şarkı seviyeleri (19 Aralık): `scripts/song_levels.py` şarkının notasından 1-3. seviyeleri yapar (form ve ölçü sayısı aynı, harita
-  ortak), `--write` `IN_APP` listesindekilere `variants` + `lvDef: 4` yazar (sayfa kayıttaki gibi açılır, üstte Seviye 1-4).
-  İki kural seti: A (1 kick+trampet, 2 + dörtlük zil, 3 sekizlikler) ve B (Teen Spirit, Alper'in gösterdiği yöntem: 1 dörtlük
-  gevşek hi-hat + sekizlik atak, 2 sekizlik groove, 3 trampette senkoplar), elle ölçüler `OVR`. Taslaklar `drafts/levels/`.
-  Seviye 1 ve 2'de tekrar işareti (simile) yok, her ölçü yazılı (Alper: çocuk okumayı öğreniyor, notayı takip etsin). `theory.json`: teori dersleri.
+- Şarkı seviyeleri (19 Aralık): `scripts/song_levels.py` şarkının notasından kolay seviyeleri yapar (form, bölüm adları, tekrar/volta
+  işaretleri ve ölçü sayısı aynı, harita ortak). `--write` bütün tam şarkılara (kategori `sarki`, `yellow-easy` hariç) `variants` +
+  `lvDef` (en üst seviye = şarkının kendisi, `orig`, satırı yok: uygulama şarkının satırlarını kullanır) yazar; sayfa kayıttaki gibi
+  açılır, üstte Seviye 1-N. Kurallar (B, Alper'in gösterdiği yöntem): 1 dörtlük zil (açık hi-hat açık kalır, ride ride) + kick ve
+  trampet vuruşlarda, atak sekizlik; 2 sekizlik groove, atak yine sekizlik; 3 trampette 16'lık senkoplar ve 16'lık ataklar, kick
+  sekizliklerde; sonra kayıttaki gibi. Bir üstüyle aynı çıkan seviye atlanır (düz sekizlik şarkıda 1, 2). Elle ölçüler `OVR`
+  (Teen Spirit girişi). Seviye 1 ve 2'de tekrar işareti yok: veride `sim` kalır, seviyede `noSim`, uygulama ölçüyü açık çizer (`prep`).
+  Taslaklar `drafts/levels/`, MuseScore: `song_levels.py <id> --mscz DIR`. `theory.json`: teori dersleri.
 - MuseScore (`scripts/musescore.py`): Alper notaları MuseScore'da düzeltir. `export` MusicXML verir; geri gelen dosya
   `import <dosya>` (önce rapor, sonra `--write`) ile işlenir: sadece değişen ölçüler değişir, dosya `notation/<id>.musicxml`
   olarak saklanır ve betiklerin ürettiğinin üstüne yazılır (`apply`). Bölüm işaretleri (kutulu adlar) satırları ayırır.

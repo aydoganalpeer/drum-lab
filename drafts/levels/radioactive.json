@@ -1,0 +1,813 @@
+[
+ {
+  "lv": 1,
+  "name": {
+   "tr": "Dörtlük hi-hat",
+   "nl": "Hi-hat in kwarten",
+   "en": "Quarter-note hi-hat"
+  },
+  "level": 1,
+  "lines": [
+   {
+    "road": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42
+    ],
+    "bars": [
+     {
+      "mr": 16,
+      "sec": "Intro"
+     },
+     {
+      "BD": "x---x---",
+      "HH": "x-x-x-x-",
+      "SN": "--x---x-",
+      "sec": "Verse 1"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "BD": "x-------",
+      "HH": "x-------"
+     },
+     {
+      "BD": "x---x---",
+      "CR": "x-------",
+      "SN": "--x---x-",
+      "HH": "--x-x-x-"
+     },
+     {
+      "BD": "x---x---",
+      "HH": "x-x-x-x-",
+      "SN": "--x---x-"
+     },
+     {
+      "sim": true
+     },
+     {
+      "BD": "x-------",
+      "HH": "x-x-----",
+      "SN": "--x---x-"
+     },
+     {
+      "BD": "x---x---",
+      "CR": "x-------",
+      "SN": "--x---x-",
+      "HH": "--x-x-x-",
+      "sec": "Chorus"
+     },
+     {
+      "BD": "x---x---",
+      "HH": "x-x-x-x-",
+      "SN": "--x---x-"
+     },
+     {
+      "sim": true
+     },
+     {
+      "HH": "x-x-x-x-",
+      "SN": "--x---x-"
+     },
+     {
+      "BD": "x---x---",
+      "CR": "x-------",
+      "SN": "--x---x-",
+      "HH": "--x-x-x-"
+     },
+     {
+      "BD": "x---x---",
+      "HH": "x-x-x-x-",
+      "SN": "--x---x-"
+     },
+     {
+      "sim": true
+     },
+     {
+      "mr": 1
+     },
+     {
+      "BD": "x---x---",
+      "HH": "x-x-x-x-",
+      "SN": "--x---x-",
+      "sec": "Verse 2"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "BD": "x---x---",
+      "CR": "x-------",
+      "SN": "--x---x-",
+      "HH": "--x-x-x-"
+     },
+     {
+      "BD": "x---x---",
+      "HH": "x-x-x-x-",
+      "SN": "--x---x-"
+     },
+     {
+      "sim": true
+     },
+     {
+      "BD": "x-------",
+      "HH": "x-x-----",
+      "SN": "--x---x-"
+     },
+     {
+      "BD": "x---x---",
+      "CR": "x-------",
+      "SN": "--x---x-",
+      "HH": "--x-x-x-",
+      "sec": "Chorus"
+     },
+     {
+      "BD": "x---x---",
+      "HH": "x-x-x-x-",
+      "SN": "--x---x-"
+     },
+     {
+      "sim": true
+     },
+     {
+      "HH": "x-x-x-x-",
+      "SN": "--x---x-"
+     },
+     {
+      "BD": "x---x---",
+      "CR": "x-------",
+      "SN": "--x---x-",
+      "HH": "--x-x-x-"
+     },
+     {
+      "BD": "x---x---",
+      "HH": "x-x-x-x-",
+      "SN": "--x---x-"
+     },
+     {
+      "sim": true
+     },
+     {
+      "SN": "------x-"
+     },
+     {
+      "mr": 3,
+      "sec": "Bridge"
+     },
+     {
+      "SN": "------x-"
+     },
+     {
+      "BD": "x---x---",
+      "CR": "x-------",
+      "SN": "--x---x-",
+      "HH": "--x-x-x-",
+      "sec": "Chorus"
+     },
+     {
+      "BD": "x---x---",
+      "HH": "x-x-x-x-",
+      "SN": "--x---x-"
+     },
+     {
+      "sim": true
+     },
+     {
+      "HH": "x-x-x-x-",
+      "SN": "--x---x-"
+     },
+     {
+      "BD": "x---x---",
+      "CR": "x-------",
+      "SN": "--x---x-",
+      "HH": "--x-x-x-"
+     },
+     {
+      "BD": "x---x---",
+      "HH": "x-x-x-x-",
+      "SN": "--x---x-"
+     },
+     {
+      "sim": true
+     },
+     {
+      "SN": "------x-",
+      "end": "end"
+     }
+    ]
+   }
+  ],
+  "noSim": true
+ },
+ {
+  "lv": 2,
+  "name": {
+   "tr": "Sekizlik groove",
+   "nl": "Groove in achtsten",
+   "en": "Eighth-note groove"
+  },
+  "level": 2,
+  "lines": [
+   {
+    "road": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42
+    ],
+    "bars": [
+     {
+      "mr": 16,
+      "sec": "Intro"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x",
+      "sec": "Verse 1"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x---x--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x"
+     },
+     {
+      "HH": "x-------",
+      "BD": "x-------"
+     },
+     {
+      "CR": "x-------",
+      "HH": "-xxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x---x--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x"
+     },
+     {
+      "HH": "xxx-----",
+      "SN": "--x---x-",
+      "BD": "x-------"
+     },
+     {
+      "CR": "x-------",
+      "HH": "-xxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x",
+      "sec": "Chorus"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x---x--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx---"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-"
+     },
+     {
+      "CR": "x-------",
+      "HH": "-xxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x---x--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx---"
+     },
+     {
+      "mr": 1
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x",
+      "sec": "Verse 2"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x---x--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x---x--x"
+     },
+     {
+      "CR": "x-------",
+      "HH": "-xxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x---x--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x"
+     },
+     {
+      "HH": "xxx-----",
+      "SN": "--x---x-",
+      "BD": "x-------"
+     },
+     {
+      "CR": "x-------",
+      "HH": "-xxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x",
+      "sec": "Chorus"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x---x--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx---"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-"
+     },
+     {
+      "CR": "x-------",
+      "HH": "-xxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x---x--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx---"
+     },
+     {
+      "SN": "------x-"
+     },
+     {
+      "mr": 3,
+      "sec": "Bridge"
+     },
+     {
+      "SN": "------x-"
+     },
+     {
+      "CR": "x-------",
+      "HH": "-xxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x",
+      "sec": "Chorus"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x---x--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx---"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-"
+     },
+     {
+      "CR": "x-------",
+      "HH": "-xxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x---x--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx---"
+     },
+     {
+      "SN": "------x-",
+      "end": "end"
+     }
+    ]
+   }
+  ],
+  "noSim": true
+ },
+ {
+  "lv": 3,
+  "name": {
+   "tr": "Trampette senkoplar",
+   "nl": "Syncopen op de snare",
+   "en": "Syncopated snare"
+  },
+  "level": 3,
+  "lines": [
+   {
+    "road": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35,
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42
+    ],
+    "bars": [
+     {
+      "mr": 16,
+      "sec": "Intro"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x",
+      "sec": "Verse 1"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x---x--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x"
+     },
+     {
+      "HH": "x-------",
+      "BD": "x-------"
+     },
+     {
+      "CR": "x-------",
+      "HH": "-xxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x---x--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x"
+     },
+     {
+      "HH": "xxx-----",
+      "SN": "--x---f-",
+      "BD": "x-------"
+     },
+     {
+      "CR": "x-------",
+      "HH": "-xxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x",
+      "sec": "Chorus"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x---x--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx---"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-"
+     },
+     {
+      "CR": "x-------",
+      "HH": "-xxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x---x--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx---"
+     },
+     {
+      "mr": 1
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x",
+      "sec": "Verse 2"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x---x--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x---x--x"
+     },
+     {
+      "CR": "x-------",
+      "HH": "-xxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x---x--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x"
+     },
+     {
+      "HH": "xxx-----",
+      "SN": "--x---f-",
+      "BD": "x-------"
+     },
+     {
+      "CR": "x-------",
+      "HH": "-xxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x",
+      "sec": "Chorus"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x---x--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx---"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-"
+     },
+     {
+      "CR": "x-------",
+      "HH": "-xxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x---x--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx---"
+     },
+     {
+      "SN": "------f-"
+     },
+     {
+      "mr": 3,
+      "sec": "Bridge"
+     },
+     {
+      "SN": "------f-"
+     },
+     {
+      "CR": "x-------",
+      "HH": "-xxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x",
+      "sec": "Chorus"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x---x--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx---"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-"
+     },
+     {
+      "CR": "x-------",
+      "HH": "-xxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x---x--x"
+     },
+     {
+      "HH": "xxxxxxxx",
+      "SN": "--x---x-",
+      "BD": "x--xx---"
+     },
+     {
+      "SN": "------f-",
+      "end": "end"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "lv": 4,
+  "name": {
+   "tr": "Kayıttaki gibi",
+   "nl": "Zoals op de plaat",
+   "en": "As on the record"
+  },
+  "level": 3,
+  "orig": true
+ }
+]

@@ -1,0 +1,503 @@
+[
+ {
+  "lv": 1,
+  "name": {
+   "tr": "Dörtlük hi-hat",
+   "nl": "Hi-hat in kwarten",
+   "en": "Quarter-note hi-hat"
+  },
+  "level": 1,
+  "lines": [
+   {
+    "name": {
+     "tr": "Giriş",
+     "nl": "Intro",
+     "en": "Intro"
+    },
+    "bars": [
+     {
+      "BD": "--------x---x---",
+      "CR": "--------x---x---"
+     },
+     {
+      "BD": "x-------x-------",
+      "HH": "x---x---x---x---",
+      "SN": "----x-------x---"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     }
+    ]
+   },
+   {
+    "name": {
+     "tr": "Nakarat 1",
+     "nl": "Refrein 1",
+     "en": "Chorus 1"
+    },
+    "bars": [
+     {
+      "BD": "x-------x-------",
+      "HH": "x---x---x---x---",
+      "SN": "----x-------x---"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "BD": "x-------x---x---",
+      "HH": "x---x-----------",
+      "SN": "----x-----------",
+      "CR": "--------x---x---"
+     }
+    ]
+   },
+   {
+    "name": {
+     "tr": "Kıta 1",
+     "nl": "Couplet 1",
+     "en": "Verse 1"
+    },
+    "bars": [
+     {
+      "BD": "x-------x-------",
+      "HH": "x---x---x---x---",
+      "SN": "----x-------x---"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "BD": "x-------x---x---",
+      "HH": "x---x-----------",
+      "SN": "----x-----------",
+      "CR": "--------x---x---"
+     }
+    ]
+   },
+   {
+    "name": {
+     "tr": "Nakarat 2",
+     "nl": "Refrein 2",
+     "en": "Chorus 2"
+    },
+    "bars": [
+     {
+      "BD": "x-------x-------",
+      "HH": "x---x---x---x---",
+      "SN": "----x-------x---"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "BD": "x-------x---x---",
+      "HH": "x---x-----------",
+      "SN": "----x-----------",
+      "CR": "--------x---x---"
+     }
+    ]
+   },
+   {
+    "name": {
+     "tr": "Kıta 2",
+     "nl": "Couplet 2",
+     "en": "Verse 2"
+    },
+    "bars": [
+     {
+      "BD": "x-------x-------",
+      "HH": "x---x---x---x---",
+      "SN": "----x-------x---"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "BD": "x-------x---x---",
+      "HH": "x---x-----------",
+      "SN": "----x-----------",
+      "CR": "--------x---x---"
+     },
+     {
+      "BD": "x-------x-------",
+      "HH": "x---x---x---x---",
+      "SN": "----x-------x---"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "BD": "x---------------",
+      "HH": "x---x-----------",
+      "SN": "----x---x-------"
+     }
+    ]
+   },
+   {
+    "name": {
+     "tr": "Nakarat 3",
+     "nl": "Refrein 3",
+     "en": "Chorus 3"
+    },
+    "bars": [
+     {
+      "BD": "x-------x-------",
+      "HH": "x---x---x---x---",
+      "SN": "----x-------x---"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "BD": "x-------x---x---",
+      "HH": "x---x-----------",
+      "SN": "----x-----------",
+      "CR": "--------x---x---"
+     }
+    ]
+   },
+   {
+    "name": {
+     "tr": "Köprü",
+     "nl": "Brug",
+     "en": "Bridge"
+    },
+    "bars": [
+     {
+      "BD": "x-------x-------",
+      "HH": "x---x---x---x---",
+      "SN": "----x-------x---"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "BD": "x-------x---x---",
+      "HH": "x---x-----------",
+      "SN": "----x-----------",
+      "CR": "--------x---x---"
+     }
+    ]
+   },
+   {
+    "name": {
+     "tr": "Ara",
+     "nl": "Tussenstuk",
+     "en": "Interlude"
+    },
+    "bars": [
+     {
+      "BD": "x-------x-------",
+      "HH": "x---x---x---x---",
+      "SN": "----x-------x---"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "BD": "x-------x---x---",
+      "HH": "x---x-----------",
+      "SN": "----x-----------",
+      "CR": "--------x---x---"
+     }
+    ]
+   },
+   {
+    "name": {
+     "tr": "Çıkış",
+     "nl": "Outro",
+     "en": "Outro"
+    },
+    "bars": [
+     {
+      "BD": "x-------x-------",
+      "HH": "x---x---x---x---",
+      "SN": "----x-------x---"
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     },
+     {
+      "sim": true
+     }
+    ]
+   }
+  ],
+  "noSim": true
+ },
+ {
+  "lv": 2,
+  "name": {
+   "tr": "Kayıttaki gibi",
+   "nl": "Zoals op de plaat",
+   "en": "As on the record"
+  },
+  "level": 2,
+  "orig": true
+ }
+]

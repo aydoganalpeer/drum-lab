@@ -91,7 +91,7 @@ def slots(ex):
                         G=grid(l.get('ts') or ex.get('ts'), l.get('sub') or ex.get('sub') or 2, None if l.get('ts') else ex.get('grp'))))
     for v in ex.get('variants') or []:
         base = f"Seviye {v.get('lv')}" + (f": {tx(v.get('name'))}" if v.get('name') else '')
-        for j, l in enumerate(v['lines']):
+        for j, l in enumerate(v.get('lines') or []):   # a song's top level (orig) uses the song's own lines
             lab = base + (f' · {tx(l.get("name"))}' if l.get('name') else '' if j == 0 else f' ({j + 1})')
             out.append(dict(line=l, label=lab, G=grid(l.get('ts') or v.get('ts') or ex.get('ts'), l.get('sub') or v.get('sub') or ex.get('sub') or 2,
                                                         None if (l.get('ts') or v.get('ts')) else ex.get('grp'))))
