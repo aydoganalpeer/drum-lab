@@ -68,6 +68,9 @@ kare süreleri ekran kayıtlarından ölçülür. Biri kırmızıysa yayın yok.
   ayarı, hız; en uzun karede ne çalıştığı (Chrome/Edge/Brave: fonksiyon, dosya, yer; ya da ekran çizimi) ve sayfanın arkada olup olmadığı. Takılma olan çalmadan sonra çaların altında kısa bir uyarı çıkar.
 - **Bütün sesler tek bir yoldan geçer** (`bus()`); durdurmak ya da başka bölüme atlamak önceden hazırlanmış sesleri keser
   (`cutBus`). Müziğin doğal sonu kesmez.
+- **Ses seviyeleri (19 Aralık):** yolun altında davul (`bus('d')`, alkış dahil) ve metronom (`bus('c')`, tık ve sesli sayım) için
+  ayrı kanal; kaydırıcı değişince kanal hemen izler (hazırlanmış sesler dahil). Zamanlama değişmez: davul 0'dayken de vuruşlar
+  planlanır. Müzik YouTube'un kendi sesi (`setVolume`); iPhone/iPad'de sayfa bunu ayarlayamaz, orada not çıkar. Test: `test_volume`.
 - **Tekrar edilen aralığın sonundan sonrası planlanmaz** (`schedY` içinde `cap`).
 - **Boş sayım etiketi yapılmaz** (ince ızgarada ölçü başına 96 boş etiket sayfayı yavaşlatıyordu).
 - **Motor ayrı dosyaya ayrılmadı (14 Aralık kararı):** kod tek `{ }` bloğunda, 210 ortak ad paylaşıyor. Ayırmak ya hepsini global

@@ -24,7 +24,7 @@ window.__ylog=[];
     getPlaybackRate(){return this.rate}
     mute(){this.muted=true;__ylog.push({ev:'mute',p:performance.now()})}
     unMute(){this.muted=false;__ylog.push({ev:'unmute',p:performance.now()})}
-    setVolume(){}
+    setVolume(v){this.vol=v;__ylog.push({ev:'vol',v,p:performance.now()})}
   }
   window.YT={Player,PlayerState:{PLAYING:1,PAUSED:2}};
   setTimeout(()=>window.onYouTubeIframeAPIReady&&window.onYouTubeIframeAPIReady(),10);

@@ -351,3 +351,18 @@ Alper'in (Amsterdam'da davul öğretmeni) öğrencileri için davul pratik uygul
 - Daha gerçekçi (16 Aralık sabah 5, Alper: "daha da iyi olabilir, hâlâ tam gerçekçi değil", "American grip'e odaklan"): başparmak bagetin üstünde-yanında, düz ve uca doğru (iki boğumu bagete paralel, yastığı bagette); parmak uçları bagetin altına sarılır ve ona yakın kalır (dışarı kanca gibi taşmaz), son boğumlar bagete dik; ilk çözümün (sicim sıkı tutan kanca parmaklar, aşağı katlanmış başparmak) yerine. Bilek: elin bagetteki dönüşü 45° ± 10° ve dirsek 2B figürünkinden ± 45° salınır, ön kol eli en düz karşılayan seçilir (dirsekler biraz dışarıda, bilek ~19° kırık). Ağ: eller bir kez Loop ile inceltildi (`build_human.py`, eller bölgesi; kenarı kapalı), tırnaklar (son boğumun sırtı, uçta açık), boğum araları ve avuç kıvrımları için ortam gölgesi (`scripts/bake_ao.py`, tutuş pozunda ışın atarak; sol el ayna). Malzeme: deride hafif kadife parlaklık (`MeshPhysicalMaterial` sheen), "neutral" ton eşleme (rengi korur), gerçek baget şekli (yuvarlak arka uç, incelen boyun, oval uç, ahşap damarı), zil pirinci biraz daha açık. Sıra: `build_human.py` → `grip.py` → `bake_ao.py` (ikincisi iki kez çalışmaz: dosyada "ao" bayrağı).
 - Moeller videosu 3B (16 Aralık gecesi): `scripts/video/r3d.html` + `r3d.py` her karenin 3B resmini çizer (`export_poses.py` pozları `moeller3.py`den alır; kameralar videonun Front/Side izdüşümünün aynısı), `MOE_3D=<klasör> MOE_LANG=tr|nl|en python3 moeller3.py all` notları, izi ve vuruş halkalarını üstüne çizer. TR/NL/EN `media/moeller*.mp4`.
 - Tişört yakası yuvarlak (boyun kemiğine göre, önde alçak).
+
+## Ses seviyeleri (19 Aralık 2026 akşam, Alper: "ses seviyelerini ayarlama butonu: davulun sesi, müziğin sesi, metronomun sesi")
+- Çaların seçeneklerinin sonunda "Ses seviyesi" düğmesi; açınca üç kaydırıcı: Davul, Müzik (sadece şarkıyla modunda), Metronom
+  (tık ve sesli sayım/okuma). Açık/kapalı ve seviyeler cihazda (LS `vol`, `mixOpen`), bütün sayfalar için.
+- Davul ve metronom 0-100, varsayılan 75 = eski seviye, en çok ×1,8 (kazanç `(v/75)²`; limiter tepeleri tutar). Müzik 0-100 =
+  YouTube'un sesi, varsayılan 100.
+- Ses yolu: `bus(k)` her tür için bus'ın altında ayrı kazanç; `cutBus` hepsini birlikte keser. Kaydırıcı 20 ms'lik yumuşak
+  geçişle hemen duyulur. "Davul sesi" / "Tık" / "Şarkı sesi" kutuları (aç/kapa) duruyor.
+- iPhone/iPad: Safari videonun sesini sayfaya bıraktırmıyor (sadece sessize alma), o yüzden müzik kaydırıcısı yerine "telefonun ses
+  tuşlarıyla" notu. Müziği kısmak yerine davulu ve metronomu açabilir.
+
+## 3B kurulum boşluğu (19 Aralık 2026 gece)
+- WebKit testi bir kez: "sayfa açılır açılmaz çal"da 3B sahnesinin son adımı çalmanın 58 ms içine düştü (ses geç kalmadı). Sebep:
+  her adım sessizliği bekleyip sonra bir `setTimeout(0)` bekliyordu; çal'a o arada basılırsa adım çalarken çalışıyordu.
+  `quiet3` sessizliği zamanlayıcıdan sonra, adımdan hemen önce aynı görevde yeniden kontrol eder.
