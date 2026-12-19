@@ -70,7 +70,10 @@ kare süreleri ekran kayıtlarından ölçülür. Biri kırmızıysa yayın yok.
   (`cutBus`). Müziğin doğal sonu kesmez.
 - **Ses seviyeleri (19 Aralık):** yolun altında davul (`bus('d')`, alkış dahil) ve metronom (`bus('c')`, tık ve sesli sayım) için
   ayrı kanal; kaydırıcı değişince kanal hemen izler (hazırlanmış sesler dahil). Zamanlama değişmez: davul 0'dayken de vuruşlar
-  planlanır. Müzik YouTube'un kendi sesi (`setVolume`); iPhone/iPad'de sayfa bunu ayarlayamaz, orada not çıkar. Test: `test_volume`.
+  planlanır. Müzik YouTube'un kendi sesi (`setVolume`); iPhone/iPad'de sayfa bunu ayarlayamaz: orada müzik kaydırıcısı davulu ve
+  metronomu müziğin üstüne çıkarır (en çok ×2,5), 0'da müzik susar. Test: `test_volume`.
+- **Ses hiç taşmaz:** limiter'dan sonra yumuşak kırpıcı (`outChain`); en yüksek ayarlarda bile tepe 0,95.
+- **Şarkıyla Çal hiç kaybolmaz:** YouTube ya da sesler hazır değilse düğme "yükleniyor" gösterir, hazır olunca başlar (`songGo`).
 - **Tekrar edilen aralığın sonundan sonrası planlanmaz** (`schedY` içinde `cap`).
 - **Boş sayım etiketi yapılmaz** (ince ızgarada ölçü başına 96 boş etiket sayfayı yavaşlatıyordu).
 - **Motor ayrı dosyaya ayrılmadı (14 Aralık kararı):** kod tek `{ }` bloğunda, 210 ortak ad paylaşıyor. Ayırmak ya hepsini global

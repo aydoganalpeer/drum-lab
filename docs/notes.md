@@ -359,8 +359,19 @@ Alper'in (Amsterdam'da davul öğretmeni) öğrencileri için davul pratik uygul
   YouTube'un sesi, varsayılan 100.
 - Ses yolu: `bus(k)` her tür için bus'ın altında ayrı kazanç; `cutBus` hepsini birlikte keser. Kaydırıcı 20 ms'lik yumuşak
   geçişle hemen duyulur. "Davul sesi" / "Tık" / "Şarkı sesi" kutuları (aç/kapa) duruyor.
-- iPhone/iPad: Safari videonun sesini sayfaya bıraktırmıyor (sadece sessize alma), o yüzden müzik kaydırıcısı yerine "telefonun ses
-  tuşlarıyla" notu. Müziği kısmak yerine davulu ve metronomu açabilir.
+- iPhone/iPad: Safari videonun sesini sayfaya bıraktırmıyor (sadece sessize alma; WebKit `setVolume` iOS'ta hiçbir şey yapmaz).
+  İlk sürümde orada müzik kaydırıcısı yoktu, not vardı. Alper (19 Aralık 23:20): "müzik sesini de kısma opsiyonu olsun". Şimdi
+  iPhone/iPad'de de müzik kaydırıcısı var: davulu ve metronomu müziğin üstüne çıkarır (`balG`: 100'de ×1, 0'ın hemen üstünde
+  ×2,5), telefonun sesi kısılınca müzik kısılmış olur; 0'da müzik sessize alınır (bu iOS'ta çalışır). Not bunu anlatır.
+
+## Ses tavanı ve şarkıyla Çal (19 Aralık 2026 gece, Alper: "hâlâ bug'lar oluyor, bazen davul sesi açılmıyor, sesler gelmiyor")
+- Şarkıyla modunda YouTube hazır olmadan (telefonda 1-3 s) Çal'a basınca hiçbir şey olmuyordu (`beginSong` sessizce dönüyordu);
+  ses dosyaları yüklenmeden başlayınca da ilk davul sesleri kayıp olabiliyordu. Şimdi `songGo`: düğme yanıp söner (`aria-busy`),
+  sesler ve oynatıcı hazır olunca şarkı kendisi başlar; tekrar basmak bekleyeni iptal eder. Test `test_volume`.
+- Ses tavanı: limiter'ın 2 ms'lik atağı büyük vuruşun ilk anını geçiriyordu; crash + kick + trampet + tom birlikte 1,06'ya
+  çıkıyordu (tam ölçeğin üstü: cihazda çıtırtı). Limiter'dan sonra yumuşak kırpıcı (`outChain`, WaveShaper, 0,75 altına
+  dokunmaz, 0,95'i geçmez, `oversample` yok: gecikme yok). Test: uygulamanın kendi zinciri, en yüksek davul × iPhone dengesi, tepe 0,95.
+- Başka sebep olabilir (iPhone'da ses sisteminin durması, gelmeyen dosya): Alper'den cihaz, mod ve olduğu anda `#teshis` istendi.
 
 ## 3B kurulum boşluğu (19 Aralık 2026 gece)
 - WebKit testi bir kez: "sayfa açılır açılmaz çal"da 3B sahnesinin son adımı çalmanın 58 ms içine düştü (ses geç kalmadı). Sebep:

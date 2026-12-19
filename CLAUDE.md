@@ -65,7 +65,9 @@ Telefonda görülen her takılma bir teste döner. Motoru ya da ağır bir çizi
 - `outLat()`: cihazın ses gecikmesi; sesler bu kadar erken planlanır.
 - Ses seviyeleri (19 Aralık): `VOL` (LS `vol`: d davul, c metronom = tık + sesli sayım, m müzik; 0-100, 75 eski seviye, kazanç
   `(v/75)²`), `bus(k)` her türe ayrı kazanç, `setVol`; çalarda "Ses seviyesi" düğmesi (`.volb`) ve panel `.mix` (LS `mixOpen`).
-  Müzik `Y.player.setVolume` (`applyVol`); iPhone/iPad'de kaydırıcı yok, not var. Kanca `__dlMix()`. Test: `tests/test_volume.py`.
+  Müzik `Y.player.setVolume` (`applyVol`); iPhone/iPad'de müzik kaydırıcısı davulu+metronomu yükseltir (`balG`), 0'da susturur.
+  Çıkış: limiter + yumuşak kırpıcı (`outChain`, kanca `__dlOutChain`). Şarkıyla Çal hazırlık bekler (`songGo`, `busy`).
+  Kanca `__dlMix()`. Test: `tests/test_volume.py` (sahte oynatıcıda `mockReady`: hazır olma süresi).
 - Kural 1 motoru (16 Aralık): `feedOn`/`feedOff`/`feedAll` (çalan her zamanlayıcı kendi 25 ms zamanlayıcısı, ekran kareleri ve her
   3B kareden önce beslenir; şarkıda da `feedY`), `LOOK` uyarlanır (taban 0,5 s, 3B'de 0,6 s, cihazın son 10 çalmasındaki en uzun takılmanın 1,4 katı `lkFloor`; son takılmanın 2 katı, en çok 1 s; `brace`), `watchAudio`
   (çalarken ses sistemi durursa geri açar), `readySounds`/`prepSounds` (sayfa açılınca hepsi yüklenir; gelmeyen dosya 3 kez,

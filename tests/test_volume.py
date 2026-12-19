@@ -3,7 +3,10 @@
 - the player has a "Ses seviyesi" button; it opens sliders for drums, metronome and (with the song) music
 - a slider change is heard at once, also while playing: the drums' or the metronome's own gain under the bus follows it
 - drums at 0: the notes are still scheduled at the same times (only silent), so turning them up again is in time
-- the music slider sets the YouTube player's volume; on iPhone/iPad (where a page cannot) a note takes its place
+- the music slider sets the YouTube player's volume; on iPhone/iPad (where a page can only mute it) it turns the drums and the
+  metronome up over the music instead (×2.5 just above 0), with a note; at 0 the music is muted
+- Play with the song before YouTube is ready: the button shows it is loading, the song starts when it is ready
+- the output never goes over full scale (a soft clipper after the limiter), even with the drums at most
 - the levels and the open panel are remembered on the device"""
 import re
 from playwright.sync_api import sync_playwright
@@ -67,10 +70,42 @@ def run():
                 pg.get_by_role('button', name=re.compile('Sadece davul')).first.click(); pg.wait_for_timeout(300)
                 R.check(mrow.is_hidden(), f'{who}: "Sadece davul"da müzik kaydırıcısı gizli')
             else:
-                vols = [e['v'] for e in pg.evaluate('__ylog') if e['ev'] == 'vol']
-                R.check(mrow.count() == 0 and pg.locator('.mixn').is_visible() and not vols,
-                        f'{who}: müzik kaydırıcısı yerine telefonun ses tuşları notu, YouTube sesine dokunulmuyor')
+                slide(pg, 'm', 40); pg.wait_for_timeout(150)
+                mx = pg.evaluate('__dlMix()'); vols = [e['v'] for e in pg.evaluate('__ylog') if e['ev'] == 'vol']
+                R.check(mrow.is_visible() and pg.locator('.mixn').is_visible() and not vols and abs(mx['bal'] - 1.9) < .01,
+                        f'{who}: müzik kaydırıcısı var (notuyla); 40 → davul ve metronom müziğin üstüne ×{mx["bal"]}, YouTube sesine dokunulmuyor')
+                slide(pg, 'm', 0); pg.wait_for_timeout(150)
+                ev = [e['ev'] for e in pg.evaluate('__ylog') if e['ev'] in ('mute', 'unmute')]
+                R.check(ev[-1:] == ['mute'] and pg.evaluate('__dlMix()')['bal'] == 1, f'{who}: en solda müzik susuyor ({ev[-2:]})')
+                slide(pg, 'm', 100); pg.wait_for_timeout(150)
+                ev = [e['ev'] for e in pg.evaluate('__ylog') if e['ev'] in ('mute', 'unmute')]
+                R.check(ev[-1:] == ['unmute'], f'{who}: geri açınca müzik geliyor')
             pg.close()
+
+        # Play before YouTube is ready (a slow phone: 2.5 s): the button shows it is loading, then the song starts by itself
+        pg = page(b, init + "localStorage.setItem('mockReady','2500');localStorage.setItem('dp.opts',JSON.stringify({sCin:0,sDrums:true}));", errors=errs)
+        pg.goto(url + '#e-smoke-on-the-water'); pg.wait_for_selector('.sheet svg'); pg.wait_for_timeout(300)
+        pg.locator('button.play').first.click(); pg.wait_for_timeout(200)
+        busy = pg.evaluate("document.querySelector('button.play').getAttribute('aria-busy')")
+        pg.wait_for_timeout(3500)
+        played = [e for e in pg.evaluate('__ylog') if e['ev'] == 'play']
+        cur = pg.evaluate('__dlDiag().cur') or {}
+        busy2 = pg.evaluate("document.querySelector('button.play').getAttribute('aria-busy')")
+        R.check(busy == 'true' and played and cur.get('mode') == 'song' and busy2 is None,
+                f'YouTube hazır olmadan Çal: düğme "yükleniyor" ({busy}), hazır olunca şarkı kendisi başlıyor ({len(played)} play, çalma: {cur.get("mode")})')
+        pg.locator('button.play').first.click(); pg.close()
+
+        # nothing goes over full scale: the app's own output chain, a big hit (crash, kick, snare, tom) with the drums at most
+        pg = page(b, errors=errs)
+        pg.goto(url + '#e-' + ex['id']); pg.wait_for_selector('.sheet svg')
+        pk = pg.evaluate("""async()=>{const sr=48000,oc=new OfflineAudioContext(2,sr*2,sr),B={};
+          for(const n of ['kick','snare-acc','hh-acc','crash','tom-floor']){const r=await fetch('sounds/'+n+'.mp3');B[n]=await oc.decodeAudioData(await r.arrayBuffer())}
+          const m=oc.createGain();m.gain.value=.7*1.78*2.5;m.connect(__dlOutChain(oc));
+          const hit=(n,t)=>{const s=oc.createBufferSource();s.buffer=B[n];s.connect(m);s.start(t)};
+          for(let k=0;k<6;k++){const t=.05+k*.25;hit('hh-acc',t);hit('kick',t);if(k%2)hit('snare-acc',t);if(k%3==0){hit('crash',t);hit('tom-floor',t)}}
+          const o=await oc.startRendering();let p=0;for(let c=0;c<2;c++)for(const v of o.getChannelData(c))p=Math.max(p,Math.abs(v));return p}""")
+        R.check(pk < .97, f'en yüksek davul + iPhone müzik dengesinde bile ses taşmıyor (tepe {pk:.3f})')
+        pg.close()
         b.close()
     R.check(not errs, f'sayfa hatası yok {errs[:2]}')
     return R

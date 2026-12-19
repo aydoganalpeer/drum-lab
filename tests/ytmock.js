@@ -8,7 +8,7 @@ window.__ylog=[];
   class Player{
     constructor(el,o){this.o=o;this.t=0;this.st=-1;this.at=0;this.rate=1;this.muted=false;
       const f=document.createElement('div');f.style.cssText='width:356px;height:200px;background:#333';(typeof el==='string'?document.getElementById(el):el).replaceWith(f);
-      setTimeout(()=>o.events.onReady&&o.events.onReady({target:this}),50);
+      setTimeout(()=>o.events.onReady&&o.events.onReady({target:this}),+(localStorage.getItem('mockReady')||50));   // mockReady: ms until ready (a slow phone)
       window.__ytTrue=()=>this._now();
       if(MSG){this.msg={t:0,recv:performance.now()};let last=0;let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
         const tick=()=>{const t=this._now(),late=rnd()<.15,d=late?150+rnd()*300:15+rnd()*45,due=Math.max(last,performance.now()+d);last=due;
