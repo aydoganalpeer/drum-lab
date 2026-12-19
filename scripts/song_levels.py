@@ -59,14 +59,78 @@ def level_bar(bar, sub, lv):
     return {k: ''.join(v) for k, v in out.items()} or None
 
 
+# Ladder B (19 Dec 2026, Alper showed a 5-level sheet of Teen Spirit: "bundan esinlen"; the method, not the sheet):
+#   B1  the groove in quarters WITH the cymbal: a quarter on the song's cymbal (open where the song's hi-hat is open on the
+#       beat: "loose"), kick + snare as level 1; a fill (the notes after the bar's last cymbal hit, three or more) in eighths
+#   B2  the groove in eighths: the song's cymbal, kick and snare on the eighths; a short fill (up to a beat and a half) as
+#       the song plays it, a longer one in eighths
+#   B3  the song's syncopated snare too (its 16ths), the kick still only on the eighths outside fills, flams kept; in a
+#       triplet line the notes on the eighths and eighth triplets
+#   B4  the song as written
+STYLE = {'teen-spirit': 'b'}
+NAMES_B = {1: T('Dörtlük hi-hat', 'Hi-hat in kwarten', 'Quarter-note hi-hat'),
+           2: T('Sekizlik groove', 'Groove in achtsten', 'Eighth-note groove'),
+           3: T('Trampette senkoplar', 'Syncopen op de snare', 'Syncopated snare'),
+           4: NAMES[4]}
+# bars written by hand for one song: {id: {bar index from 0: {level: bar}}}
+OVR = {'teen-spirit': {3: {   # the snare hits before the band: snare on the beats, kick on the "and"s
+    1: {'SN': 'x---x---x---x---', 'BD': '--x---x---x---x-'},
+    2: {'SN': 'x---x---x---x---', 'BD': '--x---x---x---x-', 'HH': '--o---o---o---o-'},
+    3: {'SN': 'f---f---f---f---', 'BD': '--x---x---x---x-', 'HH': '--o---o---o---o-'}}}}
+
+
+def level_bar_b(bar, sub, lv):
+    L = lanes(bar); W = 4 * sub; e8 = max(1, sub // 2)
+    hit = lambda k, i: k in L and i < len(L[k]) and L[k][i] not in '-' and L[k][i] != 'g'
+    cyms = [i for k in CYM for i in range(W) if hit(k, i)]
+    last = max(cyms) if cyms else -1
+    region = [i for i in range(last + 1, W) if any(hit(k, i) for k in DRUMS)]
+    fill0 = region[0] if len(region) >= 3 else W            # the fill starts here (W: no fill)
+    out = {}
+    put = lambda k, i, c='x': out.setdefault(k, ['-'] * W).__setitem__(i, c)
+    trip = sub % 3 == 0 and sub >= 6
+    for k in L:
+        for i in range(W):
+            if not hit(k, i): continue
+            c = L[k][i]; plain = c if (k == 'HH' and c in 'oh') or (k == 'RD' and c == 'b') or (k == 'SN' and c == 'c') else 'x'
+            if i >= fill0:                                   # the fill
+                if k == 'BD' and (i if lv < 3 else i % e8): continue   # the kick in a fill: on 1 only (B3: on the eighths)
+                short = W - fill0 <= sub * 3 // 2
+                if lv == 1 and i % e8: continue
+                if lv == 2 and not short and i % e8: continue
+                put(k, i, (c if c in 'fd' and lv >= 3 else plain) if k in DRUMS else plain); continue
+            if lv == 3:
+                if k == 'BD' and i % e8 and not (trip and i % (sub // 3) == 0): continue
+                if trip and i % e8 and i % (sub // 3): continue
+                put(k, i, c if c in 'fdo' or (k == 'RD' and c == 'b') else plain); continue
+            if lv == 2:
+                if i % e8: continue
+                put(k, i, plain); continue
+    if lv == 1:                                                # quarters: per beat, as level 2 of ladder A but loose
+        for b in range(4):
+            p, span = b * sub, range(b * sub, min((b + 1) * sub, fill0))
+            if p >= fill0: break
+            sn = any(hit(k, p) for k in DRUMS)
+            if sn: put('SN', p)
+            if hit('BD', p) or (b in (0, 2) and not sn and any(hit('BD', i) for i in span)): put('BD', p)
+            if hit('CR', p): put('CR', p)
+            elif any(hit('RD', i) for i in span): put('RD', p)
+            elif any(hit('HH', i) for i in span):
+                hh = [L['HH'][i] for i in span if hit('HH', i)]
+                put('HH', p, 'o' if (hit('HH', p) and L['HH'][p] == 'o') or (not hit('HH', p) and all(c == 'o' for c in hh)) else 'x')
+            elif hit('HF', p): put('HF', p)
+    return {k: ''.join(v) for k, v in out.items()} or None
+
+
 def level_lines(ex, lv):
-    out = []
+    out = []; st = STYLE.get(ex['id']); ov = OVR.get(ex['id'], {}); at = 0
     for l in ex['lines']:
         sub = l.get('sub', ex.get('sub', 4)); bars = []; prev = None
         for b in l['bars']:
-            if 'mr' in b: bars.append({'mr': b['mr']}); prev = None; continue
+            if 'mr' in b: bars.append({'mr': b['mr']}); prev = None; at += b['mr']; continue
             src = prev if b.get('sim') else b; prev = src
-            nb = level_bar(src, sub, lv)
+            nb = ov[at][lv] if at in ov and lv in ov[at] else (level_bar_b if st == 'b' else level_bar)(src, sub, lv)
+            at += 1
             if nb is None:
                 if bars and 'mr' in bars[-1]: bars[-1]['mr'] += 1
                 else: bars.append({'mr': 1})
@@ -97,7 +161,7 @@ def main(a):
         ex = E[i]; n0 = count(ex['lines'], ex); V = []
         for lv in (1, 2, 3):
             ls = level_lines(ex, lv); assert count(ls, ex) == n0, (i, lv)
-            V.append({'lv': lv, 'name': NAMES[lv], 'lines': ls})
+            V.append({'lv': lv, 'name': (NAMES_B if STYLE.get(i) == 'b' else NAMES)[lv], 'lines': ls})
         V.append({'lv': 4, 'name': NAMES[4], 'lines': ex['lines']})
         json.dump(V, open(ROOT / 'drafts' / 'levels' / f'{i}.json', 'w'), ensure_ascii=False, indent=1)
         print(i, n0, 'ölçü, 4 seviye ->', f'drafts/levels/{i}.json')
