@@ -77,6 +77,17 @@ def run():
                 d3 = pg.evaluate("__dlDir3()")
                 R.check(not d2['shown'] and d3['shown'], f'Moeller figürü çalarken tuvali geri alıyor ({d2}), durunca ders yine doğrudan gösteriyor ({d3})')
             pg.close()
+        # motion blur: with the animation clock moving 1/60 s a frame (a phone at 60 frames a second), the falling and
+        # rebounding stick leaves faint copies between its last two positions; none while it stands still at the top
+        pg = page(b, "window.__dlKeep3D=1;window.__dlLesT=0;", errors=errs)
+        pg.goto(url + '#t-baget-tutusu'); pg.wait_for_selector('.lescv'); pg.wait_for_timeout(9000)
+        pg.locator('.les').first.locator('.lesdots button').nth(5).click(); pg.wait_for_timeout(800)
+        pg.evaluate("window.__dlLesT=0.30;window.__run=1;(function f(){if(!window.__run)return;window.__dlLesT+=1/60;if(window.__dlLesT>1.1)window.__dlLesT=0.30;requestAnimationFrame(f)})()")
+        seen = max(pg.evaluate('__dlBlur()') or 0 for _ in range(40) if pg.wait_for_timeout(25) is None)
+        pg.evaluate("window.__run=0;window.__dlLesT=0.1"); pg.wait_for_timeout(600)
+        still = pg.evaluate('__dlBlur()')
+        R.check(seen >= 6 and still == 0, f'hızlı bagette hareket bulanıklığı var ({seen} kopya), dururken yok ({still})')
+        pg.close()
         a, c = shots['direct'], shots['copy']
         diff = ImageChops.difference(a.resize(c.size), c).convert('L')
         mean = sum(i * n for i, n in enumerate(diff.histogram())) / (c.size[0] * c.size[1])

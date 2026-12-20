@@ -439,3 +439,9 @@ Alper'in (Amsterdam'da davul öğretmeni) öğrencileri için davul pratik uygul
   çözümü de buydu (tek görünümde WebGL tuvalini doğrudan göstermek). Test: test_smooth (hizalı, resim kopyayla aynı, devir).
 - Aynı saatte: "Yanlışlıkla eski görünüme aldım." Eski görünümde geri dönüş yoktu (sadece #tasarim linki). Eski başlığa
   "✦ Yeni görünüm" düğmesi (`#newV`). Test: test_ui4.
+- 20 Aralık 13:10, Alper'in #teshis'i (iPhone, iOS 18.7): 3B çizim 559 kare, kare başına 1,7 ms, takılan kare %0, en uzun ara
+  21 ms, çözünürlük ×2. Telefon saniyede 60 kare kaçırmadan çiziyor. Ölçtük: hareket de her karede ilerliyor (duran ya da sıçrayan
+  kare yok; 3B kare farkları düzgün). Geriye kalan açıklama: hızlı baget bir kareden ötekine 3 cm'ye kadar yer değiştiriyor ve keskin
+  çizildiği için göz ayrı ayrı konumlar görüyor (kamera bunu bulanıklaştırır; referans videoda baget hareket ederken bulanık).
+  Bagete hareket bulanıklığı: son iki konumu arasında 6 silik kopya (eskisi daha silik), sadece ucu bir karede 0,25 in'den çok
+  gidince (hum.js `stick()`, `blur()`, kanca `__dlBlur`). Test: test_smooth. Alper'den: hâlâ kesikse kısa bir ekran kaydı.

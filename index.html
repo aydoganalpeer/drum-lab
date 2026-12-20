@@ -3166,7 +3166,7 @@ const quiet=()=>new Promise(r=>{const k=()=>FEED.size?setTimeout(k,250):r();k()}
 // each step of the 3D set-up waits for quiet, then a task; Play can be pressed in that gap (WebKit test, 19 Dec: the last step ran
 // 58 ms into a play), so quiet is checked again right before the step runs, in the same task
 const quiet3=()=>quiet().then(()=>new Promise(r=>setTimeout(r,0))).then(()=>FEED.size?quiet3():0);
-const stage3=()=>hum3d().then(m=>{if(!m)return null;if(m.setYield)m.setYield(quiet3);return quiet().then(()=>m.stage('')).then(x=>{if(x&&!S3.made)S3.made=performance.now();if(x)STG3=x.canvas;return x})}).catch(()=>null);
+const stage3=()=>hum3d().then(m=>{if(!m)return null;if(m.setYield)m.setYield(quiet3);return quiet().then(()=>m.stage('')).then(x=>{if(x&&!S3.made)S3.made=performance.now();if(x){STG3=x.canvas;window.__dlBlur=()=>x.blur?x.blur():0}return x})}).catch(()=>null);
 /* direct 3D (Alper 20 Dec 2026: "ders animasyonları hâlâ kare kare"): every figure drew the 3D picture by copying the one
    WebGL canvas into its own canvas each frame, and on iPhones that copy is slow. The lesson figure now shows the WebGL canvas
    itself, under its own canvas (cleared, so the notes drawn on it lie on top). Only while no other figure draws 3D: a figure

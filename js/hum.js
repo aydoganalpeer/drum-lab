@@ -177,12 +177,27 @@ function stick() {
   for (let i = 0; i < 46; i++) { const x = Math.random() * 64, w = .6 + Math.random() * 1.6; gg.fillStyle = `rgba(150,105,55,${.06 + Math.random() * .12})`; gg.fillRect(x, 0, w, 512) }
   const tex = new THREE.CanvasTexture(gc); tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = THREE.RepeatWrapping;
   const wood = new THREE.MeshStandardMaterial({ map: tex, roughness: .5, side: THREE.DoubleSide });
-  const body = new THREE.Mesh(new THREE.LatheGeometry(pr, 20), wood), g = new THREE.Group(); g.add(body);
+  const geo = new THREE.LatheGeometry(pr, 20), body = new THREE.Mesh(geo, wood), g = new THREE.Group(); g.add(body);
   g.userData = { body };
+  /* motion blur (Alper 20 Dec 2026: "hâlâ kare kare", while the phone drew 60 frames a second without a miss): a fast stick
+     moves up to 3 cm from one frame to the next and, drawn sharp, is seen as separate positions; a camera blurs it (the
+     sticks in the teacher's video are a smear when they move). So between where the stick was a frame ago and where it is,
+     faint copies of it, fainter the older they are; only when it moved more than 0.25 in at the tip within one frame. */
+  const NB = 6, ghosts = [];
+  for (let k = 0; k < NB; k++) {
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex, roughness: .5, side: THREE.DoubleSide, transparent: true, opacity: .42 * (k + 1) / (NB + 1), depthWrite: false }));
+    m.visible = false; m.renderOrder = 1; g.add(m); ghosts.push(m);
+  }
+  const place = (o, butt, tip) => { const d = tip.clone().sub(butt), L = d.length(); o.scale.set(1, L / 16, 1); o.position.copy(butt); o.quaternion.setFromUnitVectors(V3(0, 1, 0), d.normalize()) };
+  let pb = null, pt = null, pn = 0;
   g.set = (butt, tip) => { // from butt to tip (three coordinates)
-    const d = tip.clone().sub(butt), L = d.length(), u = d.clone().normalize();
-    body.scale.set(1, L / 16, 1); body.position.copy(butt); body.quaternion.setFromUnitVectors(V3(0, 1, 0), u);
+    const n = performance.now();
+    if (pt && pt.distanceToSquared(tip) < 1e-10 && pb.distanceToSquared(butt) < 1e-10) { if (n - pn > 30) ghosts.forEach(m => m.visible = false); pn = n; return } // the same pose again (a second view, or standing still)
+    const moved = pt ? pt.distanceTo(tip) : 0, show = !!pt && moved > .25 && n - pn < 120 && !window.__dlStill;
+    ghosts.forEach((m, k) => { m.visible = show; if (show) { const f = (k + 1) / (NB + 1); place(m, pb.clone().lerp(butt, f), pt.clone().lerp(tip, f)) } });
+    place(body, butt, tip); pb = butt.clone(); pt = tip.clone(); pn = n;
   };
+  g.blur = () => ghosts.filter(m => m.visible).length;   // test hook
   return g;
 }
 
@@ -438,5 +453,5 @@ export async function create(canvas, base) {
   }
   // the shaders are compiled now, while nothing plays (the app waits for that), not at the first frame of a play
   await YIELD(); try { R.compile(scene, camF) } catch (e) { }
-  return { pose, render, view, hand3, canvas, three: { scene, D, R, world, K } };
+  return { pose, render, view, hand3, canvas, blur: () => sR.blur() + sL.blur(), three: { scene, D, R, world, K } };
 }
