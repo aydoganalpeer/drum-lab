@@ -417,3 +417,12 @@ Alper'in (Amsterdam'da davul öğretmeni) öğrencileri için davul pratik uygul
   geri sekmesi gerçek sekme gibi: deriden en hızlı kalkar, tepede yavaşlar (eskiden düz S eğrisi); test "hep ortaya" vuruştan
   sonraki 30 ms'ye bakar (uç 30 ms'de 2 in kalkıyor).
 - Sıradakiler (gerçekçilik): ayaklar, hi-hat groove.
+
+## Akıcı çizim (20 Aralık 2026 sabah, Alper: "daha smooth olması lazım, step step gidiyor")
+- Sebep 1 (ölçüldü): Moeller figürü oynatıcının saatinden (`clock`, ses saati) çiziliyordu. iPhone'da ses saati ses tamponu kadar
+  basamaklı ilerler (10-20 ms, AirPods'la daha çok); ekran 60 karede çizerken bazı karelerde saat durur, sonrakinde atlar. Testte saat
+  21,3 ms basamaklı yapılınca karelerin %22'sinde figür duruyordu. Şimdi `vnow`: resimler için (ses için asla) saat basamaklar arasında
+  performance.now() ile sürer, gerçeğe her karede %8 çekilir, 0,15 s'den büyük fark hemen alınır. Duran kare 0.
+- Sebep 2 (olası, iPhone'da ölçülmedi): 3B resim her karede 2× çözünürlükte iki görüntü çizip 2D tuvale kopyalıyor; telefona ağır gelirse
+  kare düşer. Şimdi çözünürlük cihaza uyar (`Q3`): ortalama kare 18 ms'yi geçerse çeyrek adım düşer (en az 1), 8 ms altında yine
+  çıkar (en çok 2), değişiklikler arasında bekleme var. Dersler (`view`), el yakın çekimi (`hand3`) ve Moeller (`render`).

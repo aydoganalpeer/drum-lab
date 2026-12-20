@@ -63,6 +63,9 @@ Telefonda görülen her takılma bir teste döner. Motoru ya da ağır bir çizi
   göre), `frame` + `show` (ışık ve kaydırma), `showLine` / `peek` / `bgStep` (bölümler), `preRoll` (davulla başlayan şarkıda
   sayım), `vtime` (YouTube saatini düzgünleştirir), `stop` / `cutBus`.
 - `outLat()`: cihazın ses gecikmesi; sesler bu kadar erken planlanır.
+- Akıcı çizim (20 Aralık): `clock()` resimler için `vnow()` kullanır (ses saati iPhone'da 10-20 ms basamaklı; aralar
+  performance.now() ile doldurulur, saate yavaşça çekilir); 3B çözünürlük `Q3`/`d3(dpr)`/`q3` (kare 18 ms üstü düşür, 8 ms altı artır,
+  1-2). Test: `tests/test_smooth.py` (`__dlQ3`, `__dlQ3Cost`).
 - Reklamlar (20 Aralık): `track` şarkının gerçekten çaldığını izler (durum 1, `isAd` değil: `getVideoData`/`getDuration`, saat
   ilerliyor); `Y.cont` yoksa `schedY` ve `frameY` bekler. Sayımlı başlangıçta `preCheck` (açma sırasında şarkı görülmeli, istenince
   başlamalı), yoksa `adHold`, şarkı gelince `afterAd` baştan başlatır. Sahte oynatıcıda `mockAd` ('frozen:MS' | 'dur:MS'). Test: `tests/test_ads.py`.

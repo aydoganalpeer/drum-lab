@@ -2226,9 +2226,19 @@ function makePlayer(ex,full,style,hooks){
   function toggle(){if(S.on)stop();else if(Y.want){Y.want=false;busy(false)}else if(Y.mode)songGo();else start().catch(()=>stop())}
   // where the music is now, as heard (the same time the notes light up by): steps from the start of the playing line, with
   // the fraction to the next step; negative in the count-in. Read only (spec 5: the Moeller figure follows it).
+  /* the audio clock moves in steps of the device's audio buffer (iPhone 10-20 ms, more with AirPods): a picture drawn from
+     it every frame stands still on some frames and jumps on the next (Alper 20 Dec 2026: "daha smooth olması lazım, step
+     step gidiyor"). For pictures only (never for the sound) the clock is carried on with performance.now() between its
+     steps and pulled gently toward it; a jump of more than 0.15 s is taken at once. Test: tests/test_smooth.py. */
+  let VC=null;
+  function vnow(){const c=ctx.currentTime,p=performance.now()/1000;
+    if(!VC||VC.ctx!==ctx){VC={ctx,a:c,p};return c}
+    const e=VC.a+(p-VC.p),d=c-e;
+    if(Math.abs(d)>.15){VC.a=c;VC.p=p;return c}
+    VC.a=e+d*.08;VC.p=p;return VC.a}
   function clock(){
     if(!S.on||!ctx||Y.mode)return null;
-    const now=ctx.currentTime-outLat(),q=S.q;let i=0;while(i+1<q.length&&q[i+1].t<=now)i++;
+    const now=vnow()-outLat(),q=S.q;let i=0;while(i+1<q.length&&q[i+1].t<=now)i++;
     const a=q[i],b=q[i+1];if(!a||a.t>now)return null;
     // the next step is queued only LOOK ahead: until then its time comes from the tempo
     const X0=a.ci?{sub:a.sub}:(ex.L[a.line].x||ex),dur=b?b.t-a.t:60/S.bpm/X0.sub,f=Math.max(0,Math.min(.999,(now-a.t)/dur));
@@ -3095,7 +3105,7 @@ const MOE=(()=>{
       if(H3&&SLOW3)set3();
       if(H3){
         const fit=H3.pose({hip:HIP,shoulders:[0,SHY+BR[1],ZS+BR[2]],head:nod(u),seat:B.seat,R,L:Lh,hh,curlSign:1,legs:{1:{knee:B.knee(1),ankle:B.ankle(1),toe:B.toe(1)},'-1':{knee:B.knee(-1),ankle:B.ankle(-1),toe:B.toe(-1)}}});
-        feedAll();const t0=performance.now();H3.render({W,H:Hh,Hf,mir,wide:hh,dpr});g.drawImage(H3.canvas,0,0,W,Hh);if(window.__dlHum)window.__dlHum(u,fit);
+        feedAll();const t0=performance.now();H3.render({W,H:Hh,Hf,mir,wide:hh,dpr:d3(dpr)});g.drawImage(H3.canvas,0,0,W,Hh);if(window.__dlHum)window.__dlHum(u,fit);
         if(u!=null)time3(performance.now()-t0);g.fillStyle='#141417';g.fillRect(0,Hf,W,6);
         g.font='700 11px system-ui,sans-serif';g.fillStyle='#c9c9cf';g.fillText(T('moeSide').toUpperCase(),10,Hf+24);
       }else{
@@ -3154,7 +3164,17 @@ const quiet=()=>new Promise(r=>{const k=()=>FEED.size?setTimeout(k,250):r();k()}
 const quiet3=()=>quiet().then(()=>new Promise(r=>setTimeout(r,0))).then(()=>FEED.size?quiet3():0);
 const stage3=()=>hum3d().then(m=>{if(!m)return null;if(m.setYield)m.setYield(quiet3);return quiet().then(()=>m.stage('')).then(x=>{if(x&&!S3.made)S3.made=performance.now();return x})}).catch(()=>null);
 const on3d=()=>!SLOW3&&LS.get('moe.3d',true);
-function time3(dt){S3.live=performance.now();if(window.__dlKeep3D)return;S3.a=S3.a*.9+dt*.1;if(dt>120&&FEED.size)S3.big++;if((++S3.n>40&&S3.a>45)||S3.big>=3)SLOW3=true}
+// the 3D picture's resolution follows the device (20 Dec 2026, "step step gidiyor"): a frame over 18 ms on average (render
+// and copy) lowers it a quarter step (down to 1 pixel to the point), under 8 ms raises it again (up to 2), with a pause
+// between changes; a slow phone draws a little softer but smooth instead of dropping frames. Q3 is the pixel ratio;
+// d3(dpr) what a figure asks for. Tests: __dlQ3() reads it, __dlQ3Cost adds milliseconds to each frame.
+const Q3M=Math.min(2,window.devicePixelRatio||1),Q3S={e:0,cd:0};let Q3=Q3M;
+const d3=dpr=>Math.min(dpr||Q3M,Q3);
+window.__dlQ3=()=>({q:Q3,max:Q3M,e:+Q3S.e.toFixed(1)});
+function q3(dt){if(window.__dlStill||(window.__dlKeep3D&&window.__dlQ3Cost==null))return;dt+=window.__dlQ3Cost||0;
+  Q3S.e=Q3S.e?Q3S.e*.8+dt*.2:dt;if(Q3S.cd>0){Q3S.cd--;return}
+  if(Q3S.e>18&&Q3>1){Q3=Math.max(1,Q3-.25);Q3S.cd=20}else if(Q3S.e<8&&Q3<Q3M){Q3=Math.min(Q3M,Q3+.25);Q3S.cd=90}}
+function time3(dt){q3(dt);S3.live=performance.now();if(window.__dlKeep3D)return;S3.a=S3.a*.9+dt*.1;if(dt>120&&FEED.size)S3.big++;if((++S3.n>40&&S3.a>45)||S3.big>=3)SLOW3=true}
 const LES=(()=>{
   const M=MOE.lib,{add,sub,mul,dot,cross,len,unit,arm,SH,HIP,B,SHY,ZS,W0,SNR,SND}=M;
   const FL=-24,D=Math.PI/180;
@@ -3304,7 +3324,7 @@ const LES=(()=>{
     const br=M.br();return {hip:HIP,shoulders:[0,SHY+br[1],ZS+br[2]],seat:B.seat,yaw:m.yaw,R:m.R['1'],L:m.R['-1'],legs,show:sh,ped,sticks:!m.rest,hhTop:m.feet?hhTop(m.feet[-1].p):KIT.hh.c[1]}}
   // the picture: the 3D stage when it is there and on, else the 2D drawing
   function paint(g,V,m,hide,W,Hh,dpr,S3D){
-    if(S3D&&on3d()){const fit=S3D.pose(st3(m,hide));if(window.__dlLes3)window.__dlLes3(fit);feedAll();const t0=performance.now();S3D.view(V.c3,W,Hh,dpr);g.drawImage(S3D.canvas,0,0,W,Hh);time3(performance.now()-t0);return true}
+    if(S3D&&on3d()){const fit=S3D.pose(st3(m,hide));if(window.__dlLes3)window.__dlLes3(fit);feedAll();const t0=performance.now();S3D.view(V.c3,W,Hh,d3(dpr));g.drawImage(S3D.canvas,0,0,W,Hh);time3(performance.now()-t0);return true}
     build(V,m,hide).sort((a,b)=>a.d-b.d).forEach(x=>x.f(g));return false}
   // ---- notes drawn over the picture
   const NC='#6cc6ff';
@@ -3420,7 +3440,7 @@ const LES=(()=>{
     let pos;
     if(S3D&&on3d()&&st.cam3){ // the 3D drummer's own right hand on its stick, close up (the grip of media/grip.json)
       const m=model(0,0,false,null),s3=st3(m,new Set(Object.keys(KIT).concat(['pedals','legR','legL'])));s3.tight=tight;S3D.pose(s3);
-      feedAll();const cm=window.__dlHandCam||st.cam3,t0=performance.now(),sc=S3D.hand3({az:cm[0],el:cm[1],dist:cm[2]},m.R['1'],W,Hh,dpr);g.drawImage(S3D.canvas,0,0,W,Hh);time3(performance.now()-t0);pos=n=>sc[n];
+      feedAll();const cm=window.__dlHandCam||st.cam3,t0=performance.now(),sc=S3D.hand3({az:cm[0],el:cm[1],dist:cm[2]},m.R['1'],W,Hh,d3(dpr));g.drawImage(S3D.canvas,0,0,W,Hh);time3(performance.now()-t0);pos=n=>sc[n];
       if(tight&&st.anim==='tight'){g.strokeStyle=HC.bad;g.lineWidth=4;g.strokeRect(2,2,W-4,Hh-4)}
     }else{
       const V=camView(st.cam[0],st.cam[1],W,Hh,handPts(hd,st.wide).map(q=>rollX(q,roll)),false);
