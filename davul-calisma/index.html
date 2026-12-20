@@ -562,7 +562,7 @@ const LIB=[
  {id:'para',n:"Paradiddle · 16'lık",bpm:80,src:'16s>/R 16s/L 16s/R 16s/R 16s>/L 16s/R 16s/L 16s/L 16s>/R 16s/L 16s/R 16s/R 16s>/L 16s/R 16s/L 16s/L',hint:'Aksanı tek hareketle düşür, tap\'ler aynı yükseklikten.'},
  {id:'time',n:'Swing time · ride, 2 ve 4 hi-hat',bpm:120,sw:true,src:'qr 8rf 8r qr 8rf 8r',hint:'Ride üst çizgide, hi-hat ayak çizginin altında.'}
 ];
-const KEY={s:'c/5',k:'f/4',h:'g/5/x2',f:'d/4/x2',r:'f/5/x2',c:'a/5/x2',t:'e/5',l:'a/4',x:'c/5/x3',v:'c/5/x2',w:'e/5/x2',u:'a/4/x2'};
+const KEY={s:'c/5',k:'f/4',h:'g/5/x2',f:'d/4/x2',r:'f/5/x2',c:'a/5/x2',t:'e/5',m:'d/5',l:'a/4',x:'c/5/x3',v:'c/5/x2',w:'e/5/x2',u:'a/4/x2'};
 
 /* ---------- durum ---------- */
 let S={week:1,tests:{}};
@@ -624,7 +624,7 @@ async function kitDecode(){
 function kitUI(){const el=document.getElementById('kitSt');if(!el)return;el.textContent=KIT.state==='ok'?'Davul sesi: gerçek caz seti (Virtuosity Drums).':KIT.state==='err'?'Gerçek davul sesleri yüklenemedi, yedek sentez sesler çalıyor.':'Davul sesleri yükleniyor…'}
 function kitHit(type,t,v,o){
  if(!KIT.ok)return false;let k=type,rate=1;
- if(type==='tom')k=(o.f||200)>=160?'tomh':'toml';
+ if(type==='tom'){const f=o.f||200;k=f>=160?'tomh':'toml';if(f>=160&&f<190)rate=.84}
  else if(type==='xs'){const f=o.f||1400;if(f<1400){k='xt';if(f>=1100)rate=1.3}}
  const m=KMAP[k];if(!m)return false;
  const e=m.find(x=>v<x[0])||m[m.length-1];let n=e[1];
@@ -741,7 +741,7 @@ function formProg(){
 }
 
 /* ---------- egzersiz ---------- */
-function parseBar(str){return str.trim().split(/\s+/).map(tok=>{const m=tok.match(/^(t|p)?(w|h|q|8|16|32)(\.?)([skhfrctlxvwu-]*)([>^~(o*%=_]*)(?:\/([RL]))?$/);if(!m)return null;let d={w:96,h:48,q:24,'8':12,'16':6,'32':3}[m[2]]*(m[3]?1.5:1);const tp=m[1]==='t',q5=m[1]==='p';if(tp)d=d*2/3;if(q5)d=d*4/5;const md=m[5]||'';return {d,tp,q5,n:m[4]==='-'||!m[4]?[]:[...m[4]],a:md.includes('^')?2:md.includes('>')?1:0,z:md.includes('~'),gh:md.includes('('),o:md.includes('o'),fl:md.includes('*'),dr:md.includes('%'),ro:md.includes('='),ti:md.includes('_'),st:m[6]||''}}).filter(Boolean)}
+function parseBar(str){return str.trim().split(/\s+/).map(tok=>{const m=tok.match(/^(t|p)?(w|h|q|8|16|32)(\.?)([skhfrctlmxvwu-]*)([>^~(o*%=_]*)(?:\/([RL]))?$/);if(!m)return null;let d={w:96,h:48,q:24,'8':12,'16':6,'32':3}[m[2]]*(m[3]?1.5:1);const tp=m[1]==='t',q5=m[1]==='p';if(tp)d=d*2/3;if(q5)d=d*4/5;const md=m[5]||'';return {d,tp,q5,n:m[4]==='-'||!m[4]?[]:[...m[4]],a:md.includes('^')?2:md.includes('>')?1:0,z:md.includes('~'),gh:md.includes('('),o:md.includes('o'),fl:md.includes('*'),dr:md.includes('%'),ro:md.includes('='),ti:md.includes('_'),st:m[6]||''}}).filter(Boolean)}
 function parseSeq(s){const o=[];let acc=0;for(const c of s){if(c==='>'){acc=1;continue}o.push({h:c,a:acc});acc=0}return o}
 function fixRuns(arr){let i=0;while(i<arr.length){if(arr[i].h==='L'&&!arr[i].a){let j=i;while(j<arr.length&&arr[j].h==='L'&&!arr[j].a)j++;if(j-i>=3)for(let k=i;k<j;k++)arr[k].h=(k-i)%2?'R':'L';i=j}else i++}}
 function skelSets(){if(es.cust)return es.cust.map(a=>new Set(a));const m={A:[SK.A],B:[SK.B],C:[SK.C],D:[SK.D],AB:[SK.A,SK.B],R:[es.rand]}[es.sk]||[SK.A];return m.map(a=>new Set(a))}
@@ -1064,9 +1064,9 @@ function sVol(){if(SP.gN){SP.gN.gain.value=sst.vN/100;SP.gC.gain.value=sst.vC/10
 function trGraph(){if(TR.src||!A.ctx||!TR.el)return;try{const c=A.ctx;TR.src=c.createMediaElementSource(TR.el);const up=c.createGain();up.channelCount=2;up.channelCountMode='explicit';up.channelInterpretation='speakers';const sp=c.createChannelSplitter(2),mg=c.createChannelMerger(2);TR.gL=c.createGain();TR.gR=c.createGain();TR.gT=c.createGain();TR.src.connect(up);up.connect(sp);sp.connect(TR.gL,0);sp.connect(TR.gR,1);TR.gL.connect(mg,0,0);TR.gR.connect(mg,0,1);mg.connect(TR.gT);TR.gT.connect(c.destination);sVol()}catch(e){console.warn(e)}}
 const setPP=el=>{try{el.preservesPitch=true;el.webkitPreservesPitch=true;el.mozPreservesPitch=true}catch(e){}};
 function playSoloEv(ev,t,spb){const n=ev.n;if(!n.length)return;let v=ev.a===2?1:ev.a===1?.92:.5;if(ev.gh)v=.15;
- const one=(x,tt,vv)=>{switch(x){case 's':hit(ev.z?'bz':'sn',tt,vv);break;case 'k':hit('kick',tt,Math.max(.55,vv));break;case 'h':hit(ev.o?'hho':'hhc',tt,Math.max(.35,vv));break;case 'f':hit(ev.o?'hhfo':'hh',tt,.75);break;case 'r':hit('ride',tt,Math.max(.5,vv));break;case 'c':hit('crash',tt,1);break;case 't':hit('tom',tt,vv,{f:210});break;case 'l':hit('tom',tt,vv,{f:115});break;case 'x':hit('rim',tt,Math.max(.8,vv));break;case 'v':hit('xs',tt,Math.max(.6,vv),{f:1500});break;case 'w':hit('xs',tt,Math.max(.6,vv),{f:1150});break;case 'u':hit('xs',tt,Math.max(.6,vv),{f:880});break}};
+ const one=(x,tt,vv)=>{switch(x){case 's':hit(ev.z?'bz':'sn',tt,vv);break;case 'k':hit('kick',tt,Math.max(.55,vv));break;case 'h':hit(ev.o?'hho':'hhc',tt,Math.max(.35,vv));break;case 'f':hit(ev.o?'hhfo':'hh',tt,.75);break;case 'r':hit('ride',tt,Math.max(.5,vv));break;case 'c':hit('crash',tt,1);break;case 't':hit('tom',tt,vv,{f:210});break;case 'm':hit('tom',tt,vv,{f:165});break;case 'l':hit('tom',tt,vv,{f:115});break;case 'x':hit('rim',tt,Math.max(.8,vv));break;case 'v':hit('xs',tt,Math.max(.6,vv),{f:1500});break;case 'w':hit('xs',tt,Math.max(.6,vv),{f:1150});break;case 'u':hit('xs',tt,Math.max(.6,vv),{f:880});break}};
  const hand=n.filter(x=>x!=='k'&&x!=='f');
- const gx=hand.find(x=>'stlxvwu'.includes(x))||hand[0];
+ const gx=hand.find(x=>'stmlxvwu'.includes(x))||hand[0];
  if(ev.fl&&gx)one(gx,t-.024,v*.32);
  if(ev.dr&&gx){one(gx,t-.054,v*.26);one(gx,t-.028,v*.3)}
  if(ev.ro){const dur=Math.max(.06,ev.d/24*spb),cnt=Math.max(3,Math.round(dur/.03));n.forEach(x=>{if(x==='k'||x==='f'){one(x,t,v);return}for(let i=0;i<cnt;i++){const tt=t+i*dur/cnt,vv=(i?.4:.8)*Math.max(v,.6);if(x==='s')hit('rs',tt,vv);else one(x,tt,vv)}});return}
@@ -1198,7 +1198,7 @@ function drawSoloBar(VF,c,st,bar,bi){
    if(ev.st){const an=new VF.Annotation(ev.st);an.setVerticalJustification(VF.Annotation.VerticalJustify.BOTTOM);an.setFont('Arial',12,ev.a?'bold':'normal');n.addModifier(an,0)}
    if(ev.ro){if(d>=96){const an=new VF.Annotation('roll');an.setVerticalJustification(VF.Annotation.VerticalJustify.TOP);an.setFont('Arial',12,'italic');n.addModifier(an,0)}else n.addModifier(new VF.Tremolo(3),0)}
    if(ev.gh&&!SO.d.noPar)try{if(keys.length===1)VF.Parenthesis.buildAndAttach([n]);else ev.n.forEach((x,i)=>{if('stl'.includes(x)){n.addModifier(new VF.Parenthesis(VF.Modifier.Position.LEFT),i);n.addModifier(new VF.Parenthesis(VF.Modifier.Position.RIGHT),i)}})}catch(e){}
-   if(ev.fl||ev.dr){let hi=ev.n.findIndex(x=>'stlxvwu'.includes(x));if(hi<0)hi=ev.n.findIndex(x=>x!=='k'&&x!=='f');const gk=[keys[hi<0?0:hi]];const gs=ev.fl?[new VF.GraceNote({keys:gk,duration:'8',slash:true,clef:'percussion'})]:[new VF.GraceNote({keys:gk,duration:'16',clef:'percussion'}),new VF.GraceNote({keys:gk,duration:'16',clef:'percussion'})];const g=new VF.GraceNoteGroup(gs,true);if(ev.dr)g.beamNotes();n.addModifier(g,0)}}
+   if(ev.fl||ev.dr){let hi=ev.n.findIndex(x=>'stmlxvwu'.includes(x));if(hi<0)hi=ev.n.findIndex(x=>x!=='k'&&x!=='f');const gk=[keys[hi<0?0:hi]];const gs=ev.fl?[new VF.GraceNote({keys:gk,duration:'8',slash:true,clef:'percussion'})]:[new VF.GraceNote({keys:gk,duration:'16',clef:'percussion'}),new VF.GraceNote({keys:gk,duration:'16',clef:'percussion'})];const g=new VF.GraceNoteGroup(gs,true);if(ev.dr)g.beamNotes();n.addModifier(g,0)}}
   n.setAttribute('id','s'+bi+'_'+ei);return n});
  const ps=[];{let q=0;evs.forEach(e=>{ps.push(q);q+=e.d})}
  const tups=[];let i=0;while(i<evs.length){const e=evs[i];if(e.tp||e.q5){const p0=ps[i],u=e.q5?24:(Math.abs(p0%24)<.01&&e.d>7.9?24:12);let s=0,j=i;while(j<evs.length&&(evs[j].tp||evs[j].q5)){s+=evs[j].d;j++;const r=(p0+s)%u;if(s>=Math.min(u,e.d*3)-.01&&(r<.01||u-r<.01))break}const grp=notes.slice(i,j);if(grp.length>1){const same=evs.slice(i,j).every(x=>Math.abs(x.d-e.d)<.01&&x.n.length);tups.push(new VF.Tuplet(grp,e.q5?{num_notes:5,notes_occupied:4,bracketed:false}:{num_notes:3,notes_occupied:2,bracketed:!same}))}i=Math.max(j,i+1)}else i++}
@@ -1252,7 +1252,7 @@ function renderSoloUI(){
  $('oNote').textContent=d.note||'';$('oNote').hidden=!d.note;
  const isTr=d.c==='tr';Q('#v-solo .otr').forEach(e=>e.hidden=!isTr);if(!isTr&&sst.tap==='al')sst.tap='loop';
  $('oSwW').hidden=!!d.st;$('oOstW').hidden=!d.ms;$('oFeetW').hidden=isDr||!(d.ft.k.length||d.ft.h.length);$('oTimeL').textContent=d.tm?'Boş ölçülerde (/) groove çalsın':'Kayıt yokken grup ölçülerinde ride';
- $('oCr').textContent=isDr?'Kaynak: Ari Hoenig, Rhythm Training. Aksanlı notalar grubun notaları, aksansız olanlar dizdeki hafif vuruşlar. Yüksek klik her cümlenin 1. ölçüsünü gösterir.':(isTr?'Transkripsiyon: ':'Kaynak: ')+d.by+'. Anahtar: ⊗ rimshot · trampette x cross-stick, tomlarda x kenar · hi-hat üstte (çubuk), altta (ayak) · o açık · üç çizgi roll · küçük nota flam ya da drag · yay bağ (ikinci nota çalınmaz) · / boş ölçü, zamanı tut.';
+ $('oCr').textContent=isDr?'Kaynak: Ari Hoenig, Rhythm Training. Aksanlı notalar grubun notaları, aksansız olanlar dizdeki hafif vuruşlar. Yüksek klik her cümlenin 1. ölçüsünü gösterir.':(isTr?'Transkripsiyon: ':'Kaynak: ')+d.by+'. Anahtar: tomlar üstten aşağı: tom (en üst boşluk), orta tom (2. çizgi), floor tom (alttan 2. boşluk) · ⊗ rimshot · trampette x cross-stick, tomlarda x kenar · hi-hat üstte (çubuk), altta (ayak) · o açık · üç çizgi roll · küçük nota flam ya da drag · yay bağ (ikinci nota çalınmaz) · / boş ölçü, zamanı tut.';
  if(sst.loop&&sst.loop[1]>=SO.bars.length)sst.loop=null;oSel=null;
  Q('#oTap button').forEach(b=>b.classList.toggle('on',b.dataset.t===sst.tap));
  ['T','L','R','N','C'].forEach(k=>{$('oV'+k).value=String(sst['v'+k]);$('oV'+k+'o').textContent=sst['v'+k]});
