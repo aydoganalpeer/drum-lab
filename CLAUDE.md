@@ -65,7 +65,8 @@ Telefonda görülen her takılma bir teste döner. Motoru ya da ağır bir çizi
 - `outLat()`: cihazın ses gecikmesi; sesler bu kadar erken planlanır.
 - Akıcı çizim (20 Aralık): `clock()` resimler için `vnow()` kullanır (ses saati iPhone'da 10-20 ms basamaklı; aralar
   performance.now() ile doldurulur, saate yavaşça çekilir); 3B çözünürlük `Q3`/`d3(dpr)`/`q3` (kare 18 ms üstü düşür, 8 ms altı artır,
-  1-2). Test: `tests/test_smooth.py` (`__dlQ3`, `__dlQ3Cost`).
+  1-2). Ortak 3B tuval belgede (`canvas.stage3`); hareketli ders figürü onu doğrudan gösterir (`dir3`/`copy3`/`hide3`, `OWN3`,
+  `DIR3`), diğer figürler kopyalar. #teshis'te "3B çizim" (`F3`). Test: `tests/test_smooth.py` (`__dlQ3`, `__dlQ3Cost`, `__dlDir3`).
 - Reklamlar (20 Aralık): `track` şarkının gerçekten çaldığını izler (durum 1, `isAd` değil: `getVideoData`/`getDuration`, saat
   ilerliyor); `Y.cont` yoksa `schedY` ve `frameY` bekler. Sayımlı başlangıçta `preCheck` (açma sırasında şarkı görülmeli, istenince
   başlamalı), yoksa `adHold`, şarkı gelince `afterAd` baştan başlatır. Sahte oynatıcıda `mockAd` ('frozen:MS' | 'dur:MS'). Test: `tests/test_ads.py`.

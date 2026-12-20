@@ -25,6 +25,12 @@ def run(quick=False):
         R.check(pg.evaluate("document.body.classList.contains('ui4')"), 'varsayılan: yeni görünüm')
         pg.goto(url + '#tasarim-kapat'); pg.wait_for_timeout(1200)
         R.check(not pg.evaluate("document.body.classList.contains('ui4')"), '#tasarim-kapat eski görünümü açar')
+        # the old look has a way back (Alper 20 Dec 2026 switched to it by accident and found none)
+        nv = pg.locator('#newV')
+        R.check(nv.is_visible() and 'Yeni görünüm' in nv.inner_text(), f'eski görünümde "Yeni görünüm" düğmesi var ({nv.inner_text() if nv.count() else None})')
+        nv.click(); pg.wait_for_timeout(1500)
+        R.check(pg.evaluate("document.body.classList.contains('ui4')") and not pg.locator('#newV').is_visible(), 'düğme yeni görünüme döndürüyor')
+        pg.goto(url + '#tasarim-kapat'); pg.wait_for_timeout(1200)
         R.check(not pg.locator('#tabs4').is_visible(), 'eski görünümde sekme yok')
 
         pg.goto(url + '#tasarim'); pg.wait_for_timeout(1500)

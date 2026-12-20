@@ -4,7 +4,9 @@
    move in 21.3 ms steps (1024 samples at 48 kHz). The Moeller figure, drawn from the player's clock every frame, must
    still move on every frame: no frame where it stands still, no frame where it jumps twice as far.
 2. The 3D picture's resolution follows the device: frames that cost too much (__dlQ3Cost adds milliseconds) lower it to
-   1 pixel to the point instead of dropping frames."""
+   1 pixel to the point instead of dropping frames.
+3. The moving lesson figure shows the 3D canvas itself instead of copying it every frame (slow on iPhones): in its box,
+   aligned, the same picture; a figure that copies takes the canvas back."""
 from playwright.sync_api import sync_playwright
 from common import Report, launch, page, server
 
@@ -48,9 +50,37 @@ def run():
         f3 = pg.evaluate('__dlF3()')
         pg.goto(url + '#teshis'); pg.wait_for_timeout(500)
         txt = pg.locator('main, body').first.inner_text()
-        R.check(st and st['in'] and st['w'] <= 1 and st['op'] == '0' and st['pe'] == 'none' and f3['n'] > 5 and '3B çizim' in txt,
-                f'3B tuval sayfada ve görünmez ({st}); 3B kareler teşhis sayfasında ({f3["n"]} kare)')
+        hid = st and st['w'] <= 1 and st['op'] == '0'
+        R.check(st and st['in'] and st['pe'] == 'none' and (hid or st['op'] == '1') and f3['n'] > 5 and '3B çizim' in txt,
+                f'3B tuval sayfada (görünmez ya da bir ders figüründe doğrudan: {st}); 3B kareler teşhis sayfasında ({f3["n"]} kare)')
         pg.close()
+
+        # direct 3D: the moving lesson figure shows the WebGL canvas itself under its own (see-through) canvas, no copy;
+        # the picture is the same as the copied one; a figure that copies (Moeller, under the exercise) takes it back
+        import io
+        from PIL import Image, ImageChops
+        shots = {}
+        for mode in ('direct', 'copy'):
+            pg = page(b, "window.__dlKeep3D=1;window.__dlLesT=0.9;" + ("window.__dlNoDirect3=1;" if mode == 'copy' else ''), errors=errs)
+            pg.goto(url + '#t-baget-tutusu'); pg.wait_for_selector('.lescv'); pg.wait_for_timeout(9000)
+            pg.locator('.les').first.locator('.lesdots button').nth(5).click(); pg.wait_for_timeout(1500)
+            d = pg.evaluate("__dlDir3()")
+            al = pg.evaluate("(()=>{const c=document.querySelector('canvas.stage3'),v=document.querySelector('.lescv'),a=c.getBoundingClientRect(),b=v.getBoundingClientRect();return {inBox:v.parentNode.contains(c),dx:Math.abs(a.x-b.x)+Math.abs(a.y-b.y),dw:Math.abs(a.width-b.width)+Math.abs(a.height-b.height),clear:v.classList.contains('d3')}})()")
+            shots[mode] = Image.open(io.BytesIO(pg.locator('.lescv').first.screenshot())).convert('RGB')
+            if mode == 'direct':
+                R.check(d['shown'] and d['own'] and al['inBox'] and al['dx'] < 1 and al['dw'] < 1 and al['clear'],
+                        f'hareketli ders adımında 3B tuval doğrudan görünüyor, ders kutusunda ve hizalı ({d}, {al})')
+                # the Moeller figure under the exercise plays: it copies, so it takes the canvas back; after it the lesson shows it again
+                pg.locator('figure.fig button.play').first.click(); pg.wait_for_timeout(1500)
+                d2 = pg.evaluate("__dlDir3()")
+                pg.locator('figure.fig button.play').first.click(); pg.wait_for_timeout(1500)
+                d3 = pg.evaluate("__dlDir3()")
+                R.check(not d2['shown'] and d3['shown'], f'Moeller figürü çalarken tuvali geri alıyor ({d2}), durunca ders yine doğrudan gösteriyor ({d3})')
+            pg.close()
+        a, c = shots['direct'], shots['copy']
+        diff = ImageChops.difference(a.resize(c.size), c).convert('L')
+        mean = sum(i * n for i, n in enumerate(diff.histogram())) / (c.size[0] * c.size[1])
+        R.check(a.size == c.size and mean < 6, f'doğrudan gösterilen resim kopyalananla aynı (ortalama fark {mean:.1f}/255)')
         b.close()
     R.check(not errs, f'sayfa hatası yok {errs[:2]}')
     return R

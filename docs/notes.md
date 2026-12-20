@@ -432,3 +432,10 @@ Alper'in (Amsterdam'da davul öğretmeni) öğrencileri için davul pratik uygul
   Ortak tuval (`stage`) hiç belgeye eklenmemişti. Şimdi görünmez olarak ekleniyor (`canvas.stage3`, 1 px, opacity 0). Doğrulamak
   için `#teshis`'te "3B çizim" satırı: kare sayısı, kare başına çizim+kopya süresi, 25 ms'den uzun ara yüzdesi, en uzun ara,
   çözünürlük (`F3`, `__dlF3`). Alper'den: ders animasyonunu 10 sn izleyip #teshis ekran görüntüsü.
+- 20 Aralık 12:15, Alper: "Hâlâ kare kare" (sayıları göndermedi). Kopyayı tümden kaldırdık: hareketli ders figürü artık WebGL
+  tuvalinin kendisini gösterir (`dir3`: tuval ders kutusuna, kendi 2B tuvalinin altına konur; 2B tuval `.d3` ile şeffaf, notlar
+  üstte). Kopyalayan başka bir figür (Moeller, egzersiz altındaki ayaklar) çizmeden önce tuvali geri alır (`copy3`), ders bir kez
+  kopyayla çizer; son kopyadan 0,25 s sonra yine doğrudan. Statik adımlar kopyayla (bir kez). Construct 3'ün Safari/Firefox
+  çözümü de buydu (tek görünümde WebGL tuvalini doğrudan göstermek). Test: test_smooth (hizalı, resim kopyayla aynı, devir).
+- Aynı saatte: "Yanlışlıkla eski görünüme aldım." Eski görünümde geri dönüş yoktu (sadece #tasarim linki). Eski başlığa
+  "✦ Yeni görünüm" düğmesi (`#newV`). Test: test_ui4.

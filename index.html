@@ -68,6 +68,7 @@ a{color:inherit}
   <nav class="tabs4" id="tabs4" aria-label="Drum Lab"></nav>
   <div class="hr"><a class="modeb guideb" id="guideB" href="#rehber" hidden>📖</a><a class="modeb" id="modeB" href="#mod" hidden></a>
   <button class="setb" id="setB" type="button"></button>
+  <a class="modeb newv" id="newV" href="#tasarim" hidden></a>
   <div class="langs" role="group" aria-label="Dil / Taal / Language">
     <button data-l="nl" aria-pressed="false">NL</button><button data-l="en" aria-pressed="false">EN</button><button data-l="tr" aria-pressed="false">TR</button>
   </div></div>
@@ -548,7 +549,7 @@ body.hasfab{padding-bottom:86px}
 .first span{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--red);border-radius:12px;padding:3px 10px}
 .firstb{margin-left:8px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#fff;background:var(--red);border-radius:10px;padding:2px 8px;vertical-align:middle}
 .vidb{margin:18px 0}.vidb video{display:block;width:100%;max-width:420px;border-radius:14px;background:#000}.vch{margin:10px 0 0}
-.les{margin:8px 0 22px;border-radius:16px;background:var(--hw);color:#f3f3f3;padding:10px}.lescv{display:block;width:100%;border-radius:12px;background:#1b1b1f}
+.les{margin:8px 0 22px;border-radius:16px;background:var(--hw);color:#f3f3f3;padding:10px}.lescv{display:block;width:100%;border-radius:12px;background:#1b1b1f}.lescv.d3{background:transparent}
 .lestx{padding:12px 6px 4px}.lestx h3{margin:0 0 6px;font-size:19px}.lestx p{margin:0;font-size:16px;line-height:1.45;color:#dcdce0;min-height:4.4em}
 .lesnav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 4px 4px}.lesnav .newr:disabled{opacity:.35}
 .lesdots{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;padding:6px 0 2px}.lesnav .newr{white-space:nowrap}.lesdots button{width:11px;height:11px;padding:0;border-radius:6px;border:0;background:#55555c}.lesdots button[aria-current]{background:var(--red);width:22px}
@@ -2290,7 +2291,7 @@ const U4T={resume:{tr:'Kaldığın yerden',nl:'Verder waar je was',en:'Pick up w
   s3:{tr:'Bir konu çalışacağım',nl:'Ik wil een onderwerp oefenen',en:'I want to work on a topic'},s3p:{tr:'Okuma, teknik, groove, ataklar',nl:'Lezen, techniek, groove, fills',en:'Reading, technique, groove, fills'},
   s4:{tr:'Günün drill’i',nl:'Drill van de dag',en:'Today’s drill'},s4p:{tr:'Her gün birkaç dakika, aynı ellerle',nl:'Elke dag een paar minuten',en:'A few minutes every day'},
   songs:{tr:'Şarkılar',nl:'Nummers',en:'Songs'},set:{tr:'Ayarlar',nl:'Instellingen',en:'Settings'},who:{tr:'Bölüm',nl:'Afdeling',en:'Section'},lang:{tr:'Dil',nl:'Taal',en:'Language'},
-  old:{tr:'Eski görünüme dön',nl:'Terug naar de oude weergave',en:'Back to the old look'},close:{tr:'Kapat',nl:'Sluiten',en:'Close'}};
+  old:{tr:'Eski görünüme dön',nl:'Terug naar de oude weergave',en:'Back to the old look'},nw:{tr:'Yeni görünüm',nl:'Nieuwe weergave',en:'New look'},close:{tr:'Kapat',nl:'Sluiten',en:'Close'}};
 const ICO={home:'<path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   songs:'<path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16.5" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>',
   lib:'<path d="M5 4v16M9.5 4v16M14 5l4.5 14.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3.5 20h17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
@@ -2301,6 +2302,8 @@ function tabFor(id){if(/^(k-sarki)$/.test(id))return 'songs';if(id==='rehber'||i
   if(id==='kutuphane'||/^(k|d|y|raf|l|ls)-/.test(id)||id==='listeler')return 'lib';return id===''||id===HASH.pro?'home':''}
 function applyUI(){
   const on=ui4();document.body.classList.toggle('ui4',on);
+  // the old look has a way back (Alper 20 Dec 2026 switched to it by accident and had none)
+  {const nv=document.getElementById('newV');if(nv){nv.hidden=on;nv.textContent='✦ '+tx(U4T.nw)}}
   // the wide Archivo (width axis) only for the new look, so the old look keeps exactly its font
   if(on&&!document.getElementById('fnt4'))document.head.append(h('link',{id:'fnt4',rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap'}));
   const nav=document.getElementById('tabs4'),sb=document.getElementById('setB');if(!nav||!sb)return;
@@ -3106,7 +3109,7 @@ const MOE=(()=>{
       if(H3&&SLOW3)set3();
       if(H3){
         const fit=H3.pose({hip:HIP,shoulders:[0,SHY+BR[1],ZS+BR[2]],head:nod(u),seat:B.seat,R,L:Lh,hh,curlSign:1,legs:{1:{knee:B.knee(1),ankle:B.ankle(1),toe:B.toe(1)},'-1':{knee:B.knee(-1),ankle:B.ankle(-1),toe:B.toe(-1)}}});
-        feedAll();const t0=performance.now();H3.render({W,H:Hh,Hf,mir,wide:hh,dpr:d3(dpr)});g.drawImage(H3.canvas,0,0,W,Hh);if(window.__dlHum)window.__dlHum(u,fit);
+        copy3(box);feedAll();const t0=performance.now();H3.render({W,H:Hh,Hf,mir,wide:hh,dpr:d3(dpr)});g.drawImage(H3.canvas,0,0,W,Hh);if(window.__dlHum)window.__dlHum(u,fit);
         if(u!=null)time3(performance.now()-t0);g.fillStyle='#141417';g.fillRect(0,Hf,W,6);
         g.font='700 11px system-ui,sans-serif';g.fillStyle='#c9c9cf';g.fillText(T('moeSide').toUpperCase(),10,Hf+24);
       }else{
@@ -3163,7 +3166,26 @@ const quiet=()=>new Promise(r=>{const k=()=>FEED.size?setTimeout(k,250):r();k()}
 // each step of the 3D set-up waits for quiet, then a task; Play can be pressed in that gap (WebKit test, 19 Dec: the last step ran
 // 58 ms into a play), so quiet is checked again right before the step runs, in the same task
 const quiet3=()=>quiet().then(()=>new Promise(r=>setTimeout(r,0))).then(()=>FEED.size?quiet3():0);
-const stage3=()=>hum3d().then(m=>{if(!m)return null;if(m.setYield)m.setYield(quiet3);return quiet().then(()=>m.stage('')).then(x=>{if(x&&!S3.made)S3.made=performance.now();return x})}).catch(()=>null);
+const stage3=()=>hum3d().then(m=>{if(!m)return null;if(m.setYield)m.setYield(quiet3);return quiet().then(()=>m.stage('')).then(x=>{if(x&&!S3.made)S3.made=performance.now();if(x)STG3=x.canvas;return x})}).catch(()=>null);
+/* direct 3D (Alper 20 Dec 2026: "ders animasyonları hâlâ kare kare"): every figure drew the 3D picture by copying the one
+   WebGL canvas into its own canvas each frame, and on iPhones that copy is slow. The lesson figure now shows the WebGL canvas
+   itself, under its own canvas (cleared, so the notes drawn on it lie on top). Only while no other figure draws 3D: a figure
+   that copies (the Moeller figure, the feet under an exercise) takes the canvas back out of sight first (copy3), and the
+   lesson figure draws once more by copying; 0.25 s after the last copy it shows it directly again. Test: test_smooth. */
+let STG3=null,OWN3=null,DIR3=false;
+const STG3CSS='position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;z-index:-1';
+function hide3(){const c=STG3;if(!c)return;if(c.parentNode!==document.body||c.style.opacity!=='0'){c.style.cssText=STG3CSS;document.body.appendChild(c)}}
+function copy3(box){S3.copyAt=performance.now();if(!STG3)return;
+  if(OWN3&&OWN3.box!==box){const o=OWN3;OWN3=null;hide3();o.redraw()}else if(!STG3.isConnected)hide3()}
+function dir3(box,cv,W,Hh,redraw){const c=STG3;
+  if(!c||window.__dlNoDirect3||performance.now()-(S3.copyAt||0)<250||(OWN3&&OWN3.box!==box&&OWN3.box.isConnected&&performance.now()-OWN3.at<300)){
+    if(OWN3&&OWN3.box===box){OWN3=null;hide3()}return false}
+  if(c.parentNode!==box){box.style.position='relative';cv.style.position='relative';cv.style.zIndex='1';box.insertBefore(c,cv)}
+  const st=c.style,l=cv.offsetLeft+'px',t=cv.offsetTop+'px';
+  if(st.left!==l||st.top!==t||st.width!==W+'px'||st.height!==Hh+'px'||st.opacity!=='1')
+    st.cssText='position:absolute;left:'+l+';top:'+t+';width:'+W+'px;height:'+Hh+'px;opacity:1;pointer-events:none;z-index:0;border-radius:'+getComputedStyle(cv).borderRadius;
+  OWN3={box,redraw,at:performance.now()};return true}
+window.__dlDir3=()=>({own:!!OWN3,shown:!!(STG3&&STG3.style.opacity==='1'&&STG3.isConnected)});
 const on3d=()=>!SLOW3&&LS.get('moe.3d',true);
 // the 3D picture's resolution follows the device (20 Dec 2026, "step step gidiyor"): a frame over 18 ms on average (render
 // and copy) lowers it a quarter step (down to 1 pixel to the point), under 8 ms raises it again (up to 2), with a pause
@@ -3330,7 +3352,7 @@ const LES=(()=>{
     const br=M.br();return {hip:HIP,shoulders:[0,SHY+br[1],ZS+br[2]],seat:B.seat,yaw:m.yaw,R:m.R['1'],L:m.R['-1'],legs,show:sh,ped,sticks:!m.rest,hhTop:m.feet?hhTop(m.feet[-1].p):KIT.hh.c[1]}}
   // the picture: the 3D stage when it is there and on, else the 2D drawing
   function paint(g,V,m,hide,W,Hh,dpr,S3D){
-    if(S3D&&on3d()){const fit=S3D.pose(st3(m,hide));if(window.__dlLes3)window.__dlLes3(fit);feedAll();const t0=performance.now();S3D.view(V.c3,W,Hh,d3(dpr));g.drawImage(S3D.canvas,0,0,W,Hh);time3(performance.now()-t0);return true}
+    if(S3D&&on3d()){const fit=S3D.pose(st3(m,hide));if(window.__dlLes3)window.__dlLes3(fit);feedAll();const t0=performance.now();S3D.view(V.c3,W,Hh,d3(dpr));if(!DIR3)g.drawImage(S3D.canvas,0,0,W,Hh);time3(performance.now()-t0);return true}
     build(V,m,hide).sort((a,b)=>a.d-b.d).forEach(x=>x.f(g));return false}
   // ---- notes drawn over the picture
   const NC='#6cc6ff';
@@ -3446,7 +3468,7 @@ const LES=(()=>{
     let pos;
     if(S3D&&on3d()&&st.cam3){ // the 3D drummer's own right hand on its stick, close up (the grip of media/grip.json)
       const m=model(0,0,false,null),s3=st3(m,new Set(Object.keys(KIT).concat(['pedals','legR','legL'])));s3.tight=tight;S3D.pose(s3);
-      feedAll();const cm=window.__dlHandCam||st.cam3,t0=performance.now(),sc=S3D.hand3({az:cm[0],el:cm[1],dist:cm[2]},m.R['1'],W,Hh,d3(dpr));g.drawImage(S3D.canvas,0,0,W,Hh);time3(performance.now()-t0);pos=n=>sc[n];
+      feedAll();const cm=window.__dlHandCam||st.cam3,t0=performance.now(),sc=S3D.hand3({az:cm[0],el:cm[1],dist:cm[2]},m.R['1'],W,Hh,d3(dpr));if(!DIR3)g.drawImage(S3D.canvas,0,0,W,Hh);time3(performance.now()-t0);pos=n=>sc[n];
       if(tight&&st.anim==='tight'){g.strokeStyle=HC.bad;g.lineWidth=4;g.strokeRect(2,2,W-4,Hh-4)}
     }else{
       const V=camView(st.cam[0],st.cam[1],W,Hh,handPts(hd,st.wide).map(q=>rollX(q,roll)),false);
@@ -3569,7 +3591,15 @@ const LES=(()=>{
     stage3().then(x=>{if(!x)return;L3=x;if(!raf)raf=requestAnimationFrame(loop)});
     const mir=()=>LS.get('moe.mirror',true);
     function draw(){
-      if(!W)return;const st=S[i],g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#1b1b1f';g.fillRect(0,0,W,Hh);
+      if(!W)return;const st=S[i],g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
+      const use3=!!L3&&on3d()&&!['grips','balance','fulcrum'].includes(st.view);
+      DIR3=use3&&!!st.anim&&dir3(box,cv,W,Hh,()=>{if(!raf)raf=requestAnimationFrame(loop)});cv.classList.toggle('d3',DIR3);
+      if(!DIR3){if(OWN3&&OWN3.box===box){OWN3=null;hide3()}
+        if(use3){if(OWN3&&OWN3.box!==box)copy3(box);else if(STG3&&!STG3.isConnected)hide3()}}
+      if(DIR3)g.clearRect(0,0,W,Hh);else{g.fillStyle='#1b1b1f';g.fillRect(0,0,W,Hh)}
+      try{drawIn(st,g)}finally{DIR3=false}
+    }
+    function drawIn(st,g){
       const t=window.__dlLesT!=null?window.__dlLesT:window.__dlStill?0:(performance.now()-t0)/1000,yaw=st.anim==='yaw'?Math.sin(t*2*Math.PI/4)*35*D:0,lift=st.anim==='lift'?(.5-.5*Math.cos(t*2*Math.PI/3))*10*D:0;
       if(st.view==='hand'||st.view==='grips'||st.view==='balance'||st.view==='fulcrum'){const info=st.view==='hand'?drawHand(g,st,t,W,Hh,L3,dpr):st.view==='grips'?drawGrips(g,W,Hh):st.view==='fulcrum'?drawFulcrum(g,W,Hh):drawBalance(g,t,W,Hh);
         if(window.__dlLes)window.__dlLes(i,st,{special:st.view,info,t},KIT);return}
@@ -3613,6 +3643,7 @@ const LES=(()=>{
     function draw(u,bpm){
       const g=cv.getContext('2d');if(!W)return;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#1b1b1f';g.fillRect(0,0,W,Hh);
       const P={1:ps(1,u,bpm),'-1':ps(-1,u,bpm)},m=model(0,0,true,P),pw=W/sides.length;
+      if(L3&&on3d())copy3(box);   // it copies the 3D canvas: out of a lesson figure's box first
       sides.forEach((s,k)=>{g.save();g.translate(k*pw,0);g.beginPath();g.rect(0,0,pw,Hh);g.clip();
         const V=makeView(s>0?'side':'sideL',true,pw,Hh,(s>0?FIT.kickleg:FIT.hhleg)(m));
         const hide=new Set(['snare','tom','ftom','ride','crash',s>0?'legL':'legR',s>0?'pedL':'pedR',s>0?'hh':'kick']);
