@@ -360,6 +360,7 @@ body.sb .ostk{bottom:calc(118px + env(safe-area-inset-bottom))}
 .paper .bh.cur{fill:rgba(43,74,104,.12)}
 .ocr{font-size:12px;color:var(--mut);margin-top:16px}
 #v-solo [hidden]{display:none!important}
+.ozm{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin:10px 0 6px}.ozm span{font-size:13px;color:var(--mut);font-weight:600;margin-right:4px}.ozm button{min-width:40px;min-height:36px;padding:0 8px;font-size:20px;line-height:1}.ozm .ozv{font-size:14px;font-weight:600;min-width:62px;font-variant-numeric:tabular-nums;background:none;border-color:transparent}
 @media (min-width:900px){body:has(#v-solo.on) main{max-width:min(1500px,96vw)}#v-solo .ostk{display:grid;grid-template-columns:auto minmax(120px,1fr) minmax(200px,280px);gap:16px;align-items:center;padding:6px 0}#v-solo .ostk .ospd output{min-width:9ch}#v-solo #oSpR{min-width:0}#v-solo .ogo .go{min-height:44px}}
 #v-solo .meta a{color:var(--acc);font-weight:600}
 #oCat button{padding:0 8px}
@@ -432,6 +433,7 @@ body.sb .ostk{bottom:calc(118px + env(safe-area-inset-bottom))}
 </details>
 
 <div class="seg otr" id="oTap" style="margin-top:14px"><button type="button" data-t="loop">Dokununca döngü</button><button type="button" data-t="al">Dokununca hizala</button></div>
+<div class="ozm" id="oZm"><span>Nota boyutu</span><button type="button" id="oZd" aria-label="Notayı küçült">−</button><button type="button" class="ozv" id="oZv" aria-label="Nota boyutunu sıfırla">%100</button><button type="button" id="oZu" aria-label="Notayı büyüt">+</button></div>
 <div class="paper" id="oNota" aria-label="Nota"></div>
 <div class="lp"><span class="hint" id="oLoop">Döngü: tümü.</span><button type="button" id="oLoopAll">Tümü</button></div>
 
@@ -519,7 +521,8 @@ body.fcs .tabs{display:none!important}
 #cBar button{min-height:44px;padding:0 12px;font-size:15px}
 #cBar .pb{position:absolute;left:0;right:0;top:-1px;height:3px}
 #cBar .pb i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s linear}
-body.fcs.fk-solo #v-solo>*:not(#cHead):not(#oNota):not(.ostk):not(style){display:none!important}
+body.fcs.fk-solo #v-solo>*:not(#cHead):not(#oNota):not(.ostk):not(.ozm):not(style){display:none!important}
+body.fcs.fk-solo .ozm{margin-top:0}
 body.fcs.fk-solo #oSpR,body.fcs.fk-solo #oPos{display:none!important}
 body.fcs.fk-solo #oNota .bh{pointer-events:none}
 body.fcs.fk-solo #oNota .bh.sel{fill:transparent}
@@ -1267,6 +1270,9 @@ async function trLoadFor(id){const v=await IDB.get('trk:'+id);if(id!==sst.id)ret
 
 /* nota */
 let oLastW=0,oSel=null,oRects=[];
+const ZS=[50,60,70,80,90,100,110,125,140,160,180,200,230,260];
+function sZUI(){const z=sst.nz||100;$('oZv').textContent='%'+z;$('oZd').disabled=z<=ZS[0];$('oZu').disabled=z>=ZS[ZS.length-1]}
+function sZoom(d){let i=ZS.indexOf(sst.nz||100);if(i<0)i=5;sst.nz=ZS[clamp(i+d,0,ZS.length-1)];persist();sZUI();renderSoloNota()}
 function drawSoloBar(VF,c,st,bar,bi){
  const evs=bar.evs,DM={96:'w',72:'h',48:'h',36:'q',24:'q',18:'8',12:'8',9:'16',6:'16',3:'32'};
  const acc=[];
@@ -1302,7 +1308,7 @@ function renderSoloNota(){
  if(!SO)return;const box=$('oNota');oRects=[];
  const VF=window.Vex&&window.Vex.Flow,bars=SO.bars;
  if(!VF){box.innerHTML='<div class="fb">'+bars.map((bar,bi)=>bar.rest?`<div><span>${bar.num}–${bar.num+bar.rest-1}: grup</span></div>`:`<div style="grid-template-columns:repeat(${bar.evs.length},minmax(0,1fr))">${bar.evs.map((ev,ei)=>`<span id="vf-s${bi}_${ei}" class="${ev.a?'a':''}">${esc(evLabel(ev))}</span>`).join('')}</div>`).join('')+'</div>';Q('.fb div',box).forEach((d,i)=>{d.dataset.bi=i;d.classList.add('bh');d.onclick=()=>sPickBar(i);oRects.push(d)});sLoopText();return}
- box.innerHTML='';const FC=document.body.classList.contains('fcs'),LR=FC&&sst.loop?sst.loop:null,W0=box.clientWidth-8,FZ=LR?clamp(W0/330,1.12,1.8):clamp(W0/560,1,1.6),W=Math.max(LR?250:300,W0/FZ);oLastW=box.clientWidth;
+ box.innerHTML='';const FC=document.body.classList.contains('fcs'),LR=FC&&sst.loop?sst.loop:null,W0=box.clientWidth-8,FZa=LR?clamp(W0/330,1.12,1.8):clamp(W0/560,1,1.6),FZ=clamp(FZa*(sst.nz||100)/100,.45,Math.max(1,W0/230)),W=Math.max(230,W0/FZ);oLastW=box.clientWidth;
  const ws=bars.map((b,i)=>{if(b.rest)return 150;const g=b.evs.reduce((a,e)=>a+(e.fl?1:e.dr?2:0),0),n=b.evs.length+g*.6;return Math.max(130,n*(n>12?21:28)+44)+(i===0||b.tsS?34:0)});
  const lines=[];let cur=[],cw=0;ws.forEach((w,i)=>{if(LR&&(i<LR[0]||i>LR[1]))return;const add=w+(cur.length?0:58);if(cur.length&&cw+add>W){lines.push(cur);cur=[];cw=0}cw+=w+(cur.length?0:58);cur.push(i)});if(cur.length)lines.push(cur);
  const LH=146,R=new VF.Renderer(box,VF.Renderer.Backends.SVG);R.resize(Math.round(W*FZ),Math.round((lines.length*LH+8)*FZ));const c=R.getContext(),pos=[],NS={},LN={};if(FZ!==1)c.scale(FZ,FZ);
@@ -1319,10 +1325,10 @@ function sTies(VF,c,NS,LN){const bars=SO.bars;
  bars.forEach((bar,bi)=>{if(!NS[bi])return;bar.evs.forEach((ev,ei)=>{if(!ev.ti||!ev.n.length)return;let bj=bi,ej=ei+1;if(ej>=bar.evs.length){bj=bi+1;ej=0}const nb=bars[bj];if(!nb||!NS[bj]||!nb.evs[ej]||!nb.evs[ej].n.length)return;
   const a=NS[bi][ei],b=NS[bj][ej],ia=ev.n.map((x,k)=>k),ib=nb.evs[ej].n.length===ev.n.length?ia:[0],ia2=ib===ia?ia:[0];
   try{if(LN[bi]===LN[bj])new VF.StaveTie({first_note:a,last_note:b,first_indices:ia2,last_indices:ib}).setContext(c).draw();else{new VF.StaveTie({first_note:a,last_note:null,first_indices:ia2,last_indices:ia2}).setContext(c).draw();new VF.StaveTie({first_note:null,last_note:b,first_indices:ib,last_indices:ib}).setContext(c).draw()}}catch(e){console.warn(e)}})})}
-function sPickBar(bi){if(sst.tap==='al'){sAnchorBar(bi);return}if(oSel==null){oSel=bi;sst.loop=[bi,bi]}else{sst.loop=[Math.min(oSel,bi),Math.max(oSel,bi)];oSel=null}sLoopApply();persist()}
+function sPickBar(bi){if(sst.tap==='al'){sAnchorBar(bi);return}const L0=sst.loop;if(oSel===bi||(oSel==null&&L0&&bi>=L0[0]&&bi<=L0[1])){sst.loop=null;oSel=null;sLoopApply();persist();toast('Döngü kapandı');return}if(oSel==null){oSel=bi;sst.loop=[bi,bi]}else{sst.loop=[Math.min(oSel,bi),Math.max(oSel,bi)];oSel=null}sLoopApply();persist()}
 function sLoopApply(){if(SP.on&&SO){const [,,sb,eb]=sLoopRange();SP.loop=sLoopOn()?[Tb(sb),Tb(eb)]:null;if(SP.vt)SP.endT=sLoopOn()?null:Tb(eb)+.4}sLoopText()}
 function sLoopText(){if(!SO)return;const L2=sst.loop,bars=SO.bars,nm=i=>{const b=bars[i];return b.rest?b.num+'–'+(b.num+b.rest-1):b.num};
- $('oLoop').textContent=!L2?(SO.d.c==='ph'||SO.d.c==='dr'||SO.d.c==='ko'?'Döngü: tüm phrase. Ölçülere dokunarak daralt.':'Döngü yok, baştan sona çalar. Ölçülere dokunarak aralık seç.'):L2[0]===L2[1]?'Döngü: '+nm(L2[0])+'. ölçü':'Döngü: '+nm(L2[0])+' → '+nm(L2[1])+'. ölçüler';
+ $('oLoop').textContent=!L2?(SO.d.c==='ph'||SO.d.c==='dr'||SO.d.c==='ko'?'Döngü: tüm phrase. Ölçülere dokunarak daralt.':'Döngü yok, baştan sona çalar. Ölçülere dokunarak aralık seç.'):(L2[0]===L2[1]?'Döngü: '+nm(L2[0])+'. ölçü':'Döngü: '+nm(L2[0])+' → '+nm(L2[1])+'. ölçüler')+(oSel==null?' · kapatmak için döngüye dokun':' · bitiş ölçüsüne dokun');
  oRects.forEach(r=>{const i=+r.dataset.bi;r.classList.toggle('sel',!!L2&&i>=L2[0]&&i<=L2[1])})}
 
 function sCatList(c){return SOLOS.filter(x=>x.c===c)}
@@ -1344,7 +1350,7 @@ function renderSoloUI(){
  const fk=d.ft.k.length?'bas davul her vuruşta hafif ('+d.ft.k.map(r=>r[0]+'–'+r[1]).join(', ')+'. ölçüler)':'',fh=d.ft.h.length?'hi-hat ayak 2 ve 4\'te ('+d.ft.h.map(r=>r[0]+'–'+r[1]).join(', ')+')':'';
  $('oOptH').textContent=(fk||fh?'Ayak katmanı: '+[fk,fh].filter(Boolean).join(', ')+'. Notada yazmayan bu katmanı transkripsiyonun notu söylüyor. ':'')+'Önden 1 ölçü: kayıtla çalarken bir ölçü önceden başlar, kayıt yokken bir ölçü sayar.';
  $('oTrkP').open=sst.open!==false;if(!isTr)$('oTrkP').hidden=true;else $('oTrkP').hidden=false;
- sAlUI();sSpUI();renderSoloNota();sBtns();if(typeof kitUI==='function')kitUI();
+ sAlUI();sSpUI();sZUI();renderSoloNota();sBtns();if(typeof kitUI==='function')kitUI();
 }
 function bindSolo(){
  TR.el=$('oAud');setPP(TR.el);
@@ -1380,6 +1386,8 @@ function bindSolo(){
  const reEv=()=>{sBuildEvents();if(SP.on&&A.ctx)sResetPtr(sEst(A.ctx.currentTime));persist()};
  $('oSw').onchange=e=>{sst.sw=e.target.checked;reEv()};$('oFeet').onchange=e=>{sst.feet=e.target.checked;reEv()};$('oOst').onchange=e=>{sst.ost=e.target.value;reEv()};$('oTime').onchange=e=>{sst.time=e.target.checked;reEv()};
  $('oTrkP').addEventListener('toggle',()=>{sst.open=$('oTrkP').open;persist()});
+ $('oZd').onclick=()=>sZoom(-1);$('oZu').onclick=()=>sZoom(1);$('oZv').onclick=()=>{sst.nz=100;persist();sZUI();renderSoloNota()};
+ addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||(e.target&&e.target.matches&&e.target.matches('input,textarea,select')))return;if(ui.tab!=='solo')return;if(e.key==='+'||e.key==='=')sZoom(1);else if(e.key==='-'||e.key==='_')sZoom(-1)});
  let ro2;const ob=$('oNota');new ResizeObserver(()=>{const w=ob.clientWidth;if(Math.abs(w-oLastW)>24&&ui.tab==='solo'){clearTimeout(ro2);ro2=setTimeout(renderSoloNota,120)}}).observe(ob);
  trLoadFor(sst.id);
 }
