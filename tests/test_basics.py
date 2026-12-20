@@ -189,9 +189,10 @@ def grip(R, b, url, errs):
         return [f['stroke']['h'] for f in fr if f['stroke'] and f['stroke']['hit'] is not None and a <= f['stroke']['hit'] < b2]
     full, press, tight = after(seen[5], .3, .45), after(seen[7], .05, .5), after(seen[8], .05, .5)
     # "always the centre, the same spot": both hands, one after the other, the tips land in the target in the middle
-    hitR = [f['R']['tip'] for f in seen[6] if f['stroke'] and f['stroke']['hit'] is not None and f['stroke']['hit'] < .06]
-    hitL = [f['Lh']['tip'] for f in seen[6] if f['strokeL'] and f['strokeL']['hit'] is not None and f['strokeL']['hit'] < .06]
-    off = [(x * x + z * z) ** .5 for x, y, z in hitR + hitL if y < 1.2]
+    # the frames right after the hit (the stick leaves the head fast, as a real rebound: 2 in within 30 ms)
+    hitR = [f['R']['tip'] for f in seen[6] if f['stroke'] and f['stroke']['hit'] is not None and f['stroke']['hit'] < .03]
+    hitL = [f['Lh']['tip'] for f in seen[6] if f['strokeL'] and f['strokeL']['hit'] is not None and f['strokeL']['hit'] < .03]
+    off = [(x * x + z * z) ** .5 for x, y, z in hitR + hitL if y < 2.5]
     R.check(hitR and hitL and len(off) == len(hitR + hitL) and max(off) < 1.7,
             f'hep ortaya: iki el sırayla, uç ortadaki hedefte (en uzak {max(off or [9]):.1f} in, {len(hitR)}+{len(hitL)} vuruş)')
     R.check(full and min(full) > 6, f'temiz vuruş: değince geri sekiyor ({min(full or [0]):.1f} in)')

@@ -2902,6 +2902,14 @@ const MOE=(()=>{
   const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
   const len=a=>Math.sqrt(dot(a,a)),unit=a=>mul(a,1/len(a));
   const SH={1:[SHX,SHY,ZS],'-1':[-SHX,SHY,ZS]},HIP=[0,SHY-19*Math.cos(LEAN),ZS-19*Math.sin(LEAN)];
+  /* life (Alper 20 Dec 2026, "animasyonlar çok çok daha gerçekçi olmalı"): a seated drummer is never quite still. Breathing
+     (about 14 a minute) lifts the chest a little and brings it forward; each shoulder follows its arm a little as the wrist
+     rises; the head nods a little with the beat, just after it. Small on purpose: in the teacher's video the shoulders
+     hardly move. Only while something plays (life(null) stops it), so still pictures stay as they are. */
+  let BR=[0,0,0];
+  function life(ts){if(ts==null){BR=[0,0,0];return}const b=Math.sin(2*Math.PI*ts/4.3);BR=[0,.12*b,.05*b]}
+  const shFollow=d=>{const u=Math.max(0,d[1]);return [0,.1*u,.05*u]};
+  const nod=u=>u==null?0:.035*Math.pow(Math.cos(Math.PI*(((u-.1)%1+1)%1)),2);
   const B={hipj:s=>[3.8*s,HIP[1],HIP[2]],knee:s=>[8.6*s,HIP[1]-1.8,HIP[2]+16.8],ankle:s=>[9.2*s,-20.6,HIP[2]+19.4],toe:s=>[9.6*s,-23.4,HIP[2]+27.9],
     head:[0,SHY+9.6,ZS+1.6],seat:HIP[1]-3.6};
   function ik(S,W,sw,side){
@@ -2921,12 +2929,12 @@ const MOE=(()=>{
   const SHL=2.5,asn=x=>Math.asin(Math.max(-1,Math.min(1,x)));
   function arm(d,sw,h,side,on,pi){
     const hh=on==='hh'&&side===1,base=hh?W0H:[W0[0]*side,W0[1],W0[2]],yaw=hh?YAWH:YAW;
-    const S=SH[side],W=add(base,[d[0]*side,d[1],d[2]]),E=ik(S,W,sw,side),fd=unit(sub(W,E));
+    const so=shFollow(d),S=add(add(SH[side],BR),so),W=add(base,[d[0]*side,d[1],d[2]]),E=ik(S,W,sw,side),fd=unit(sub(W,E));
     const G=add(add(W,mul(fd,HAND)),[0,-HDROP,0]);
     let ph=pi!=null&&hh?pi*Math.PI/180:asn((h+(hh?HHY:0)-G[1])/TIPL);
     if(hh)ph=Math.max(ph,G[1]<HHY?asn((HHY-G[1])/(TIPL-SHL)):asn((HHY-G[1])/TIPL));
     const sd=[-side*Math.sin(yaw)*Math.cos(ph),Math.sin(ph),Math.cos(yaw)*Math.cos(ph)];
-    return {S,E,W,G,tip:add(G,mul(sd,TIPL)),sh:add(G,mul(sd,TIPL-SHL)),butt:sub(G,mul(sd,FUL)),h,ph,on:hh?'hh':'sn'};
+    return {S,E,W,G,tip:add(G,mul(sd,TIPL)),sh:add(G,mul(sd,TIPL-SHL)),butt:sub(G,mul(sd,FUL)),h,ph,on:hh?'hh':'sn',so};
   }
   // where the right wrist rests so its stick lands on the hi-hat's playing spot with the stick 10 deg down
   for(let k=0;k<12;k++){const A=arm([0,0,0],0,0,1,'hh');W0H=add(W0H,[HSP[0]-A.tip[0],HHY+TIPL*Math.sin(10*Math.PI/180)-A.G[1],HSP[2]-A.tip[2]])}
@@ -3080,12 +3088,13 @@ const MOE=(()=>{
     ro.observe(cv);OBS.push(ro);
     function draw(u){
       const g=cv.getContext('2d');if(!W)return;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#1b1b1f';g.fillRect(0,0,W,Hh);
+      life(u==null||window.__dlStill?null:performance.now()/1000);
       const ps=u==null?{1:LOW,'-1':LOW}:{1:interp(hands[1],u),'-1':interp(hands[-1],u)},hh=!!(hands&&hands.hh);
       const R=arm(ps[1].d,ps[1].sw,ps[1].h,1,hh?'hh':'sn',ps[1].pi),Lh=arm(ps[-1].d,ps[-1].sw,ps[-1].h,-1);
       const Hf=Math.round(W*.8);
       if(H3&&SLOW3)set3();
       if(H3){
-        const fit=H3.pose({hip:HIP,shoulders:[0,SHY,ZS],seat:B.seat,R,L:Lh,hh,curlSign:1,legs:{1:{knee:B.knee(1),ankle:B.ankle(1),toe:B.toe(1)},'-1':{knee:B.knee(-1),ankle:B.ankle(-1),toe:B.toe(-1)}}});
+        const fit=H3.pose({hip:HIP,shoulders:[0,SHY+BR[1],ZS+BR[2]],head:nod(u),seat:B.seat,R,L:Lh,hh,curlSign:1,legs:{1:{knee:B.knee(1),ankle:B.ankle(1),toe:B.toe(1)},'-1':{knee:B.knee(-1),ankle:B.ankle(-1),toe:B.toe(-1)}}});
         feedAll();const t0=performance.now();H3.render({W,H:Hh,Hf,mir,wide:hh,dpr});g.drawImage(H3.canvas,0,0,W,Hh);if(window.__dlHum)window.__dlHum(u,fit);
         if(u!=null)time3(performance.now()-t0);g.fillStyle='#141417';g.fillRect(0,Hf,W,6);
         g.font='700 11px system-ui,sans-serif';g.fillStyle='#c9c9cf';g.fillText(T('moeSide').toUpperCase(),10,Hf+24);
@@ -3118,7 +3127,7 @@ const MOE=(()=>{
     const play=h('button',{type:'button',class:'newr',text:'🥁 '+T('moePlay'),onclick:()=>{if(!pl)return;if(pl.on())pl.toggle();if(slow){pl.step(slow-pl.bpm());slow=0}pl.toggle()}});
     return {el:h('div',{class:'moew'},box,h('div',{class:'moec'},watch,play,mirBtn,box3)),attach(p){pl=p;if(!raf)raf=requestAnimationFrame(loop)},mirror:()=>mir};
   }
-  return {make,lib:{add,sub,mul,dot,cross,len,unit,arm,ik,SH,HIP,B,SHY,ZS,W0,SNR,SND,TIPL,FUL,BODY,LIMB1,LIMB2,STICK,BEAD}};
+  return {make,lib:{add,sub,mul,dot,cross,len,unit,arm,ik,SH,HIP,B,SHY,ZS,W0,SNR,SND,TIPL,FUL,BODY,LIMB1,LIMB2,STICK,BEAD,life,br:()=>BR}};
 })();
 /* Başlangıç lessons (spec 6): the seated drummer of the Moeller figure (MOE.lib, inches, textbook posture) with a
    standard kit (kick, snare, hi-hat, rack tom, floor tom, ride, crash), drawn step by step from the front, the side or
@@ -3292,7 +3301,7 @@ const LES=(()=>{
     Object.keys(KIT).forEach(k=>{sh[k]=!hide.has(k)});['pedR','pedL'].forEach(k=>{sh[k]=!hide.has('pedals')&&!hide.has(k)});
     const legs={},ped={};[1,-1].forEach(s=>{const l=m.legs[s],f=m.feet&&m.feet[s],b=f?f.b:board(s,0);
       legs[s]={knee:l.knee,ankle:l.ankle,ball:l.ball,toe:l.toe};ped[s]={at0:b.at(0),a:b.a,bb:s>0?beaterAt(f?f.p:0)[1]:null}});
-    return {hip:HIP,shoulders:[0,SHY,ZS],seat:B.seat,yaw:m.yaw,R:m.R['1'],L:m.R['-1'],legs,show:sh,ped,sticks:!m.rest,hhTop:m.feet?hhTop(m.feet[-1].p):KIT.hh.c[1]}}
+    const br=M.br();return {hip:HIP,shoulders:[0,SHY+br[1],ZS+br[2]],seat:B.seat,yaw:m.yaw,R:m.R['1'],L:m.R['-1'],legs,show:sh,ped,sticks:!m.rest,hhTop:m.feet?hhTop(m.feet[-1].p):KIT.hh.c[1]}}
   // the picture: the 3D stage when it is there and on, else the 2D drawing
   function paint(g,V,m,hide,W,Hh,dpr,S3D){
     if(S3D&&on3d()){const fit=S3D.pose(st3(m,hide));if(window.__dlLes3)window.__dlLes3(fit);feedAll();const t0=performance.now();S3D.view(V.c3,W,Hh,dpr);g.drawImage(S3D.canvas,0,0,W,Hh);time3(performance.now()-t0);return true}
@@ -3497,7 +3506,8 @@ const LES=(()=>{
     let h=H0,d=up,sw=SW,hit=null;
     if(q<.25){}else if(q<.55){const u=(q-.25)/.3,s=Math.pow(u,2),sh=Math.min(1,Math.pow(u,1.4)*1.15);h=H0*(1-s);d=L(up,lo,sh);sw=SW*(1-sh)}
     else{const a=q-.55;hit=a;
-      if(kind==='full'){const s=E(a/.34),sh=E((a-.06)/.4);h=HT*s;d=L(lo,hi,sh);sw=SW*sh}
+      // the rebound as a bounce: fastest off the head, slowing toward the top (it was an even S curve)
+      if(kind==='full'){const s=1-Math.pow(1-Math.min(1,a/.4),2.4),sh=E((a-.06)/.4);h=HT*s;d=L(lo,hi,sh);sw=SW*sh}
       else if(kind==='press'){if(a<.7){h=0;d=[0,-.45,0];sw=0}else{const s=E((a-.7)/.3);h=HT*s;d=L([0,-.45,0],hi,s);sw=SW*s}}
       else{if(a<.12){h=1.2*Math.sin(Math.PI*a/.24);d=lo;sw=0}else if(a<.55){h=1.2;d=[0,.1,0];sw=2}else{const s=E((a-.55)/.45);h=1.2+6.8*s;d=L([0,.1,0],arm,s);sw=16*s}}}
     return {arm:M.arm(d,sw,h,side),hit,h};
@@ -3537,6 +3547,7 @@ const LES=(()=>{
       const t=window.__dlLesT!=null?window.__dlLesT:window.__dlStill?0:(performance.now()-t0)/1000,yaw=st.anim==='yaw'?Math.sin(t*2*Math.PI/4)*35*D:0,lift=st.anim==='lift'?(.5-.5*Math.cos(t*2*Math.PI/3))*10*D:0;
       if(st.view==='hand'||st.view==='grips'||st.view==='balance'||st.view==='fulcrum'){const info=st.view==='hand'?drawHand(g,st,t,W,Hh,L3,dpr):st.view==='grips'?drawGrips(g,W,Hh):st.view==='fulcrum'?drawFulcrum(g,W,Hh):drawBalance(g,t,W,Hh);
         if(window.__dlLes)window.__dlLes(i,st,{special:st.view,info,t},KIT);return}
+      M.life(t?t:null);
       const ped=st.ped?pedStep(st,t):null,m=model(yaw,lift,!!st.rest,ped&&ped.ps);if(ped)m.beat=ped.beat;
       const sk=st.stroke?strokeArm(st.stroke,t):null;if(sk){m.R['1']=sk.arm;m.stroke=sk}
       const skL=st.stroke&&st.alt?strokeArm(st.stroke,t+.8,-1):null;if(skL){m.R['-1']=skL.arm;m.strokeL=skL}

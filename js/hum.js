@@ -271,7 +271,8 @@ export async function create(canvas, base) {
     D.root.position.copy(hip.clone().sub(hipMid0.clone().sub(rootRest).applyQuaternion(q)));
     P.setWorld(D.root.name, q);
     // head a little down, toward the snare
-    P.setWorld('neck01', new THREE.Quaternion().setFromAxisAngle(V3(1, 0, 0), .18).multiply(q));
+    // and a little nod with the beat (st.head, radians; index.html's nod)
+    P.setWorld('neck01', new THREE.Quaternion().setFromAxisAngle(V3(1, 0, 0), .18 + (st.head || 0)).multiply(q));
     // arms: the hand along the stick, palm turned down and in (American grip, 45 deg); the wrist where that puts the
     // grip on the stick; the elbow toward the 2D figure's elbow
     [['R', st.R, -1], ['L', st.L, 1]].forEach(([s, A, inw]) => {
@@ -288,6 +289,12 @@ export async function create(canvas, base) {
       let qh = frameQ(H.f, H.n, H.ac, f, n, a), wristT = Gp.clone().sub(H.gp.clone().applyQuaternion(qh));
       const gr = GR && GR[s];
       P.follow('clavicle.' + s); P.follow('shoulder01.' + s);
+      // the shoulder follows the arm a little as the wrist rises (A.so, inches, from index.html's arm): the collarbone turns
+      if (A.so && (A.so[1] || A.so[2])) {
+        const c0 = P.headPos('clavicle.' + s), u0 = P.headPos('upperarm01.' + s), l0 = u0.clone().sub(c0).normalize();
+        const turn = new THREE.Quaternion().setFromUnitVectors(l0, u0.add(X(A.so)).sub(c0).normalize());
+        P.setWorld('clavicle.' + s, turn.multiply(D.bones['clavicle.' + s].getWorldQuaternion(new THREE.Quaternion()))); P.follow('shoulder01.' + s);
+      }
       const S0 = P.headPos('upperarm01.' + s);
       if (gr) {
         // American grip: the back of the hand 45 deg between up and out; the elbow 15 deg further out than the 2D
@@ -316,9 +323,9 @@ export async function create(canvas, base) {
       P.aim('upperarm01.' + s, el.clone().sub(S0), 0, 'lowerarm01.' + s); P.follow('upperarm02.' + s);
       const E0 = P.headPos('lowerarm01.' + s); P.aim('lowerarm01.' + s, wristT.clone().sub(E0), 0, 'wrist.' + s); P.follow('lowerarm02.' + s);
       P.setWorld('wrist.' + s, qh);
-      // the grip; squeezed (tight) further, and as the tip rises the back three fingers ease off a little (they close
-      // again into the stroke)
-      if (gr && sticks) { const k = st.tight && s === 'R' ? 1.15 : 1, ko = 1 - .14 * (openAt[s] || 0);
+      // the grip; squeezed (tight) further, and as the tip rises the back three fingers ease off (they close again into the
+      // stroke); 22 % since 20 Dec 2026 (14 before): in a teacher's video they open visibly as the stick pivots up
+      if (gr && sticks) { const k = st.tight && s === 'R' ? 1.15 : 1, ko = 1 - .22 * (openAt[s] || 0);
         gr.rot.forEach(([n, q]) => { const b = D.bones[n]; if (!b) return; const kk = k * (/^finger[345]-/.test(n) ? ko : 1); b.quaternion.copy(kk === 1 ? q : scaleQ(q, kk)) }) }
       else curls(s, sticks ? (st.tight && s === 'R' ? 1.22 : 1) : .45);
       { const w = P.headPos('wrist.' + s), e = P.headPos('lowerarm01.' + s), fa = w.clone().sub(e).normalize(), ac = H.ac.clone().applyQuaternion(qh);

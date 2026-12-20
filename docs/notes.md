@@ -410,5 +410,10 @@ Alper'in (Amsterdam'da davul öğretmeni) öğrencileri için davul pratik uygul
   10° açılır (30 idi), bilek açısı dirsekten büyük (44° / 22°); uç yükseklikleri aynı. Hi-hat groove anahtarlarına (`hhKeys`,
   Alper'in 15 Aralık ayarı) ve hazır Moeller videosuna dokunulmadı. Testler: test_moeller "az kol, çok bilek", test_basics
   "dörtlük figürü de bilekten"; `__dlAnim` artık kolları da veriyor (4. değer).
-- Sıradakiler (gerçekçilik): parmaklar (sekmede arka parmaklar), gövde/omuz/baş (şimdi heykel gibi: nefes, vuruşta omuzun hafif
-  izlemesi), ayaklar, hi-hat groove.
+- Gerçekçilik, 2. adım (20 Aralık 02:30, "Devam"): gövde canlı. Nefes (dakikada ~14; göğüs 0,12 in kalkar, 0,05 in öne;
+  `MOE.life`, `BR`), omuz kolu izler (bilek kalktıkça 0,1 × kalkış yukarı, 0,05 × öne; `shFollow`, 3B'de köprücük kemiği döner:
+  hum.js `A.so`), baş vuruştan hemen sonra 2° sallanır (`nod`, 3B boyun `st.head`). Sadece çalarken (`life(null)` durdurur; ders
+  adımında t=0'da 0): onaylı ekran görüntüleri aynı. Arka parmaklar baget kalkınca %22 açılır (14 idi; hum.js `ko`). Tam vuruşun
+  geri sekmesi gerçek sekme gibi: deriden en hızlı kalkar, tepede yavaşlar (eskiden düz S eğrisi); test "hep ortaya" vuruştan
+  sonraki 30 ms'ye bakar (uç 30 ms'de 2 in kalkıyor).
+- Sıradakiler (gerçekçilik): ayaklar, hi-hat groove.
