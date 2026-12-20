@@ -360,6 +360,7 @@ body.sb .ostk{bottom:calc(118px + env(safe-area-inset-bottom))}
 .paper .bh.cur{fill:rgba(43,74,104,.12)}
 .ocr{font-size:12px;color:var(--mut);margin-top:16px}
 #v-solo [hidden]{display:none!important}
+@media (min-width:900px){body:has(#v-solo.on) main{max-width:min(1500px,96vw)}#v-solo .ostk{display:grid;grid-template-columns:auto minmax(120px,1fr) minmax(200px,280px);gap:16px;align-items:center;padding:6px 0}#v-solo .ostk .ospd output{min-width:9ch}#v-solo #oSpR{min-width:0}#v-solo .ogo .go{min-height:44px}}
 #v-solo .meta a{color:var(--acc);font-weight:600}
 #oCat button{padding:0 8px}
 .dch button{min-width:44px}
@@ -1301,7 +1302,7 @@ function renderSoloNota(){
  if(!SO)return;const box=$('oNota');oRects=[];
  const VF=window.Vex&&window.Vex.Flow,bars=SO.bars;
  if(!VF){box.innerHTML='<div class="fb">'+bars.map((bar,bi)=>bar.rest?`<div><span>${bar.num}–${bar.num+bar.rest-1}: grup</span></div>`:`<div style="grid-template-columns:repeat(${bar.evs.length},minmax(0,1fr))">${bar.evs.map((ev,ei)=>`<span id="vf-s${bi}_${ei}" class="${ev.a?'a':''}">${esc(evLabel(ev))}</span>`).join('')}</div>`).join('')+'</div>';Q('.fb div',box).forEach((d,i)=>{d.dataset.bi=i;d.classList.add('bh');d.onclick=()=>sPickBar(i);oRects.push(d)});sLoopText();return}
- box.innerHTML='';const FC=document.body.classList.contains('fcs'),LR=FC&&sst.loop?sst.loop:null,FZ=LR?clamp((box.clientWidth-8)/330,1.12,1.7):1,W=Math.max(LR?250:300,(box.clientWidth-8)/FZ);oLastW=box.clientWidth;
+ box.innerHTML='';const FC=document.body.classList.contains('fcs'),LR=FC&&sst.loop?sst.loop:null,W0=box.clientWidth-8,FZ=LR?clamp(W0/330,1.12,1.8):clamp(W0/560,1,1.6),W=Math.max(LR?250:300,W0/FZ);oLastW=box.clientWidth;
  const ws=bars.map((b,i)=>{if(b.rest)return 150;const g=b.evs.reduce((a,e)=>a+(e.fl?1:e.dr?2:0),0),n=b.evs.length+g*.6;return Math.max(130,n*(n>12?21:28)+44)+(i===0||b.tsS?34:0)});
  const lines=[];let cur=[],cw=0;ws.forEach((w,i)=>{if(LR&&(i<LR[0]||i>LR[1]))return;const add=w+(cur.length?0:58);if(cur.length&&cw+add>W){lines.push(cur);cur=[];cw=0}cw+=w+(cur.length?0:58);cur.push(i)});if(cur.length)lines.push(cur);
  const LH=146,R=new VF.Renderer(box,VF.Renderer.Backends.SVG);R.resize(Math.round(W*FZ),Math.round((lines.length*LH+8)*FZ));const c=R.getContext(),pos=[],NS={},LN={};if(FZ!==1)c.scale(FZ,FZ);
