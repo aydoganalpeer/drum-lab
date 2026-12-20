@@ -42,6 +42,14 @@ def run():
         pg.wait_for_function("()=>__dlQ3().q<=1", timeout=40000)
         q1 = pg.evaluate('__dlQ3()')
         R.check(q0['max'] >= 2 and q1['q'] == 1, f'pahalı karelerde 3B çözünürlük kendiliğinden düşüyor: {q0["q"]} → {q1["q"]} (kare {q1["e"]} ms)')
+        # the stage's canvas is in the page (iOS 17+: drawImage from a WebGL canvas outside the document is very slow,
+        # WebKit bug 266181), out of sight; and the 3D frames are on #teshis
+        st = pg.evaluate("(()=>{const c=document.querySelector('canvas.stage3');if(!c)return null;const r=c.getBoundingClientRect(),cs=getComputedStyle(c);return {in:document.contains(c),w:r.width,op:cs.opacity,pe:cs.pointerEvents}})()")
+        f3 = pg.evaluate('__dlF3()')
+        pg.goto(url + '#teshis'); pg.wait_for_timeout(500)
+        txt = pg.locator('main, body').first.inner_text()
+        R.check(st and st['in'] and st['w'] <= 1 and st['op'] == '0' and st['pe'] == 'none' and f3['n'] > 5 and '3B çizim' in txt,
+                f'3B tuval sayfada ve görünmez ({st}); 3B kareler teşhis sayfasında ({f3["n"]} kare)')
         pg.close()
         b.close()
     R.check(not errs, f'sayfa hatası yok {errs[:2]}')

@@ -191,7 +191,16 @@ function stick() {
 // The app shares one renderer between all its figures (stage(): one WebGL context, each figure copies the picture into
 // its 2D canvas and draws its notes over it); create(canvas) makes a separate one (the video tool).
 let STAGE = null;
-export function stage(base) { return STAGE || (STAGE = create(document.createElement('canvas'), base)) }
+// The stage's canvas sits in the page, out of sight (Alper 20 Dec 2026: "ders animasyonları kare kare takılıyor"): on iOS 17
+// and later, drawImage from a WebGL canvas that is not in the document is very slow, and fast once it is added to it
+// (WebKit bug 266181). Every figure copies this canvas every frame.
+export function stage(base) {
+  if (STAGE) return STAGE;
+  const c = document.createElement('canvas'); c.className = 'stage3'; c.setAttribute('aria-hidden', 'true');
+  c.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none;z-index:-1';
+  (document.body || document.documentElement).appendChild(c);
+  return STAGE = create(c, base);
+}
 export async function create(canvas, base) {
   if (!MODEL) MODEL = loadModel(base + 'media/drummer.txt');
   const M = await MODEL, D = drummer(M), P = poser(D);

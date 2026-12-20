@@ -426,3 +426,9 @@ Alper'in (Amsterdam'da davul öğretmeni) öğrencileri için davul pratik uygul
 - Sebep 2 (olası, iPhone'da ölçülmedi): 3B resim her karede 2× çözünürlükte iki görüntü çizip 2D tuvale kopyalıyor; telefona ağır gelirse
   kare düşer. Şimdi çözünürlük cihaza uyar (`Q3`): ortalama kare 18 ms'yi geçerse çeyrek adım düşer (en az 1), 8 ms altında yine
   çıkar (en çok 2), değişiklikler arasında bekleme var. Dersler (`view`), el yakın çekimi (`hand3`) ve Moeller (`render`).
+- 20 Aralık 11:18, Alper: "Hâlâ step var" → ders animasyonları, "kare kare takılıyor". Ders figürünün saati zaten düzgün
+  (performance.now()); kare düşüyor. Muhtemel sebep: her figür ortak 3B tuvali her karede `drawImage` ile kendi tuvaline kopyalıyor;
+  iOS 17'den beri belgede (DOM) olmayan bir WebGL tuvalinden drawImage çok yavaş, belgeye eklenince hızlı (WebKit hata 266181).
+  Ortak tuval (`stage`) hiç belgeye eklenmemişti. Şimdi görünmez olarak ekleniyor (`canvas.stage3`, 1 px, opacity 0). Doğrulamak
+  için `#teshis`'te "3B çizim" satırı: kare sayısı, kare başına çizim+kopya süresi, 25 ms'den uzun ara yüzdesi, en uzun ara,
+  çözünürlük (`F3`, `__dlF3`). Alper'den: ders animasyonunu 10 sn izleyip #teshis ekran görüntüsü.

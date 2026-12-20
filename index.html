@@ -2388,7 +2388,7 @@ function route(keep){
   viewHome();
 }
 addEventListener('hashchange',()=>route());
-const DGT={warn:{tr:'Bu çalmada takılma oldu',nl:'Er haperde iets bij deze keer spelen',en:'This play had a glitch'},more:{tr:'ayrıntı',nl:'details',en:'details'},
+const DGT={warn:{tr:'Bu çalmada takılma oldu',nl:'Er haperde iets bij deze keer spelen',en:'This play had a glitch'},d3:{tr:'3B çizim (kare, kare başına süre, takılan kare, en uzun ara, çözünürlük)',nl:'3D-tekening (beelden, tijd per beeld, haperende beelden, langste pauze, resolutie)',en:'3D drawing (frames, time per frame, stuttering frames, longest gap, resolution)'},more:{tr:'ayrıntı',nl:'details',en:'details'},
   late:{tr:n=>n+' geç ses',nl:n=>n+' te laat',en:n=>n+' late'},miss:{tr:n=>n+' kayıp ses',nl:n=>n+' gemist',en:n=>n+' missed'},
   stops:{tr:n=>'ses '+n+' kez durdu',nl:n=>'geluid '+n+'× gestopt',en:n=>'sound stopped '+n+'×'},load:{tr:n=>n+' ses dosyası gelmedi',nl:n=>n+' geluid niet geladen',en:n=>n+' sound not loaded'},
   h:{tr:'Teşhis kaydı',nl:'Diagnose',en:'Diagnostics'},p:{tr:'Son çalmalar: geç ya da kayıp ses, en uzun takılma, sesin durması. Bir sorun görürsen bu sayfanın ekran görüntüsünü Alper’e gönder.',nl:'De laatste keren spelen: te late of gemiste klanken, de langste hapering, gestopt geluid. Zie je een probleem, stuur dan een screenshot van deze pagina naar Alper.',en:'Recent plays: late or missed sounds, the longest stall, the sound stopping. If you see a problem, send a screenshot of this page to Alper.'},
@@ -2411,6 +2411,7 @@ function viewDiag(){
     L.length?h('p',{class:'dgs',text:tx(DGT.sum)(ok,L.length)}):h('p',{class:'note',text:tx(DGT.none)}),
     L.length?h('table',{class:'dg'},h('tr',{},C.map(c=>h('th',{text:c}))),rows):null,
     DIAG.load.length?h('p',{class:'dgd',text:tx(DGT.load)(DIAG.load.length)+': '+DIAG.load.join(', ')}):null,
+    F3.n?h('p',{class:'dgd',text:tx(DGT.d3)+': '+F3.n+' · '+(F3.cost/F3.n).toFixed(1)+' ms · '+(F3.gaps?Math.round(100*F3.slow/F3.gaps):0)+'% >25 ms · max '+F3.max+' ms · ×'+Q3}):null,
     h('p',{class:'dgd',text:tx(DGT.dev)+': '+dev}),L.length?clr:null)));
 }
 function viewMsg(){view.replaceChildren(h('section',{class:'band'},h('div',{class:'wrap'},h('p',{class:'err',text:T('nf')}),h('p',{},h('a',{href:'#',text:'← '+T('home')})))))}
@@ -3174,7 +3175,12 @@ window.__dlQ3=()=>({q:Q3,max:Q3M,e:+Q3S.e.toFixed(1)});
 function q3(dt){if(window.__dlStill||(window.__dlKeep3D&&window.__dlQ3Cost==null))return;dt+=window.__dlQ3Cost||0;
   Q3S.e=Q3S.e?Q3S.e*.8+dt*.2:dt;if(Q3S.cd>0){Q3S.cd--;return}
   if(Q3S.e>18&&Q3>1){Q3=Math.max(1,Q3-.25);Q3S.cd=20}else if(Q3S.e<8&&Q3<Q3M){Q3=Math.min(Q3M,Q3+.25);Q3S.cd=90}}
-function time3(dt){q3(dt);S3.live=performance.now();if(window.__dlKeep3D)return;S3.a=S3.a*.9+dt*.1;if(dt>120&&FEED.size)S3.big++;if((++S3.n>40&&S3.a>45)||S3.big>=3)SLOW3=true}
+// the 3D frames' record (#teshis "3B çizim"): frames, their cost (render and copy), the gaps between them while a figure
+// moves (a gap over 25 ms is a frame the screen showed twice), the longest gap
+const F3={n:0,cost:0,gaps:0,slow:0,max:0,prev:0};
+function f3(dt){const n=performance.now(),g=n-F3.prev;F3.prev=n;F3.n++;F3.cost+=dt;if(g<400&&F3.n>1){F3.gaps++;if(g>25)F3.slow++;if(g>F3.max)F3.max=Math.round(g)}}
+window.__dlF3=()=>Object.assign({},F3,{q:Q3});
+function time3(dt){f3(dt);q3(dt);S3.live=performance.now();if(window.__dlKeep3D)return;S3.a=S3.a*.9+dt*.1;if(dt>120&&FEED.size)S3.big++;if((++S3.n>40&&S3.a>45)||S3.big>=3)SLOW3=true}
 const LES=(()=>{
   const M=MOE.lib,{add,sub,mul,dot,cross,len,unit,arm,SH,HIP,B,SHY,ZS,W0,SNR,SND}=M;
   const FL=-24,D=Math.PI/180;
