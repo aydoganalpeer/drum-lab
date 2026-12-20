@@ -171,7 +171,7 @@ def pedals(R, b, url, errs):
 
 
 def grip(R, b, url, errs):
-    pg = page(b, HOOK + "window.__an=[];window.__dlAnim=(u,r,l)=>__an.push([u,r,l]);", errors=errs, scale=1)
+    pg = page(b, HOOK + "window.__an=[];window.__arm=[];window.__dlAnim=(u,r,l,a)=>{__an.push([u,r,l]);if(a)__arm.push(a.R)};", errors=errs, scale=1)
     pg.goto(url + '#t-baget-tutusu'); pg.wait_for_selector('.lescv'); pg.wait_for_timeout(400)
     dots = pg.locator('.les').first.locator('.lesdots button'); n = dots.count()
     R.check(n == 9, f'tutuş dersi 9 adım: üç tutuş yok ({n})')
@@ -212,6 +212,10 @@ def grip(R, b, url, errs):
     fig = pg.locator('figure.fig').first; fig.scroll_into_view_if_needed()
     R.check(fig.locator('.moecv').count() == 1, 'dörtlüklerde birlikte çalan figür')
     fig.locator('button.play').first.click(); pg.wait_for_timeout(8500); fig.locator('button.play').first.click()
+    arm = pg.evaluate('__arm')
+    el = [ang(a['S'], a['E'], a['W']) for a in arm]; wy = [a['W'][1] for a in arm]; wr = [ang(a['E'], a['W'], a['tip']) for a in arm]
+    R.check(arm and max(el) - min(el) < 10 and max(wy) - min(wy) < 1.5 and max(wr) - min(wr) > 40,
+            f'dörtlük figürü de bilekten: dirsek {max(el or [0]) - min(el or [0]):.0f}°, bilek {max(wy or [0]) - min(wy or [0]):.1f} in kalkıyor, bilek açısı {max(wr or [0]) - min(wr or [0]):.0f}°')
     an = pg.evaluate('__an'); i0 = next((k for k, x in enumerate(an) if x[0] >= .5), len(an)); an = an[i0:]
     d4 = lambda u, n: min(abs(u % 4 - n), abs(u % 4 - n - 4), abs(u % 4 - n + 4))
     bad = []

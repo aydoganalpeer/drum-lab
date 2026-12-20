@@ -2962,24 +2962,28 @@ const MOE=(()=>{
     const K=[];
     for(let i=0;i<n;i++){
       const ty=type(i),t=notes[i].t,t2=notes[(i+1)%n].t+(i+1===n?Lb:0),g=t2-t,nx=type((i+1)%n);
-      if(ty==='U')K.push({t,d:[.4,2.2,-.5],sw:12,h:0,hit:'U'});
+      // less arm than before (Alper 20 Dec 2026, "çok fazla koldan", and a teacher's video frame by frame: even the accents
+      // lift the hand only a few cm; the stick turns at the fulcrum, the elbow hardly opens): the forearm and the elbow
+      // move about 55 % less (the wrist rises 3 in, not 6.8; the elbow opens 10 deg, not 30), the tip heights stay
+      if(ty==='U')K.push({t,d:[.2,1,-.25],sw:5,h:0,hit:'U'});
       else K.push({t,d:ty==='T'?[0,0,0]:[0,-.3,0],sw:0,h:0,hit:ty});
       if(ty==='D'||ty==='T'){
         K.push({t:t+Math.min(.35*g,.3),d:[0,0,0],sw:0,h:1.5});
-        if(g-Math.min(.35*g,.3)>Math.min(.25*g,.2)+.05)K.push(nx==='U'?{t:t2-Math.min(.25*g,.2),d:[.2,.8,-.2],sw:5,h:1.3}:{t:t2-Math.min(.25*g,.2),d:[0,.1,0],sw:0,h:2.6});
+        if(g-Math.min(.35*g,.3)>Math.min(.25*g,.2)+.05)K.push(nx==='U'?{t:t2-Math.min(.25*g,.2),d:[.1,.5,-.1],sw:3,h:1.3}:{t:t2-Math.min(.25*g,.2),d:[0,.1,0],sw:0,h:2.6});
       }else{
         const top=Math.min(.2*g,.3);
-        if(g>1.2){K.push({t:t+.35,d:[.5,2.6,-.6],sw:10,h:2.4});K.push({t:t2-top-.4,d:[1.2,6.5,-1.6],sw:30,h:5.5})}
-        else K.push({t:t+Math.min(.45*g,.5),d:[1.2,6.5,-1.6],sw:30,h:5.5});
-        K.push({t:t2-top,d:[.9,5,-1.2],sw:24,h:14});
+        if(g>1.2){K.push({t:t+.35,d:[.2,1.2,-.3],sw:4,h:2.4});K.push({t:t2-top-.4,d:[.5,2.8,-.7],sw:10,h:5.5})}
+        else K.push({t:t+Math.min(.45*g,.5),d:[.5,2.8,-.7],sw:10,h:5.5});
+        K.push({t:t2-top,d:[.35,2.1,-.5],sw:7,h:13});
       }
     }
     K.forEach(k=>{k.t=((k.t%Lb)+Lb)%Lb;if(!k.hit&&hs!==1){k.h*=hs;k.d=[k.d[0],k.d[1]*hs,k.d[2]]}});K.sort((a,b)=>a.t-b.t);
     return {K,Lb};
   }
-  // full strokes (lesson 3, the clean stroke): from about 8 in, touch the head and come straight back up
+  // full strokes (lesson 3, the clean stroke): from about 12 in, touch the head and come straight back up; from the wrist,
+  // as strokeArm (20 Dec 2026): the forearm lifts 0.7 in, the elbow hardly moves
   function fullKeys(notes,Lb){
-    const n=notes.length;if(!n)return null;const K=[],HI={d:[.6,3.2,-.8],sw:16,h:8};
+    const n=notes.length;if(!n)return null;const K=[],HI={d:[0,.7,-.2],sw:3,h:12};
     for(let i=0;i<n;i++){const t=notes[i].t,t2=notes[(i+1)%n].t+(i+1===n?Lb:0),g=t2-t;
       K.push({t,d:[0,-.3,0],sw:0,h:0,hit:'F'},Object.assign({t:t+Math.min(.4*g,.45)},HI));
       if(g>1)K.push(Object.assign({t:t2-Math.min(.35*g,.4)},HI))}
@@ -3100,7 +3104,7 @@ const MOE=(()=>{
           g.globalAlpha=Math.max(0,Math.min(1,a));g.fillStyle=side===1?HANDC.R:HANDC.L;g.font='800 '+Math.round(W*.075)+'px system-ui,sans-serif';g.textAlign='center';
           const x=W/2+(mir?1:-1)*side*W*.27;g.fillText((side===1?'R ':'L ')+NAME[nh.hit],x,Hh*.1);g.textAlign='left';g.globalAlpha=1});
       }
-      if(u!=null&&window.__dlAnim)window.__dlAnim(u,R.on==='hh'?Math.min(R.tip[1],R.sh[1])-HHY:R.tip[1],Lh.tip[1]);
+      if(u!=null&&window.__dlAnim)window.__dlAnim(u,R.on==='hh'?Math.min(R.tip[1],R.sh[1])-HHY:R.tip[1],Lh.tip[1],{R:{S:R.S,E:R.E,W:R.W,tip:R.tip},L:{S:Lh.S,E:Lh.E,W:Lh.W,tip:Lh.tip}});
     }
     function loop(){
       if(!cv.isConnected){raf=0;return}

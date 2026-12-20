@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 from common import BY_ID, EX, Report, launch, page, server
 
 BPM = {'moe-du-r': 90, 'moe-dtu-rl': 70, 'moe-hh-r': 90, 'moe-grv': 80}
-HOOK = ("window.__dl2D=1;window.__an=[];window.__dlAnim=(u,r,l)=>__an.push([u,r,l,performance.now()]);"
+HOOK = ("window.__dl2D=1;window.__an=[];window.__arm=[];window.__dlAnim=(u,r,l,a)=>{__an.push([u,r,l,performance.now()]);if(a)__arm.push(a.R)};"
         "localStorage.setItem('dp.bpm.moe-du-r','90');localStorage.setItem('dp.bpm.moe-dtu-rl','70');localStorage.setItem('dp.bpm.moe-hh-r','90');localStorage.setItem('dp.bpm.moe-grv','80');")
 
 
@@ -35,7 +35,7 @@ def notes(ex):
     return out, len(sn) / sub
 
 
-def check_run(R, name, an, ex):
+def check_run(R, name, an, ex, arm=None):
     ns, L = notes(ex)
     # beat position unwrapped over the loops (the clock starts again at 0 each loop)
     U, k = [], 0
@@ -83,6 +83,16 @@ def check_run(R, name, an, ex):
     R.check(jump < .06, f'{name}: vuruş yeri tempoyla akıyor (kareler arası en büyük sapma {jump:.3f} vuruş)')
     gaps = [an[n][3] - an[n - 1][3] for n in range(1, len(an))]
     R.check(max(gaps) < 150, f'{name}: en uzun kare {max(gaps):.0f} ms')
+    # less arm (Alper 20 Dec 2026, "çok fazla koldan"; a teacher's video frame by frame): on the snare the wrist rises at most
+    # 3.5 in, the elbow opens at most 25 deg, and the wrist turns the stick more than the elbow moves
+    if arm and ex['id'] in ('moe-du-r', 'moe-dtu-rl'):
+        import math
+        def ang(a, o, b):
+            u, v = [a[k] - o[k] for k in range(3)], [b[k] - o[k] for k in range(3)]
+            return math.degrees(math.acos(sum(x * y for x, y in zip(u, v)) / math.dist(a, o) / math.dist(b, o)))
+        el = [ang(a['S'], a['E'], a['W']) for a in arm]; wr = [ang(a['E'], a['W'], a['tip']) for a in arm]; wy = [a['W'][1] for a in arm]
+        de, dw, dy = max(el) - min(el), max(wr) - min(wr), max(wy) - min(wy)
+        R.check(dy < 3.5 and de < 25 and dw > de, f'{name}: az kol, çok bilek (bilek {dy:.1f} in kalkıyor, dirsek {de:.0f}°, bilek açısı {dw:.0f}°)')
 
 
 def run(quick=False):
@@ -114,8 +124,8 @@ def run(quick=False):
             if eid == 'moe-du-r':
                 R.check(q.locator('.moem input').is_checked(), 'ayna görünümü varsayılan')
             q.locator('button.play').first.click(); q.wait_for_timeout(secs * 1000)
-            an = q.evaluate('__an'); q.locator('button.play').first.click(); q.close()
-            check_run(R, eid, an, BY_ID[eid])
+            an = q.evaluate('__an'); arm = q.evaluate('__arm'); q.locator('button.play').first.click(); q.close()
+            check_run(R, eid, an, BY_ID[eid], arm)
         b.close()
     R.check(not errs, 'sayfa hatası yok' + (': ' + errs[0] if errs else ''))
     return R

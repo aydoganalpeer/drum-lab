@@ -402,3 +402,13 @@ Alper'in (Amsterdam'da davul öğretmeni) öğrencileri için davul pratik uygul
   seviyesinin işi. `strokeArm`: ön kol 0,7 in kalkar (eskiden 3,2), bilek bageti ~60° kaldırır, uç 12 in (ders kitabı tam vuruş);
   inerken el önce başlar, sekince önce baget kalkar. "Sıkmak" yanlış örneği eski kol hareketini korur (baget sekemiyor, kol
   kaldırıyor). Test: dirsek 8°'den az oynar, bilek 35°'den çok, el 1,2 in'den az kalkar.
+- Gerçekçilik, 1. adım (20 Aralık 01:10, Alper: "genel olarak animasyonlar çok çok daha fazla gerçekçi olmalı", referans olarak bir
+  öğretmenin baget tutuşu ders videosu; adı sitede geçmez). Videodan kare kare: el neredeyse yerinde, baget başparmak-işaret
+  dayanağından döner; aksanda baget ~45°, el birkaç cm kalkar; arka parmaklar bageti gevşek sarar ve sekmede hafif açılıp kapanır;
+  önden: dirsekler gövdenin yanında, ön kollar davula doğru hafif aşağı. Yapılan: dörtlük figürü (`fullKeys`) `strokeArm` gibi
+  bilekten (dirsek 8°, bilek 1,2 in, bilek açısı 74°); Moeller (`handKeys`) daha az kol: bilek 3,3 in kalkar (6,8 idi), dirsek
+  10° açılır (30 idi), bilek açısı dirsekten büyük (44° / 22°); uç yükseklikleri aynı. Hi-hat groove anahtarlarına (`hhKeys`,
+  Alper'in 15 Aralık ayarı) ve hazır Moeller videosuna dokunulmadı. Testler: test_moeller "az kol, çok bilek", test_basics
+  "dörtlük figürü de bilekten"; `__dlAnim` artık kolları da veriyor (4. değer).
+- Sıradakiler (gerçekçilik): parmaklar (sekmede arka parmaklar), gövde/omuz/baş (şimdi heykel gibi: nefes, vuruşta omuzun hafif
+  izlemesi), ayaklar, hi-hat groove.
