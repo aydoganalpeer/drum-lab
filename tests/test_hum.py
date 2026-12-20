@@ -35,7 +35,7 @@ def run():
             R.check(tip < .3, f'{ex}: el bilekten döner, bagetin ucu 2B figürdeki yerde (en çok {tip:.2f} in)')
         # lessons: the same drummer, the whole kit, the feet on the pedals
         from PIL import Image; import io
-        for les, k, what in (('oturus', 0, 'oturuş'), ('oturus', 9, 'tam set'), ('bas-davul-teknigi', 2, 'kick vuruşu'), ('bas-davul-teknigi', 7, 'hi-hat ayağı')):
+        for les, k, what in (('oturus', 0, 'oturuş'), ('oturus', 9, 'tam set'), ('bas-davul-teknigi', 2, 'kick vuruşu'), ('bas-davul-teknigi', 6, 'hi-hat ayağı')):
             pg.goto(url + '#t-' + les); pg.wait_for_selector('.lescv'); pg.wait_for_timeout(300)
             if k: pg.evaluate('__les3.length=0'); pg.locator('.lesdots button').nth(k).click()
             pg.wait_for_timeout(2500)

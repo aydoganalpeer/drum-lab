@@ -3481,14 +3481,21 @@ const LES=(()=>{
   }
   // the stroke on the snare, from the side: 'full' (drop from ~8 in, it touches and comes back up), 'press' (pressed into
   // the head), 'tight' (squeezed: it can't bounce back). A cycle of 1.6 s; t in seconds
+  /* one stroke on the snare, 1.6 s round. From the wrist (Alper 20 Dec 2026: "vuruşu çok fazla koldan yapıyor, olabildiğince
+     gerçekçi olsun"): in motion capture of drummers (Altenmüller, Trappe, Jabusch 2020) experts strike mainly with the wrist,
+     the elbow stays near 90 degrees and hardly moves, the stick goes down in a whip (the hand leads, the tip follows);
+     beginners move from the elbow. So the forearm lifts only 0.7 in, the stick turns up about 60 degrees at the wrist, the
+     tip 12 in high (the textbook full stroke); on the way down the hand starts first, after the hit the stick rebounds first and the hand follows.
+     The wrong example "squeezing" keeps the old arm lift: the stick cannot rebound, the arm has to lift it. */
   function strokeArm(kind,t,side=1){
-    const E=x=>x<=0?0:x>=1?1:x*x*(3-2*x),q=t%1.6,hi=[.6,3.2,-.8],lo=[0,0,0],L=(a,b,s)=>add(a,mul(sub(b,a),s));
-    let h=8,d=hi,sw=16,hit=null;
-    if(q<.25){}else if(q<.55){const s=Math.pow((q-.25)/.3,2);h=8*(1-s);d=L(hi,lo,s);sw=16*(1-s)}
+    const E=x=>x<=0?0:x>=1?1:x*x*(3-2*x),q=t%1.6,lo=[0,0,0],L=(a,b,s)=>add(a,mul(sub(b,a),s));
+    const HT=12,hi=[0,.7,-.2],arm=[.6,3.2,-.8],up=kind==='tight'?arm:hi,SW=kind==='tight'?16:3,H0=kind==='tight'?8:HT;
+    let h=H0,d=up,sw=SW,hit=null;
+    if(q<.25){}else if(q<.55){const u=(q-.25)/.3,s=Math.pow(u,2),sh=Math.min(1,Math.pow(u,1.4)*1.15);h=H0*(1-s);d=L(up,lo,sh);sw=SW*(1-sh)}
     else{const a=q-.55;hit=a;
-      if(kind==='full'){const s=E(a/.38);h=8*s;d=L(lo,hi,s);sw=16*s}
-      else if(kind==='press'){if(a<.7){h=0;d=[0,-.45,0];sw=0}else{const s=E((a-.7)/.3);h=8*s;d=L([0,-.45,0],hi,s);sw=16*s}}
-      else{if(a<.12){h=1.2*Math.sin(Math.PI*a/.24);d=lo;sw=0}else if(a<.55){h=1.2;d=[0,.1,0];sw=2}else{const s=E((a-.55)/.45);h=1.2+6.8*s;d=L([0,.1,0],hi,s);sw=16*s}}}
+      if(kind==='full'){const s=E(a/.34),sh=E((a-.06)/.4);h=HT*s;d=L(lo,hi,sh);sw=SW*sh}
+      else if(kind==='press'){if(a<.7){h=0;d=[0,-.45,0];sw=0}else{const s=E((a-.7)/.3);h=HT*s;d=L([0,-.45,0],hi,s);sw=SW*s}}
+      else{if(a<.12){h=1.2*Math.sin(Math.PI*a/.24);d=lo;sw=0}else if(a<.55){h=1.2;d=[0,.1,0];sw=2}else{const s=E((a-.55)/.45);h=1.2+6.8*s;d=L([0,.1,0],arm,s);sw=16*s}}}
     return {arm:M.arm(d,sw,h,side),hit,h};
   }
   function rings(g,V,kind,hit){if(hit==null)return;const life=kind==='full'?.9:kind==='press'?.18:.35,n=kind==='full'?3:kind==='press'?1:2;if(hit>life)return;
@@ -3509,7 +3516,7 @@ const LES=(()=>{
   // pedal steps play at 60 BPM, the first note half a second after the step opens
   function pedStep(st,t){
     const b=t+.5,ps={1:{p:0,lift:0,mode:st.ped.R||'up'},'-1':{p:0,lift:0,mode:st.ped.L||'up'}};
-    if(st.anim==='kick'){const ts=((b%1)+1)%1;Object.assign(ps[1],stroke(b<1?9:ts,1-ts,st.beater||'release'))}
+    if(st.anim==='kick'){const ts=((b%1)+1)%1;Object.assign(ps[1],stroke(b<1?9:ts,1-ts,st.beater||'bury'))}
     if(st.anim==='chick'){const ts=(((b-1)%2)+2)%2;Object.assign(ps[-1],stroke(b<2?9:ts,2-ts,'release'))}
     if(st.anim==='hhoc'){const E=x=>x<=0?0:x>=1?1:x*x*(3-2*x),q=t%4;ps[-1].p=q<1.7?1:q<2?1-E((q-1.7)/.3):q<3.7?0:E((q-3.7)/.3)}
     return {ps,beat:st.anim==='kick'||st.anim==='chick'?b:null};
@@ -3558,9 +3565,10 @@ const LES=(()=>{
         for(let s=0;s<X.res;s++){const t=(m*X.res+s)/X.sub;if(bar.BD&&bar.BD[s])R[1].push(t);if(bar.HF&&bar.HF[s])R[-1].push(t)}}
       return {R,Lb:ln.map.length*X.res/X.sub}}
     function ps(side,u,bpm){const n=NT.R[side],L=NT.Lb,o={p:0,lift:0,mode:'up'},sp=60/bpm;if(!n.length||u==null)return o;
-      if(u<0)return Object.assign(o,stroke(9,(n[0]-u)*sp,'release'));
+      const md=side>0?'bury':'release';   // Alper 20 Dec 2026: the beater stays on the head
+      if(u<0)return Object.assign(o,stroke(9,(n[0]-u)*sp,md));
       const um=((u%L)+L)%L;let la=-1e9,nx=1e9;n.forEach(t=>[t-L,t,t+L].forEach(x=>{if(x<=um+1e-9&&x>la)la=x;if(x>um+1e-9&&x<nx)nx=x}));
-      return Object.assign(o,stroke((um-la)*sp,(nx-um)*sp,'release'))}
+      return Object.assign(o,stroke((um-la)*sp,(nx-um)*sp,md))}
     function draw(u,bpm){
       const g=cv.getContext('2d');if(!W)return;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#1b1b1f';g.fillRect(0,0,W,Hh);
       const P={1:ps(1,u,bpm),'-1':ps(-1,u,bpm)},m=model(0,0,true,P),pw=W/sides.length;

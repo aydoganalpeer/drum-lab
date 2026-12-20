@@ -1871,9 +1871,9 @@
     "en": "Bass drum and hi-hat pedal"
    },
    "intro": {
-    "tr": "Ayakların tekniği: heel up ile bas davul, bırakma ve gömme, heel down, hi-hat pedalı. Sonra metronomla birlikte çal.",
-    "nl": "De techniek van je voeten: bassdrum met heel up, loslaten en vasthouden, heel down, het hi-hatpedaal. Daarna samen met de metronoom spelen.",
-    "en": "The technique of your feet: the bass drum with heel up, release and bury, heel down, the hi-hat pedal. Then play along with the metronome."
+    "tr": "Ayakların tekniği: heel up ile bas davul, tokmağı gömme, heel down, hi-hat pedalı. Sonra metronomla birlikte çal.",
+    "nl": "De techniek van je voeten: bassdrum met heel up, de klopper op het vel houden, heel down, het hi-hatpedaal. Daarna samen met de metronoom spelen.",
+    "en": "The technique of your feet: the bass drum with heel up, burying the beater, heel down, the hi-hat pedal. Then play along with the metronome."
    },
    "blocks": [
     {
@@ -1980,49 +1980,14 @@
        "view": "side",
        "fit": "kickleg",
        "h": {
-        "tr": "Bırak (release)",
-        "nl": "Loslaten (release)",
-        "en": "Release"
-       },
-       "p": {
-        "tr": "Vurduktan sonra ayağın ağırlığını hafifçe kaldır, tokmak deriden geri gelsin: ses açık ve uzun. Çoğu zaman böyle çalarsın.",
-        "nl": "Haal na de slag een beetje gewicht van je voet, zodat de klopper terugkomt van het vel: de klank is open en lang. Zo speel je meestal.",
-        "en": "After the stroke take a little weight off the foot so the beater comes back off the head: the sound is open and long. This is how you play most of the time."
-       },
-       "notes": [
-        "beater",
-        "count"
-       ],
-       "hide": [
-        "snare",
-        "tom",
-        "ftom",
-        "ride",
-        "crash",
-        "hh",
-        "legL",
-        "pedL"
-       ],
-       "rest": true,
-       "anim": "kick",
-       "ped": {
-        "R": "up",
-        "L": "up"
-       },
-       "beater": "release"
-      },
-      {
-       "view": "side",
-       "fit": "kickleg",
-       "h": {
         "tr": "Göm (bury)",
         "nl": "Vasthouden (bury)",
         "en": "Bury"
        },
        "p": {
-        "tr": "Vurduktan sonra ayağı tahtada bırak, tokmak deride kalsın: ses kısa ve dolu. İkisini de bilerek çalabilmelisin; tokmak kendiliğinden deride kalmasın, sen seç.",
-        "nl": "Laat na de slag je voet op de plank, zodat de klopper op het vel blijft: de klank is kort en vol. Je moet allebei bewust kunnen spelen; laat de klopper niet vanzelf op het vel liggen, kies het zelf.",
-        "en": "After the stroke leave the foot on the board so the beater stays on the head: the sound is short and full. You should be able to play both on purpose; don’t let the beater rest on the head by accident, choose it."
+        "tr": "Vurduktan sonra ayağı tahtada bırak: tokmak deride kalsın, geri gelmesin. Ses kısa ve dolu. Böyle çalıyoruz.",
+        "nl": "Laat na de slag je voet op de plank: de klopper blijft op het vel en komt niet terug. De klank is kort en vol. Zo spelen we.",
+        "en": "After the stroke leave your foot on the board: the beater stays on the head and does not come back. The sound is short and full. This is how we play."
        },
        "notes": [
         "beater",
@@ -2329,20 +2294,6 @@
         -25,
         16
        ]
-      },
-      {
-       "view": "grips",
-       "h": {
-        "tr": "Üç tutuş",
-        "nl": "Drie grepen",
-        "en": "Three grips"
-       },
-       "p": {
-        "tr": "Elin dönüşüne göre üç tutuş var. German: avuç aşağı, bilekten güç. French: başparmak yukarı, parmaklarla kontrol. American: ikisinin arası; elin sırtı çoğunlukla yukarıda, biraz dışa dönük. Biz American ile başlıyoruz; diğerlerini sonra, ses ve tempo isteyince kullanırsın.",
-        "nl": "Hoe je je hand draait geeft drie grepen. German: handpalm omlaag, kracht uit de pols. French: duim omhoog, controle met de vingers. American: ertussenin; de rug van je hand vooral naar boven, iets naar buiten gedraaid. We beginnen met American; de andere gebruik je later, als klank en tempo erom vragen.",
-        "en": "How you turn your hand gives three grips. German: palm down, power from the wrist. French: thumb up, control with the fingers. American: in between; the back of the hand mostly up, turned a little outwards. We start with American; you use the others later, when the sound and tempo call for them."
-       },
-       "notes": []
       },
       {
        "view": "side",

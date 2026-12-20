@@ -108,33 +108,34 @@ def pedals(R, b, url, errs):
     pg = page(b, HOOK, errors=errs, scale=1)
     pg.goto(url + '#t-bas-davul-teknigi'); pg.wait_for_selector('.lescv'); pg.wait_for_timeout(400)
     n = pg.locator('.les').first.locator('.lesdots button').count()
-    R.check(n == 8, f'pedal dersi 8 adım ({n})')
+    R.check(n == 7, f'pedal dersi 7 adım: bırakma yok, tokmak gömülür ({n})')
     seen = {}
     for i in range(n):
         pg.locator('.les').first.locator('.lesdots button').nth(i).click(); pg.wait_for_timeout(250 if i < 2 else 4300)
         seen[i] = pg.evaluate('__ls.filter(x=>x.i==%d)' % i)
     up = seen[1][-1]['feet']['R']; hu = up['heel'][1] - up['plate'][1]
     R.check(2 <= hu <= 4, f'heel up: topuk tahtadan {hu:.1f} in yukarıda')
-    dn = [f['feet']['R'] for f in seen[5]]; hd = max(abs(f['heel'][1] - f['plate'][1]) for f in dn)
+    dn = [f['feet']['R'] for f in seen[4]]; hd = max(abs(f['heel'][1] - f['plate'][1]) for f in dn)
     R.check(hd < .3, f'heel down: topuk tahtada (en çok {hd:.2f} in)')
 
     def at(fr, key, cond):
         return [f for f in fr if f['beat'] is not None and cond(f['beat'])]
     kick = seen[2]
     hit = at(kick, 'R', lambda b: b > 1.5 and (b % 1 < .012 or b % 1 > .993))
-    mid = at(kick, 'R', lambda b: b > 1.5 and .3 < b % 1 < .7)
+    mid = at(kick, 'R', lambda b: b > 1.5 and .6 < b % 1 < .85)   # buried after the note, up only for the next stroke
     R.check(hit and min(f['feet']['R']['p'] for f in hit) > .85 and max(f['feet']['R']['p'] for f in mid) < .05,
-            f'kick: notada tahta aşağıda, arada yukarıda ({len(hit)} kare)')
+            f'kick: notada tahta aşağıda, sonraki vuruştan önce yukarıda ({len(hit)} kare)')
     kn = lambda f: f['legs']['R']['knee'][1]
     prep = at(kick, 'R', lambda b: b > 1.5 and .74 < b % 1 < .82)
     R.check(prep and hit and min(map(kn, prep)) - max(map(kn, hit)) > .6, f'vuruştan önce diz kalkıyor ({min(map(kn, prep or [hit[0]])) - max(map(kn, hit or [prep[0]])):.1f} in)')
-    rel = at(seen[3], 'R', lambda b: b > 1.5 and .2 < b % 1 < .3)
-    bury = at(seen[4], 'R', lambda b: b > 1.5 and .05 < b % 1 < .35)
-    R.check(rel and max(f['feet']['R']['p'] for f in rel) < .1, 'bırak: tokmak hemen deriden ayrılıyor')
+    bury = at(seen[3], 'R', lambda b: b > 1.5 and .05 < b % 1 < .35)
     R.check(bury and min(f['feet']['R']['p'] for f in bury) > .95, 'göm: tokmak vuruştan sonra deride kalıyor')
-    hh = [f['feet']['L']['p'] for f in seen[6]]
+    # the plain kick step and heel down bury too (Alper 20 Dec 2026: "beateri gömsünler, geri gelmesin")
+    after = at(kick, 'R', lambda b: b > 1.5 and .05 < b % 1 < .3)
+    R.check(after and min(f['feet']['R']['p'] for f in after) > .95, 'kick adımında da tokmak vuruştan sonra deride')
+    hh = [f['feet']['L']['p'] for f in seen[5]]
     R.check(max(hh) > .99 and min(hh) < .01, 'hi-hat pedalı kapanıyor ve açılıyor')
-    ch = seen[7]
+    ch = seen[6]
     # beats 2 and 4 (b = 1, 3, 5…): for each one, the frame nearest to it (a frame a hair before the beat, still closing, made
     # this flaky in WebKit, 17 Dec)
     near = {}
@@ -153,13 +154,19 @@ def pedals(R, b, url, errs):
     pd = pg.evaluate('__pd'); i0 = next((k for k, x in enumerate(pd) if x[0] >= .5), len(pd)); pd = pd[i0:]  # from the first half beat on (the loop starts again at 0)
     bad = []
     d4 = lambda u, n: min(abs(u % 4 - n), abs(u % 4 - n - 4), abs(u % 4 - n + 4))
-    for note, col, other, lim, air in ((0, 1, 1, 1.0, 2.0), (2, 1, 3, 1.0, 2.0), (1, 2, 0, .4, .8), (3, 2, 2, .4, .8)):
+    for note, col, other, lim, air in ((1, 2, 0, .4, .8), (3, 2, 2, .4, .8)):
         near = [x for x in pd if d4(x[0], note) < .12]
         far = [x for x in pd if d4(x[0], other) < .05]
         lo = min(near, key=lambda x: x[col]) if near else None
         if not lo or lo[col] > lim or d4(lo[0], note) > .05: bad.append(f'{note + 1}: değmiyor')
         if far and min(x[col] for x in far) < air: bad.append(f'{other + 1}: havada değil')
-    R.check(len(pd) > 100 and not bad, f'birlikte çalma: tokmak 1 ve 3’te deride, hi-hat 2 ve 4’te kapalı, aralarda açık ({len(pd)} kare) {bad}')
+    # the kick buries: on the head at 1 and 3 and for a while after; up only to strike again, just before the next note
+    for note in (0, 2):
+        on = [x for x in pd if 0 <= ((x[0] - note) % 4) < .5]
+        rise = [x for x in pd if .25 < ((note - x[0]) % 4) < .45]
+        if not on or max(x[1] for x in on) > 1.0: bad.append(f'{note + 1}: tokmak deride kalmıyor')
+        if not rise or max(x[1] for x in rise) < 2.0: bad.append(f'{note + 1}: vuruştan önce kalkmıyor')
+    R.check(len(pd) > 100 and not bad, f'birlikte çalma: tokmak 1 ve 3’te deride kalıyor (vuruştan önce kalkar), hi-hat 2 ve 4’te kapalı, aralarda açık ({len(pd)} kare) {bad}')
     pg.close()
 
 
@@ -167,10 +174,10 @@ def grip(R, b, url, errs):
     pg = page(b, HOOK + "window.__an=[];window.__dlAnim=(u,r,l)=>__an.push([u,r,l]);", errors=errs, scale=1)
     pg.goto(url + '#t-baget-tutusu'); pg.wait_for_selector('.lescv'); pg.wait_for_timeout(400)
     dots = pg.locator('.les').first.locator('.lesdots button'); n = dots.count()
-    R.check(n == 10, f'tutuş dersi 10 adım ({n})')
+    R.check(n == 9, f'tutuş dersi 9 adım: üç tutuş yok ({n})')
     seen, blank = {}, []
     for i in range(n):
-        dots.nth(i).click(); pg.wait_for_timeout(300 if i not in (4, 6, 7, 8, 9) else 4800 if i == 4 else 3400)
+        dots.nth(i).click(); pg.wait_for_timeout(300 if i not in (4, 5, 6, 7, 8) else 4800 if i == 4 else 3400)
         seen[i] = pg.evaluate('__ls.filter(x=>x.i==%d)' % i)
         px = pg.evaluate("(()=>{const c=document.querySelector('.lescv'),g=c.getContext('2d'),d=g.getImageData(0,0,c.width,c.height).data;let n=0;for(let k=0;k<d.length;k+=4*37)if(Math.abs(d[k]-27)+Math.abs(d[k+1]-27)+Math.abs(d[k+2]-31)>30)n++;return n/(d.length/4/37)})()")
         if px < .04: blank.append(i + 1)
@@ -180,14 +187,25 @@ def grip(R, b, url, errs):
 
     def after(fr, a, b2):
         return [f['stroke']['h'] for f in fr if f['stroke'] and f['stroke']['hit'] is not None and a <= f['stroke']['hit'] < b2]
-    full, press, tight = after(seen[6], .3, .45), after(seen[8], .05, .5), after(seen[9], .05, .5)
+    full, press, tight = after(seen[5], .3, .45), after(seen[7], .05, .5), after(seen[8], .05, .5)
     # "always the centre, the same spot": both hands, one after the other, the tips land in the target in the middle
-    hitR = [f['R']['tip'] for f in seen[7] if f['stroke'] and f['stroke']['hit'] is not None and f['stroke']['hit'] < .06]
-    hitL = [f['Lh']['tip'] for f in seen[7] if f['strokeL'] and f['strokeL']['hit'] is not None and f['strokeL']['hit'] < .06]
+    hitR = [f['R']['tip'] for f in seen[6] if f['stroke'] and f['stroke']['hit'] is not None and f['stroke']['hit'] < .06]
+    hitL = [f['Lh']['tip'] for f in seen[6] if f['strokeL'] and f['strokeL']['hit'] is not None and f['strokeL']['hit'] < .06]
     off = [(x * x + z * z) ** .5 for x, y, z in hitR + hitL if y < 1.2]
     R.check(hitR and hitL and len(off) == len(hitR + hitL) and max(off) < 1.7,
             f'hep ortaya: iki el sırayla, uç ortadaki hedefte (en uzak {max(off or [9]):.1f} in, {len(hitR)}+{len(hitL)} vuruş)')
     R.check(full and min(full) > 6, f'temiz vuruş: değince geri sekiyor ({min(full or [0]):.1f} in)')
+    # from the wrist, as drummers strike (motion capture: the elbow stays near 90 deg, the wrist does the work; Alper 20 Dec)
+    import math
+    def ang(a, o, b):
+        u, v = [a[k] - o[k] for k in range(3)], [b[k] - o[k] for k in range(3)]
+        return math.degrees(math.acos(sum(x * y for x, y in zip(u, v)) / math.dist(a, o) / math.dist(b, o)))
+    fr = [f for f in seen[5] if f['R'] and f['stroke']]
+    elb = [ang(f['R']['S'], f['R']['E'], f['R']['W']) for f in fr]
+    wr = [ang(f['R']['E'], f['R']['W'], f['R']['tip']) for f in fr]
+    hand = [f['R']['W'][1] for f in fr]
+    R.check(fr and max(elb) - min(elb) < 8 and max(wr) - min(wr) > 35 and max(hand) - min(hand) < 1.2,
+            f'vuruş bilekten: dirsek {max(elb or [0]) - min(elb or [0]):.0f}° oynuyor, bilek {max(wr or [0]) - min(wr or [0]):.0f}°, el {max(hand or [0]) - min(hand or [0]):.1f} in kalkıyor')
     R.check(press and max(press) < .1, 'bastırmak: baget deride kalıyor')
     R.check(tight and max(tight) < 2, f'sıkmak: az sekiyor (en çok {max(tight or [9]):.1f} in)')
     # play-along: R L R L quarter notes, full strokes

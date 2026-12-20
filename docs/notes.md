@@ -389,3 +389,16 @@ Alper'in (Amsterdam'da davul öğretmeni) öğrencileri için davul pratik uygul
   sayımla baştan başlar. Şarkının ortasında saat 1,2 s durursa davul da durur (planlananlar kesilir), saat yürüyünce devam eder.
 - Gerçek YouTube'un reklamda tam ne dediğini bilmiyoruz (API belgelemiyor): iki hali de sahte oynatıcıda deniyoruz (`mockAd`).
   Gerçekte de iPhone'da denemek lazım.
+
+## Başlangıç dersleri sadeleşti (20 Aralık 2026 gece, Alper)
+- Pedal dersi: "Beateri gömsünler, geri gelmesin." Bırak (release) adımı çıktı (7 adım); Göm adımı "tokmak deride kalsın, geri
+  gelmesin, böyle çalıyoruz" diyor. Kick adımı, heel down ve metronomla birlikte çalma figürü de gömüyor (`stroke(...,'bury')`;
+  tahta vuruştan sonra aşağıda kalır, sadece sonraki vuruştan önce kalkar). Hi-hat ayağı aralarda yine kalkar.
+- Tutuş dersi: "Three grips kısmını da kaldır, kafa karıştırmasın." Üç tutuş adımı çıktı (9 adım); çizim kodu (`G3`) duruyor,
+  kullanan adım yok.
+- Vuruş (tutuş dersinin "Temiz ses" adımı, "Hep ortaya" da): "vuruşu çok fazla koldan yapıyor, olabildiğince gerçekçi olsun,
+  gerçek davulcuları izle." Kaynak: davulcuların hareket ölçümü (Altenmüller, Trappe, Jabusch 2020, Front. Psychol. 11:538958):
+  uzmanlar çoğunlukla bilekten çalar, dirsek ~90°'de neredeyse sabit, baget kamçı gibi iner; dirsekten çalmak başlangıç
+  seviyesinin işi. `strokeArm`: ön kol 0,7 in kalkar (eskiden 3,2), bilek bageti ~60° kaldırır, uç 12 in (ders kitabı tam vuruş);
+  inerken el önce başlar, sekince önce baget kalkar. "Sıkmak" yanlış örneği eski kol hareketini korur (baget sekemiyor, kol
+  kaldırıyor). Test: dirsek 8°'den az oynar, bilek 35°'den çok, el 1,2 in'den az kalkar.
