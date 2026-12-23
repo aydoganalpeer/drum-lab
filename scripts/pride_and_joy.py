@@ -149,7 +149,7 @@ try:
 except FileNotFoundError:
     M = None
 ex = {
-  "id": "pride-and-joy", "cat": "sarki", "artist": "Stevie Ray Vaughan", "genre": "blues", "song": True, "start": 0,
+  "id": "pride-and-joy", "cat": "sarki", "artist": "Stevie Ray Vaughan", "genre": "rock", "song": True, "start": 0,
   "level": 4, "ts": "4/4", "sub": 6, "bpm": 80, "goal": 127, "songBpm": 127,
   "title": T("Pride and Joy", "Pride and Joy", "Pride and Joy"),
   "tip": T(

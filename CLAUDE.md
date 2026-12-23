@@ -45,7 +45,8 @@ Telefonda görülen her takılma bir teste döner. Motoru ya da ağır bir çizi
 ## Yapı
 - `index.html`: tek sayfalık uygulama (VexFlow 4.2.5 nota, WebAudio ses, YouTube IFrame API). Kod tek bir `{ }` bloğunun içinde.
 - `exercises.json`: egzersizler, konular, yollar. `scripts/` içindeki Python betikleri yazar; egzersiz yazan her betikten sonra
-  `musescore.py apply`, `song_levels.py --write`, `levels6.py` ve `easier.py` çalıştır.
+  `musescore.py apply`, `song_levels.py --write`, `levels6.py`, `easier.py` ve `song_links.py` (derslerin altındaki şarkılar) çalıştır.
+  Notaları gözden geçirmek için `audit_songs.py` (bir şey değiştirmez).
 - Şarkı seviyeleri (19 Aralık): `scripts/song_levels.py` şarkının notasından kolay seviyeleri yapar (form, bölüm adları, tekrar/volta
   işaretleri ve ölçü sayısı aynı, harita ortak). `--write` bütün tam şarkılara (kategori `sarki`, `yellow-easy` hariç) `variants` +
   `lvDef` (en üst seviye = şarkının kendisi, `orig`, satırı yok: uygulama şarkının satırlarını kullanır) yazar; sayfa kayıttaki gibi
