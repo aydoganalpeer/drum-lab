@@ -69,7 +69,7 @@ for i, l in enumerate(lines):
             pts.append(t); t += BAR / 2 if l.get('ts') == '2/4' else BAR
 pts.append(t)
 keep = {0, 20, 21, 57, 58, n}
-MAP = [[i, round(x, 3)] for i, x in enumerate(pts) if i in keep]
+MAP = [[i, round(x - 0.016, 3)] for i, x in enumerate(pts) if i in keep]   # sync check 23 Dec: -16 ms
 ex = {
   "id": "faded", "cat": "sarki", "artist": "Alan Walker", "genre": "pop", "song": True, "start": 0,
   "level": 2, "ts": "4/4", "sub": 2, "bpm": 70, "goal": 90, "songBpm": 90,

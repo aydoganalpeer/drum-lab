@@ -25,7 +25,7 @@ lines = [
   L('Çıkış', 'Outro', 'Outro', run(25)),
 ]
 n = sum(len(l['bars']) for l in lines); assert n == 118, n
-mp = [[0, -0.403], [118, 336.694]]  # album audio, constant 84.01 BPM (measured 11 Dec, windows within 3 ms); bar 0 = the pickup, its beat 3 at 1.0 s
+mp = [[0, -0.434], [118, 336.663]]  # sync check 23 Dec: -31 ms;  # album audio, constant 84.01 BPM (measured 11 Dec, windows within 3 ms); bar 0 = the pickup, its beat 3 at 1.0 s
 ex = {
   "id": "clint-eastwood", "cat": "sarki", "artist": "Gorillaz", "genre": "hiphop", "song": True, "start": 0,
   "level": 1, "ts": "4/4", "sub": 4, "bpm": 84, "goal": 84,
