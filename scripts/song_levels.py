@@ -90,6 +90,11 @@ NAMES_B = {1: T('Dörtlük hi-hat', 'Hi-hat in kwarten', 'Quarter-note hi-hat'),
            2: T('Sekizlik groove', 'Groove in achtsten', 'Eighth-note groove'),
            3: T('Trampette senkoplar', 'Syncopen op de snare', 'Syncopated snare'),
            4: NAMES[4]}
+# a triplet song on the 6-step grid (a shuffle with diddles): level B2 has no eighths to keep (nothing on the "and"),
+# only the beats, and B3 the triplets without the ghost notes (23 Dec 2026, Pride and Joy; sub 3 keeps its names: there
+# B2 keeps every triplet)
+NAMES_T = {1: NAMES_B[1], 2: T('Dörtlük groove', 'Groove in kwarten', 'Quarter-note groove'),
+           3: T("Triplet'ler, hayalet notasız", 'Triolen, zonder ghost notes', 'Triplets, no ghost notes'), 4: NAMES[4]}
 # bars written by hand for one song: {id: {bar index from 0: {level: bar}}}
 OVR = {'teen-spirit': {3: {   # the snare hits before the band: snare on the beats, kick on the "and"s
     1: {'SN': 'x---x---x---x---', 'BD': '--x---x---x---x-'},
@@ -194,7 +199,8 @@ def variants(ex):
     keep = [c for j, c in enumerate(cand) if j == len(cand) - 1 or flatbars(c[1], sub0) != flatbars(cand[j + 1][1], sub0)]
     V = []
     for n, (src, ls) in enumerate(keep, 1):
-        v = {'lv': n, 'name': (NAMES_B if st == 'b' else NAMES)[src], 'level': min(n, ex.get('level', 4)) if src < 4 else ex.get('level', 4)}
+        names = (NAMES_T if sub0 == 6 else NAMES_B) if st == 'b' else NAMES
+        v = {'lv': n, 'name': names[src], 'level': min(n, ex.get('level', 4)) if src < 4 else ex.get('level', 4)}
         if src < 4: v['lines'] = ls
         else: v['orig'] = True
         if src <= 2: v['noSim'] = True

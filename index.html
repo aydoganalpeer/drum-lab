@@ -1522,11 +1522,14 @@ function* drawLineG(VF,ex,line,li,host,showTs,Wc0){
       for(let s=1;s<ex.res;s++)if(xs[s]==null){let b=s+1;while(xs[b]==null)b++;xs[s]=xs[s-1]+(xs[b]-xs[s-1])/(b-s+1)}
       if(sc!==1)for(let s=0;s<=ex.res;s++)xs[s]*=sc;
       const cnt=[],stk=[],hitAt=new Set();vs.forEach(o=>o.notes.forEach(nn=>{if(!nn.isRest())hitAt.add(nn._s)}));
-      // fine grid: a beat written as eighth-note triplets counts 1 trip let (steps 8 and 16), not as 16th triplets
-      const t8=ex.fine?Array.from({length:ex.res/24},(_,b)=>{let any=false,ok=true;hitAt.forEach(x=>{if(Math.floor(x/24)===b){const r=x%24;if(r%8)ok=false;else if(r)any=true}});return ok&&any}):null;
+      // fine grid: a beat written as eighth-note triplets counts 1 trip let (steps 8 and 16), not as 16th triplets; so does
+      // a beat of a 6-step line with nothing between the triplets (steps 2 and 4: a shuffle with diddles, Pride and Joy)
+      const t8=ex.fine?Array.from({length:ex.res/24},(_,b)=>{let any=false,ok=true;hitAt.forEach(x=>{if(Math.floor(x/24)===b){const r=x%24;if(r%8)ok=false;else if(r)any=true}});return ok&&any}):
+        ex.sub===6&&ex.tup?Array.from({length:ex.res/6},(_,b)=>{let ok=true;hitAt.forEach(x=>{if(Math.floor(x/6)===b&&x%2)ok=false});return ok}):null;
+      const T8=ex.fine?{8:'trip',16:'let'}:{2:'trip',4:'let'},T8N=ex.fine?24:6;
       for(let s=0;s<ex.res;s++){
         const gap=Math.min(s?xs[s]-xs[s-1]:99,xs[s+1]-xs[s]),quiet=s%ex.sub&&!hitAt.has(s)&&(gap<15||(ex.sub===4&&s%2===1)||ex.fine);
-        const lb=t8&&t8[Math.floor(s/24)]?({8:'trip',16:'let'})[s%24]||'':LB[s%ex.sub];
+        const lb=t8&&t8[Math.floor(s/T8N)]?T8[s%T8N]||'':LB[s%ex.sub];
         // an empty label between the beats shows nothing, so it is not made (fine grids had 96 per bar: slow to lay out)
         const tx_=quiet?'':s%ex.sub?lb:String(grpCount(ex,s/ex.sub));if(!tx_&&s%ex.sub){cnt.push(null)}else{const t=h('span',{class:'cnt'+(s%ex.sub?'':' b'),text:tx_});t.style.left=xs[s]+'px';row.append(t);cnt.push(t)}
         const ch=(line.st[bi*ex.res+s]||' ').trim();
