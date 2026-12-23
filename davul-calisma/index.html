@@ -156,7 +156,7 @@ main{max-width:760px;margin:0 auto;padding:16px}
 .veil{position:absolute;inset:0;border-radius:18px;background:var(--ink);color:var(--bg);display:none;place-items:center;text-align:center;font-weight:600;padding:20px;cursor:pointer;border:0;width:100%}
 .hid .veil{display:grid}
 .tp{display:grid;gap:8px;margin-top:14px}
-.bpm{display:grid;grid-template-columns:52px minmax(0,1fr) 52px auto;gap:8px;align-items:center}
+.bpm{display:grid;grid-template-columns:52px minmax(0,1fr) 52px 60px;gap:8px;align-items:center}.bpm>*{min-width:0}
 .bpm output{font-family:"Inter Tight",sans-serif;font-size:32px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
 .bpm output small{font-size:14px;color:var(--mut);font-weight:500}
 .bpm button{padding:0}
@@ -361,7 +361,11 @@ body.sb .ostk{bottom:calc(118px + env(safe-area-inset-bottom))}
 .paper .sl{content-visibility:auto;contain-intrinsic-size:auto 146px}.paper .sl svg{display:block}
 .ocr{font-size:12px;color:var(--mut);margin-top:16px}
 #v-solo [hidden]{display:none!important}
-.ozm{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin:10px 0 6px}.ozm span{font-size:13px;color:var(--mut);font-weight:600;margin-right:4px}.ozm button{min-width:40px;min-height:36px;padding:0 8px;font-size:20px;line-height:1}.ozm .ozv{font-size:14px;font-weight:600;min-width:62px;font-variant-numeric:tabular-nums;background:none;border-color:transparent}
+.ohs{color:var(--ink);font-weight:600}
+.lp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 6px}.lp #oLoop{flex:0 1 auto;min-width:0}
+.oinf{margin-top:4px}.oinf>summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--mut);min-height:32px;display:inline-flex;align-items:center;gap:6px;list-style:none}.oinf>summary::-webkit-details-marker{display:none}.oinf>summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;rotate:45deg;translate:0 -2px}.oinf[open]>summary::after{rotate:225deg;translate:0 2px}.oinf .meta{margin-top:2px}
+.ozm{display:flex;justify-content:flex-end;align-items:center;gap:6px;margin:0 0 0 auto}.ozm span{font-size:13px;color:var(--mut);font-weight:600;margin-right:4px}.ozm button{min-width:40px;min-height:36px;padding:0 8px;font-size:20px;line-height:1}.ozm .ozv{font-size:14px;font-weight:600;min-width:62px;font-variant-numeric:tabular-nums;background:none;border-color:transparent}
+@media (max-width:899px){#v-solo .ostk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center}#v-solo .ostk .ospd{gap:4px}#v-solo .ostk #oM1,#v-solo .ostk #oP1,#v-solo .ostk #oSpR,#v-solo #oPos{display:none}#v-solo .ostk .ospd output{min-width:86px;cursor:pointer;line-height:1.05}#v-solo .ostk .ospd output small{display:block;font-size:12px}#v-solo .ostk.more{grid-template-columns:1fr}#v-solo .ostk.more #oM1,#v-solo .ostk.more #oP1,#v-solo .ostk.more #oSpR{display:revert}}
 @media (min-width:900px){body:has(#v-solo.on) main{max-width:min(1500px,96vw)}#v-solo .ostk{display:grid;grid-template-columns:auto minmax(120px,1fr) minmax(200px,280px);gap:16px;align-items:center;padding:6px 0}#v-solo .ostk .ospd output{min-width:9ch}#v-solo #oSpR{min-width:0}#v-solo .ogo .go{min-height:44px}}
 #v-solo .meta a{color:var(--acc);font-weight:600}
 #oCat button{padding:0 8px}
@@ -372,11 +376,11 @@ body.sb .ostk{bottom:calc(118px + env(safe-area-inset-bottom))}
 <div class="seg" id="oCat" style="margin-top:0"><button type="button" data-c="ph">Phrase</button><button type="button" data-c="tr">Transkripsiyon</button><button type="button" data-c="ok">Okuma</button><button type="button" data-c="ko">Koordinasyon</button><button type="button" data-c="tk">Teknik</button><button type="button" data-c="rd">Rudiman</button><button type="button" data-c="dr">Drill</button></div>
 <select id="oSel" aria-label="Parça" style="margin-top:10px"></select>
 <p class="meta" id="oMeta"></p>
-<p class="meta" id="oNote" hidden></p>
+<details class="oinf" id="oNoteD" hidden><summary>Not</summary><p class="meta" id="oNote"></p></details>
 <div id="oDr" hidden>
 <details class="pnl" id="oDrG"><summary>Ari Hoenig yöntemi</summary>
 <ol class="drg">
-<li>Önce alt bölümü duy: dizine sağ-sol triole (ya da sekizlik) vur, yüksek sesle 1, 2, 3, 4 say. Her seferinde sayarak başla.</li>
+<li>Önce alt bölümü duy: dizine sağ-sol triplet (ya da sekizlik) vur, yüksek sesle 1, 2, 3, 4 say. Her seferinde sayarak başla.</li>
 <li>Çok iyi bildiğin bir melodiyi söyle (Blue Monk, Billie's Bounce, bir blues). Her notanın hangi alt bölüme düştüğünü duy.</li>
 <li><b>Diz</b>: hepsini çal, grup notalarını vurgula. <b>Sadece grup</b>: yalnız onları çal, aradakileri içinden duymaya devam et. <b>Sessiz</b>: uygulama yalnız klik çalar, ritmi sen çalarsın.</li>
 <li>Kaydır: grubu 2. ya da 3. notadan başlat. Aynı ritim başka bir ritim gibi duyulur.</li>
@@ -384,9 +388,9 @@ body.sb .ostk{bottom:calc(118px + env(safe-area-inset-bottom))}
 <li>Çok yavaş ve çok hızlı dene. Beyin aynı ritmi farklı tempoda başka ritim gibi algılar.</li>
 <li>Ayaklarla dörtlük tut: bir ayak, öbürü, ikisi, hiç. Sonra dizden ellere, oradan sete taşı.</li>
 <li>Hızlıda melodi yerine ölçü numaralarını say (1'den 8'e). Hep 8 ve 16 ölçülük cümlelerle düşün.</li>
-<li><b>Formda yer</b>: tek bir notanın cümlenin neresine düştüğünü hisset. 2. ölçünün 1. vuruşundaki 3. triole, 4. ölçüdekinden farklı bir duygu verir.</li>
+<li><b>Formda yer</b>: tek bir notanın cümlenin neresine düştüğünü hisset. 2. ölçünün 1. vuruşundaki 3. triplet, 4. ölçüdekinden farklı bir duygu verir.</li>
 </ol>
-<p class="hint">Kalıplar: triolede 4'lü ve 7'li grup vuruş içinde 1-2-3 diye ilerler, 5'li ve 8'li grup 1-3-2 diye. 3'lü ve 6'lı grup hep aynı yerde kalır. Sekizlikte 6'lı grup her seferinde bir vuruş geri, 7'li bir sekizlik geri, 9'lu bir sekizlik ileri kayar.</p>
+<p class="hint">Kalıplar: triplette 4'lü ve 7'li grup vuruş içinde 1-2-3 diye ilerler, 5'li ve 8'li grup 1-3-2 diye. 3'lü ve 6'lı grup hep aynı yerde kalır. Sekizlikte 6'lı grup her seferinde bir vuruş geri, 7'li bir sekizlik geri, 9'lu bir sekizlik ileri kayar.</p>
 </details>
 <details class="pnl" id="oDrQ"><summary>Quincy Davis: akıllı çalışma</summary>
 <ol class="drg">
@@ -399,7 +403,7 @@ body.sb .ostk{bottom:calc(118px + env(safe-area-inset-bottom))}
 <span class="lab">Hazır örnekler</span>
 <div class="ochips" id="oDrP" style="margin-top:4px"></div>
 <div class="seg" id="oDrT" style="margin-top:12px"><button type="button" data-v="g">Gruplama</button><button type="button" data-v="p">Formda yer</button></div>
-<div class="seg" id="oDrS" style="margin-top:8px"><button type="button" data-v="t">Triole</button><button type="button" data-v="e">Sekizlik</button></div>
+<div class="seg" id="oDrS" style="margin-top:8px"><button type="button" data-v="t">Triplet</button><button type="button" data-v="e">Sekizlik</button></div>
 <div id="oDrGp">
 <span class="lab">Grup</span><div class="ochips dch" id="oDrN"></div>
 <span class="lab">Grupta çalınan notalar</span><div class="ochips dch" id="oDrSel"></div>
@@ -426,6 +430,7 @@ body.sb .ostk{bottom:calc(118px + env(safe-area-inset-bottom))}
 <div class="row" style="margin-top:10px"><button type="button" id="oLis" style="min-width:92px">Dinle</button><button type="button" id="oBk" aria-label="5 saniye geri">−5 sn</button><button type="button" id="oFw" aria-label="5 saniye ileri">+5 sn</button><span class="otm" id="oTm" style="margin-left:auto">0:00.0</span></div>
 <input type="range" id="oScr" min="0" max="1000" step="1" value="0" aria-label="Kayıtta konum">
 <span class="lab">Hizalama</span>
+<div class="seg otr" id="oTap" style="margin-top:6px"><button type="button" data-t="loop">Dokununca döngü</button><button type="button" data-t="al">Dokununca hizala</button></div>
 <p class="hint" id="oAlH"></p>
 <div class="oal"><button type="button" class="pri" id="oHere">Burası</button><span class="otm" id="oAlT">Hizalanmadı</span></div>
 <div class="oal"><span class="hint">Kaydır</span><button type="button" data-sh="-0.1">−0,1</button><button type="button" data-sh="-0.01">−0,01</button><button type="button" data-sh="0.01">+0,01</button><button type="button" data-sh="0.1">+0,1</button></div>
@@ -433,10 +438,8 @@ body.sb .ostk{bottom:calc(118px + env(safe-area-inset-bottom))}
 </div>
 </details>
 
-<div class="seg otr" id="oTap" style="margin-top:14px"><button type="button" data-t="loop">Dokununca döngü</button><button type="button" data-t="al">Dokununca hizala</button></div>
-<div class="ozm" id="oZm"><span>Nota boyutu</span><button type="button" id="oZd" aria-label="Notayı küçült">−</button><button type="button" class="ozv" id="oZv" aria-label="Nota boyutunu sıfırla">%100</button><button type="button" id="oZu" aria-label="Notayı büyüt">+</button></div>
+<div class="lp"><span class="hint" id="oLoop">Döngü: tümü.</span><button type="button" id="oLoopAll">Tümü</button><div class="ozm" id="oZm"><span>Nota</span><button type="button" id="oZd" aria-label="Notayı küçült">−</button><button type="button" class="ozv" id="oZv" aria-label="Nota boyutunu sıfırla">%100</button><button type="button" id="oZu" aria-label="Notayı büyüt">+</button></div></div>
 <div class="paper" id="oNota" aria-label="Nota"></div>
-<div class="lp"><span class="hint" id="oLoop">Döngü: tümü.</span><button type="button" id="oLoopAll">Tümü</button></div>
 
 <div class="ostk">
 <div class="ospd"><button type="button" id="oM5" aria-label="Yüzde 5 yavaşlat">−5</button><button type="button" id="oM1" aria-label="Yüzde 1 yavaşlat">−1</button><output id="oSpV">%100</output><button type="button" id="oP1" aria-label="Yüzde 1 hızlandır">+1</button><button type="button" id="oP5" aria-label="Yüzde 5 hızlandır">+5</button></div>
@@ -502,6 +505,8 @@ body.sb .ostk{bottom:calc(118px + env(safe-area-inset-bottom))}
 .kList small{grid-column:1;color:var(--mut);font-size:14px;line-height:1.35}
 .kList span{grid-row:1/3;grid-column:2;color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
 .kList span::after{content:"";display:inline-block;width:8px;height:8px;border-right:2px solid var(--mut);border-top:2px solid var(--mut);rotate:45deg;margin-left:10px;translate:0 -1px}
+.kList a.kgo{background:var(--ink);color:var(--bg)}.kList a.kgo small,.kList a.kgo span{color:color-mix(in srgb,var(--bg) 75%,transparent)}.kList a.kgo span::after{border-color:currentColor}
+.ksc{display:none;font-size:13px;color:var(--mut);margin-top:10px}@media (hover:hover) and (pointer:fine){.ksc{display:block}}
 .kbk{display:inline-flex;align-items:center;gap:6px;min-height:40px;color:var(--mut);text-decoration:none;font-weight:600;font-size:15px;margin:-6px 0 4px}
 .kbk::before{content:"";width:8px;height:8px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;rotate:45deg}
 .kbk b{color:var(--ink);font:700 22px/1.2 "Inter Tight",sans-serif;margin-left:6px}
@@ -522,8 +527,8 @@ body.fcs .tabs{display:none!important}
 #cBar button{min-height:44px;padding:0 12px;font-size:15px}
 #cBar .pb{position:absolute;left:0;right:0;top:-1px;height:3px}
 #cBar .pb i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s linear}
-body.fcs.fk-solo #v-solo>*:not(#cHead):not(#oNota):not(.ostk):not(.ozm):not(style){display:none!important}
-body.fcs.fk-solo .ozm{margin-top:0}
+body.fcs.fk-solo #v-solo>*:not(#cHead):not(#oNota):not(.ostk):not(.lp):not(style){display:none!important}
+body.fcs.fk-solo .lp{margin:0 0 6px}body.fcs.fk-solo #oLoop,body.fcs.fk-solo #oLoopAll{display:none!important}
 body.fcs.fk-solo #oSpR,body.fcs.fk-solo #oPos{display:none!important}
 body.fcs.fk-solo #oNota .bh{pointer-events:none}
 body.fcs.fk-solo #oNota .bh.sel{fill:transparent}
@@ -551,6 +556,7 @@ body.fcs .kbk{display:none!important}
 <p class="cSub">Bütün notalar ve araçlar. Seans dışında serbest çalışmak için.</p>
 <style>.pkb{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px}.pkb p{margin:0;font-size:15px;line-height:1.4}.pkb .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pkb.on{padding:8px 12px}.pkb.on p{font-size:14px;color:var(--mut)}.pkb.on .row{margin-top:6px}.pkb.on button{min-height:36px;font-size:14px}</style><div id="pkBox" class="pkb" style="margin-top:14px"></div>
 <ul class="kList" id="kList"></ul>
+<p class="ksc">Klavye ve ayak pedalı: boşluk ya da PageDown başlat/durdur · PageUp baştan · ← → hız ±5 (Shift ile ±1) · + − nota boyutu · L döngüyü kapat · seansta N sonraki blok.</p>
 </section>
 <div id="cHead"><span class="kick" id="chK"></span><h3 id="chT"></h3><p id="chD"></p></div>
 <div id="cBar"><div class="pb"><i id="cbP"></i></div><div class="row"><div><span id="cbN"></span><span id="cbT">0:00</span></div><button type="button" id="cbPause">Dur</button><button type="button" id="cbNext">Sonraki</button><button type="button" id="cbEnd">Bitir</button></div></div>
@@ -998,7 +1004,7 @@ const MN={d30:'Davullu 30',d15:'Davulsuz 15',d5:'Zor gün 5',cal:'Çalış'};
 function renderLog(){
  const l=L.sessions;$('gW').textContent=daysThisWeek();$('gN').textContent=l.length;$('gM').textContent=l.reduce((s,x)=>s+(x.min|0),0);
  const dates=new Set(l.map(x=>x.date)),t0=new Date();const cells=[];for(let k=27;k>=0;k--){const d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()-k);const ds=dstr(d);cells.push(`<i class="${dates.has(ds)?'on':''}${k===0?' td':''}" title="${ds}"></i>`)}$('gCal').innerHTML=cells.join('');
- $('gList').innerHTML=l.length?l.map(x=>`<article class="lg" data-id="${esc(x.id)}"><header><span>${esc(x.date)}${x.week?' · Hafta '+(x.week|0):''} · ${esc(MN[x.mode]||'')}${x.rate?' · '+esc(x.rate):''}${x.min?' · '+(x.min|0)+' dk':''}</span><button type="button" data-del="1">Sil</button></header>${x.want?`<p class="meta">İstek: ${esc(x.want)}</p>`:''}${x.note?`<p>${esc(x.note)}</p>`:''}${x.blocks&&x.blocks.length?`<p class="meta">${x.blocks.map(esc).join('<br>')}</p>`:''}${(m=>m?`<p class="meta">${m}</p>`:'')([x.ch?'Kopmadan '+(x.ch|0)+' chorus':'',x.best?'en iyi 2 ölçü '+esc(x.best):'',x.diag&&DIAG[x.diag]?'duyulan: '+esc(Q('#fDiag [data-d='+x.diag+']')[0]?.textContent||''):''].filter(Boolean).join(' · '))}</article>`).join(''):'<p class="hint">Henüz seans yok. Bugün sekmesinden başla.</p>';
+ $('gList').innerHTML=l.length?l.map(x=>`<article class="lg" data-id="${esc(x.id)}"><header><span>${esc(x.date)}${x.week?' · Hafta '+(x.week|0):''} · ${esc(MN[x.mode]||'')}${x.rate?' · '+esc(x.rate):''}${x.min?' · '+(x.min|0)+' dk':''}</span><button type="button" data-del="1">Sil</button></header>${x.want?`<p class="meta">İstek: ${esc(x.want)}</p>`:''}${x.note?`<p>${esc(x.note)}</p>`:''}${x.blocks&&x.blocks.length?`<p class="meta">${x.blocks.map(esc).join('<br>')}</p>`:''}${(m=>m?`<p class="meta">${m}</p>`:'')([x.ch?'Kopmadan '+(x.ch|0)+' chorus':'',x.best?'en iyi 2 ölçü '+esc(x.best):'',x.diag&&DIAG[x.diag]?'duyulan: '+esc(Q('#fDiag [data-d='+x.diag+']')[0]?.textContent||''):''].filter(Boolean).join(' · '))}</article>`).join(''):'<p class="hint">Henüz seans yok. Çalış sekmesinden başla.</p>';
  Q('#gList .lg').forEach(a=>{const del=$q(a,'[data-del]');del.onclick=()=>{if(del.dataset.sure)delItem('sessions',a.dataset.id);else{del.dataset.sure=1;del.textContent='Emin misin?';setTimeout(()=>{if(del.isConnected){delete del.dataset.sure;del.textContent='Sil'}},3000)}}});
 }
 
@@ -1048,16 +1054,16 @@ const DRDEF={ty:'g',sub:'t',n:4,sel:[1],off:0,mode:'lap',bars:8,bpm:120,ft:'0',p
 const DRILL={id:'drill',c:'dr',g:'Ari Hoenig',n:'Drill',from:'Rhythm Training',by:'Ari Hoenig, Rhythm Training',bpm:120,src:'w-',pick:0,entry:1,eL:"1. ölçünün 1'i",ft:{k:[],h:[]},str:[],noPar:1};
 SOLOS.push(DRILL);
 const DRP=[
- ["Triole 2'li",{ty:'g',sub:'t',n:2,sel:[1],off:0}],["2'li, 2. trioleden",{ty:'g',sub:'t',n:2,sel:[1],off:1}],
- ["3'lü, 3. triole",{ty:'g',sub:'t',n:3,sel:[1],off:2}],["3'lü, 2. triole (zayıf nota)",{ty:'g',sub:'t',n:3,sel:[1],off:1}],
- ["4'lü",{ty:'g',sub:'t',n:4,sel:[1],off:0}],["4'lü, 2. trioleden",{ty:'g',sub:'t',n:4,sel:[1],off:1}],
+ ["Triplet 2'li",{ty:'g',sub:'t',n:2,sel:[1],off:0}],["2'li, 2. tripletten",{ty:'g',sub:'t',n:2,sel:[1],off:1}],
+ ["3'lü, 3. triplet",{ty:'g',sub:'t',n:3,sel:[1],off:2}],["3'lü, 2. triplet (zayıf nota)",{ty:'g',sub:'t',n:3,sel:[1],off:1}],
+ ["4'lü",{ty:'g',sub:'t',n:4,sel:[1],off:0}],["4'lü, 2. tripletten",{ty:'g',sub:'t',n:4,sel:[1],off:1}],
  ["5'li",{ty:'g',sub:'t',n:5,sel:[1],off:0}],["5'li 1+3",{ty:'g',sub:'t',n:5,sel:[1,3],off:0}],["5'li 1+2",{ty:'g',sub:'t',n:5,sel:[1,2],off:0}],["5'li ilk üç",{ty:'g',sub:'t',n:5,sel:[1,2,3],off:0}],
  ["6'lı 1-2-4",{ty:'g',sub:'t',n:6,sel:[1,2,4],off:0}],["7'li",{ty:'g',sub:'t',n:7,sel:[1],off:0}],["7'li üç nota",{ty:'g',sub:'t',n:7,sel:[1,3,5],off:0}],["8'li 3+3+2",{ty:'g',sub:'t',n:8,sel:[1,4,7],off:0}],
  ["Sekizlik, ters vuruş",{ty:'g',sub:'e',n:2,sel:[1],off:1}],["Sekizlik 3'lü (noktalı dörtlük)",{ty:'g',sub:'e',n:3,sel:[1],off:0}],
  ["Sekizlik 4'lü, 2. sekizlikten",{ty:'g',sub:'e',n:4,sel:[1],off:1}],["Sekizlik 4'lü, 4. sekizlikten",{ty:'g',sub:'e',n:4,sel:[1],off:3}],
  ["Sekizlik 5'li",{ty:'g',sub:'e',n:5,sel:[1],off:0}],["Sekizlik 5'li 1+3",{ty:'g',sub:'e',n:5,sel:[1,3],off:0}],["Sekizlik 5'li 1-3-4",{ty:'g',sub:'e',n:5,sel:[1,3,4],off:0}],
  ["Sekizlik 6'lı (noktalı ikilik)",{ty:'g',sub:'e',n:6,sel:[1],off:0}],["Sekizlik 6'lı 1-3-4, &1'den",{ty:'g',sub:'e',n:6,sel:[1,3,4],off:1}],["Sekizlik 7'li",{ty:'g',sub:'e',n:7,sel:[1],off:0}],
- ["Formda: 2. ölçü, 1. vuruşun 3. triolesi",{ty:'p',sub:'t',pl:4,pb:2,pk:1,pp:3}],["Formda: 4. ölçünün 1'i",{ty:'p',sub:'t',pl:4,pb:4,pk:1,pp:1}],["Formda: 4. ölçü, 3. vuruşun 2. triolesi",{ty:'p',sub:'t',pl:4,pb:4,pk:3,pp:2}]];
+ ["Formda: 2. ölçü, 1. vuruşun 3. tripleti",{ty:'p',sub:'t',pl:4,pb:2,pk:1,pp:3}],["Formda: 4. ölçünün 1'i",{ty:'p',sub:'t',pl:4,pb:4,pk:1,pp:1}],["Formda: 4. ölçü, 3. vuruşun 2. tripleti",{ty:'p',sub:'t',pl:4,pb:4,pk:3,pp:2}]];
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 function drFix(){const r=sst.dr={...DRDEF,...(sst.dr&&typeof sst.dr==='object'?sst.dr:{})};r.ty=r.ty==='p'?'p':'g';r.sub=r.sub==='e'?'e':'t';r.n=clamp(Math.round(+r.n)||4,2,9);r.sel=[...new Set((Array.isArray(r.sel)?r.sel:[1]).map(Number).filter(x=>x>=1&&x<=r.n))].sort((a,b)=>a-b);if(!r.sel.length)r.sel=[1];r.off=clamp(Math.round(+r.off)||0,0,r.n-1);r.bpm=clamp(Math.round(+r.bpm)||120,30,320);const per=r.sub==='t'?3:2;r.pl=+r.pl===8?8:4;r.pb=clamp(+r.pb||1,1,r.pl);r.pk=clamp(+r.pk||1,1,4);r.pp=clamp(+r.pp||1,1,per);r.bars=+r.bars===16?16:8;if(!['lap','clap','mute'].includes(r.mode))r.mode='lap';if(!['0','k','h'].includes(String(r.ft)))r.ft='0';r.ft=String(r.ft);return r}
 function drApply(){const r=drFix(),t=r.sub==='t',per=t?3:2,P=per*4,tk=t?'t8':'8',bars=[],L=r.ty==='g'?r.bars:r.pl,sel=new Set(r.sel);
@@ -1065,7 +1071,7 @@ function drApply(){const r=drFix(),t=r.sub==='t',per=t?3:2,P=per*4,tk=t?'t8':'8'
  for(let b=0;b<L;b++){const bt=[];for(let k=0;k<4;k++){const sl=[];for(let j=0;j<per;j++){const i=b*P+k*per+j,on=isOn(b,k,j,i);sl.push(r.mode==='lap'?tk+(on?'s>':'s('):(on?tk+'s':''))}bt.push(r.mode!=='lap'&&sl.every(x=>!x)?'q-':sl.map(x=>x||tk+'-').join(' '))}bars.push(r.mode!=='lap'&&bt.every(x=>x==='q-')?'w-':bt.join(' '))}
  const cyc=r.n/gcd(P,r.n);
  Object.assign(DRILL,{src:bars.join('|'),bpm:r.bpm,st:0,mute:r.mode==='mute',pm:L>4?8:4,cyc,ft:{k:r.ft==='k'?[[1,L]]:[],h:r.ft==='h'?[[1,L]]:[]},
-  n:r.ty==='g'?(t?'Triole':'Sekizlik')+', '+r.n+({3:"'lü",4:"'lü",6:"'lı",9:"'lu"}[r.n]||"'li")+' grup, çalınan '+r.sel.join('+')+(r.off?', '+(r.off+1)+'. alt bölümden':''):(t?'Triole':'Sekizlik')+', '+r.pl+' ölçülük cümlede '+r.pb+'. ölçü, '+r.pk+'. vuruş, '+(t?(r.pp===1?'vuruşun kendisi':r.pp+'. triole'):(r.pp===1?'vuruşun kendisi':'ve (&)')),
+  n:r.ty==='g'?(t?'Triplet':'Sekizlik')+', '+r.n+({3:"'lü",4:"'lü",6:"'lı",9:"'lu"}[r.n]||"'li")+' grup, çalınan '+r.sel.join('+')+(r.off?', '+(r.off+1)+'. alt bölümden':''):(t?'Triplet':'Sekizlik')+', '+r.pl+' ölçülük cümlede '+r.pb+'. ölçü, '+r.pk+'. vuruş, '+(t?(r.pp===1?'vuruşun kendisi':r.pp+'. triplet'):(r.pp===1?'vuruşun kendisi':'ve (&)')),
   from:r.ty==='g'?'grup '+cyc+' ölçüde başa döner':'formda yer'})}
 function drUI(){const r=sst.dr,per=r.sub==='t'?3:2;
  const seg=(id,v)=>Q('#'+id+' button').forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)));
@@ -1073,7 +1079,7 @@ function drUI(){const r=sst.dr,per=r.sub==='t'?3:2;
  $('oDrGp').hidden=r.ty!=='g';$('oDrPp').hidden=r.ty!=='p';
  const rng=n=>[...Array(n)].map((_,i)=>i+1),chips=(id,arr,on,lab)=>{$(id).innerHTML=arr.map(v=>`<button type="button" data-v="${v}" class="${on(v)?'on':''}">${lab?lab(v):v}</button>`).join('')};
  chips('oDrN',[2,3,4,5,6,7,8,9],v=>v===r.n);chips('oDrSel',rng(r.n),v=>r.sel.includes(v));chips('oDrO',rng(r.n),v=>v===r.off+1);
- chips('oDrPb',rng(r.pl),v=>v===r.pb);chips('oDrPk',[1,2,3,4],v=>v===r.pk);chips('oDrPp2',rng(per),v=>v===r.pp,v=>v===1?'vuruş':per===3?v+'. triole':'ve (&)');
+ chips('oDrPb',rng(r.pl),v=>v===r.pb);chips('oDrPk',[1,2,3,4],v=>v===r.pk);chips('oDrPp2',rng(per),v=>v===r.pp,v=>v===1?'vuruş':per===3?v+'. triplet':'ve (&)');
  $('oDrBpm').textContent=r.bpm+' bpm';
  if(!$('oDrP').children.length)$('oDrP').innerHTML=DRP.map((p,i)=>`<button type="button" data-i="${i}">${esc(p[0])}</button>`).join('')}
 function drClick(e){const b=e.target.closest('button');if(!b||!$('oDr').contains(b))return;const r=sst.dr,v=b.dataset.v,pid=b.parentElement.id;let ch=true;
@@ -1223,16 +1229,19 @@ function sGo(){
   try{el.currentTime=tgt}catch(e){}
   const pp=el.play();if(pp&&pp.catch)pp.catch(()=>{toast('Kayıt çalınamadı');sStop()})}
  else{SP.vt=true;const pre=sst.pre?(SO.d.bpb||4):0;SP.cinA=pre?Tb(sb-pre):-1e9;SP.cinB=pre?Tb(sb):-1e9;SP.a0=Tb(sb-pre);SP.c0=A.ctx.currentTime+.12;SP.loop=sLoopOn()?[Tb(sb),Tb(eb)]:null;SP.endT=sLoopOn()?null:Tb(eb)+.4;sResetPtr(SP.a0);SP.on=true}
- clearInterval(SP.timer);SP.timer=setInterval(sTick,25);sTick();sRafStart();wake();sBtns();
+ SP.w0=SP.w0||Date.now();clearInterval(SP.timer);SP.timer=setInterval(sTick,25);sTick();sRafStart();wake();sBtns();
 }
 function sListen(){
  if(!TR.has)return;const el=TR.el;if(!el.paused||SP.on){sStop();return}
  if(!ac())return;stop();trGraph();sBus();SP.loop=null;SP.vt=false;SP.cinA=SP.cinB=-1e9;SP.endT=null;SP.q.length=0;SP.lastBar=-1;
  el.playbackRate=sRate();setPP(el);
- el.play().then(()=>{SP.r=el.playbackRate;SP.a0=el.currentTime;SP.c0=A.ctx.currentTime;SP.hold=A.ctx.currentTime+.3;sResetPtr(SP.a0);SP.on=true;clearInterval(SP.timer);SP.timer=setInterval(sTick,25);sRafStart();sBtns();wake()}).catch(()=>toast('Kayıt çalınamadı'));
+ el.play().then(()=>{SP.r=el.playbackRate;SP.a0=el.currentTime;SP.c0=A.ctx.currentTime;SP.hold=A.ctx.currentTime+.3;sResetPtr(SP.a0);SP.on=true;SP.w0=SP.w0||Date.now();clearInterval(SP.timer);SP.timer=setInterval(sTick,25);sRafStart();sBtns();wake()}).catch(()=>toast('Kayıt çalınamadı'));
 }
 function sFeed(sec){if(!SP.on||!A.ctx||!SO)return;const o=SP.look;SP.look=sec;try{for(let k=0;k<4;k++)sTick()}finally{SP.look=o}SP.fed=A.ctx.currentTime+sec}
+function sHistLine(id){const m=$('oMeta');if(!m)return;m.querySelectorAll('.ohs').forEach(e=>{const b=e.previousSibling;if(b&&b.nodeName==='BR')b.remove();e.remove()});const h=sst.hist&&sst.hist[id];if(!h||!h.t)return;const dd=Math.floor((Date.now()-h.t)/864e5);m.insertAdjacentHTML('beforeend','<br><span class="ohs">Son çalışma: '+(dd<1?'bugün':dd===1?'dün':dd+' gün önce')+' · %'+h.p+' · '+h.n+' kez</span>')}
+function sHist(){if(!SO||!SP.w0)return;const ms=Date.now()-SP.w0;SP.w0=0;if(ms<20000)return;if(!sst.hist||typeof sst.hist!=='object')sst.hist={};const id=SO.d.id,h=sst.hist[id]||{n:0,m:0};sst.hist[id]={t:Date.now(),p:sst.sp[id]||100,n:(h.n||0)+1,m:Math.round((h.m||0)+ms/60000)};sst.lastId=id;persist();sHistLine(id)}
 function sStop(){
+ sHist();
  if(A.ctx&&SP.gN&&(SP.fed||0)>A.ctx.currentTime+.05){const n=A.ctx.currentTime,g1=SP.gN,g2=SP.gC;[g1,g2].forEach(g=>{try{g.gain.cancelScheduledValues(n);g.gain.setTargetAtTime(0,n,.012)}catch(e){}});setTimeout(()=>{try{g1.disconnect();g2.disconnect()}catch(e){}},250);SP.gN=SP.gC=null}SP.fed=0;
  SP.on=false;clearInterval(SP.timer);SP.timer=null;clearTimeout(SP.pend);SP.q.length=0;SP.nowEl=null;SP.posT=null;SP.curBi=-1;
  if(TR.el&&!TR.el.paused)TR.el.pause();
@@ -1311,7 +1320,7 @@ function renderSoloNota(){
  if(!SO)return;const box=$('oNota');if(!box.offsetParent&&!document.body.classList.contains('fcs')){SO.dirty=1;return}SO.dirty=0;if(SP.on)sFeed(1.2);oRects=[];const gen=++oGen;
  const VF=window.Vex&&window.Vex.Flow,bars=SO.bars;
  if(!VF){box.innerHTML='<div class="fb">'+bars.map((bar,bi)=>bar.rest?`<div><span>${bar.num}–${bar.num+bar.rest-1}: grup</span></div>`:`<div style="grid-template-columns:repeat(${bar.evs.length},minmax(0,1fr))">${bar.evs.map((ev,ei)=>`<span id="vf-s${bi}_${ei}" class="${ev.a?'a':''}">${esc(evLabel(ev))}</span>`).join('')}</div>`).join('')+'</div>';Q('.fb div',box).forEach((d,i)=>{d.dataset.bi=i;d.classList.add('bh');d.onclick=()=>sPickBar(i);oRects.push(d)});sLoopText();return}
- box.innerHTML='';const FC=document.body.classList.contains('fcs'),LR=FC&&sst.loop?sst.loop:null,W0=box.clientWidth-8,FZa=LR?clamp(W0/330,1.12,1.8):clamp(W0/560,1,1.6),FZ=clamp(FZa*(sst.nz||100)/100,.45,Math.max(1,W0/230)),W=Math.max(230,W0/FZ);oLastW=box.clientWidth;
+ box.innerHTML='';const FC=document.body.classList.contains('fcs'),LR=FC?(sst.loop||(bars.length<=4?[0,bars.length-1]:null)):null,W0=box.clientWidth-8,FZa=LR?clamp(W0/330,1.12,1.8):clamp(W0/560,1,1.6),FZ=clamp(FZa*(sst.nz||100)/100,.45,Math.max(1,W0/230)),W=Math.max(230,W0/FZ);oLastW=box.clientWidth;
  const ws=bars.map((b,i)=>{if(b.rest)return 150;const g=b.evs.reduce((a,e)=>a+(e.fl?1:e.dr?2:0),0),n=b.evs.length+g*.6;return Math.max(130,n*(n>12?21:28)+44)+(i===0||b.tsS?34:0)});
  const lines=[];let cur=[],cw=0;ws.forEach((w,i)=>{if(LR&&(i<LR[0]||i>LR[1]))return;const add=w+(cur.length?0:58);if(cur.length&&cw+add>W){lines.push(cur);cur=[];cw=0}cw+=w+(cur.length?0:58);cur.push(i)});if(cur.length)lines.push(cur);
  const LH=146,NS={},LN={},CT=[],DV=[],done=[],LHp=Math.round(LH*FZ);
@@ -1344,12 +1353,14 @@ function sLoopText(){if(!SO)return;const L2=sst.loop,bars=SO.bars,nm=i=>{const b
 function sCatList(c){return SOLOS.filter(x=>x.c===c)}
 function sPickCat(){if(!sst.last||typeof sst.last!=='object')sst.last={};const sh=typeof SHELF!=='undefined'&&SHELF.find(x=>x.k===sst.shelf);if(sh&&!sh.c.includes(sst.cat)){sst.cat=sh.c.find(c=>sCatList(c).length)||sh.c[0];sst.id=''}const d0=SOLOS.find(x=>x.id===sst.id);if(!CATS.some(k=>k[0]===sst.cat))sst.cat=d0?d0.c:'tr';let L=sCatList(sst.cat);if(!L.length){const k=CATS.find(k=>sCatList(k[0]).length);sst.cat=k?k[0]:'dr';L=sCatList(sst.cat)}if(!L.some(x=>x.id===sst.id)){const lid=sst.last[sst.cat];sst.id=(L.find(x=>x.id===lid)||L[0]).id}sst.last[sst.cat]=sst.id}
 function renderSoloUI(){
- sPickCat();const isDr=sst.cat==='dr';if(isDr)drApply();$('oSel').hidden=isDr;$('oDr').hidden=!isDr;if(isDr)drUI();const L=sCatList(sst.cat),gs=[...new Set(L.map(x=>x.g))],opt=x=>`<option value="${x.id}"${x.id===sst.id?' selected':''}>${esc(x.n)}</option>`;
- $('oSel').innerHTML=gs.length>1?gs.map(g=>`<optgroup label="${esc(g)}">${L.filter(x=>x.g===g).map(opt).join('')}</optgroup>`).join(''):L.map(opt).join('');
- const shf=typeof SHELF!=='undefined'?SHELF.find(x=>x.k===sst.shelf):null;Q('#oCat button').forEach(b=>{b.classList.toggle('on',b.dataset.c===sst.cat);b.hidden=!sCatList(b.dataset.c).length||(!!shf&&!shf.c.includes(b.dataset.c))});$('oCat').hidden=Q('#oCat button').filter(b=>!b.hidden).length<2;if($('kbSh'))$('kbSh').textContent=(shf||(typeof shelfOf==='function'?shelfOf(sst.cat):{n:''})).n;
+ sPickCat();const isDr=sst.cat==='dr';if(isDr)drApply();$('oSel').hidden=isDr;$('oDr').hidden=!isDr;if(isDr)drUI();const shf=typeof SHELF!=='undefined'?SHELF.find(x=>x.k===sst.shelf):null,opt=x=>`<option value="${x.id}"${x.id===sst.id?' selected':''}>${esc(x.n)}</option>`;
+ const sCats=shf?shf.c.filter(c=>sCatList(c).length):[sst.cat],many=sCats.length>1,cn=c=>(CATS.find(k=>k[0]===c)||[c,c])[1];
+ $('oSel').innerHTML=sCats.map(c=>{const L=sCatList(c),gs=[...new Set(L.map(x=>x.g))];return (gs.length>1||many)?gs.map(g=>`<optgroup label="${esc((many?cn(c)+' · ':'')+g)}">${L.filter(x=>x.g===g).map(opt).join('')}</optgroup>`).join(''):L.map(opt).join('')}).join('');
+ Q('#oCat button').forEach(b=>{b.classList.toggle('on',b.dataset.c===sst.cat);b.hidden=!sCatList(b.dataset.c).length||(!!shf&&!shf.c.includes(b.dataset.c))});$('oCat').hidden=!!shf||Q('#oCat button').filter(b=>!b.hidden).length<2;if($('kbSh'))$('kbSh').textContent=(shf||(typeof shelfOf==='function'?shelfOf(sst.cat):{n:''})).n;
  buildSolo();const d=SO.d,nb=SO.bars.reduce((a,b)=>Math.max(a,b.num+(b.rest||1)-1),0);
  $('oMeta').innerHTML=isDr?esc(d.n)+' · '+esc(d.from)+' · '+nb+' ölçü · '+d.bpm+' bpm':esc(d.g+(d.c==='tr'?'':' · '+d.from))+(d.c==='tr'?' · '+esc(d.from):'')+' · '+nb+' ölçü · '+d.bpm+' bpm'+(isDr?'':(d.tr?' · 4\'lük alışveriş':'')+(d.yt?' · <a href="https://www.youtube.com/watch?v='+encodeURIComponent(d.yt)+'" target="_blank" rel="noopener">Videoyu aç</a>':''));
- $('oNote').textContent=d.note||'';$('oNote').hidden=!d.note;
+ sHistLine(d.id);
+ $('oNote').textContent=d.note||'';$('oNoteD').hidden=!d.note;
  const isTr=d.c==='tr';Q('#v-solo .otr').forEach(e=>e.hidden=!isTr);if(!isTr&&sst.tap==='al')sst.tap='loop';
  $('oSwW').hidden=!!d.st;$('oOstW').hidden=!d.ms;$('oFeetW').hidden=isDr||!(d.ft.k.length||d.ft.h.length);$('oTimeL').textContent=d.tm?'Boş ölçülerde (/) groove çalsın':'Kayıt yokken grup ölçülerinde ride';
  $('oCr').textContent=isDr?'Kaynak: Ari Hoenig, Rhythm Training. Aksanlı notalar grubun notaları, aksansız olanlar dizdeki hafif vuruşlar. Yüksek klik her cümlenin 1. ölçüsünü gösterir.':(isTr?'Transkripsiyon: ':'Kaynak: ')+d.by+'. Anahtar: tomlar üstten aşağı: küçük tom (en üst çizgi), tom (en üst boşluk), orta tom (2. çizgi), floor tom (alttan 2. boşluk), ikinci floor tom (alttan 2. çizgi) · trampet çizgisinde üçgen cross-stick · sapta tek eğik çizgi: nota iki kez (çift vuruş) · ⊗ rimshot · trampette x cross-stick, tomlarda x kenar · hi-hat üstte (çubuk), altta (ayak) · o açık · üç çizgi roll · küçük nota flam ya da drag · yay bağ (ikinci nota çalınmaz) · / boş ölçü, zamanı tut.';
@@ -1364,7 +1375,9 @@ function renderSoloUI(){
 }
 function bindSolo(){
  TR.el=$('oAud');setPP(TR.el);
- $('oSel').onchange=e=>{sStop();sst.id=e.target.value;sst.last[sst.cat]=sst.id;sst.loop=null;persist();renderSoloUI();trLoadFor(sst.id)};
+ $('oTrkP').addEventListener('toggle',()=>{if(!$('oTrkP').open&&sst.tap==='al'){sst.tap='loop';persist();Q('#oTap button').forEach(b=>b.classList.toggle('on',b.dataset.t==='loop'))}});
+ $('oSpV').onclick=()=>$('v-solo').querySelector('.ostk').classList.toggle('more');
+ $('oSel').onchange=e=>{sStop();sst.id=e.target.value;const it=SOLOS.find(x=>x.id===sst.id);if(it)sst.cat=it.c;sst.last[sst.cat]=sst.id;sst.loop=null;persist();renderSoloUI();trLoadFor(sst.id)};
  Q('#oCat button').forEach(b=>b.onclick=()=>{if(b.dataset.c===sst.cat)return;sStop();sst.cat=b.dataset.c;sst.id='';sst.loop=null;sPickCat();persist();renderSoloUI();trLoadFor(sst.id)});
  $('oFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;sStop();trSet(f,f.name);ac();trGraph();sBus();const ok=await IDB.set('trk:'+sst.id,{blob:f,name:f.name});toast(ok?'Kayıt bu cihazda saklandı':'Kayıt açıldı (bu cihazda saklanamadı)');sAlUI()};
  $('oTrkX').onclick=async()=>{sStop();await IDB.del('trk:'+sst.id);trSet(null,'');toast('Kayıt kaldırıldı')};
@@ -1508,7 +1521,7 @@ function calRender(){
  $('cEmpty').hidden=has;$('cGo').disabled=!has;
  const d7=new Set();for(let i=0;i<7;i++)d7.add(dstr(new Date(Date.now()-i*864e5)));
  const nd=new Set(L.sessions.filter(s=>d7.has(s.date)).map(s=>s.date)).size;
- $('cSub').textContent=(CAL.mins===20?'20':'30')+' dakika, 4 blok · son 7 günde '+nd+' gün çalıştın';
+ $('cSub').textContent=(CAL.mins===20?'20':'30')+' dakika, 4 blok · '+(nd?'son 7 günde '+nd+' gün çalıştın':'bu hafta ilk seans');
  const e=CAL.end;$('cEnd').hidden=!e;$('cGo').hidden=!!e;$('cBl').hidden=!!e;$('cMin').hidden=!!e;
  if(e){$('cEndS').textContent=Math.max(1,Math.round(e.ms/60000))+' dakika · '+e.sum.join(' · ');Q('#cRt button').forEach(b=>b.classList.toggle('on',b.dataset.r===e.rate));$('cSave').disabled=!e.rate}
  $('cMsg').hidden=!CAL.last||!!e;$('cMsg').textContent=CAL.last||'';
@@ -1555,10 +1568,23 @@ function kutRender(){const cnt=c=>SOLOS.filter(x=>c.includes(x.c)).length;
  rows.push(`<li><a href="#form" data-go="form"><b>Form metronomu</b><small>Blues, AABA ve standartlar; trading, Quincy'nin 8 yolu</small><span></span></a></li>`);
  rows.push(`<li><a href="#fikir" data-go="fikir"><b>Notlar</b><small>Fikir defteri ve Quincy Davis yol haritası</small><span></span></a></li>`);
  rows.push(`<li><a href="#gunluk" data-go="gunluk"><b>Günlük</b><small>Seans kayıtları ve kaydı dinleme</small><span></span></a></li>`);
+ const lid=sst.lastId,ld=lid&&SOLOS.find(x=>x.id===lid),lh=ld&&sst.hist&&sst.hist[lid];
+ if(ld&&lh){const dd=Math.floor((Date.now()-lh.t)/864e5);rows.unshift(`<li><a href="#solo" class="kgo" data-id="${ld.id}"><b>Kaldığın yerden devam</b><small>${esc(ld.n)} · %${lh.p} · ${dd<1?'bugün':dd===1?'dün':dd+' gün önce'}</small><span></span></a></li>`)}
  $('kList').innerHTML=rows.join('');
+ Q('#kList a.kgo').forEach(a=>a.onclick=e=>{e.preventDefault();const d=SOLOS.find(x=>x.id===a.dataset.id);if(!d)return;sStop();sst.shelf=shelfOf(d.c).k;sst.cat=d.c;sst.id=d.id;sst.loop=null;persist();go('solo');renderSoloUI();try{trLoadFor(sst.id)}catch(e){}});
  Q('#kList a[data-sh]').forEach(a=>a.onclick=e=>{e.preventDefault();const s=SHELF.find(x=>x.k===a.dataset.sh);sStop();if(sst.shelf!==s.k){sst.shelf=s.k;if(!s.c.includes(sst.cat)){sst.cat=s.c[0];sst.id='';sst.loop=null}}persist();go('solo');renderSoloUI();try{trLoadFor(sst.id)}catch(e){}})}
-function kutBack(){[['v-form','Form metronomu'],['v-solo',''],['v-fikir','Notlar'],['v-gunluk','Günlük']].forEach(([id,t])=>{const s=$(id);if(!s||s.querySelector('.kbk'))return;const a=document.createElement('a');a.className='kbk';a.href='#kut';a.innerHTML='Kütüphane'+(t?'<b>'+esc(t)+'</b>':'<b id="kbSh"></b>');let f=s.firstElementChild;while(f&&f.tagName==='STYLE')f=f.nextElementSibling;s.insertBefore(a,f)})}
+function kutBack(){[['v-form','Form metronomu'],['v-solo',''],['v-fikir',null],['v-gunluk',null]].forEach(([id,t])=>{const s=$(id);if(!s||s.querySelector('.kbk'))return;const a=document.createElement('a');a.className='kbk';a.href='#kut';a.innerHTML='Kütüphane'+(t===null?'':t?'<b>'+esc(t)+'</b>':'<b id="kbSh"></b>');let f=s.firstElementChild;while(f&&f.tagName==='STYLE')f=f.nextElementSibling;s.insertBefore(a,f)})}
+function keyBind(){addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;const t=e.target;if(t&&(t.isContentEditable||(t.matches&&t.matches('input,textarea,select'))))return;
+ const fcs=document.body.classList.contains('fcs'),v=fcs?(document.body.classList.contains('fk-form')?'form':'solo'):ui.tab,k=e.key;
+ const go=k===' '||k==='PageDown'||k==='k'||k==='K';
+ if(v==='solo'&&SO){if(go){e.preventDefault();$('oGo').click();return}
+  if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();sSetSpeed((sst.sp[sst.id]||100)+(k==='ArrowRight'?1:-1)*(e.shiftKey?1:5));return}
+  if((k==='l'||k==='L')&&!fcs){$('oLoopAll').click();return}
+  if(k==='PageUp'){e.preventDefault();if(SP.on){sStop();sBtns()}$('oGo').click();return}}
+ if(v==='form'){if(go){e.preventDefault();$('fGo').click();return}if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();$(k==='ArrowRight'?'fP':'fM').click();return}}
+ if(fcs&&(k==='n'||k==='N')){$('cbNext').click()}})}
 function calBind(){
+ keyBind();
  if(!CAL.pct||typeof CAL.pct!=='object')CAL.pct={};
  kutBack();
  Q('#cMin button').forEach(b=>b.onclick=()=>{CAL.mins=+b.dataset.m;calSave();calRender()});
@@ -1571,7 +1597,7 @@ function calBind(){
  if(CAL.run&&CAL.run.B&&CAL.run.i>=0&&Date.now()-(CAL.run.s0||0)<3*36e5){const r=CAL.run,el=calEl();setTimeout(()=>{calGo(r.i);CAL.run.acc=el;CAL.run.p=1;calSave();calBar()},0)}
  else CAL.run=null;
  kutRender();calRender();
- try{const D=window.__dc;if(D)Object.defineProperties(D,{CAL:{get:()=>CAL,configurable:true},sst:{get:()=>sst,configurable:true},SO:{get:()=>SO,configurable:true}});if(D){D.calLists=calLists;D.calBlocks=calBlocks;D.calChunks=calChunks}}catch(e){}}
+ try{const D=window.__dc;if(D)Object.defineProperties(D,{CAL:{get:()=>CAL,configurable:true},sst:{get:()=>sst,configurable:true},SO:{get:()=>SO,configurable:true}});if(D){D.calLists=calLists;D.calBlocks=calBlocks;D.calChunks=calChunks;D.SP=SP;D.sStop=sStop}}catch(e){}}
 
 
 /* ---------- içerik paketi (sadece bu cihazda) ---------- */
