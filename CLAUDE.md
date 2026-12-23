@@ -18,6 +18,12 @@ ayrıntısı ve tarihçesi `docs/notes.md`'de: bir şeye dokunmadan önce orada 
 4. Canlı siteyi curl ile kontrol et (GitHub Pages ~40 s).
 5. Alper'e kısa sonuç + test satırı.
 
+## Öncelik (Alper, 23 Aralık 2026)
+İlk amaç: Alper'in kendi derslerini kolaylaştıran bir araç. Derste her şeyi hızla bulabilsin; öğrenci de aynı yerde anlaşılır
+anlatımı ve egzersizleri, notasıyla görüp duyarak, yavaşlatarak, müzikle birlikte çalışabilsin. Herkese açık platform sonra.
+Şimdiki iş: içerik (Alper'in gönderdiği şarkılar ve egzersizler). Uzun bir işe girmeden önce (3B gerçekçiliği gibi) bunun bu
+amaca hizmet edip etmediğini Alper'e sor; hizmet etmiyorsa baştan söyle.
+
 ## Kural 1 (Alper, 16 Aralık 2026): her şeyden önce
 Senkron tıkır tıkır, hiç glitch yok, ses hiç kaybolmaz, uygulama akar. Her zaman, her cihazda. Hiçbir özellik bundan önce gelmez;
 bozan özellik yayınlanmaz. "Çalışıyor" ancak testler ölçünce denir (SPEC.md değişmez 1-9, `test_play`, `test_sync`, `test_glitch`).
