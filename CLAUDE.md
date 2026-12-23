@@ -122,6 +122,8 @@ Telefonda görülen her takılma bir teste döner. Motoru ya da ağır bir çizi
 - "Super Simple Beginner Songs" (5-10 çok kolay şarkı), çocuk şarkılarının 4. seviye notaları, Stiller/Ataklar notaları.
 - iPhone'da sesli ekran kaydıyla deneme (senkron, kasma, davulla başlayan şarkıda sayım).
 - 3B davulcu iPhone'da: hız ve görünüm (dersler, Moeller, video, yeni baget kavrayışı).
+- Senkron denetimi yarım: Livin', Clint Eastwood, Like a Stone, Roxanne ve kalan ≈25 şarkı (tek sekmede, kalibrasyonlu; `docs/notes.md`).
+- Nota denetimi soruları: Clint Eastwood 23, Yellow 31-32 / 61-62, Faded 21 ve 58.
 - Superstition: notada ikinci çizgideki (D5) × ne? Şimdilik hayalet hi-hat (`g`) yazıldı (55, 61, 62, 64, 66-68).
 - Kalan kendi ses kayıtları (sayım heceleri), Seven Nation Army beat egzersizi / çocuk şarkısı yeniden kurulsun mu,
   çocuk Billie Jean haritası yeni haritayla güncellensin mi, Radioactive giriş esi.
