@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Müzik defteri</title>
+<meta name="claude:search" content="Müzik defteri: harmonik enstrüman çalmadan parça yazmak için sade bir beste uygulaması. Melodi mırıldanılır, ritmi vurulur ya da gamdaki tuşlarla bulunur, altına akor, bas ve davul konur, form kurulur; Claude adım adım yol gösterir ve öneri verir. Her katmanın kendi renginde büyük bir nota alanı var. Parça MIDI olarak Ableton'a aktarılır. Beste uygulaması, eskiz defteri, piano roll.">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Müzik defteri">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141414);--ink:light-dark(#161616,#f1f0ee);--mut:light-dark(#5f5f5f,#a8a6a2);--pl:light-dark(#efefed,#232322);--ln:light-dark(#d9d9d6,#3a3a38);
+--m:light-dark(#c93c28,#a93120);--c:light-dark(#285d8f,#1f4b75);--b:light-dark(#5d3a66,#4b2e53);--d:light-dark(#e0ac45,#b98427);--t:light-dark(#d8d8d4,#2c2c2a);--fi:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Hanken Grotesk",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,select,input,textarea{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;min-height:44px;padding:0 14px;border-radius:10px;touch-action:manipulation;-webkit-user-select:none;user-select:none;white-space:nowrap}
+:focus-visible{outline:3px solid currentColor;outline-offset:-3px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script>/* Claude'un dışında, kendi adresinde açıksa (GitHub sürümü): solo */if(!(window.claude&&window.claude.use)&&window.top===window)document.documentElement.classList.add("solo")</script>
+<style>
+#app{height:100%;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto auto;grid-template-columns:minmax(0,1fr)}
+#app[data-l=m]{--f:var(--m)}#app[data-l=c]{--f:var(--c)}#app[data-l=b]{--f:var(--b)}#app[data-l=d]{--f:var(--d);--fi:#17120a}#app[data-l=t]{--f:var(--t);--fi:var(--ink)}
+#top{display:flex;align-items:center;gap:4px;padding:4px max(8px,env(safe-area-inset-right,0px)) 0 max(8px,env(safe-area-inset-left,0px));min-height:50px}
+#bSongs{font-weight:800;font-size:clamp(16px,4.6vw,19px);padding:0 6px;overflow:hidden;text-overflow:ellipsis}#gAi{border:2px solid var(--ink);padding:0 10px;font-weight:600;min-height:40px}#bSongs i{font-style:normal;font-weight:400;color:var(--mut)}
+.gap{flex:1}.ic{width:44px;padding:0;display:grid;place-items:center}.ic svg,#bPlay svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ic:disabled{opacity:.3}
+.solid{background:var(--ink);color:var(--bg);font-weight:600}
+#sub{display:flex;align-items:center;gap:6px;padding:0 8px 6px;overflow-x:auto;scrollbar-width:none}#sub button,.ft button,.ft select{flex:none}
+#bKey{color:var(--ink);background:var(--pl);font-weight:500}#parts{display:flex;gap:4px;flex:none}#parts button{width:44px;padding:0;font-weight:800;background:var(--pl)}#parts button[aria-pressed=true]{background:var(--ink);color:var(--bg)}#bBars{color:var(--mut)}
+#st{color:var(--mut);font-size:13px;flex:none;padding:0 6px}
+</style>
+<div id="app" data-l="m">
+<claude-header id="top">
+<button id="bSongs" title="Parçalar"><span id="sName">Yeni parça</span> <i>▾</i></button><span class="gap"></span>
+<button id="bUndo" class="ic" aria-label="Geri al" title="Geri al"><svg viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+<button id="bRedo" class="ic" aria-label="Yinele" title="Yinele"><svg viewBox="0 0 24 24"><path d="m16 5 4 4-4 4M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+<button id="gAi">Claude</button><button id="bExp" class="solid">Aktar</button>
+</claude-header>
+<div id="sub"><button id="bKey">D Dorian, 76, 4/4</button><div id="parts"></div><button id="bBars">4 ölçü</button><span id="st" role="status"></span></div>
+<style>
+#field{background:var(--f);color:var(--fi);display:grid;grid-template-rows:auto minmax(0,1fr);position:relative;overflow:hidden}
+.ft{display:flex;gap:6px;align-items:center;padding:6px 8px;overflow-x:auto;scrollbar-width:none}
+.ft button,.ft select{min-height:40px;background:color-mix(in srgb,var(--fi) 16%,transparent);border-radius:10px;padding:0 12px;font-weight:500}.ft select{border:0;appearance:none;padding-right:26px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-size:6px 6px;background-position:calc(100% - 14px) 55%,calc(100% - 8px) 55%;background-repeat:no-repeat}.ft option{color:#161616;background:#fff}
+.ft button{min-width:40px}.ft .on,.ft .hi{background:var(--fi);color:var(--f)}#app[data-l=t] .ft .hi{color:var(--bg)}
+.seg{display:flex;flex:none;border-radius:10px;background:color-mix(in srgb,var(--fi) 16%,transparent)}.seg button{background:none;padding:0 11px}.seg button[aria-pressed=true]{background:var(--fi);color:var(--f)}
+#body{position:relative;overflow:hidden}#roll{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#dom{position:absolute;inset:0;overflow:auto;padding:4px 8px 12px}
+#empty{position:absolute;inset:0;z-index:2;background:var(--f);display:grid;align-content:safe center;gap:10px;padding:16px clamp(16px,6vw,64px);overflow:auto}#empty h1{font-size:clamp(28px,7vw,44px);line-height:1.05;margin:0 0 6px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+#empty>#e0{background:none;color:inherit;border:2px solid currentColor;text-decoration:none;font-weight:800;font-size:16px;min-height:56px;justify-self:start;max-width:760px;padding:9px 14px;white-space:normal;text-align:left}#empty div button:last-child:nth-child(even){grid-column:1/-1}
+#empty div{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}#empty div button:first-child{grid-column:1/-1}#empty button{min-height:60px;text-align:left;white-space:normal;background:color-mix(in srgb,var(--fi) 15%,transparent);font-weight:800;font-size:clamp(16px,4.4vw,18px);line-height:1.2;padding:9px 14px}#empty button small{display:block;font-weight:400;font-size:14px;line-height:1.3}#empty button:first-child{background:var(--fi);color:var(--f)}#empty>button{background:none;min-height:44px;font-size:15px;font-weight:500;text-decoration:underline;justify-self:start;padding:0}
+.bars{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,190px),1fr));gap:6px}
+.bar{display:flex;gap:3px;min-height:74px;position:relative}.bar button{flex:1;background:color-mix(in srgb,var(--fi) 13%,transparent);font-size:clamp(17px,4.6vw,24px);font-weight:800;padding:14px 6px 4px;min-height:74px;overflow:hidden;white-space:normal;overflow-wrap:anywhere;line-height:1.1}.bar button.e{color:color-mix(in srgb,var(--fi) 60%,transparent);font-weight:400;font-size:17px}.bar button[aria-pressed=true]{background:var(--fi);color:var(--f)}.bar button.now{box-shadow:inset 0 -5px 0 var(--fi)}.bar span{position:absolute;left:9px;top:4px;font-size:13px;pointer-events:none;opacity:.8}.bar button[aria-pressed=true]{box-shadow:none}
+.blk{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:4px 6px;align-items:center;padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--fi) 22%,transparent);max-width:900px}.blk.now{background:color-mix(in srgb,var(--fi) 10%,transparent)}.blk>button{font-size:34px;font-weight:800;padding:0;min-height:52px}
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,72px));gap:4px}.who button{min-height:40px;padding:0;font-size:clamp(13px,3.4vw,14px);font-weight:600;opacity:.45;text-decoration:line-through;background:color-mix(in srgb,var(--fi) 10%,transparent)}.who button[aria-pressed=true]{opacity:1;text-decoration:none;color:#fff;background:var(--k)}.who button:last-child[aria-pressed=true]{color:#17120a}
+.rep{display:flex;align-items:center;font-weight:800}.rep button{width:32px;min-height:44px;padding:0;font-size:20px}.blk input{grid-column:2/4;width:100%;min-height:40px;border:0;border-radius:8px;padding:0 10px;background:color-mix(in srgb,var(--fi) 7%,transparent)}.blk .mv{grid-column:1;display:flex}.blk .mv button{width:30px;padding:0;min-height:40px}
+</style>
+<section id="field" aria-label="Nota alanı"><div class="ft" id="ft"></div><div id="body"><canvas id="roll" aria-label="Nota ızgarası. Boş yere dokun: nota ekle. Notaya dokun: sil. Sürükle: taşı ya da uzat."></canvas><div id="dom" hidden></div></div><div id="empty" hidden></div></section>
+<style>
+#guide{display:flex;align-items:center;gap:8px;padding:7px 8px 7px 14px;background:var(--ink);color:var(--bg);min-height:58px}#guide p{margin:0;flex:1;font-size:15px;line-height:1.25;text-wrap:pretty}#guide button{min-height:44px;flex:none;font-weight:600}#gGo{background:var(--bg);color:var(--ink)}#gSkip{padding:0 6px;opacity:.75;font-size:14px;font-weight:400!important}
+#pads{padding:6px 8px 4px;display:grid;gap:5px}.pr{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.pr button{min-height:38px;padding:0 12px;background:var(--pl);font-size:14px;flex:none}.pr button.on{background:#c8102e;color:#fff}.pr button.dr{background:var(--ink);color:var(--bg)}
+#keys{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;touch-action:none}#keys button{height:clamp(52px,9.5vh,92px);padding:0 0 6px;background:var(--pl);display:flex;flex-direction:column;align-items:center;justify-content:end;font-weight:600;font-size:15px;touch-action:none;position:relative;border-radius:8px}#keys button.r{background:var(--f);color:#fff}#keys button.oc{background:none;color:var(--mut);padding:0;justify-content:center;font-size:22px}#keys button.ct::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;margin-bottom:auto;margin-top:9px}#keys button.dn{filter:brightness(1.35);transform:translateY(2px)}
+#app[data-l=d] #keys{grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr))}#app[data-l=d] #keys button{height:clamp(40px,6.4vh,64px);justify-content:center;padding:0 2px;font-size:14px;white-space:normal;line-height:1.05}@media(min-width:760px){#app[data-l=d] #keys{grid-template-columns:repeat(9,minmax(0,1fr))}}
+#app[data-l=c] #keys{display:flex;overflow-x:auto;touch-action:pan-x;scrollbar-width:none}#app[data-l=c] #keys button{height:86px;flex:none;width:156px;align-items:start;justify-content:start;padding:8px 10px;text-align:left;touch-action:pan-x;white-space:normal}#app[data-l=c] #keys b{font-size:20px;line-height:1.1}#app[data-l=c] #keys small{font-weight:400;font-size:13px;line-height:1.2;color:var(--mut)}#app[data-l=c] #keys button.sel{background:var(--c);color:#fff}#app[data-l=c] #keys .sel small{color:#fff}
+#app[data-l=t] #pads{display:none}
+#tabs{display:grid;grid-template-columns:64px repeat(5,minmax(0,1fr));gap:4px;padding:4px max(8px,env(safe-area-inset-right,0px)) max(6px,env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));align-items:center}#tabs button{padding:0;min-height:50px;font-weight:600;font-size:15px;position:relative}#tabs button[role=tab]::after{content:"";position:absolute;left:14%;right:14%;bottom:4px;height:5px;border-radius:3px;background:var(--k);opacity:.35}#tabs button[aria-selected=true]{background:var(--k);color:#fff}#tabs button[aria-selected=true]::after{opacity:0}#tabs [data-t=d][aria-selected=true]{color:#17120a}#tabs [data-t=t][aria-selected=true]{color:var(--ink)}#bPlay{background:var(--ink);color:var(--bg);display:grid;place-items:center;border-radius:14px}#bPlay svg{fill:currentColor;stroke:none;width:26px;height:26px}
+</style>
+<div id="guide"><p id="gT" role="status"></p><button id="gSkip">Atla</button><button id="gGo"></button></div>
+<div id="pads"><div class="pr" id="pr"></div><div id="keys"></div></div>
+<nav id="tabs" role="tablist" aria-label="Katmanlar"><button id="bPlay" aria-label="Çal"></button>
+<button role="tab" data-t="m" style="--k:var(--m)">Melodi</button><button role="tab" data-t="c" style="--k:var(--c)">Akor</button><button role="tab" data-t="b" style="--k:var(--b)">Bas</button><button role="tab" data-t="d" style="--k:var(--d)">Davul</button><button role="tab" data-t="t" style="--k:var(--t)">Trafik</button></nav>
+</div>
+<style>
+#ai{position:fixed;left:0;right:0;bottom:0;height:min(76%,620px);background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;border-radius:18px 18px 0 0;box-shadow:0 -10px 50px #0006;transform:translateY(105%);visibility:hidden;transition:transform .22s,visibility .22s;z-index:5}#ai.open{transform:none;visibility:visible}
+#ai header{display:flex;align-items:center;padding:6px 6px 0 16px}#ai h2{margin:0;font-size:19px;flex:1}
+#log{overflow-y:auto;padding:4px 16px 12px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}#log p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-width:62ch}#log .me{align-self:end;background:var(--pl);padding:8px 12px;border-radius:14px 14px 3px 14px}#log .er{color:light-dark(#a3231a,#ff9a8c)}
+.card{border:2px solid var(--ln);border-radius:14px;padding:10px 12px;display:grid;gap:2px 8px;grid-template-columns:minmax(0,1fr) auto auto;align-items:center}.card b{font-size:17px;line-height:1.2}.card small{grid-column:1/-1;grid-row:2;color:var(--mut);font-size:14px;line-height:1.35}.card button{min-height:44px;font-weight:600;background:var(--pl)}.card button.k{background:var(--ink);color:var(--bg)}.card.live{border-color:var(--ink)}
+#qs{display:flex;gap:6px;overflow-x:auto;padding:6px 12px;scrollbar-width:none}#qs button{flex:none;background:var(--pl);font-size:15px;min-height:42px}
+#say{display:flex;gap:6px;padding:2px 12px max(10px,env(safe-area-inset-bottom,0px))}#say input{flex:1;min-height:46px;border:2px solid var(--ln);border-radius:12px;background:var(--bg);padding:0 12px}
+@media(min-width:1000px){html:not(.solo) body{display:grid;grid-template-columns:minmax(0,1fr) 380px}html:not(.solo) #ai{position:static;height:100%;transform:none;visibility:visible;border-radius:0;box-shadow:none;border-left:1px solid var(--ln);transition:none}html:not(.solo) #aiX,html:not(.solo) #gAi{display:none}html.solo #ai{left:auto;width:420px;border-radius:18px 0 0 0}}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(560px,100vw);max-width:100vw;max-height:88%;border-radius:18px;overflow:auto;box-shadow:0 20px 80px #0008}dialog::backdrop{background:#0009}@media(max-width:600px){dialog{margin:auto 0 0;width:100vw;border-radius:18px 18px 0 0}}
+.dl{padding:14px 18px 20px;display:grid;gap:12px}.dl h2{margin:0;font-size:24px;line-height:1.1;letter-spacing:-.01em}.dl h3{margin:6px 0 -4px;font-size:16px}.dl p{margin:0;color:var(--mut)}.dl .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.dl button,.dl .file{background:var(--pl);font-weight:500}.dl .file{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;cursor:pointer;position:relative}.dl .file input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.dl .file:focus-within{outline:3px solid}
+.dl button.k{background:var(--ink);color:var(--bg);font-weight:600}.dl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.dl .hd{display:flex;align-items:start;justify-content:space-between;gap:8px}.dl .x{background:none;margin:-8px -10px 0 0}
+.rt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.rt button{padding:0;font-weight:600}.sc{display:grid;gap:5px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.sc button{text-align:left;padding:6px 12px;line-height:1.2;white-space:normal}.sc small{display:block;font-weight:400;opacity:.8;font-size:13px}
+input[type=range]{accent-color:var(--ink);flex:1;min-width:120px;height:44px}.dl label{display:flex;gap:10px;align-items:center;min-height:44px}.dl input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink)}.dl input[type=text],.dl input[type=number],.dl select{min-height:44px;border:2px solid var(--ln);border-radius:10px;padding:0 10px;background:var(--bg)}
+.li{display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--ln)}.li>button:first-child{flex:1;text-align:left;background:none;padding:8px 0;white-space:normal}.li small{display:block;color:var(--mut);font-weight:400}
+#rv{width:100%;height:150px;background:var(--m);border-radius:12px}#mic{width:150px;height:150px;border-radius:50%;background:var(--m)!important;color:#fff;font-size:22px;font-weight:800!important;justify-self:center;white-space:normal;transition:transform .06s}#mic.p{transform:scale(1.07)}#mic.w{background:var(--ink)!important;color:var(--bg)}
+.dl ol{margin:0;padding-left:22px;display:grid;gap:4px}
+.ck{border-bottom:1px solid var(--ln)}.ck summary{min-height:44px;display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:500;list-style:none}.ck summary::-webkit-details-marker{display:none}.ck i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;flex:none;background:var(--pl);color:var(--mut)}.ck.ok i{background:var(--ink);color:var(--bg)}.ck.fail i{background:#c8102e;color:#fff}.ck.warn i{background:var(--d);color:#17120a}.ck p{margin:0 0 6px 36px;font-size:14px;color:var(--mut)}.ck p.fail{color:light-dark(#a3231a,#ff9a8c);font-weight:600}
+.kb{position:absolute;top:4px;right:6px;font-size:11px;font-weight:400;opacity:.6;line-height:1}.hint{align-self:center;flex:none;color:var(--mut);font-size:13px;padding:0 6px}.dl button:disabled{opacity:.35;cursor:default}
+#toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:500;z-index:9;width:max-content;max-width:min(90vw,420px);pointer-events:none;box-shadow:0 4px 24px #0006}
+</style>
+<aside id="ai" aria-label="Claude ile çalış"><header><h2>Claude ile</h2><button id="aiX" class="ic" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header><div id="log" aria-live="polite"></div><div id="qs"></div><form id="say"><input id="sayT" type="text" autocomplete="off" placeholder="Claude'a yaz" aria-label="Claude'a yaz"><button class="solid" id="sayB">Sor</button></form></aside>
+<dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
+<script src="theory.js"></script><script src="hum.js"></script><script src="leadsheet.js"></script><script src="sound.js"></script><script src="checks.js"></script><script src="app.js"></script>
+</body>
+</html>

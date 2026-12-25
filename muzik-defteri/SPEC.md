@@ -1,0 +1,63 @@
+# Müzik defteri: spec özeti
+
+Asıl belge (her zaman o geçerli): https://claude.ai/artifact/RDWRfokBG88xCNxazU9Qaj
+
+## Amaç
+Davul dışında enstrüman çalmayan ve müzik teorisi bilmeyen bir davulcunun kendi parçasını en az zahmetle yazabilmesi.
+Her özellik, her karar ve her düzeltme bu ölçüyle sınanır.
+
+## İlkeler
+1. Kulak karar verir; teoriyi uygulama taşır.
+2. Davulcunun gücünden başla: ritim, form, dinamik.
+3. Ekranda her an tek bir sonraki adım.
+4. Zaman kutsaldır: çalma kaymaz, nota düşmez, ses kaybolmaz. Hiçbir özellik bunun önüne geçmez.
+5. Hiçbir şey kaybolmaz: geri al, önce dinle, kendiliğinden kayıt.
+6. Dürüstlük: Claude müziği duymaz; çalışmayan şey açıkça yazılır.
+7. Parça yazanındır.
+8. Sadelik bütçesi: bir ekran tek iş görür.
+
+## Donanımlar
+D1–D23, adlarıyla `checks.js` içindeki `CAPS` listesinde durur. Her donanımın en az bir kontrolü vardır.
+
+## İki sürüm, tek kod
+Aynı dosyalar iki yerde yayınlanır. Sayfa hangisinde olduğunu kendisi anlar (`index.html`deki ilk betik, `app.js`de `SOLO`).
+
+| | Claude'daki sürüm | GitHub sürümü (`SOLO`) |
+|---|---|---|
+| Adres | claude.ai/artifact/TTxCuvemYFhkq94mHUuotF | aydoganalpeer.github.io/drum-lab/muzik-defteri/ |
+| Claude ile çalışma (D14) | var | yok; hazır akor önerileri var |
+| Cihazlar arası eşitleme (D22) | var | yok; parçalar o cihazda, taşımak için yedek dosyası |
+| Telefonda mikrofon (D1) | Claude uygulaması izin vermiyor | tarayıcıdan |
+| Dosya indirme (D20) | Claude'un penceresi | telefonda paylaşma penceresi, bilgisayarda düz indirme |
+| Ana ekran, internetsiz (D23) | yok | manifest + `sw.js` |
+| MIDI klavye (D6) | sayfaya izin verilmiyor | bilgisayarda Chrome, Edge, Firefox; iPhone'da yok |
+
+Yedek dosyası (Parçalar > Hepsini dosyaya al) iki sürümde de açılır: aynı parçanın yenisi kalır.
+
+## Yayın kuralı
+Aşağıdaki koşular sıfır hata vermeden hiçbir sürüm güncellenmez. Sonuç `dev/last-run.json` dosyasına yazılır ve uygulamanın Kontrol ekranında görünür.
+
+    node dev/sw-list.js           # dosya eklendi ya da çıkarıldıysa: sw.js içindeki listeyi yeniler
+    node dev/run-checks.js /tmp/node.json   # saf mantık + dosya düzeni
+    python3 dev/e2e.py /tmp/e2e             # gerçek tarayıcıda, kullanıcı gibi: Claude'un içinde ve dışında, Chromium + WebKit
+    python3 dev/write-run.py /tmp/node.json /tmp/e2e/e2e.json
+
+Sonra iki yere birden: depoya push (GitHub Pages yaklaşık bir dakikada yayınlar; canlı adresi curl ile doğrula) ve Claude'daki sayfa.
+Yeni bir donanım eklenirse önce spec belgesine, sonra `CAPS` listesine, sonra kontrolüne yazılır.
+Gerekenler: playwright (chromium, webkit), numpy; varsa mido, music21. WebKit ses açamıyorsa: gstreamer1.0-plugins-base ve -good kurulu olmalı.
+
+## Bu depoda
+Bu klasör Drum Lab deposunun içinde ayrı bir uygulamadır; Drum Lab'in dosyalarına buradan dokunulmaz, kendi `sw.js` ve önbelleği vardır
+(`muzik-defteri-…`). Drum Lab'in servis çalışanı güncellenirken bu adresteki bütün önbellekleri siler; defter bir sonraki internetli
+açılışta eksik dosyaları kendisi tamamlar (`warm`, kontrolü e2e'de).
+
+## Dosyalar
+- `index.html`, `app.js`: arayüz
+- `theory.js`: gam, akor, eşlik, öneri, MIDI, yedek birleştirme
+- `hum.js`: sesten nota, ton bulma
+- `sound.js`, `tap.js`: ses motoru, zamanlayıcı, zaman ölçeri
+- `leadsheet.js`: MusicXML lead sheet
+- `checks.js`: donanım kontrolleri (Node'da, tarayıcıda ve uygulamanın içinde aynı dosya)
+- `sw.js`, `manifest.webmanifest`, `icons/`: GitHub sürümünde ana ekran ve internetsiz açılma
+- `dev/`: kontrol betikleri (`run-checks.js`, `e2e.py`, `sw-list.js`, `write-run.py`) ve son koşunun özeti
+- `s/`: ses örnekleri (CC0: Virtuosity Drums, VCSL, VSCO 2 CE); `lame.min.js`: MP3 kodlayıcı (lamejs)

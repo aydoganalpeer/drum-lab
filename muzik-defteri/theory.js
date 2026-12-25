@@ -1,0 +1,178 @@
+/* Saf müzik mantığı: gamlar, akorlar, eşlik, öneri, MIDI ve zip. DOM yok; Node'da test edilir. */
+const T=(()=>{
+const Q=12, LET='CDEFGAB', LPC=[0,2,4,5,7,9,11];
+const ROOTS=['C','Db','D','Eb','E','F','F#','G','Ab','A','Bb','B'], ALT={Db:'C#','F#':'Gb',Ab:'G#',Eb:'D#',Bb:'A#',B:'Cb'};
+const SCALES={
+ dorian:{n:'Dorian',i:[0,2,3,5,7,9,10],f:'gölgeli ama açık'},
+ minor:{n:'Minör',i:[0,2,3,5,7,8,10],f:'hüzünlü, içe dönük'},
+ major:{n:'Majör',i:[0,2,4,5,7,9,11],f:'aydınlık, net'},
+ lydian:{n:'Lydian',i:[0,2,4,6,7,9,11],f:'aydınlık, havada asılı'},
+ mixolydian:{n:'Mixolydian',i:[0,2,4,5,7,9,10],f:'sıcak, topraklı'},
+ phrygian:{n:'Phrygian',i:[0,1,3,5,7,8,10],f:'karanlık, gergin'},
+ hicaz:{n:'Hicaz',i:[0,1,4,5,7,8,10],f:'doğulu, keskin'},
+ harmonic:{n:'Armonik minör',i:[0,2,3,5,7,8,11],f:'dramatik, eve çeken'},
+ melodic:{n:'Melodik minör',i:[0,2,3,5,7,9,11],f:'gizemli, caz rengi'}};
+const METERS=[[4,4],[3,4],[5,4],[6,8],[7,8],[2,4]];
+const DR=[['crash','Crash',49],['ride','Ride',51],['hh','Hi-hat',42],['ped','HH pedal',44],['ht','Tom',48],['sn','Trampet',38],['rim','Cross-stick',37],['lt','Kat tomu',41],['kick','Kick',36]];
+const QU={'':[0,4,7],m:[0,3,7],maj7:[0,4,7,11],7:[0,4,7,10],m7:[0,3,7,10],maj9:[0,4,7,11,14],9:[0,4,7,10,14],m9:[0,3,7,10,14],6:[0,4,7,9],m6:[0,3,7,9],69:[0,4,7,9,14],m69:[0,3,7,9,14],
+ sus2:[0,2,7],sus4:[0,5,7],'7sus4':[0,5,7,10],'9sus4':[0,5,7,10,14],'13sus4':[0,5,10,14,21],m7b5:[0,3,6,10],dim:[0,3,6],dim7:[0,3,6,9],aug:[0,4,8],'7b9':[0,4,7,10,13],'7#9':[0,4,7,10,15],'7b5':[0,4,6,10],'7#5':[0,4,8,10],'7alt':[0,4,8,10,13],
+ '7#11':[0,4,7,10,18],'9#11':[0,4,10,14,18],'maj7#11':[0,4,7,11,18],'maj9#11':[0,4,11,14,18],'maj7#5':[0,4,8,11],m11:[0,3,7,10,14,17],m13:[0,3,10,14,21],13:[0,4,10,14,21],maj13:[0,4,11,14,21],add9:[0,4,7,14],madd9:[0,3,7,14],5:[0,7],mmaj7:[0,3,7,11],mmaj9:[0,3,7,11,14],m7b9:[0,3,7,10,13],'7sus4b9':[0,5,7,10,13],'7b13':[0,4,7,10,20],11:[0,7,10,14,17],'7sus2':[0,2,7,10],'maj7sus2':[0,2,7,11],'maj7sus4':[0,5,7,11],'13b9':[0,4,10,13,21]};
+const QA={M7:'maj7',M9:'maj9','Δ':'maj7','Δ7':'maj7','^7':'maj7',ma7:'maj7',ma9:'maj9','-':'m',min:'m','-7':'m7',min7:'m7','-9':'m9',min9:'m9','-11':'m11',min11:'m11',maj:'',M:'',sus:'sus4','7sus':'7sus4','9sus':'9sus4','13sus':'13sus4',sus7:'7sus4','ø':'m7b5','ø7':'m7b5','-7b5':'m7b5','°':'dim',o:'dim','°7':'dim7',o7:'dim7','+':'aug','+7':'7#5',alt:'7alt','6/9':'69','-6':'m6',min6:'m6','m(maj7)':'mmaj7',mM7:'mmaj7',mM9:'mmaj9','m(add9)':'madd9','(add9)':'add9',add2:'add9','2':'sus2','4':'sus4','maj7(#11)':'maj7#11','maj#11':'maj7#11','7(b9)':'7b9','7(#11)':'7#11','7(#9)':'7#9','7b9sus4':'7sus4b9','7sus4(b9)':'7sus4b9','7susb9':'7sus4b9',maj6:'6',M6:'6',mi:'m',mi7:'m7',mi9:'m9',dom7:'7',dom:'7',major:'',minor:'m','m6/9':'m69',maj69:'69',sus9:'9sus4','M7#11':'maj7#11','7#9#5':'7alt','7b9#5':'7alt','7#5#9':'7alt','7#5b9':'7alt','7b9b13':'7alt','7#9b13':'7alt',m7add11:'m11',minmaj7:'mmaj7',aug7:'7#5','7+':'7#5','maj7+':'maj7#5',min7b5:'m7b5',madd2:'madd9','m7b5b9':'m7b5'};
+const pcOf=s=>{const m=/^([A-G])(bb|b|##|#)?$/.exec(s||'');if(!m)return null;const a={b:-1,bb:-2,'#':1,'##':2}[m[2]]||0;return (LPC[LET.indexOf(m[1])]+a+12)%12};
+function parse(sym,loose){
+  let s=String(sym||'').trim().replace(/♭/g,'b').replace(/♯/g,'#').replace(/\s+/g,'');
+  const m=/^([A-G](?:b|#)?)(.*)$/.exec(s); if(!m)return null;
+  let q=m[2].replace(/Maj|MAJ/g,'maj').replace(/Min|MIN/g,'min').replace(/Dim/g,'dim').replace(/Sus|SUS/g,'sus').replace(/Aug/g,'aug').replace(/Add|ADD/g,'add'),bass=null; const sl=/^(.*)\/([A-G](?:b|#)?)$/.exec(q); if(sl){q=sl[1];bass=sl[2]}
+  const R=x=>Object.hasOwn(QU,x)?x:Object.hasOwn(QA,x)?QA[x]:null; let k=R(q);
+  if(k===null&&loose){let z=q.replace(/[()]/g,'');k=R(z);while(k===null&&z.length>1){z=z.slice(0,-1);k=R(z)}}
+  if(k===null)return null; const r=pcOf(m[1]),b=bass?pcOf(bass):r;
+  return {root:r,rn:m[1],q:k,iv:QU[k],bass:b,sym:m[1]+k+(b!==r?'/'+bass:'')};
+}
+const spellFrom=(rn,iv)=>{const li=LET.indexOf(rn[0]),r=pcOf(rn),o={};let c=0,sg=0;iv.forEach((x,k)=>{const L=LET[(li+k)%7],pc=(r+x)%12,a=((pc-LPC[LET.indexOf(L)]+18)%12)-6;o[pc]=L+(a<0?'b'.repeat(-a):'#'.repeat(a));c+=Math.abs(a)>1?9:Math.abs(a);sg+=a});return {o,c,sg}};
+const spCache={};
+function spell(song){const k=song.root+song.scale;if(spCache[k])return spCache[k];const iv=SCALES[song.scale].i,a=ROOTS[song.root];let b=spellFrom(a,iv);if(ALT[a]){const c=spellFrom(ALT[a],iv);if(c.c<b.c)b=c}
+  const o={...b.o};for(let p=0;p<12;p++)if(!o[p])o[p]=(b.sg<0?['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B']:['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'])[p];return spCache[k]=o}
+const nn=(song,m,oct=true)=>{const s=spell(song)[((m%12)+12)%12];if(!oct)return s;const a=(s.match(/#/g)||[]).length-(s.slice(1).match(/b/g)||[]).length;return s+((m-LPC[LET.indexOf(s[0])]-a)/12-1)};
+const noteNum=s=>{const m=/^([A-Ga-g])(bb|b|##|#)?(-?\d)$/.exec(String(s).trim().replace(/♭/g,'b').replace(/♯/g,'#'));if(!m)return null;const p=LPC[LET.indexOf(m[1].toUpperCase())]+({b:-1,bb:-2,'#':1,'##':2}[m[2]]||0);return 12*(+m[3]+1)+p};
+const keyName=s=>spell(s)[s.root]+' '+SCALES[s.scale].n;
+const pcs=s=>SCALES[s.scale].i.map(x=>(x+s.root)%12);
+const inSc=(s,m)=>pcs(s).includes(((m%12)+12)%12);
+const barT=s=>s.num*Q*4/s.den;
+const pulses=s=>{if(s.den===4)return Array.from({length:s.num},(_,i)=>i*Q);return {6:[0,18],7:[0,12,24],9:[0,18,36],5:[0,18]}[s.num]||[0]};
+const half=s=>s.den===8?({6:18,7:24,5:18}[s.num]||18):Math.ceil(s.num/2)*Q;
+const newPart=(bars=4)=>({bars,mel:[],bass:[],bm:'root',ch:Array(bars*2).fill(''),cm:'long',dr:[]});
+const newSong=(o={})=>({v:1,id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:'Yeni parça',bpm:76,num:4,den:4,root:2,scale:'dorian',swing:0,ms:'piano',cs:'piano',parts:{A:newPart()},form:[{p:'A',n:1,on:'mcbd',x:''}],vol:{m:1,c:.8,b:.9,d:.8},skip:[],updated:0,...o});
+function setBars(s,p,n){n=Math.max(1,Math.min(16,n|0));const B=barT(s),L=n*B;p.bars=n;const c=p.ch.slice(0,n*2);while(c.length<n*2)c.push('');p.ch=c;for(const k of['mel','bass'])p[k]=p[k].filter(e=>e[0]<L).map(e=>[e[0],Math.min(e[1],L-e[0]),e[2]]);p.dr=p.dr.filter(e=>e[0]<L)}
+function spans(s,p){const B=barT(s),h=half(s),L=p.bars*B,o=[];p.ch.forEach((c,i)=>{if(!c)return;const x=parse(c);if(!x)return;const t=(i>>1)*B+(i&1?h:0);if(o.length)o[o.length-1].l=t-o[o.length-1].t;o.push({t,l:L-t,c:x,i})});return o}
+const chordAt=(sp,t)=>{let r=null;for(const x of sp)if(x.t<=t)r=x;return r};
+function voice(c,prev,keepRoot){
+  let iv=[...c.iv]; if(iv.length>=5){iv=iv.filter(x=>x!==7);if(iv.length>=5||!keepRoot)iv=iv.filter(x=>x!==0)} if(iv.length>4)iv=iv.slice(0,4);
+  const p=[...new Set(iv.map(x=>(c.root+x)%12))].sort((a,b)=>a-b);let best=null,bc=1e9;
+  for(let r=0;r<p.length;r++){const rot=[...p.slice(r),...p.slice(0,r)];
+    for(let L=48;L<=68;L++){if(L%12!==rot[0])continue;const v=[L];for(let i=1;i<rot.length;i++){let x=v[i-1]+1;while(x%12!==rot[i])x++;v.push(x)}
+      const alts=[v];if(v.length===4){const d=[...v];d[2]-=12;alts.push(d.sort((a,b)=>a-b))}
+      alts.forEach((w,ai)=>{if(w[0]<47||w[w.length-1]>79)return;const mean=w.reduce((a,b)=>a+b)/w.length;let k=.35*Math.abs(mean-62)-(ai?1:0);if(w[1]-w[0]<3&&w[0]<60)k+=3;for(let i=1;i<w.length;i++)if(w[i]-w[i-1]===1)k+=1;
+        if(prev)k+=w.reduce((a,x)=>a+Math.min(...prev.map(y=>Math.abs(x-y))),0)*.8;if(k<bc){bc=k;best=w}})}}
+  return best||p.map(x=>60+x)}
+function comp(s,p){const o=[],B=barT(s);let pv=null;if(p.cm==='off')return o;const kr=p.bm==='off';
+  for(const x of spans(s,p)){const v=voice(x.c,pv,kr);pv=v;
+    if(p.cm==='long'){for(let t=x.t;t<x.t+x.l;){const e=Math.min(x.t+x.l,(Math.floor(t/B)+1)*B);v.forEach((n,i)=>o.push([t+(i?0:0),e-t,n,.5]));t=e}}
+    else if(p.cm==='broken'){const st=6,seq=[...v,...v.slice(1,-1).reverse()];for(let t=x.t,i=0;t<x.t+x.l;t+=st,i++)o.push([t,Math.min(st*3,x.t+x.l-t),seq[i%seq.length],i%seq.length?.42:.52])}
+    else{for(let b=Math.floor(x.t/B)*B;b<x.t+x.l;b+=B){for(const[d,l,vv]of[[0,9,.55],[s.den===8?half(s):18,8,.45]]){const t=b+d;if(t>=x.t&&t<x.t+x.l)v.forEach(n=>o.push([t,Math.min(l,x.t+x.l-t),n,vv]))}}}}
+  return o}
+const bn=(pc,prev=36)=>{let b=null;for(let m=28;m<=50;m++)if(m%12===pc&&(b===null||Math.abs(m-prev)<Math.abs(b-prev)))b=m;return b};
+function bassLine(s,p){if(p.bm==='own')return p.bass.map(e=>[...e,.7]);if(p.bm==='off')return[];const B=barT(s),o=[],sp=spans(s,p);let pv=36;
+  if(p.bm==='pedal'){if(!sp.length)return o;const r=bn(s.root,36);for(let t=0;t<p.bars*B;t+=B)o.push([t,B,r,.68]);return o}
+  sp.forEach((x,i)=>{const r=bn(x.c.bass,pv>43?38:pv),nx=sp[(i+1)%sp.length],end=x.t+x.l;pv=r;
+    if(p.bm==='root'){for(let t=x.t;t<end;){const e=Math.min(end,(Math.floor(t/B)+1)*B);o.push([t,e-t,r,.7]);t=e}}
+    else if(p.bm==='two'){for(let t=x.t;t<end;){const b=Math.floor(t/B)*B,e=Math.min(end,b+B),h=b+half(s);if(t<h&&e>h){const f=x.c.iv.includes(7)?7:(x.c.iv.includes(6)?6:x.c.iv.includes(8)?8:7);let y=r+f;if(y>48)y-=12;o.push([t,h-t,r,.72],[h,e-h,y,.62])}else o.push([t,e-t,r,.7]);t=e}}
+    else{const st=s.den===8?6:Q,n=Math.max(1,Math.round(x.l/st)),tones=x.c.iv.slice(0,4).map(k=>k%12),nr=bn(nx.c.bass,r);let cur=r;const dir=nr>r||(nr===r&&r<38)?1:-1;
+      for(let k=0;k<n;k++){let m=r;if(k===n-1&&n>1){const a=inSc(s,nr-dir*2)?nr-dir*2:nr-dir;m=n===2?(tones.includes(7)?(r+7>48?r-5:r+7):a):a}else if(k){const c=[];for(let y=cur-6;y<=cur+6;y++)if(y!==cur&&y>=28&&y<=52&&(tones.includes((y-r+120)%12)||(k%2&&inSc(s,y))))c.push(y);const want=cur+dir*3;c.sort((a,b)=>Math.abs(a-want)-Math.abs(b-want));m=c[0]??cur}
+        if(m<28)m+=12;o.push([x.t+k*st,Math.min(st,end-x.t-k*st),m,k?.62:.72]);cur=m}pv=cur}});
+  return o}
+const warp=(s,t)=>{if(!s.swing)return t;const q=Math.floor(t/Q)*Q,r=t-q;return q+(r<=6?r*8/6:8+(r-6)*4/6)};
+function events(s,name,on='mcbd'){const p=s.parts[name],o=[];if(!p)return o;const w=(t,l)=>{const a=warp(s,t);return[a,warp(s,t+l)-a]};
+  if(on.includes('m'))for(const e of p.mel){const[t,l]=w(e[0],e[1]);o.push({t,l,k:'m',n:e[2],v:.72+(e[0]%barT(s)===0?.08:0)})}
+  if(on.includes('c'))for(const e of comp(s,p)){const[t,l]=w(e[0],e[1]);o.push({t,l,k:'c',n:e[2],v:e[3]})}
+  if(on.includes('b'))for(const e of bassLine(s,p)){const[t,l]=w(e[0],e[1]);o.push({t,l,k:'b',n:e[2],v:e[3]})}
+  if(on.includes('d'))for(const e of p.dr){const[t]=w(e[0],3);o.push({t,l:3,k:'d',n:e[1],v:e[2]})}
+  return o.sort((a,b)=>a.t-b.t)}
+function formSeq(s){const ev=[],bl=[];let t=0;s.form.forEach((f,i)=>{const p=s.parts[f.p];if(!p)return;const L=p.bars*barT(s);bl.push({i,t,l:L*f.n,p:f.p,one:L});for(let k=0;k<f.n;k++){for(const e of events(s,f.p,f.on))ev.push({...e,t:e.t+t});t+=L}});return{ev,len:t,bl}}
+/* ---- Akor adayları ve hazır öneriler (Claude'suz, anında) ---- */
+const FEEL=['ev gibi, dinleniyor','bir adım yana kayıyor','aynı ışık, başka oda','açılıyor, nefes alıyor','ayakta, ileri bakıyor','yumuşak bir dönüş','eve dönmeye hazır'];
+function cands(s){const iv=SCALES[s.scale].i,sp=spell(s),at=(d,k)=>{const x=d+k;return iv[x%7]+12*Math.floor(x/7)},o=[];
+  for(let d=0;d<7;d++){const r=iv[d],a=at(d,2)-r,b=at(d,4)-r,c=at(d,6)-r,n9=at(d,8)-r,f4=at(d,3)-r,rn=sp[(s.root+r)%12];
+    const q={'4,7,11':'maj7','3,7,10':'m7','4,7,10':'7','3,6,10':'m7b5','3,6,9':'dim7','3,7,11':'mmaj7','4,8,11':'maj7#5','4,8,10':'7#5','4,6,10':'7b5'}[[a,b,c]]||(a===3?'m':'');
+    const col=b===7?(a===4?(c===10?'çekişli':'aydınlık'):'gölgeli'):'huzursuz',push=(sym,f,ty)=>o.push({d,sym,feel:f,ty});
+    push(rn+q,`${col}; ${FEEL[d]}`,'7'); if(n9===14&&QU[q.replace('7','9')]&&b===7)push(rn+q.replace('7','9'),`${col}, daha geniş; ${FEEL[d]}`,'9');
+    if(f4===5&&b===7&&c===10)push(rn+'7sus4','askıda, açık; karar vermiyor','sus'); if(d&&b===7)push(rn+(a===3?'m':'')+'/'+sp[s.root],'altta ton sabit, üstü hareket ediyor','ped')}
+  return o}
+function fit(s,p,t0,t1,sym){const c=parse(sym);if(!c)return-9;const cp=c.iv.map(x=>(c.root+x)%12),pl=pulses(s);let a=0,w=0;for(const[t,l,n]of p.mel){const ov=Math.min(t+l,t1)-Math.max(t,t0);if(ov<=0)continue;const pc=n%12,k=ov*(pl.includes(t%barT(s))?1.5:1);w+=k;a+=k*(cp.includes(pc)?1:cp.includes((pc+11)%12)?-1.2:.2)}return w?a/w:0}
+function suggest(s,p,i){const B=barT(s),h=half(s),t0=(i>>1)*B+(i&1?h:0),t1=(i&1)||p.ch[i+1]?(i&1?(i>>1)*B+B:t0+h):t0+B;return cands(s).map(c=>({...c,fit:fit(s,p,t0,t1,c.sym)})).sort((a,b)=>b.fit-a.fit||a.d-b.d)}
+function progress(s,p,mood,seed=0){const B=barT(s),C=cands(s).filter(c=>mood==='still'?c.ty==='ped'||(c.d===0&&c.ty!=='7')||(c.d===0&&c.ty==='7'):mood==='wave'?c.ty!=='ped'&&c.ty!=='sus':c.ty!=='ped'),n=p.bars;
+  const tr=(a,b,k)=>{const m=(b.d-a.d+7)%7,same=a.sym===b.sym;if(mood==='still')return same?(k%2?-.6:.2):b.d===a.d?-.4:.15;if(mood==='wave')return same||m===0?-1.2:(m===1||m===6?.6:m===2||m===5?.45:.15);return same||m===0?-1.5:(m===3?.8:m===1?.4:m===5?.3:.1)};
+  let R=C.map((c,j)=>({s:(c.d===0?1.6:-1)+fit(s,p,0,B,c.sym)*2+((j*7+seed*13)%5)*.12*(seed?1:0)-(c.feel.startsWith('huzur')?.5:0),path:[c]}));
+  for(let k=1;k<n;k++)R=C.map((c,j)=>{let b=null;for(const r of R){let v=r.s+tr(r.path[k-1],c,k)*1.3;if(!b||v>b.v)b={v,r}}const last=k===n-1,e=fit(s,p,k*B,k*B+B,c.sym)*2+(((j+1)*(k+3)*(seed+1)*5)%7)*.1*(seed?1:0)-(c.feel.startsWith('huzur')?.7:0)+(last&&mood==='trip'?(c.d===4||c.d===6||c.ty==='sus'?.9:0):0)-(last&&c.d===0&&n>2&&mood!=='still'?.8:0);return{s:b.v+e,path:[...b.r.path,c]}});
+  return R.sort((a,b)=>b.s-a.s)[0].path.map(c=>c.sym)}
+/* ---- Davul başlangıçları ---- */
+function groove(s,id,bars){const B=barT(s),pl=pulses(s),o=[],q=s.den===4;for(let b=0;b<bars;b++){const z=b*B,h=(t,r,v)=>t<B&&o.push([z+t,r,v]);
+  if(id==='swing'){pl.forEach((t,i)=>{h(t,'ride',i%2?.8:.65);if(q&&i%2)h(t+6,'ride',.45);if(i%2)h(t,'ped',.6)});h(0,'kick',.35)}
+  else if(id==='open'){h(0,'ride',.6);pl.slice(1).forEach((t,i)=>h(t+(i%2&&q?6:0),'ride',.45));if(b%2===0)h(0,'kick',.45);else h(half(s)+6,'kick',.35);h(half(s),'ped',.5);if(b%4===3)h(B-6,'sn',.3)}
+  else if(id==='even'){for(let t=0;t<B;t+=6)h(t,'ride',t%12?.42:.65);h(0,'kick',.75);if(q&&s.num>=4)h(30,'kick',.55);h(half(s),'rim',.65)}
+  else if(id==='beat'){for(let t=0;t<B;t+=6)h(t,'hh',t%12?.42:.68);h(0,'kick',.8);if(q&&s.num>=4)h(30,'kick',.6);if(q)pl.forEach((t,i)=>i%2&&h(t,'sn',.8));else h(half(s),'sn',.8)}
+  else if(id==='brush'){pl.forEach((t,i)=>{h(t,'sn',i%2?.45:.3);if(q)h(t+6,'sn',.25)});h(half(s),'ped',.55);h(0,'kick',.4)}}return o.sort((a,b)=>a[0]-b[0])}
+/* ---- sürtüşen nota: akorun bir sesinin yarım ses üstünde uzun duran melodi notası ---- */
+function clashes(s,p){const sp=spans(s,p),o=[];for(const e of p.mel){if(e[1]<Q)continue;for(const x of sp){const ov=Math.min(e[0]+e[1],x.t+x.l)-Math.max(e[0],x.t);if(ov<9)continue;const cp=x.c.iv.map(k=>(x.c.root+k)%12),pc=((e[2]%12)+12)%12;if(!cp.includes(pc)&&cp.includes((pc+11)%12)){o.push({t:Math.max(e[0],x.t),n:e[2],sym:x.c.sym,e});break}}}return o}
+/* ---- ritme ses ver: ritim aynı kalır, seslere üç ayrı yön ---- */
+const SHAPES=[
+ ['Yay','Yükselir, ortada tepe yapar, eve döner.',x=>Math.sin(Math.PI*x)*.95,'home'],
+ ['Soru, cevap','İlk yarı soru gibi havada kalır, ikinci yarı cevap verip eve iner.',x=>x<.5?.1+x*1.1:.75-(x-.5)*1.5,'home'],
+ ['Az nota','Neredeyse tek ses, yalnız vurgularda kıpırdar. Boşluklu.',null,'home'],
+ ['İniş','Yukarıdan başlar, basamak basamak eve iner.',x=>1-x,'home'],
+ ['Dalga','Gider gelir, sonunda havada kalır.',(x,c)=>.5+.38*Math.sin(2*Math.PI*x*c),'open'],
+ ['Tırmanış','Aşağıdan başlar, durmadan yükselir, açık biter.',x=>x*.9,'open']];
+function contours(s,p,seed=0){const ev=[...p.mel].sort((a,b)=>a[0]-b[0]||b[2]-a[2]).filter((e,i,a)=>!i||e[0]!==a[i-1][0]);if(!ev.length)return[];
+  const sp=spans(s,p),B=barT(s),pl=pulses(s),lad=[];for(let m=55;m<=88;m++)if(inSc(s,m))lad.push(m);
+  const home=lad.findIndex(m=>m%12===s.root&&m>=60),N=7,cyc=Math.max(1,Math.round(p.bars/2)),span=Math.max(...ev.map(e=>e[0]+e[1])),n=ev.length;
+  const near=(idx,ok)=>{for(const d of[0,1,-1,2,-2,3,-3])if(lad[idx+d]!==undefined&&ok(lad[idx+d]))return idx+d;return idx};
+  return [0,1,2].map(k=>SHAPES[k+3*(seed%2)]).map(([name,why,f,fin])=>{let pv=null,rep=0;
+    const mel=ev.map((e,i)=>{const x=n>1?e[0]/span:0,c=chordAt(sp,e[0]),strong=e[1]>=Q||pl.includes(e[0]%B);let idx;
+      if(!f){idx=home+4;if(i&&e[0]%B===0)idx=home+(Math.floor(e[0]/B)%2?5:2);else if(e[1]>=2*Q)idx=home+(i%2?4:3)}
+      else idx=home+Math.round(f(x,cyc)*N);
+      if(strong&&c){const cp=c.c.iv.map(z=>(c.c.root+z)%12);idx=near(idx,m=>cp.includes(m%12))}
+      if(pv!==null){if(idx-pv>4)idx=pv+4;if(pv-idx>4)idx=pv-4;if(idx===pv){rep++;if(f&&rep>1){idx+=f(Math.min(1,x+.05),cyc)>=f(x,cyc)?1:-1;rep=0}}else rep=0}
+      if(i===n-1&&n>1){const ok=fin==='home'?m=>m%12===s.root:m=>m%12===(s.root+7)%12||m%12===lad[home+1]%12,c=[];for(let j=Math.max(0,pv-4);j<=Math.min(lad.length-1,pv+4);j++)if(ok(lad[j]))c.push(j);if(c.length)idx=c.sort((u,v)=>Math.abs(u-idx)-Math.abs(v-idx)||u-v)[0]}
+      idx=Math.max(0,Math.min(lad.length-1,idx));pv=idx;return[e[0],e[1],lad[idx]]});
+    return{name,why,mel}})}
+/* vuruşlardan düz melodi: her nota bir sonrakine kadar, en çok iki vuruş */
+function fromTaps(s,p,on){const L=p.bars*barT(s),r=60+s.root-(s.root>8?12:0)+7,t=[...new Set(on)].filter(x=>x>=0&&x<L).sort((a,b)=>a-b);return t.map((x,i)=>[x,Math.max(3,Math.min((t[i+1]??L)-x,2*Q)),r])}
+const toDo=(s,k,mel)=>({part:k,melody:mel.map(e=>[Math.floor(e[0]/barT(s))+1,(e[0]%barT(s))/Q+1,e[1]/Q,nn(s,e[2])])});
+/* ---- Claude ile alışveriş: parçayı metne, öneriyi parçaya çevirir ---- */
+const rnd=x=>Math.round(x*100)/100;
+function describe(s,cur){const B=barT(s);const bb=t=>[Math.floor(t/B)+1,rnd((t%B)/Q+1)];
+  let o=`Ad: ${s.name}\nTon: ${spell(s)[s.root]} ${s.scale} | Tempo: ${s.bpm} | Ölçü: ${s.num}/${s.den} | ${s.swing?'swing':'düz'} çalım\nAçık bölüm: ${cur}\n`;
+  for(const[k,p]of Object.entries(s.parts)){o+=`\n[${k}] ${p.bars} ölçü\nmelodi: ${p.mel.length?JSON.stringify([...p.mel].sort((a,b)=>a[0]-b[0]).map(e=>[...bb(e[0]),rnd(e[1]/Q),nn(s,e[2])])):'yok'}\nakorlar: ${p.ch.some(Boolean)?JSON.stringify(Array.from({length:p.bars},(_,i)=>p.ch[2*i]+(p.ch[2*i+1]?' | '+p.ch[2*i+1]:''))):'yok'}\nakor çalımı: ${p.cm}; bas: ${p.bm}${p.bm==='own'?' '+JSON.stringify(p.bass.map(e=>[...bb(e[0]),rnd(e[1]/Q),nn(s,e[2])])):''}\n`;
+    const g=p.dr.some(e=>e[0]%6)?(p.dr.every(e=>e[0]%4===0)?4:3):6;o+=`davul: ${p.dr.length?'(vuruş başına '+Q/g+' adım) '+DR.map(([id])=>{const h=p.dr.filter(e=>e[1]===id);if(!h.length)return'';let r='';for(let t=0;t<p.bars*B;t+=g){const x=h.find(e=>Math.abs(e[0]-t)<g/2);r+=x?(x[2]>.77?'X':x[2]<.5?'o':'x'):'.';if((t+g)%B===0)r+='|'}return id+':'+r}).filter(Boolean).join('  '):'yok'}\n`}
+  for(const[k,p]of Object.entries(s.parts)){const cl=clashes(s,p);if(cl.length)o+=`\n[${k}] akorla sürtüşen uzun notalar: ${cl.map(c=>nn(s,c.n)+' ('+(Math.floor(c.t/B)+1)+'. ölçü, '+c.sym+')').join(', ')}`}
+  return o+`\nTrafik: ${s.form.map(f=>f.p+(f.n>1?'×'+f.n:'')+'('+f.on+')'+(f.x?' "'+f.x+'"':'')).join(' → ')}`}
+const E4=e=>Array.isArray(e)?e:e&&typeof e==='object'?[e.bar??e.measure??e.olcu??e.m,e.beat??e.vurus??e.b,e.len??e.dur??e.duration??e.length??e.l,e.note??e.pitch??e.nota??e.n]:[];
+const DK={crash:'crash',ride:'ride',hh:'hh',hihat:'hh',hat:'hh',chh:'hh',ped:'ped',hhp:'ped',pedal:'ped',hhpedal:'ped',hihatpedal:'ped',ht:'ht',tom:'ht',hightom:'ht',racktom:'ht',sn:'sn',snare:'sn',sd:'sn',trampet:'sn',rim:'rim',crossstick:'rim',xstick:'rim',sidestick:'rim',lt:'lt',floortom:'lt',floor:'lt',lowtom:'lt',kattomu:'lt',kick:'kick',bd:'kick',bassdrum:'kick',kik:'kick'};
+const SCN={'minör':'minor',aeolian:'minor','majör':'major',ionian:'major',dor:'dorian',lidyan:'lydian',miksolidyan:'mixolydian',frigyen:'phrygian'};
+function patch(song,d,cur){const s=JSON.parse(JSON.stringify(song));if(!d||typeof d!=='object')throw Error('boş öneri');
+  if(d.key){const m=/^([A-G](?:b|#)?)\s*-?\s*(\S+)/.exec(String(d.key).trim()),k=m&&(SCN[m[2].toLowerCase()]||m[2].toLowerCase());if(m&&SCALES[k]){s.root=pcOf(m[1]);s.scale=k}}
+  if(d.bpm)s.bpm=Math.max(30,Math.min(260,Math.round(+d.bpm)||s.bpm));if(typeof d.swing==='boolean')s.swing=d.swing?1:0;
+  const ds=Array.isArray(d.parts)?d.parts:[d];
+  for(const x of ds){if(!x||typeof x!=='object'||!['bars','melody','chords','bass','comp','drums'].some(k=>x[k]!=null))continue;
+    const pn=String(x.part||'').trim().toUpperCase(),name=/^[A-D]$/.test(pn)?pn:cur;let p=s.parts[name];if(!p){p=s.parts[name]=newPart(Math.max(1,Math.min(16,+x.bars||s.parts[cur].bars)));if(!s.form.some(f=>f.p===name))s.form.push({p:name,n:1,on:'mcbd',x:''})}
+    const B=barT(s),mel=Array.isArray(x.melody)?x.melody.map(E4):null;let ch=x.chords;if(typeof ch==='string')ch=ch.split(/[|,]/);ch=Array.isArray(ch)?ch.map(c=>Array.isArray(c)?c.join(' | '):String(c??'')):null;
+    const need=Math.min(16,Math.max(+x.bars||0,...(mel?mel.map(e=>Math.floor(+e[0])||0):[0]),ch?ch.length:0));if(need>p.bars||(+x.bars&&need!==p.bars))setBars(s,p,need);const L=p.bars*B;
+    const notes=(a,lo,hi)=>a.map(e=>{let n=noteNum(e[3]),t=Math.round(((+e[0]-1)*B/Q+(+e[1]-1))*Q),l=Math.max(2,Math.round(+e[2]*Q));if(n===null||!(t>=0)||t>=L||!isFinite(l))return null;while(n<lo)n+=12;while(n>hi)n-=12;return[t,Math.min(l,L-t),n]}).filter(Boolean).sort((a,b)=>a[0]-b[0]);
+    if(mel){const m=notes(mel,48,96);if(!m.length&&mel.length)throw Error('melodi okunamadı');p.mel=m}
+    if(ch){const c=[];for(let i=0;i<p.bars;i++){const hv=String(ch[i]??'').split('|');for(let j=0;j<2;j++){const z=(hv[j]||'').trim();if(!z||/^(%|-+|—|N\.?C\.?|x|\/+)$/i.test(z)){c.push('');continue}const y=parse(z,true);if(!y)throw Error('akor okunamadı: '+z);c.push(y.sym)}}if(!c.some(Boolean))throw Error('akor yok');p.ch=c;if(p.cm==='off')p.cm='long'}
+    if(Array.isArray(x.bass)){p.bass=notes(x.bass.map(E4),28,55);p.bm='own'}else if(['root','two','pedal','walk','off'].includes(x.bass))p.bm=x.bass;
+    if(['long','broken','comp','off'].includes(x.comp))p.cm=x.comp;
+    if(x.drums&&typeof x.drums==='object'){const rows={};for(const k in x.drums){const id=DK[k.toLowerCase().replace(/[^a-z]/g,'')],v=x.drums[k];if(id)rows[id]=Array.isArray(v)?v.join('|'):String(v||'')}
+      let st=+x.drums.steps;if(![1,2,3,4].includes(st)){const r=Object.values(rows).find(Boolean)||'',c=(r.includes('|')?r.split('|')[0]:r).replace(/\s/g,'').length,g=c/(B/Q);st=[1,2,3,4].includes(g)?g:2}
+      const g=Q/st,o=[];for(const[id]of DR){const r=(rows[id]||'').replace(/[|\s]/g,'');if(!r)continue;for(let t=0,i=0;t<L;t+=g,i++){const c=r[i%r.length];if(c==='X')o.push([t,id,.95]);else if(c==='x')o.push([t,id,.65]);else if(c==='o'||c==='g')o.push([t,id,.35])}}if(!o.length)throw Error('davul okunamadı');p.dr=o.sort((a,b)=>a[0]-b[0])}}
+  if(Array.isArray(d.form)&&d.form.length){const f=d.form.map(e=>{if(typeof e==='string'){const m=/^\s*([A-Da-d])\s*[x×*]?\s*(\d+)?/.exec(e);return m?{p:m[1],n:m[2]}:{}}return Array.isArray(e)?{p:e[0],n:e[1],on:e[2],x:e[3]}:e||{}}).map(e=>({...e,p:String(e.p||e.part||'').toUpperCase()})).filter(e=>s.parts[e.p]).slice(0,24).map(e=>({p:e.p,n:Math.max(1,Math.min(8,+(e.n??e.times??e.repeat)||1)),on:[...'mcbd'].filter(k=>String(e.on??e.layers??'mcbd').includes(k)).join(''),x:String(e.x??e.note??'').slice(0,80)}));if(f.length)s.form=f}
+  return s}
+/* ---- MIDI ---- */
+const vlq=n=>{const b=[n&127];while(n>>=7)b.unshift((n&127)|128);return b}, be=(n,k)=>Array.from({length:k},(_,i)=>(n>>>(8*(k-1-i)))&255), enc=new TextEncoder();
+function track(list){list.sort((a,b)=>a.t-b.t||a.o-b.o);let l=0;const o=[];for(const e of list){o.push(...vlq(Math.max(0,e.t-l)),...e.b);l=Math.max(l,e.t)}o.push(0,255,47,0);return[77,84,114,107,...be(o.length,4),...o]}
+const meta=(t,k,b,o=0)=>({t,o,b:[255,k,...vlq(b.length),...b]});
+function midi(s,which){const F=formSeq(s),X=40,names={m:'Melodi',c:'Akor',b:'Bas',d:'Davul'},T0=[meta(0,3,[...enc.encode(s.name)]),meta(0,81,be(Math.round(6e7/s.bpm),3)),meta(0,88,[s.num,Math.log2(s.den),24,8])];
+  const list=k=>{const o=[meta(0,3,[...enc.encode(names[k])])],ch={m:0,c:1,b:2,d:9}[k],on={};for(const e of F.ev)if(e.k===k){const n=k==='d'?DR.find(d=>d[0]===e.n)[2]:e.n,a=Math.round(e.t*X),b=Math.max(a+10,Math.round((e.t+e.l)*X)-2);(on[n]=on[n]||[]).push([a,b,Math.max(1,Math.min(127,Math.round(e.v*115)))])}
+    for(const n in on){on[n].sort((a,b)=>a[0]-b[0]);on[n].forEach((e,i)=>{const nx=on[n][i+1];if(nx&&nx[0]===e[0])return;const end=nx?Math.min(e[1],nx[0]-1):e[1];o.push({t:e[0],o:2,b:[144|ch,+n,e[2]]},{t:end,o:1,b:[128|ch,+n,0]})})}o.push({t:Math.round(F.len*X),o:3,b:[255,1,0]});return o};
+  const hd=(f,n)=>[77,84,104,100,...be(6,4),...be(f,2),...be(n,2),...be(480,2)];
+  if(which)return new Uint8Array([...hd(0,1),...track([...T0.slice(1),...list(which)])]);
+  const mk=F.bl.map(b=>meta(Math.round(b.t*X),6,[...enc.encode(b.p+(s.form[b.i].n>1?' x'+s.form[b.i].n:'')+(s.form[b.i].x?' '+s.form[b.i].x:''))]));
+  const ks=[...'mcbd'].filter(k=>F.ev.some(e=>e.k===k));return new Uint8Array([...hd(1,ks.length+1),...track([...T0,...mk]),...ks.flatMap(k=>track(list(k)))])}
+const CT=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[i]=c>>>0}return t})();
+const crc=b=>{let c=~0>>>0;for(const x of b)c=CT[(c^x)&255]^(c>>>8);return(~c)>>>0};
+function zip(files){const le=(n,k)=>Array.from({length:k},(_,i)=>Math.floor(n/2**(8*i))&255),P=[],C=[];let off=0;for(const[name,data]of files){const n=enc.encode(name),d=typeof data==='string'?enc.encode(data):data,h=[...le(20,2),...le(2048,2),0,0,0,0,...le(0x5a21,2),...le(crc(d),4),...le(d.length,4),...le(d.length,4),...le(n.length,2),0,0];
+  P.push(new Uint8Array([80,75,3,4,...h,...n]),d);C.push(new Uint8Array([80,75,1,2,20,0,...h,0,0,0,0,0,0,0,0,0,0,...le(off,4),...n]));off+=30+n.length+d.length}
+  const cs=C.reduce((a,b)=>a+b.length,0);return new Blob([...P,...C,new Uint8Array([80,75,5,6,0,0,0,0,...le(files.length,2),...le(files.length,2),...le(cs,4),...le(off,4),0,0])],{type:'application/zip'})}
+/* yedekten gelen parçaları deftere katar: aynı parçanın yenisi kalır, silinmiş olan geri gelir. Alınanların id'lerini döndürür. */
+function mergeSongs(local,list){const got=[];for(const s of Array.isArray(list)?list:[]){if(!s||typeof s!=='object'||typeof s.id!=='string'||!s.parts||!Array.isArray(s.form))continue;const l=local[s.id];if(l&&!l.del&&(l.updated||0)>=(s.updated||0))continue;const c=JSON.parse(JSON.stringify(s));delete c.del;if(l&&l.del)c.updated=Math.max(c.updated||0,(l.updated||0)+1);local[s.id]=c;got.push(s.id)}return got}
+return{mergeSongs,Q,ROOTS,SCALES,METERS,DR,parse,spell,nn,noteNum,keyName,pcs,inSc,barT,pulses,half,newPart,newSong,setBars,spans,chordAt,voice,comp,bassLine,warp,events,formSeq,cands,fit,suggest,progress,groove,describe,patch,midi,zip,pcOf,clashes,contours,fromTaps,toDo}})();
+if(typeof module!=='undefined')module.exports=T;

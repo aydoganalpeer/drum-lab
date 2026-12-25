@@ -1,0 +1,367 @@
+"""Müzik defteri: uçtan uca kontrol. Uygulamayı gerçek tarayıcıda açar, her donanımı kullanıcı gibi dener,
+sonra uygulamanın kendi kontrollerini (checks.js) sayfanın içinde koşar. İki kez: Claude'un içindeymiş gibi (sahte claude nesnesiyle)
+ve Claude'un dışında, GitHub adresindeki gibi (/drum-lab/muzik-defteri/ altında, servis çalışanıyla, internet kesilerek).
+Çalıştır (site klasöründen):  python3 dev/e2e.py [ekran görüntüsü klasörü]   sonra: python3 dev/write-run.py
+Aynı adresteki Drum Lab ile birlikte yaşama kontrolü için depo kökü gerekir: klasör depodaysa kendiliğinden bulunur, değilse MD_ROOT=<drum-lab>.
+Gerekenler: playwright (chromium), numpy. Varsa mido ve music21 ile dışa aktarılan dosyalar da doğrulanır."""
+import asyncio, base64, io, json, os, re, struct, sys, threading, time, wave, zipfile, datetime, functools, http.server, subprocess, tempfile, urllib.parse
+import numpy as np
+from playwright.async_api import async_playwright
+SITE=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT=sys.argv[1] if len(sys.argv)>1 else tempfile.mkdtemp(); os.makedirs(OUT,exist_ok=True)
+RES=[]
+_up=os.path.dirname(SITE); ROOT=os.environ.get('MD_ROOT') or (_up if os.path.exists(os.path.join(_up,'sw.js')) and os.path.exists(os.path.join(_up,'index.html')) else None)
+PRE='/drum-lab/muzik-defteri/'; NET=dict(down=False)
+class Srv(http.server.SimpleHTTPRequestHandler):
+    """/ -> site (Claude'daki gibi); /drum-lab/muzik-defteri/ -> site, /drum-lab/ -> depo kökü (GitHub'daki gibi). NET['down']: internet kesik."""
+    protocol_version='HTTP/1.0'
+    def log_message(s,*a): pass
+    def translate_path(s,path):
+        p=urllib.parse.unquote(path.split('?')[0].split('#')[0])
+        if p.startswith(PRE): return os.path.join(SITE,*[x for x in p[len(PRE):].split('/') if x not in('','..')])+('/' if p.endswith('/') else '')
+        if ROOT and p.startswith('/drum-lab/'): return os.path.join(ROOT,*[x for x in p[len('/drum-lab/'):].split('/') if x not in('','..')])+('/' if p.endswith('/') else '')
+        return os.path.join(SITE,*[x for x in p.split('/') if x not in('','..')])+('/' if p.endswith('/') else '')
+    def do_GET(s):
+        if NET['down']:
+            try: s.connection.shutdown(2)
+            except OSError: pass
+            s.close_connection=True; return
+        super().do_GET()
+    def end_headers(s): s.send_header('Cache-Control','no-store'); super().end_headers()   # yalnız servis çalışanının önbelleği internetsiz açabilsin
+SHARE=r'''
+window.__saved=[];window.__deny=0;navigator.canShare=d=>!!(d&&d.files&&d.files.length);
+navigator.share=async d=>{if(window.__deny){window.__deny--;throw new DOMException('gesture','NotAllowedError')}const f=d.files[0],b=new Uint8Array(await f.arrayBuffer());let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));window.__saved.push([f.name,btoa(s),f.type])};
+'''
+PERS=r"window.__persist=0;try{const st=navigator.storage;if(st){const o=st.persist&&st.persist.bind(st);st.persist=()=>{window.__persist++;return o?o():Promise.resolve(false)}}}catch(e){}"
+IPHONE='Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
+def rec(cap,name,ok,note=''): RES.append(dict(cap=cap,name=name,st='ok' if ok else 'fail',note=str(note)[:300])); print(('  ok   ' if ok else '  FAIL ')+cap+' '+name+(' :: '+str(note)[:200] if note and not ok else ''))
+class chk:
+    def __init__(s,cap,name): s.cap,s.name=cap,name
+    async def __aenter__(s): return s
+    async def __aexit__(s,t,e,tb):
+        rec(s.cap,s.name,e is None,e or ''); return True
+def need(c,m=''):
+    if not c: raise AssertionError(m or 'beklenen olmadı')
+def synth(mel,path,sr=48000,seed=1):
+    rng=np.random.default_rng(seed); y=[]; ph=0
+    for m,d in mel:
+        n=int(sr*d); t=np.arange(n)/sr
+        if not m: y.append(np.zeros(n)); continue
+        mm=m+rng.normal(0,.12)+.22*np.sin(2*np.pi*5.5*t)-.8*np.exp(-t/.04); f=440*2**((mm-69)/12); p=ph+2*np.pi*np.cumsum(f)/sr; ph=p[-1]
+        y.append(sum(np.sin(k*p)/k**1.5 for k in range(1,7))*np.minimum(1,t/.05)*np.minimum(1,(t[-1]-t)/.06)*.2)
+    y=np.concatenate([np.zeros(int(sr*.25))]+y+[np.zeros(int(sr*.4))]); y+=rng.normal(0,.003,len(y))
+    w=wave.open(path,'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(y,-1,1)*32767).astype('<i2').tobytes()); w.close()
+MOCK=r'''
+window.__saved=[];window.__prompts=[];
+const smp=async()=>({text:'x',truncated:false});smp.limits=async()=>({});
+smp.json=async(i,o)=>{window.__prompts.push(i);const r={say:"Melodin A notasında asılı kalıyor. Altına az hareket koyalım.",cards:[{title:"Askıda",why:"Nefes alan, karar vermeyen bir hava.",do:{part:"A",chords:["Dm9","G7sus4","Fmaj9","A7sus4"],comp:"long",bass:"pedal"}},{title:"Ride açık",why:"Boşluklu.",do:{part:"A",drums:{steps:2,ride:"x..x..x.",kick:"o......."}}},{title:"Bozuk",why:"",do:{chords:["Hx"]}}],next:["Daha koyu olsun"]};const t=JSON.stringify(r);for(let k=20;k<t.length;k+=60){await new Promise(z=>setTimeout(z,10));o.onText({text:t.slice(0,k),delta:""})}return r};
+window.__store={};window.claude={use:async n=>n==='sample'?smp:n==='downloads'?{save:async({filename,data})=>{const b=new Uint8Array(await new Blob([data]).arrayBuffer());let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));window.__saved.push([filename,btoa(s)]);return{status:'saved'}}}:n==='db'?{collection:c=>({onSnapshot:f=>{setTimeout(()=>f({docs:(window.__seed||[]).map(d=>({data:()=>d})),metadata:{fromCache:false}}),40);return()=>{}},doc:id=>({set:async d=>{window.__store[id]=d}})})}:null};
+navigator.requestMIDIAccess=async()=>{const i={name:'Test Keys'};window.__min=i;return{inputs:new Map([['1',i]]),onstatechange:null}};
+'''
+SHOTS=[]
+async def shot(pg,name): p=os.path.join(OUT,name+'.png'); await pg.screenshot(path=p); SHOTS.append(p)
+async def main():
+    httpd=http.server.ThreadingHTTPServer(('127.0.0.1',0),Srv); port=httpd.server_address[1]; threading.Thread(target=httpd.serve_forever,daemon=True).start(); URL=f'http://127.0.0.1:{port}/index.html'; ORG=f'http://127.0.0.1:{port}'; BASE=ORG+PRE
+    mic=os.path.join(OUT,'mic.wav'); synth([(50,.375),(53,.375),(57,.75),(55,.375),(52,.375),(48,.375),(50,1.1)],mic)
+    amaj=os.path.join(OUT,'amaj.wav'); synth([(57,.4),(61,.4),(64,.8),(62,.4),(61,.4),(59,.4),(57,1.2)],amaj,seed=3)
+    errs=[]
+    async with async_playwright() as p:
+        b=await p.chromium.launch(args=['--autoplay-policy=no-user-gesture-required','--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream',f'--use-file-for-fake-audio-capture={mic}%noloop'])
+        async def ctx(w,h,touch=True,dark=False,pre=''):
+            c=await b.new_context(viewport={'width':w,'height':h},device_scale_factor=2 if w<800 else 1,has_touch=touch,permissions=['microphone'],color_scheme='dark' if dark else 'light'); pg=await c.new_page()
+            pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None); pg.on('pageerror',lambda e:errs.append('ERR '+str(e)))
+            await pg.add_init_script(pre+MOCK); await pg.goto(URL); await pg.wait_for_function('window.__md&&__md.S.loaded===__md.S.total',timeout=30000); await pg.wait_for_timeout(300); return c,pg
+        J=lambda pg,x: pg.evaluate(x)
+        # ---------- telefon: sıfırdan parça ----------
+        c,pg=await ctx(390,740)
+        await shot(pg,'p_bos')
+        async with chk('D23','Claude’daki sürüm: solo değil, servis çalışanı kaydolmuyor, Claude düğmesi yerinde'):
+            v=await J(pg,'(async()=>[document.documentElement.classList.contains("solo"),__md.env.solo,!!(navigator.serviceWorker&&await navigator.serviceWorker.getRegistration()),document.getElementById("gAi").textContent,!!document.getElementById("e4"),!!document.getElementById("e0")])()'); need(v==[False,False,False,'Claude',True,False],v)
+        async with chk('D21','Boş ekranda beş başlangıç yolu, yana taşma yok'):
+            need(await pg.locator('#empty button').count()==6); need(await J(pg,'document.documentElement.scrollWidth<=innerWidth'))
+        async with chk('D1','Mikrofondan mırıldanma melodiye dönüyor'):
+            await pg.click('#e1'); await pg.wait_for_timeout(200); await shot(pg,'p_mirildan'); await pg.uncheck('#hC'); await pg.click('#mic'); await pg.wait_for_timeout(4700); await pg.click('#mic'); await pg.wait_for_selector('#rN',timeout=8000); await pg.wait_for_timeout(300)
+            t=await pg.locator('#rN').text_content(); need(t.split()==['D','F','A','G','E','C','D'],t); await shot(pg,'p_kontrol')
+        async with chk('D2','Boş parçada ton kayıttan bulunuyor, seçenekler dinlenebiliyor'):
+            need(await pg.locator('#rKs button').count()>=2); t=await pg.locator('#rKs button[aria-pressed=true]').text_content(); need(t.startswith('D Dorian'),t)
+            await pg.click('#rNo'); need(await pg.locator('#mic').count()==1 and await pg.locator('#hF').count()==1,'“Yeniden söyle” boş pencere açtı'); await pg.set_input_files('#hF',mic); await pg.wait_for_selector('#rKs',timeout=8000); await pg.wait_for_timeout(200)
+            await pg.click('#rKs button >> nth=1'); await pg.wait_for_timeout(250); need(await J(pg,'__md.S.playing')); await pg.click('#rKs button >> nth=0'); await pg.click('#rOk'); await pg.wait_for_timeout(400)
+            v=await J(pg,'[__md.song.root,__md.song.scale,__md.song.parts.A.mel.length,__md.song.parts.A.mel.every(e=>__md.T.inSc(__md.song,e[2]))]'); need(v==[2,'dorian',7,True],v)
+        async with chk('D13','Melodiden sonra sıradaki adım akor'):
+            t=await pg.locator('#gT').text_content(); need('akor' in t.lower(),t)
+        async with chk('D7','“Akor öner”: üç hava dinlenir, biri alınır'):
+            await pg.click('#gGo'); await pg.wait_for_timeout(300); need(await pg.locator('.card').count()==3); await shot(pg,'p_akor_oner'); await pg.click('.card button >> nth=0'); await pg.wait_for_timeout(300); need(await J(pg,'!!__md.pv&&__md.S.playing')); await pg.click('.card button.k >> nth=0'); await pg.wait_for_timeout(300)
+            v=await J(pg,'__md.song.parts.A.ch.filter(Boolean).length'); need(v>=3,v); need(await J(pg,'__md.pv===null'))
+        await shot(pg,'p_akor')
+        async with chk('D1','Ses dosyasından mırıldanma, var olan tona taşınıyor'):
+            await pg.click('#bPlay') if await J(pg,'__md.S.playing') else None
+            await pg.click('[data-t=m]'); await pg.click('#tHum'); await pg.set_input_files('#hF',amaj); await pg.wait_for_selector('#rN',timeout=8000); await pg.wait_for_timeout(200)
+            need(await pg.locator('#rKs').count()==0,'akor varken ton yeniden sorulmamalı'); t=(await pg.locator('#rN').text_content()).split(); need(len(t)==7 and t[0]==t[-1],t); await pg.click('.x')
+        async with chk('D4','Tuşlarda çalınan sonradan yakalanıyor'):
+            for i in (1,3,5,4):
+                bb=await pg.locator('#keys button').nth(i).bounding_box(); await pg.mouse.move(bb['x']+10,bb['y']+20); await pg.mouse.down(); await pg.wait_for_timeout(320); await pg.mouse.up(); await pg.wait_for_timeout(60)
+            await pg.click('#bCap'); await pg.wait_for_timeout(200); t=await pg.locator('#rN').text_content(); need(t.split()==['D','F','A','G'],t); await pg.click('#rNo')
+        async with chk('D6','MIDI klavye bağlanıyor'):
+            await pg.click('#bKey'); await pg.click('#kMi'); await pg.wait_for_timeout(150); t=await pg.locator('#kMs').text_content(); need('Test Keys' in t,t); await shot(pg,'p_ton'); await pg.click('.x')
+        async with chk('D4','Çalarken yaz: MIDI notası vurulduğu yere oturuyor'):
+            await pg.click('#bRec')
+            r=await J(pg,'''(async()=>{const w=t=>new Promise(r=>setTimeout(r,t)),S=__md.S;while(!(S.pos()>=12))await w(4);__min.onmidimessage({data:[144,74,90]});while(S.pos()<24)await w(4);__min.onmidimessage({data:[128,74,0]});await w(60);return __md.song.parts.A.mel.filter(e=>e[2]===74)})()'''); need(r==[[12,12,74]],r); await pg.click('#bRec')
+        async with chk('D5','Nota alanı: dokun ekle, sürükle uzat, dokun sil'):
+            bx=await pg.locator('#roll').bounding_box(); a0=await J(pg,'JSON.stringify(__md.song.parts.A.mel)'); x,y=bx['x']+330,bx['y']+40
+            await pg.mouse.move(x,y); await pg.mouse.down(); await pg.mouse.move(x+45,y,steps=4); await pg.mouse.up(); a1=json.loads(await J(pg,'JSON.stringify(__md.song.parts.A.mel)')); need(len(a1)==len(json.loads(a0))+1)
+            await pg.mouse.move(x+4,y); await pg.mouse.down(); await pg.mouse.up(); need(await J(pg,'JSON.stringify(__md.song.parts.A.mel)')==a0,'silinmedi')
+        async with chk('D12','Geri al ve yinele'):
+            n=await J(pg,'__md.song.parts.A.mel.length'); await pg.click('#bUndo'); need(await J(pg,'__md.song.parts.A.mel.length')==n+1); await pg.click('#bRedo'); need(await J(pg,'__md.song.parts.A.mel.length')==n)
+        async with chk('D16','Hazır ritim ve elle davul yazma'):
+            await pg.click('[data-t=d]'); await pg.select_option('#tD','swing'); await pg.wait_for_timeout(400); v=await J(pg,'[__md.song.parts.A.dr.length,__md.song.parts.A.dr.some(e=>e[1]==="ride"),__md.song.parts.A.dr.some(e=>e[1]==="hh")]'); need(v==[36,True,False],v); await shot(pg,'p_davul')
+            bx=await pg.locator('#roll').bounding_box(); await pg.mouse.click(bx['x']+bx['width']-12,bx['y']+bx['height']-12); need(await J(pg,'__md.song.parts.A.dr.length')==37)
+        async with chk('D11','Çalarken yapılan değişiklik çalmayı durdurmuyor'):
+            r=await J(pg,'''(async()=>{const S=__md.S,w=t=>new Promise(r=>setTimeout(r,t)),a=[];for(let i=0;i<30;i++){a.push(S.pos());document.querySelectorAll('#tV button')[i%3].click();if(i%5===0)document.querySelector('[data-d=sn]').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));await w(50)}return[S.playing,S.ctx.state,a[29]>a[0]]})()'''); need(r==[True,'running',True],r); await pg.click('#bPlay')
+        async with chk('D15','Bölüm ekleme ve trafik'):
+            await pg.click('[data-p="+"]'); await pg.click('#pC'); await pg.click('[data-t=t]'); await pg.wait_for_timeout(200); need(await pg.locator('.blk').count()==2); await pg.click('.blk >> nth=0 >> [data-k=d]'); await pg.click('.blk >> nth=1 >> [data-a="+"]')
+            v=await J(pg,'__md.song.form.map(f=>[f.p,f.n,f.on])'); need(v==[['A',1,'mcb'],['B',2,'mcbd']],v); await shot(pg,'p_trafik')
+            await pg.click('.blk >> nth=1 >> [data-a=go]'); await pg.wait_for_timeout(300); need(await J(pg,'__md.S.playing&&__md.S.pos()>=180'),'B bloğundan başlamadı'); await pg.click('#bPlay')
+        async with chk('D14','Claude: parçayı görüyor, kartları dinletiyor, bozuk öneriyi eliyor'):
+            await pg.click('[data-t=c]'); await pg.click('#gAi'); await pg.wait_for_timeout(200); await pg.click('#qs button >> nth=1'); await pg.wait_for_timeout(900); n=await pg.locator('.card').count(); need(n==5,n)
+            pr=await J(pg,'__prompts[0].map(m=>m.content).join("\\n")'); need('Dm' in pr and 'melodi:' in pr and 'ride' in pr and 'İstek:' in pr and 'Müziği duymuyorsun' in pr); await shot(pg,'p_claude')
+        async with chk('D12','Öneriyi dinle, al, geri al'):
+            b0=await J(pg,'__md.song.parts.A.ch.join()'); await pg.click('.card >> nth=3 >> button >> nth=0'); await pg.wait_for_timeout(400); need(await J(pg,'!!__md.pv&&__md.S.playing&&__md.song.parts.A.ch.join()')==b0,'dinlerken asıl parça değişti'); await shot(pg,'p_dinle')
+            await pg.click('.card >> nth=3 >> button.k'); await pg.wait_for_timeout(300); need(await J(pg,'__md.song.parts.A.ch.join()')=='Dm9,,G7sus4,,Fmaj9,,A7sus4,'); await pg.click('#bUndo'); need(await J(pg,'__md.song.parts.A.ch.join()')==b0)
+            if await J(pg,'__md.S.playing'): await pg.click('#bPlay')
+        async with chk('D18','Ableton paketi iniyor, dosyalar geçerli'):
+            await pg.click('#bExp'); await pg.wait_for_timeout(200); await shot(pg,'p_aktar'); await pg.click('#xZ'); await pg.wait_for_timeout(500); sv=dict(await J(pg,'__saved')); zn=[k for k in sv if k.endswith('.zip')]; need(zn,'zip yok'); z=zipfile.ZipFile(io.BytesIO(base64.b64decode(sv[zn[0]]))); need(z.testzip() is None); nm=z.namelist(); need(sum(n.endswith('.mid') for n in nm)==5 and any(n.endswith('Trafik.txt') for n in nm),nm)
+            open(os.path.join(OUT,'paket.zip'),'wb').write(base64.b64decode(sv[zn[0]]))
+            try:
+                import mido
+                for n in nm:
+                    if n.endswith('.mid'):
+                        m=mido.MidiFile(file=io.BytesIO(z.read(n))); on=set()
+                        for tr in m.tracks:
+                            for x in tr:
+                                if x.type=='note_on' and x.velocity: need(x.note not in on,'üst üste nota '+n); on.add(x.note)
+                                elif x.type in('note_off','note_on'): on.discard(x.note)
+                        need(not on and m.length>5,n)
+            except ImportError: pass
+        async with chk('D19','Lead sheet pakette, ölçüler tam, akorlar yerinde'):
+            x=z.read([n for n in nm if n.endswith('.musicxml')][0]).decode(); need('<rehearsal>A</rehearsal>' in x and '<rehearsal>B</rehearsal>' in x and x.count('<harmony>')>=6)
+            try:
+                import music21,warnings; warnings.filterwarnings('ignore'); f=os.path.join(OUT,'lead.musicxml'); open(f,'w',encoding='utf-8').write(x); sc=music21.converter.parse(f); ms=list(sc.parts[0].getElementsByClass('Measure')); need(len(ms)==8,len(ms)); need(all(abs(m.duration.quarterLength-m.barDuration.quarterLength)<1e-6 for m in ms),'eksik ölçü')
+            except ImportError: pass
+        async with chk('D20','MP3 iniyor ve içinde ses var'):
+            await pg.click('#xM'); await pg.wait_for_function('__saved.some(s=>s[0].endsWith(".mp3"))',timeout=90000); sv=dict(await J(pg,'__saved')); mp=[k for k in sv if k.endswith('.mp3')][0]; raw=base64.b64decode(sv[mp]); need(len(raw)>100000,len(raw)); f=os.path.join(OUT,'parca.mp3'); open(f,'wb').write(raw)
+            r=subprocess.run(['ffmpeg','-v','error','-i',f,'-f','s16le','-ac','1','-'],capture_output=True)
+            if r.returncode==0: y=np.frombuffer(r.stdout,'<i2')/32768; need(np.sqrt((y**2).mean())>.01 and np.abs(y).max()<.999,'sessiz ya da kırpılmış')
+            await pg.click('.x')
+        async with chk('D17','Yenileyince parça yerinde, ortak depoya da yazılmış'):
+            s0=await J(pg,'JSON.stringify(__md.song.parts)'); await pg.wait_for_timeout(1500); st=await J(pg,'Object.keys(__store).length'); await pg.reload(); await pg.wait_for_function('window.__md&&__md.S.loaded===__md.S.total'); need(s0==await J(pg,'JSON.stringify(__md.song.parts)'),'parça değişmiş'); need(st>=1,'depoya yazılmadı')
+        async with chk('D17','Kopya çıkarınca asıl parça duruyor'):
+            await pg.click('#bSongs'); await pg.click('#cp'); await pg.wait_for_timeout(200); await pg.click('#bSongs'); need(await pg.locator('.li').count()==2); await shot(pg,'p_parcalar'); await pg.click('.x')
+        async with chk('D17','Hepsini dosyaya al: bütün parçalar tek yedekte'):
+            await pg.click('#bSongs'); await pg.click('#bkA'); await pg.wait_for_timeout(300); sv=dict(await J(pg,'__saved')); k=[x for x in sv if 'yedek' in x]; need(k,list(sv)); d=json.loads(base64.b64decode(sv[k[0]]).decode()); need(len(d['songs'])==2 and all('parts' in x for x in d['songs']),len(d.get('songs',[])))
+            if await pg.locator('dialog[open] .x').count(): await pg.click('.x')
+        # uygulamanın kendi kontrolleri, sayfanın içinde
+        await pg.click('[data-t=m]'); await pg.click('#bSongs'); await pg.click('#ck'); await pg.wait_for_selector('.ck',timeout=30000); await pg.wait_for_timeout(300); await shot(pg,'p_kontrol_ekrani')
+        await pg.wait_for_function('__md.lastChk',timeout=60000); await pg.wait_for_timeout(200); await shot(pg,'p_kontrol_sonuc'); inpage=await J(pg,'__md.lastChk'); await pg.click('.x')
+        for r in inpage: rec(r['cap'],r['name']+' (uygulama içi)',r['st']!='fail',r['note'])
+        for t in 'mcbdt':
+            await pg.click(f'[data-t={t}]'); await pg.wait_for_timeout(120)
+            for r in await J(pg,"__md.CHK.run({dev:true,only:'D21'})"): rec(r['cap'],r['name']+f' (390 piksel, {t})',r['st']!='fail',r['note'])
+        await c.close()
+        # ---------- telefon, koyu tema: ritimden başla ----------
+        c,pg=await ctx(360,640,dark=True)
+        async with chk('D3','Ritmi vur: vuruşlar ölçüye oturuyor, üç yön öneriliyor, biri alınıyor'):
+            await pg.click('#e6'); await pg.wait_for_timeout(200); await shot(pg,'k_ritim'); await pg.click('.x'); await pg.click('#empty #e2'); await pg.click('#bBars'); await pg.click('[data-n="1"]'); await pg.click('#bTap'); await pg.wait_for_timeout(150)
+            await J(pg,'''(async()=>{const w=t=>new Promise(r=>setTimeout(r,t)),S=__md.S,m=document.getElementById('mic'),tap=()=>m.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true}));tap();for(const t of[0,12,18,30]){while(!(S.pos()>=t-.4))await w(3);tap()}})()''')
+            await pg.wait_for_selector('.card',timeout=15000); v=await J(pg,'__md.song.parts.A.mel'); need([e[0] for e in v]==[0,12,18,30] and len(set(e[2] for e in v))==1,v); need(await pg.locator('.card').count()==3); await shot(pg,'k_ses_ver')
+            await pg.click('.card button.k >> nth=0'); await pg.wait_for_timeout(300); v2=await J(pg,'__md.song.parts.A.mel'); need([e[:2] for e in v2]==[e[:2] for e in v] and len(set(e[2] for e in v2))>1,v2)
+        async with chk('D21','360 piksel genişlikte her katman taşmadan sığıyor'):
+            for t in 'mcbdt':
+                await pg.click(f'[data-t={t}]'); await pg.wait_for_timeout(150); need(await J(pg,'document.documentElement.scrollWidth<=innerWidth&&document.documentElement.scrollHeight<=innerHeight'),t); await shot(pg,'k_'+t)
+                bad=[r for r in await J(pg,"__md.CHK.run({dev:true,only:'D21'})") if r['st']=='fail']; need(not bad,t+': '+'; '.join(r['note'] for r in bad))
+        async with chk('D8','Sürtüşen nota: işaret ve yol gösterici'):
+            await pg.click('[data-t=c]'); await pg.click('#bTyp'); await pg.fill('#ci','Em7'); await pg.click('#cf button'); await pg.wait_for_timeout(150)
+            await J(pg,'(()=>{const s=__md.song;s.parts.A.mel=[[0,24,65],[24,12,67]];s.parts.A.bm="walk";s.parts.A.dr=[[0,"ride",.65]]})()'); await pg.click('[data-t=m]'); await pg.wait_for_timeout(200); t=await pg.locator('#gT').text_content(); need('sürtü' in t and 'Em7' in t,t); await shot(pg,'k_surtusme')
+        await c.close()
+        # ---------- bilgisayar ----------
+        c,pg=await ctx(1280,800,touch=False)
+        async with chk('D21','Bilgisayarda Claude paneli yanda, örnek parça açılıyor ve çalıyor'):
+            await pg.click('#e5'); await pg.wait_for_timeout(1200); need(await J(pg,'__md.S.playing&&getComputedStyle(document.getElementById("ai")).position==="static"')); await shot(pg,'b_ornek'); need(await J(pg,'document.documentElement.scrollWidth<=innerWidth'))
+        async with chk('D4','Bilgisayar klavyesi tuşları çalıyor'):
+            await pg.click('#bPlay'); n=await J(pg,'__md.S.ctx.currentTime'); await pg.keyboard.down('a'); await pg.wait_for_timeout(120); d=await pg.locator('#keys button.dn').count(); await pg.keyboard.up('a'); need(d==1,d)
+        async with chk('D15','Örnek parçanın trafiği baştan sona çalıyor'):
+            await pg.click('[data-t=t]'); await pg.click('#bPlay'); await pg.wait_for_timeout(700); need(await J(pg,'__md.S.playing&&document.querySelectorAll(".blk.now").length===1')); await shot(pg,'b_trafik'); await pg.click('#bPlay')
+            bad=[r for r in await J(pg,"__md.CHK.run({dev:true,only:'D21'})") if r['st']=='fail']; need(not bad,'; '.join(r['note'] for r in bad))
+        await c.close()
+        # ---------- bilgisayar, geniş ekran: gelişmiş kullanım ----------
+        c,pg=await ctx(1440,900,touch=False)
+        async with chk('D22','Bilgisayar: melodinin altında davul şeridi, tuş ipuçları, 1–5 kısayolları'):
+            await pg.click('#e5'); await pg.wait_for_timeout(900); await pg.keyboard.press('Space'); await pg.wait_for_timeout(150); need(not await J(pg,'__md.S.playing'),'boşluk durdurmadı')
+            need(await J(pg,'__md.G.gb>0'),'davul şeridi yok'); need(await pg.locator('#keys .kb').count()>=8,'tuş ipucu yok'); await shot(pg,'g_melodi')
+            await pg.keyboard.press('4'); await pg.wait_for_timeout(200); need(await J(pg,'__md.ui.l==="d"&&__md.G.gt>0'),'davulda melodi şeridi yok'); await shot(pg,'g_davul')
+            bx=await pg.locator('#roll').bounding_box(); await pg.mouse.click(bx['x']+400,bx['y']+24+12); await pg.wait_for_timeout(200); need(await J(pg,'__md.ui.l')=='m','şeride tıklayınca melodiye geçmedi')
+            for k,l in(('2','c'),('3','b'),('5','t'),('1','m')):
+                await pg.keyboard.press(k); await pg.wait_for_timeout(120); need(await J(pg,'__md.ui.l')==l,k)
+                bad=[r for r in await J(pg,"__md.CHK.run({dev:true,only:'D21'})") if r['st']=='fail']; need(not bad,l+': '+'; '.join(r['note'] for r in bad))
+        async with chk('D22','Bilgisayar: sağ tık siler, R çalarken yazmayı açıp kapatır'):
+            bx=await pg.locator('#roll').bounding_box(); n=await J(pg,'__md.song.parts.A.mel.length')
+            pos=await J(pg,'(()=>{const G=__md.G,e=__md.song.parts.A.mel[0],i=G.R.findIndex(r=>r.m===e[2]);return[G.gut+(e[0]+2-G.x0)*G.tw,G.top+(i+.5)*G.rh]})()')
+            await pg.mouse.click(bx['x']+pos[0],bx['y']+pos[1],button='right'); await pg.wait_for_timeout(100); need(await J(pg,'__md.song.parts.A.mel.length')==n-1,'silinmedi')
+            await pg.keyboard.press('r'); await pg.wait_for_timeout(250); need(await pg.locator('#bRec.on').count()==1,'yazma açılmadı'); await pg.keyboard.press('r'); await pg.wait_for_timeout(150); need(await pg.locator('#bRec.on').count()==0 and not await J(pg,'__md.S.playing'))
+        async with chk('D22','Ölçü kopyala ve yapıştır'):
+            g=await J(pg,'[__md.G.gut,__md.G.tw,__md.G.B]'); await pg.mouse.click(bx['x']+g[0]+14,bx['y']+11); await pg.wait_for_timeout(150); await shot(pg,'g_olcu'); await pg.click('#mC'); await pg.mouse.click(bx['x']+g[0]+g[1]*g[2]*3+14,bx['y']+11); await pg.wait_for_timeout(150); await pg.click('#mP'); await pg.wait_for_timeout(100)
+            v=await J(pg,'(()=>{const m=__md.song.parts.A.mel,B=__md.G.B;return[m.filter(e=>e[0]<B).map(e=>[e[0],e[1],e[2]]),m.filter(e=>e[0]>=3*B).map(e=>[e[0]-3*B,e[1],e[2]])]})()'); need(v[0]==v[1] and len(v[0])>0,v)
+            await pg.keyboard.press('Control+z'); v2=await J(pg,'__md.song.parts.A.mel.filter(e=>e[0]>=3*__md.G.B).length'); need(v2==1,'geri alınmadı')
+        await c.close()
+        seed=json.dumps([dict(v=1,id='pSync',name='Telefonda yazılan',bpm=90,num=4,den=4,root=9,scale='minor',swing=0,ms='piano',cs='piano',parts=dict(A=dict(bars=2,mel=[[0,12,69],[12,12,72]],bass=[],bm='root',ch=['Am7','','',''],cm='long',dr=[])),form=[dict(p='A',n=1,on='mcbd',x='')],vol=dict(m=1,c=.8,b=.9,d=.8),skip=[],updated=1798000000000)],ensure_ascii=False)
+        c,pg=await ctx(1024,768,touch=False,pre='window.__seed='+seed+';')
+        async with chk('D22','Başka cihazda yazılan parça boş deftere kendiliğinden geliyor'):
+            await pg.wait_for_timeout(400); v=await J(pg,'[__md.song.name,__md.song.parts.A.mel.length,__md.T.keyName(__md.song)]'); need(v==['Telefonda yazılan',2,'A Minör'],v); await shot(pg,'g_esit')
+            bad=[r for r in await J(pg,"__md.CHK.run({dev:true,only:'D21'})") if r['st']=='fail']; need(not bad,'; '.join(r['note'] for r in bad))
+        await c.close()
+
+        # ================= Claude'un dışında: GitHub sürümü =================
+        serr=[]
+        async def sctx(w,h,touch=True,pre='',ua=None,br=None,ext=True):
+            c=await (br or b).new_context(viewport={'width':w,'height':h},device_scale_factor=2 if w<800 else 1,has_touch=touch,permissions=['microphone'] if not br else [],user_agent=ua,accept_downloads=True); pg=await c.new_page()
+            pg.on('console',lambda m:serr.append(m.text) if m.type=='error' and 'fonts.g' not in m.text and 'Failed to load resource' not in m.text else None); pg.on('pageerror',lambda e:serr.append('ERR '+str(e)))
+            if pre: await pg.add_init_script(pre)
+            await pg.goto(BASE); await pg.wait_for_function('window.__md&&__md.S.loaded===__md.S.total',timeout=40000); await pg.wait_for_timeout(300); return c,pg
+        ready="(async()=>{if(!navigator.serviceWorker.controller)return null;const ch=new MessageChannel();return await new Promise(y=>{ch.port1.onmessage=e=>y(e.data);navigator.serviceWorker.controller.postMessage({t:'status'},[ch.port2]);setTimeout(()=>y(null),3000)})})()"
+        async def cached(pg,sec=25):
+            for _ in range(sec*2):
+                r=await J(pg,ready)
+                if r and r['have']>=r['need']: return r
+                await pg.wait_for_timeout(500)
+            return r
+        # ---------- telefon ----------
+        c,pg=await sctx(390,740,pre=SHARE+PERS)
+        await shot(pg,'s_bos')
+        async with chk('D23','GitHub sürümü açılıyor: “Öneri” düğmesi, Claude’a özel şeyler yok, ekran taşmıyor'):
+            v=await J(pg,'[document.documentElement.classList.contains("solo"),__md.env.solo,__md.env.sample,document.getElementById("gAi").textContent,!!document.getElementById("e4"),document.querySelectorAll("#empty button").length,document.title]'); need(v==[True,True,False,'Öneri',False,5,'Müzik defteri'],v)
+            bad=[r for r in await J(pg,"__md.CHK.run({dev:true,only:'D21'})") if r['st']=='fail']; need(not bad,'; '.join(r['note'] for r in bad))
+        async with chk('D1','GitHub sürümünde mikrofon tarayıcıdan açılıyor, mırıldanma melodiye dönüyor'):
+            await pg.click('#e1'); await pg.wait_for_timeout(200); await pg.uncheck('#hC'); await pg.click('#mic'); await pg.wait_for_timeout(4700); await pg.click('#mic'); await pg.wait_for_selector('#rN',timeout=8000); await pg.wait_for_timeout(300)
+            t=await pg.locator('#rN').text_content(); need(t.split()==['D','F','A','G','E','C','D'],t); await pg.click('#rOk'); await pg.wait_for_timeout(400); need(await J(pg,'__md.song.parts.A.mel.length')==7)
+        async with chk('D23','İlk kayıtta tarayıcıdan kalıcı kayıt isteniyor'):
+            need(await J(pg,'__persist')>=1 and await J(pg,'!!localStorage.getItem("md.songs")'))
+        async with chk('D20','Telefonda yedek dosyası paylaşma penceresiyle veriliyor'):
+            await pg.click('#bSongs'); await shot(pg,'s_parcalar'); await pg.click('#bk'); await pg.wait_for_timeout(300); sv=await J(pg,'__saved'); need(len(sv)==1 and sv[0][0].endswith('.json') and sv[0][2]=='application/json',[x[0] for x in sv]); d=json.loads(base64.b64decode(sv[0][1]).decode()); need(len(d['parts']['A']['mel'])==7)
+            if await pg.locator('dialog[open] .x').count(): await pg.click('.x')
+        async with chk('D20','Paylaşma yeni dokunuş isterse “Dosya hazır” penceresi çıkıyor, paket geçerli'):
+            await J(pg,'window.__deny=1'); await pg.click('#bExp'); await pg.wait_for_timeout(200); need('paylaşma penceresi' in await pg.locator('dialog[open]').text_content()); await pg.click('#xZ'); await pg.wait_for_selector('#shG',timeout=4000); await shot(pg,'s_dosya_hazir'); await pg.click('#shG'); await pg.wait_for_timeout(400)
+            sv=await J(pg,'__saved'); zz=[x for x in sv if x[0].endswith('.zip')]; need(len(zz)==1 and zz[0][2]=='application/zip',[x[0] for x in sv]); z=zipfile.ZipFile(io.BytesIO(base64.b64decode(zz[0][1]))); need(z.testzip() is None and any(n.endswith('Tamami.mid') for n in z.namelist()) and any(n.endswith('.musicxml') for n in z.namelist()),z.namelist()); need(await pg.locator('dialog[open]').count()==0,'pencere açık kaldı')
+        async with chk('D23','Servis çalışanı devrede, bütün dosyalar bu cihazda'):
+            await pg.wait_for_function('navigator.serviceWorker.controller',timeout=20000); r=await cached(pg); need(r and r['have']>=r['need']>80,r)
+            v=[x for x in await J(pg,"__md.CHK.run({only:'D23'})")]; need(all(x['st']!='fail' for x in v) and [x for x in v if x['name']=='İnternetsiz açılma'][0]['st']=='ok',v)
+        async with chk('D23','İnternet kesikken açılıyor, parça yerinde, çalıyor, paket yine hazırlanıyor'):
+            NET['down']=True
+            try:
+                await pg.reload(); await pg.wait_for_function('window.__md&&__md.S.loaded===__md.S.total',timeout=30000); await pg.wait_for_timeout(300); need(await J(pg,'__md.song.parts.A.mel.length')==7,'parça yok'); need(await J(pg,'document.documentElement.classList.contains("solo")'))
+                await pg.click('#bPlay'); await pg.wait_for_timeout(500); need(await J(pg,'__md.S.playing'),'çalmıyor'); await pg.click('#bPlay'); await shot(pg,'s_internetsiz')
+                await pg.click('#bExp'); await pg.click('#xZ'); await pg.wait_for_timeout(400); need(any(x[0].endswith('.zip') for x in await J(pg,'__saved')),'paket yok')
+                if await pg.locator('dialog[open] .x').count(): await pg.click('.x')
+            finally: NET['down']=False
+        async with chk('D23','Uygulamanın kendi kontrolü GitHub sürümünde kırmızı vermiyor'):
+            await pg.click('#bSongs'); await pg.click('#ck'); await pg.wait_for_function('__md.lastChk',timeout=60000); await pg.wait_for_timeout(200); await shot(pg,'s_kontrol'); r=await J(pg,'__md.lastChk'); bad=[x for x in r if x['st']=='fail']; need(not bad,[(x['cap'],x['name'],x['note']) for x in bad])
+            w={x['name']:x['st'] for x in r if x['cap'] in('D14','D20','D23','D1')}; need(w.get('Claude bağlantısı')=='warn' and w.get('Dosya indirme')=='ok' and w.get('İnternetsiz açılma')=='ok' and w.get('Mikrofon')=='ok',w); await pg.click('.x')
+        async with chk('D23','Önbellek silinirse bir sonraki açılışta kendini onarıyor'):
+            await J(pg,"caches.delete('muzik-defteri-v1')"); await pg.reload(); await pg.wait_for_function('window.__md&&__md.S.loaded===__md.S.total',timeout=30000); r=await cached(pg); need(r and r['have']>=r['need'],r)
+            NET['down']=True
+            try: await pg.reload(); await pg.wait_for_function('window.__md&&__md.S.loaded===__md.S.total',timeout=30000)
+            finally: NET['down']=False
+        await c.close()
+        # ---------- mikrofonun yedek yolu: kaydedici yoksa ya da kaydı açılamıyorsa ham ses ----------
+        for nm,pre in(('kaydedici (MediaRecorder) yokken','window.MediaRecorder=undefined;'),('kaydedicinin dosyası açılamayınca',"(()=>{const P=(self.AudioContext||self.webkitAudioContext).prototype,o=P.decodeAudioData;P.decodeAudioData=function(ab,y,z){if(ab&&ab.byteLength>4&&new DataView(ab).getUint32(0)===0x1A45DFA3){window.__rej=(window.__rej||0)+1;const e=new DOMException('x','EncodingError');z&&z(e);return Promise.reject(e)}return o.apply(this,arguments)}})();")):
+            c,pg=await sctx(390,740,pre=pre)
+            async with chk('D1','Mikrofon: '+nm+' ham sesten melodi çıkıyor'):
+                await pg.click('#e1'); await pg.wait_for_timeout(200); await pg.uncheck('#hC'); await pg.click('#mic'); await pg.wait_for_timeout(4700); await pg.click('#mic'); await pg.wait_for_selector('#rN',timeout=8000); await pg.wait_for_timeout(300)
+                t=await pg.locator('#rN').text_content(); need(t.split()==['D','F','A','G','E','C','D'],t); need('yok' in nm or await J(pg,'window.__rej')>=1,'yedek yol denenmedi'); await pg.click('#rOk'); await pg.wait_for_timeout(300); need(await J(pg,'__md.song.parts.A.mel.length')==7)
+            await c.close()
+        # ---------- bilgisayar ----------
+        c,pg=await sctx(1280,800,touch=False)
+        async with chk('D22','GitHub sürümü bilgisayarda: yan panel yok, Öneri düğmesi hazır akorları dinletiyor'):
+            await pg.click('#e5'); await pg.wait_for_timeout(900); await pg.keyboard.press('Space'); need(await J(pg,'getComputedStyle(document.getElementById("ai")).position')=='fixed'); await pg.keyboard.press('2'); await pg.click('#gAi'); await pg.wait_for_timeout(250); need(await pg.locator('#ai.open').count()==1 and await pg.locator('#qs button').count()==1 and await pg.locator('#say').is_hidden())
+            await pg.click('#qs button'); await pg.wait_for_timeout(400); need(await pg.locator('.card').count()>=2,'hazır öneri gelmedi'); await shot(pg,'s_oneri'); await pg.click('#aiX'); need(await J(pg,'document.documentElement.scrollWidth<=innerWidth'))
+            bad=[r for r in await J(pg,"__md.CHK.run({dev:true,only:'D21'})") if r['st']=='fail']; need(not bad,'; '.join(r['note'] for r in bad))
+        async with chk('D20','Bilgisayarda Ableton paketi düz iniyor, dosyalar geçerli'):
+            await pg.click('#bExp')
+            async with pg.expect_download() as di: await pg.click('#xZ')
+            d=await di.value; need(d.suggested_filename.endswith('Ableton.zip'),d.suggested_filename); f=os.path.join(OUT,'solo.zip'); await d.save_as(f); z=zipfile.ZipFile(f); need(z.testzip() is None and sum(n.endswith('.mid') for n in z.namelist())==5,z.namelist())
+            if await pg.locator('dialog[open] .x').count(): await pg.click('.x')
+        async with chk('D23','Bilgisayarda tarayıcı kurmayı öneriyorsa Parçalar’da “Uygulama olarak kur” çıkıyor ve çalışıyor'):
+            await pg.click('#bSongs'); need(await pg.locator('#inst').count()==0,'öneri yokken düğme var'); await pg.click('.x')
+            await J(pg,"(()=>{const e=new Event('beforeinstallprompt',{cancelable:true});e.prompt=()=>{window.__pr=(window.__pr||0)+1};e.userChoice=Promise.resolve({outcome:'accepted'});dispatchEvent(e);window.__pd=e.defaultPrevented})()")
+            await pg.click('#bSongs'); need(await pg.locator('#inst').text_content()=='Uygulama olarak kur' and await J(pg,'__pd')); await pg.click('#inst'); await pg.wait_for_timeout(200); need(await J(pg,'window.__pr')==1 and await pg.locator('dialog[open]').count()==0)
+        async with chk('D17','Yedek al, defteri boşalt, yedekten geri yükle'):
+            await pg.click('#bSongs'); await pg.click('#cp'); await pg.wait_for_timeout(200); await pg.click('#bSongs')
+            async with pg.expect_download() as di: await pg.click('#bkA')
+            d=await di.value; f=os.path.join(OUT,'yedek.json'); await d.save_as(f); n0=await J(pg,'Object.keys(__md.songs).length'); need(n0==2,n0)
+            if await pg.locator('dialog[open] .x').count(): await pg.click('.x')
+            await J(pg,'localStorage.clear()'); await pg.reload(); await pg.wait_for_function('window.__md&&__md.S.loaded===__md.S.total',timeout=30000); need(await J(pg,'Object.keys(__md.songs).length')==0)
+            await pg.click('#bSongs'); await pg.set_input_files('#bi',f); await pg.wait_for_timeout(400); v=await J(pg,'[Object.keys(__md.songs).length,__md.song.parts.A.mel.length>0,!!localStorage.getItem("md.songs")]'); need(v==[2,True,True],v)
+            await pg.click('#bSongs'); await pg.set_input_files('#bi',f); await pg.wait_for_timeout(300); need(await J(pg,'Object.keys(__md.songs).length')==2,'aynı yedek ikinci kez kopya üretti')
+        await c.close()
+        # ---------- iPhone Safari gibi: ana ekrana ekleme hatırlatması ----------
+        c,pg=await sctx(360,640,ua=IPHONE)
+        async with chk('D23','iPhone’da tarayıcıda açılınca ana ekrana ekleme önce geliyor, anlatımı var, ekran taşmıyor'):
+            need(await pg.locator('#e0').count()==1 and await J(pg,'__md.env.ios&&!__md.env.home')); await shot(pg,'s_iphone_bos')
+            bad=[r for r in await J(pg,"__md.CHK.run({dev:true,only:'D21'})") if r['st']=='fail']; need(not bad,'; '.join(r['note'] for r in bad))
+            await pg.click('#e0'); await pg.wait_for_timeout(200); t=await pg.locator('dialog[open]').text_content(); need('Ana Ekrana Ekle' in t and 'Paylaş' in t,t); await shot(pg,'s_iphone_nasil'); await pg.click('.x')
+            await pg.click('#bSongs'); need(await pg.locator('#inst').text_content()=='Ana ekrana ekle'); await pg.click('#inst'); await pg.wait_for_timeout(200); need('Ana Ekrana Ekle' in await pg.locator('dialog[open]').text_content()); await pg.click('.x')
+            await pg.click('#e5'); await pg.wait_for_timeout(700); await pg.click('#bPlay'); t=await pg.locator('#gT').text_content(); need('ana ekrana ekle' in t,t); await shot(pg,'s_iphone_adim')
+            bad=[r for r in await J(pg,"__md.CHK.run({dev:true,only:'D21'})") if r['st']=='fail']; need(not bad,'; '.join(r['note'] for r in bad))
+            await pg.click('#gSkip'); await pg.wait_for_timeout(150); t=await pg.locator('#gT').text_content(); need('ana ekrana' not in t,t); await pg.reload(); await pg.wait_for_function('window.__md&&__md.S.loaded===__md.S.total',timeout=30000); need('ana ekrana' not in await pg.locator('#gT').text_content(),'atlanan hatırlatma geri geldi')
+            need(await J(pg,"__md.CHK.run({only:'D13'}).then(r=>r.every(x=>x.st==='ok'))"),'adım kontrolü bozuldu')
+        await c.close()
+        c,pg=await sctx(390,740,ua=IPHONE,pre="Object.defineProperty(Navigator.prototype,'standalone',{get:()=>true});")
+        async with chk('D23','Ana ekrandan açılınca hatırlatma yok'):
+            need(await pg.locator('#e0').count()==0 and await J(pg,'__md.env.home')); await pg.click('#bSongs'); need(await pg.locator('#inst').count()==0); await pg.click('.x')
+        await c.close()
+        # ---------- aynı adresteki Drum Lab ile birlikte ----------
+        if ROOT:
+            c=await b.new_context(viewport={'width':390,'height':740},has_touch=True); await c.route(lambda u: not u.startswith(ORG), lambda r: r.abort()); pg=await c.new_page(); perr=[]; pg.on('pageerror',lambda e:perr.append(str(e)))
+            async with chk('D23','Drum Lab aynı adreste açıkken: defter kendi sayfasını açıyor, kendi servis çalışanı devralıyor, öbürünün önbelleğine dokunmuyor'):
+                await pg.goto(ORG+'/drum-lab/',wait_until='domcontentloaded'); await pg.wait_for_function('navigator.serviceWorker.controller',timeout=30000); dt=await pg.title(); need('defteri' not in dt,dt); await pg.wait_for_timeout(1500)
+                k0=await J(pg,'caches.keys()'); need('davul-pratik-v1' in k0,k0); n0=await J(pg,"caches.open('davul-pratik-v1').then(c=>c.keys()).then(k=>k.length)")
+                del perr[:]; await pg.goto(BASE); await pg.wait_for_function('window.__md&&__md.S.loaded===__md.S.total',timeout=40000); need(await pg.title()=='Müzik defteri' and await J(pg,'__md.env.solo')); need(not perr,perr)
+                await pg.wait_for_function("navigator.serviceWorker.controller&&navigator.serviceWorker.controller.scriptURL.endsWith('/muzik-defteri/sw.js')",timeout=20000); r=await cached(pg); need(r and r['have']>=r['need'],r)
+                k1=await J(pg,'caches.keys()'); need('davul-pratik-v1' in k1 and 'muzik-defteri-v1' in k1,k1)
+            async with chk('D23','İnternet kesikken ikisi de kendi sayfasını açıyor'):
+                NET['down']=True
+                try:
+                    await pg.reload(); await pg.wait_for_function('window.__md&&__md.S.loaded===__md.S.total',timeout=30000); need(await pg.title()=='Müzik defteri')
+                    await pg.goto(ORG+'/drum-lab/',wait_until='domcontentloaded'); need(await pg.title()==dt,await pg.title()); need(await J(pg,"caches.open('davul-pratik-v1').then(c=>c.keys()).then(k=>k.length)")>=n0,'Drum Lab önbelleği küçüldü')
+                    await pg.goto(BASE); await pg.wait_for_function('window.__md&&__md.S.loaded===__md.S.total',timeout=30000); need(await pg.title()=='Müzik defteri')
+                finally: NET['down']=False
+            await c.close()
+        else: print('  (Drum Lab ile birlikte yaşama kontrolü atlandı: depo kökü yok, MD_ROOT ver)')
+        rec('D23','GitHub sürümünde sayfada hata yok',not serr,'; '.join(dict.fromkeys(serr))[:300])
+        await b.close()
+        # ---------- iPhone'un tarayıcı motoru (WebKit) ----------
+        try: wk=await p.webkit.launch()
+        except Exception as e: wk=None; print('  (WebKit yok, iPhone motoru kontrolü atlandı: '+str(e)[:80]+')')
+        if wk:
+            werr=[]; c=await wk.new_context(viewport={'width':390,'height':740},device_scale_factor=2,has_touch=True,is_mobile=True,user_agent=IPHONE); pg=await c.new_page(); pg.on('pageerror',lambda e:werr.append(str(e)))
+            # bu motorda sahte mikrofon yok: aynı melodiyi üreten bir ses akışı mikrofonun yerine geçer
+            await pg.add_init_script("window.__gum=0;const __f=async()=>{window.__gum++;const C=new (self.AudioContext||self.webkitAudioContext)(),o=C.createOscillator(),g=C.createGain(),d=C.createMediaStreamDestination();o.type='sawtooth';let t=C.currentTime+.3;g.gain.value=0;for(const[m,du]of[[50,.375],[53,.375],[57,.75],[55,.375],[52,.375],[48,.375],[50,1.1]]){o.frequency.setValueAtTime(440*2**((m-69)/12),t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.04);g.gain.setValueAtTime(.2,t+du-.06);g.gain.linearRampToValueAtTime(0,t+du);t+=du}o.connect(g);g.connect(d);o.start();return d.stream};try{Object.defineProperty(MediaDevices.prototype,'getUserMedia',{value:__f,configurable:true,writable:true})}catch(e){}try{Object.defineProperty(navigator.mediaDevices,'getUserMedia',{value:__f,configurable:true,writable:true})}catch(e){}")
+            async with chk('D23','iPhone’un motorunda (WebKit) açılıyor, sesler yükleniyor, örnek parça çalıyor'):
+                await pg.goto(BASE); await pg.wait_for_function('window.__md&&__md.S.loaded===__md.S.total',timeout=60000); await pg.wait_for_timeout(300); need(await J(pg,'__md.env.solo&&__md.env.ios') and await pg.locator('#e0').count()==1); await shot(pg,'w_bos')
+                await pg.click('#e5'); await pg.wait_for_timeout(1200); need(await J(pg,'__md.S.playing'),'çalmıyor'); await shot(pg,'w_ornek'); await pg.click('#bPlay')
+                bad=[r for r in await J(pg,"__md.CHK.run({dev:true,only:'D21'})") if r['st']=='fail']; need(not bad,'; '.join(r['note'] for r in bad)); need(not werr,werr)
+            async with chk('D1','WebKit’te ses akışından mırıldanma melodiye dönüyor (kaydedici '+('var' if await J(pg,'typeof MediaRecorder')=='function' else 'yok')+')'):
+                await pg.click('#bSongs'); await pg.click('#nw'); await pg.wait_for_timeout(200); await pg.click('#e1'); await pg.wait_for_timeout(200); await pg.uncheck('#hC'); await pg.click('#mic'); await pg.wait_for_timeout(4700); need(await J(pg,'__gum')==1,'akış istenmedi'); await pg.click('#mic'); await pg.wait_for_selector('#rN',timeout=10000); await pg.wait_for_timeout(300)
+                t=await pg.locator('#rN').text_content(); need(t.split()==['D','F','A','G','E','C','D'],t); await shot(pg,'w_mirildan'); await pg.click('#rOk'); await pg.wait_for_timeout(300); need(await J(pg,'__md.song.parts.A.mel.length')==7)
+            async with chk('D23','WebKit’te uygulamanın kendi kontrolleri kırmızı vermiyor'):
+                r=await J(pg,"__md.CHK.run({light:true})"); bad=[x for x in r if x['st']=='fail']; need(not bad,[(x['cap'],x['name'],x['note']) for x in bad][:4])
+            async with chk('D23','WebKit’te servis çalışanı kuruluyor, internet kesikken açılıyor'):
+                await pg.wait_for_function('navigator.serviceWorker&&navigator.serviceWorker.controller',timeout=20000); r=await cached(pg); need(r and r['have']>=r['need'],r)
+                NET['down']=True
+                try: await pg.reload(); await pg.wait_for_function('window.__md&&__md.S.loaded===__md.S.total',timeout=40000); need(await J(pg,'Object.values(__md.songs).some(s=>s.name==="Örnek parça")&&__md.song.parts.A.mel.length')==7)
+                finally: NET['down']=False
+            await c.close(); await wk.close()
+    rec('D21','Sayfada hata yok',not errs,'; '.join(dict.fromkeys(errs))[:300])
+    httpd.shutdown()
+asyncio.run(main())
+bad=[r for r in RES if r['st']=='fail']; warn=[r for r in RES if 'note' in r and r['st']=='ok' and False]
+print(f"\n{len(RES)-len(bad)}/{len(RES)} uçtan uca kontrol geçti")
+json.dump(dict(results=RES,shots=SHOTS),open(os.path.join(OUT,'e2e.json'),'w'),ensure_ascii=False)
+sys.exit(1 if bad else 0)

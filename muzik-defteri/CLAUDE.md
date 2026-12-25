@@ -1,0 +1,10 @@
+# Müzik defteri: çalışma notları
+
+Drum Lab deposunun içinde ayrı bir uygulama: harmonik enstrüman çalmadan parça yazmak için beste defteri.
+**Önce bu klasördeki SPEC.md'yi oku**: amaç, ilkeler, iki sürüm (Claude'daki sayfa + bu GitHub sürümü), yayın kuralı.
+
+- Bu klasörün dışındaki hiçbir dosyaya (Drum Lab, davul-calisma) bu iş için dokunma.
+- Kullanıcıya Türkçe ve kısa cevap ver (telefonda okuyor).
+- Kırmızı kontrol varken yayın yok; her bulunan hata önce bir kontrole döner; zamanlama kontrolleri (D11) gevşetilmez.
+- Yayın iki yere birlikte yapılır: bu depo (GitHub Pages) ve Claude'daki sayfa (slug d650f6f7-288f-4f8a-bfc2-86ca0befd964).
+- Dosya ekleyip çıkarınca `node dev/sw-list.js`.
