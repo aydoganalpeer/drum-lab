@@ -90787,6 +90787,769 @@
    ]
   },
   {
+   "id": "alfabe-1",
+   "cat": "temel",
+   "level": 2,
+   "ts": "4/4",
+   "sub": 4,
+   "bpm": 60,
+   "goal": 90,
+   "title": {
+    "tr": "Ritim alfabesi 1: tek notalı harfler",
+    "nl": "Ritmisch alfabet 1: letters van één noot",
+    "en": "Rhythm alphabet 1: one-note letters"
+   },
+   "tip": {
+    "tr": "Bir vuruşun dört onaltılığından (1 e & a) sadece biri çalınır: dört harf. Her ölçüde bir harf: 1, e, &, a. Son ölçüde dördü art arda, her vuruşta başka biri. Yüksek sesle “1 e & a” say ve sadece harfin hecelerinde çal; kick her vuruşta saat gibi. Eller sayıya göre: 1 ve &’de sağ, e ve a’da sol. Çalmadığın yerlerde de el aynı hızla havada iner kalkar: böylece her nota yerine düşer.",
+    "nl": "Van de vier zestienden van een tel (1 e & a) speel je er maar één: vier letters. Elke maat één letter: 1, e, &, a. In de laatste maat alle vier achter elkaar, op elke tel een andere. Tel hardop “1 e & a” en speel alleen op de lettergrepen van de letter; de kick speelt op elke tel, als een klok. De handen volgen de telling: rechts op 1 en &, links op e en a. Ook waar je niet speelt, beweegt de hand in hetzelfde tempo in de lucht: zo valt elke noot op zijn plek.",
+    "en": "Of the four sixteenths of a beat (1 e & a) you play just one: four letters. One letter per bar: 1, e, &, a. In the last bar all four in a row, a different one on each beat. Count “1 e & a” out loud and play only on the syllables of the letter; the kick plays every beat, like a clock. The hands follow the count: right on 1 and &, left on e and a. Where you don’t play, the hand keeps moving in the air at the same speed: that way every note lands in its place."
+   },
+   "lines": [
+    {
+     "bars": [
+      {
+       "SN": "x---x---x---x---",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "-x---x---x---x--",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "--x---x---x---x-",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "---x---x---x---x",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "x----x----x----x",
+       "BD": "x---x---x---x---"
+      }
+     ],
+     "st": "R   R   R   R    L   L   L   L    R   R   R   R    L   L   L   LR    L    R    L"
+    }
+   ],
+   "easy": [
+    {
+     "t": "ritim-alfabesi"
+    }
+   ]
+  },
+  {
+   "id": "alfabe-2",
+   "cat": "temel",
+   "level": 2,
+   "ts": "4/4",
+   "sub": 4,
+   "bpm": 60,
+   "goal": 90,
+   "title": {
+    "tr": "Ritim alfabesi 2: iki notalı harfler",
+    "nl": "Ritmisch alfabet 2: letters van twee noten",
+    "en": "Rhythm alphabet 2: two-note letters"
+   },
+   "tip": {
+    "tr": "Dört yerden ikisi: altı harf. Sırayla: “1 e”, “e &”, “& a”, “1 &”, “e a”, “1 a”; son ölçüde dördü karışık. “e a” ve “& a” en zorları: vuruşun kendisinde nota yok, kick tek başına. Yüksek sesle “1 e & a” say ve sadece harfin hecelerinde çal; kick her vuruşta saat gibi. Eller sayıya göre: 1 ve &’de sağ, e ve a’da sol. Çalmadığın yerlerde de el aynı hızla havada iner kalkar: böylece her nota yerine düşer.",
+    "nl": "Twee van de vier plekken: zes letters. Op volgorde: “1 e”, “e &”, “& a”, “1 &”, “e a”, “1 a”; in de laatste maat vier door elkaar. “e a” en “& a” zijn het lastigst: op de tel zelf staat geen noot, de kick staat alleen. Tel hardop “1 e & a” en speel alleen op de lettergrepen van de letter; de kick speelt op elke tel, als een klok. De handen volgen de telling: rechts op 1 en &, links op e en a. Ook waar je niet speelt, beweegt de hand in hetzelfde tempo in de lucht: zo valt elke noot op zijn plek.",
+    "en": "Two of the four spots: six letters. In order: “1 e”, “e &”, “& a”, “1 &”, “e a”, “1 a”; in the last bar four of them mixed. “e a” and “& a” are the hardest: no note on the beat itself, the kick is on its own. Count “1 e & a” out loud and play only on the syllables of the letter; the kick plays every beat, like a clock. The hands follow the count: right on 1 and &, left on e and a. Where you don’t play, the hand keeps moving in the air at the same speed: that way every note lands in its place."
+   },
+   "lines": [
+    {
+     "bars": [
+      {
+       "SN": "xx--xx--xx--xx--",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "-xx--xx--xx--xx-",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "--xx--xx--xx--xx",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "x-x-x-x-x-x-x-x-",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "-x-x-x-x-x-x-x-x",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "x--xx--xx--xx--x",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "x-x--x-xx--x-xx-",
+       "BD": "x---x---x---x---"
+      }
+     ],
+     "st": "RL  RL  RL  RL   LR  LR  LR  LR   RL  RL  RL  RLR R R R R R R R  L L L L L L L LR  LR  LR  LR  LR R  L LR  L LR "
+    }
+   ],
+   "easy": [
+    {
+     "e": "alfabe-1",
+     "k": "prev"
+    },
+    {
+     "t": "ritim-alfabesi"
+    }
+   ]
+  },
+  {
+   "id": "alfabe-3",
+   "cat": "temel",
+   "level": 3,
+   "ts": "4/4",
+   "sub": 4,
+   "bpm": 60,
+   "goal": 90,
+   "title": {
+    "tr": "Ritim alfabesi 3: üç ve dört nota, boş harf",
+    "nl": "Ritmisch alfabet 3: drie en vier noten, de lege letter",
+    "en": "Rhythm alphabet 3: three and four notes, the empty letter"
+   },
+   "tip": {
+    "tr": "Dört yerden üçü: “1 e &”, “e & a”, “1 & a”, “1 e a”; sonra dördü birden (“1 e & a”) ve hiç çalmadan bir ölçü: boş harf de alfabenin parçası, kick sayar. Son ölçüde üç notalıların dördü art arda. Yüksek sesle “1 e & a” say ve sadece harfin hecelerinde çal; kick her vuruşta saat gibi. Eller sayıya göre: 1 ve &’de sağ, e ve a’da sol. Çalmadığın yerlerde de el aynı hızla havada iner kalkar: böylece her nota yerine düşer.",
+    "nl": "Drie van de vier plekken: “1 e &”, “e & a”, “1 & a”, “1 e a”; dan alle vier (“1 e & a”) en een maat zonder noten: ook de lege letter hoort bij het alfabet, de kick telt door. In de laatste maat de vier letters van drie noten achter elkaar. Tel hardop “1 e & a” en speel alleen op de lettergrepen van de letter; de kick speelt op elke tel, als een klok. De handen volgen de telling: rechts op 1 en &, links op e en a. Ook waar je niet speelt, beweegt de hand in hetzelfde tempo in de lucht: zo valt elke noot op zijn plek.",
+    "en": "Three of the four spots: “1 e &”, “e & a”, “1 & a”, “1 e a”; then all four (“1 e & a”) and a bar with no notes: the empty letter is part of the alphabet too, the kick keeps counting. In the last bar the four three-note letters in a row. Count “1 e & a” out loud and play only on the syllables of the letter; the kick plays every beat, like a clock. The hands follow the count: right on 1 and &, left on e and a. Where you don’t play, the hand keeps moving in the air at the same speed: that way every note lands in its place."
+   },
+   "lines": [
+    {
+     "bars": [
+      {
+       "SN": "xxx-xxx-xxx-xxx-",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "-xxx-xxx-xxx-xxx",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "x-xxx-xxx-xxx-xx",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "xx-xxx-xxx-xxx-x",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "xxxxxxxxxxxxxxxx",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "----------------",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "xxx--xxxx-xxxx-x",
+       "BD": "x---x---x---x---"
+      }
+     ],
+     "st": "RLR RLR RLR RLR  LRL LRL LRL LRLR RLR RLR RLR RLRL LRL LRL LRL LRLRLRLRLRLRLRLRL                RLR  LRLR RLRL L"
+    }
+   ],
+   "easy": [
+    {
+     "e": "alfabe-2",
+     "k": "prev"
+    },
+    {
+     "t": "ritim-alfabesi"
+    }
+   ]
+  },
+  {
+   "id": "alfabe-hepsi",
+   "cat": "temel",
+   "level": 3,
+   "ts": "4/4",
+   "sub": 4,
+   "bpm": 60,
+   "goal": 100,
+   "title": {
+    "tr": "Ritim alfabesi: 16 harf art arda",
+    "nl": "Ritmisch alfabet: alle 16 letters achter elkaar",
+    "en": "Rhythm alphabet: all 16 letters in a row"
+   },
+   "tip": {
+    "tr": "Bütün alfabe dört ölçüde: her vuruşta başka bir harf, tek notalılardan dört notalıya, sonunda boş harf. Onaltılıkla yazılan her ritim bu 16 harften kurulur. Önce yavaş, harfin adını söyleyerek; ezberleyince notaya bakmadan. Yüksek sesle “1 e & a” say ve sadece harfin hecelerinde çal; kick her vuruşta saat gibi. Eller sayıya göre: 1 ve &’de sağ, e ve a’da sol. Çalmadığın yerlerde de el aynı hızla havada iner kalkar: böylece her nota yerine düşer.",
+    "nl": "Het hele alfabet in vier maten: op elke tel een andere letter, van één noot tot vier, aan het eind de lege letter. Elk ritme in zestienden is uit deze 16 letters gebouwd. Eerst langzaam, terwijl je de naam van de letter zegt; als je ze kent, zonder naar de noten te kijken. Tel hardop “1 e & a” en speel alleen op de lettergrepen van de letter; de kick speelt op elke tel, als een klok. De handen volgen de telling: rechts op 1 en &, links op e en a. Ook waar je niet speelt, beweegt de hand in hetzelfde tempo in de lucht: zo valt elke noot op zijn plek.",
+    "en": "The whole alphabet in four bars: a different letter on every beat, from one note to four, the empty letter at the end. Every rhythm written in sixteenths is built from these 16 letters. Slowly at first, saying the letter’s name; once you know them, without looking at the notes. Count “1 e & a” out loud and play only on the syllables of the letter; the kick plays every beat, like a clock. The hands follow the count: right on 1 and &, left on e and a. Where you don’t play, the hand keeps moving in the air at the same speed: that way every note lands in its place."
+   },
+   "lines": [
+    {
+     "bars": [
+      {
+       "SN": "x----x----x----x",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "xx---xx---xxx-x-",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "-x-xx--xxxx--xxx",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "x-xxxx-xxxxx----",
+       "BD": "x---x---x---x---"
+      }
+     ],
+     "st": "R    L    R    LRL   LR   RLR R  L LR  LRLR  LRLR RLRL LRLRL    "
+    }
+   ],
+   "easy": [
+    {
+     "t": "ritim-alfabesi"
+    }
+   ]
+  },
+  {
+   "id": "alfabe-triplet",
+   "cat": "temel",
+   "level": 3,
+   "ts": "4/4",
+   "sub": 3,
+   "bpm": 60,
+   "goal": 90,
+   "title": {
+    "tr": "Ritim alfabesi: triplet harfleri",
+    "nl": "Ritmisch alfabet: triolenletters",
+    "en": "Rhythm alphabet: triplet letters"
+   },
+   "tip": {
+    "tr": "Vuruş üçe bölününce (1 trip let) sekiz harf daha çıkar: “1”, “trip”, “let”, “1 trip”, “trip let”, “1 let”, “1 trip let” ve boş harf. Her ölçüde bir harf, son iki ölçüde her vuruşta başka biri. Yüksek sesle “1 trip let” say; eller hiç durmadan sağ–sol sırayla, çalmadığın yerde havada.",
+    "nl": "Als je de tel in drieën deelt (1 trip let), krijg je nog acht letters: “1”, “trip”, “let”, “1 trip”, “trip let”, “1 let”, “1 trip let” en de lege letter. Elke maat één letter, in de laatste twee maten op elke tel een andere. Tel hardop “1 trip let”; de handen wisselen steeds rechts–links, ook in de lucht waar je niet speelt.",
+    "en": "When the beat is split in three (1 trip let) you get eight more letters: “1”, “trip”, “let”, “1 trip”, “trip let”, “1 let”, “1 trip let” and the empty letter. One letter per bar, in the last two bars a different one on every beat. Count “1 trip let” out loud; the hands keep alternating right–left, in the air where you don’t play."
+   },
+   "lines": [
+    {
+     "bars": [
+      {
+       "SN": "x--x--x--x--",
+       "BD": "x--x--x--x--"
+      },
+      {
+       "SN": "-x--x--x--x-",
+       "BD": "x--x--x--x--"
+      },
+      {
+       "SN": "--x--x--x--x",
+       "BD": "x--x--x--x--"
+      },
+      {
+       "SN": "xx-xx-xx-xx-",
+       "BD": "x--x--x--x--"
+      },
+      {
+       "SN": "-xx-xx-xx-xx",
+       "BD": "x--x--x--x--"
+      },
+      {
+       "SN": "x-xx-xx-xx-x",
+       "BD": "x--x--x--x--"
+      },
+      {
+       "SN": "xxxxxxxxxxxx",
+       "BD": "x--x--x--x--"
+      },
+      {
+       "SN": "------------",
+       "BD": "x--x--x--x--"
+      },
+      {
+       "SN": "x---x---xxx-",
+       "BD": "x--x--x--x--"
+      },
+      {
+       "SN": "-xxx-xxxx---",
+       "BD": "x--x--x--x--"
+      }
+     ],
+     "st": "R  L  R  L   L  R  L  R   R  L  R  LRL LR RL LR  LR RL LR RLR RL LR RL LRLRLRLRLRLRL            R   R   RLR  LRL LRLR   "
+    }
+   ],
+   "easy": [
+    {
+     "t": "ritim-alfabesi"
+    }
+   ]
+  },
+  {
+   "id": "alfabe-aksan",
+   "cat": "temel",
+   "level": 3,
+   "ts": "4/4",
+   "sub": 4,
+   "bpm": 60,
+   "goal": 100,
+   "title": {
+    "tr": "Harfler aksanla: onaltılık içinde",
+    "nl": "Letters als accenten: in een stroom zestienden",
+    "en": "Letters as accents: in a stream of sixteenths"
+   },
+   "tip": {
+    "tr": "Bütün onaltılıklar çalınır, harf aksanla duyulur: aksanlı notalar güçlü ve yukarıdan, diğerleri hafif ve alçaktan. Harfler sırayla: 1, e, &, a, “1 &”, “e a”, “1 a”, “1 & a”. Eller sayıya göre sağ–sol hiç değişmez; değişen sadece baget yüksekliği.",
+    "nl": "Alle zestienden worden gespeeld, de letter hoor je als accent: de geaccentueerde noten hard en van hoog, de andere zacht en van laag. De letters op volgorde: 1, e, &, a, “1 &”, “e a”, “1 a”, “1 & a”. De handen spelen steeds rechts–links volgens de telling; alleen de stokhoogte verandert.",
+    "en": "All the sixteenths are played and the letter is heard as accents: the accented notes loud and from high up, the others soft and from low. The letters in order: 1, e, &, a, “1 &”, “e a”, “1 a”, “1 & a”. The hands always play right–left by the count; only the stick height changes."
+   },
+   "lines": [
+    {
+     "bars": [
+      {
+       "SN": "XxxxXxxxXxxxXxxx",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "xXxxxXxxxXxxxXxx",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "xxXxxxXxxxXxxxXx",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "xxxXxxxXxxxXxxxX",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "XxXxXxXxXxXxXxXx",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "xXxXxXxXxXxXxXxX",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "XxxXXxxXXxxXXxxX",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "XxXXXxXXXxXXXxXX",
+       "BD": "x---x---x---x---"
+      }
+     ],
+     "st": "RLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRL"
+    }
+   ],
+   "easy": [
+    {
+     "e": "alfabe-hepsi",
+     "k": "step"
+    },
+    {
+     "t": "ritim-alfabesi"
+    }
+   ]
+  },
+  {
+   "id": "alfabe-kick",
+   "cat": "temel",
+   "level": 4,
+   "ts": "4/4",
+   "sub": 4,
+   "bpm": 60,
+   "goal": 100,
+   "title": {
+    "tr": "Harf bas davulda",
+    "nl": "De letter op de bassdrum",
+    "en": "The letter on the bass drum"
+   },
+   "tip": {
+    "tr": "Groove’da harfi kick çalar: hi-hat sekizlik, trampet 2 ve 4’te sabit; kick 1’de ve 3’te bir harf. Sırayla: “1 &” (temel rock beat), “1 a”, “1 e”, “1 & a”, “1 e a”, “1 e &”, “1 e & a”. Her harfi kendi başına tekrar et, sonra art arda. 16’lık kick kombinasyonları konusunda bu yerlerle kurulmuş başka groove’lar var.",
+    "nl": "In de groove speelt de kick de letter: hi-hat in achtsten, snare vast op 2 en 4; de kick speelt op 1 en 3 een letter. Op volgorde: “1 &” (de basis-rockbeat), “1 a”, “1 e”, “1 & a”, “1 e a”, “1 e &”, “1 e & a”. Herhaal elke letter apart, daarna achter elkaar. In het onderwerp Zestiende kickcombinaties staan meer grooves met deze plekken.",
+    "en": "In the groove the kick plays the letter: eighths on the hi-hat, the snare fixed on 2 and 4; the kick plays a letter on 1 and 3. In order: “1 &” (the basic rock beat), “1 a”, “1 e”, “1 & a”, “1 e a”, “1 e &”, “1 e & a”. Repeat each letter on its own, then in a row. The topic Sixteenth-note kick combinations has more grooves built on these spots."
+   },
+   "lines": [
+    {
+     "bars": [
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "x-x-----x-x-----"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "x--x----x--x----"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "xx------xx------"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "x-xx----x-xx----"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "xx-x----xx-x----"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "xxx-----xxx-----"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "xxxx----xxxx----"
+      }
+     ]
+    }
+   ],
+   "easy": [
+    {
+     "e": "alfabe-hh",
+     "k": "prev"
+    },
+    {
+     "t": "ritim-alfabesi"
+    }
+   ]
+  },
+  {
+   "id": "alfabe-hh",
+   "cat": "temel",
+   "level": 3,
+   "ts": "4/4",
+   "sub": 4,
+   "bpm": 60,
+   "goal": 100,
+   "title": {
+    "tr": "Harf hi-hat’te",
+    "nl": "De letter op de hi-hat",
+    "en": "The letter on the hi-hat"
+   },
+   "tip": {
+    "tr": "Kick 1 ve 3’te, trampet 2 ve 4’te sabit; hi-hat her vuruşta aynı harfi çalar. Sırayla: “1” (dörtlük), “1 &” (sekizlik), “&” (vuruşun arası, disko), “1 & a”, “1 e &”, “1 e a”, “1 e & a” (tek elle onaltılık). Hi-hat harfi değişince groove’un hissi değişir: aynı beat, başka kelime.",
+    "nl": "Kick op 1 en 3, snare vast op 2 en 4; de hi-hat speelt op elke tel dezelfde letter. Op volgorde: “1” (kwarten), “1 &” (achtsten), “&” (tussen de tellen, disco), “1 & a”, “1 e &”, “1 e a”, “1 e & a” (zestienden met één hand). Als de letter op de hi-hat verandert, verandert het gevoel van de groove: dezelfde beat, een ander woord.",
+    "en": "Kick on 1 and 3, the snare fixed on 2 and 4; the hi-hat plays the same letter on every beat. In order: “1” (quarters), “1 &” (eighths), “&” (between the beats, disco), “1 & a”, “1 e &”, “1 e a”, “1 e & a” (one-handed sixteenths). When the hi-hat letter changes, the feel of the groove changes: the same beat, another word."
+   },
+   "lines": [
+    {
+     "bars": [
+      {
+       "HH": "x---x---x---x---",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "--x---x---x---x-",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "x-xxx-xxx-xxx-xx",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "xxx-xxx-xxx-xxx-",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "xx-xxx-xxx-xxx-x",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "xxxxxxxxxxxxxxxx",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      }
+     ]
+    }
+   ],
+   "easy": [
+    {
+     "e": "alfabe-kelime",
+     "k": "prev"
+    },
+    {
+     "t": "ritim-alfabesi"
+    }
+   ]
+  },
+  {
+   "id": "alfabe-ghost",
+   "cat": "temel",
+   "level": 5,
+   "ts": "4/4",
+   "sub": 4,
+   "bpm": 60,
+   "goal": 90,
+   "title": {
+    "tr": "Harf ghost notayla",
+    "nl": "De letter als ghostnoten",
+    "en": "The letter as ghost notes"
+   },
+   "tip": {
+    "tr": "Trampet 2 ve 4’te aksanlı; 1’de ve 3’te sol el bir harfi ghost notayla (çok hafif, baget trampetin hemen üstünden) çalar. Sırayla: “a”, “e”, “e a”, “& a”, “e & a”. Hi-hat sekizlik ve kick 1 ve 3’te hiç değişmez. Ghost duyulmayacak kadar hafif değil ama aksanın yanında fısıltı gibi.",
+    "nl": "Snare met accent op 2 en 4; op 1 en 3 speelt de linkerhand een letter als ghostnoten (heel zacht, de stok vlak boven de snare). Op volgorde: “a”, “e”, “e a”, “& a”, “e & a”. De hi-hat in achtsten en de kick op 1 en 3 veranderen nooit. Een ghostnoot is niet onhoorbaar, maar naast het accent klinkt hij als gefluister.",
+    "en": "Accented snare on 2 and 4; on 1 and 3 the left hand plays a letter as ghost notes (very soft, the stick just above the snare). In order: “a”, “e”, “e a”, “& a”, “e & a”. The eighth-note hi-hat and the kick on 1 and 3 never change. A ghost note isn’t inaudible, but next to the accent it sounds like a whisper."
+   },
+   "lines": [
+    {
+     "bars": [
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "---gX------gX---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "-g--X----g--X---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "-g-gX----g-gX---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "--ggX-----ggX---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "-gggX----gggX---",
+       "BD": "x-------x-------"
+      }
+     ]
+    }
+   ],
+   "easy": [
+    {
+     "t": "ritim-alfabesi"
+    }
+   ]
+  },
+  {
+   "id": "alfabe-kelime",
+   "cat": "temel",
+   "level": 3,
+   "ts": "4/4",
+   "sub": 4,
+   "bpm": 60,
+   "goal": 90,
+   "title": {
+    "tr": "Kelimeler: iki harf yan yana",
+    "nl": "Woorden: twee letters naast elkaar",
+    "en": "Words: two letters side by side"
+   },
+   "tip": {
+    "tr": "İki harf sırayla tekrar edince bir kelime olur: 1 ve 3’te bir harf, 2 ve 4’te başka biri. Her ölçüde bir kelime: “1” + “& a”, “1 a” + “e &”, “1 &” + “e a” (bütün onaltılıklar), “1 e” + “& a”, “1 & a” + “e”, “1 e a” + “&”. Kelimenin adını söyleyerek çal; sonra kendi kelimelerini kur. Yüksek sesle “1 e & a” say ve sadece harfin hecelerinde çal; kick her vuruşta saat gibi. Eller sayıya göre: 1 ve &’de sağ, e ve a’da sol. Çalmadığın yerlerde de el aynı hızla havada iner kalkar: böylece her nota yerine düşer.",
+    "nl": "Als twee letters elkaar afwisselen, ontstaat een woord: op 1 en 3 de ene letter, op 2 en 4 een andere. Elke maat een woord: “1” + “& a”, “1 a” + “e &”, “1 &” + “e a” (alle zestienden), “1 e” + “& a”, “1 & a” + “e”, “1 e a” + “&”. Speel terwijl je het woord zegt; bouw daarna je eigen woorden. Tel hardop “1 e & a” en speel alleen op de lettergrepen van de letter; de kick speelt op elke tel, als een klok. De handen volgen de telling: rechts op 1 en &, links op e en a. Ook waar je niet speelt, beweegt de hand in hetzelfde tempo in de lucht: zo valt elke noot op zijn plek.",
+    "en": "When two letters take turns they make a word: one letter on 1 and 3, another on 2 and 4. One word per bar: “1” + “& a”, “1 a” + “e &”, “1 &” + “e a” (all the sixteenths), “1 e” + “& a”, “1 & a” + “e”, “1 e a” + “&”. Play it while saying the word; then build your own words. Count “1 e & a” out loud and play only on the syllables of the letter; the kick plays every beat, like a clock. The hands follow the count: right on 1 and &, left on e and a. Where you don’t play, the hand keeps moving in the air at the same speed: that way every note lands in its place."
+   },
+   "lines": [
+    {
+     "bars": [
+      {
+       "SN": "x-----xxx-----xx",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "x--x-xx-x--x-xx-",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "x-x--x-xx-x--x-x",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "xx----xxxx----xx",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "x-xx-x--x-xx-x--",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "xx-x--x-xx-x--x-",
+       "BD": "x---x---x---x---"
+      }
+     ],
+     "st": "R     RLR     RLR  L LR R  L LR R R  L LR R  L LRL    RLRL    RLR RL L  R RL L  RL L  R RL L  R "
+    }
+   ],
+   "easy": [
+    {
+     "t": "ritim-alfabesi"
+    }
+   ]
+  },
+  {
+   "id": "alfabe-3lu",
+   "cat": "temel",
+   "level": 4,
+   "ts": "4/4",
+   "sub": 4,
+   "bpm": 60,
+   "goal": 100,
+   "title": {
+    "tr": "Üçlü kelime: vuruşun üstünden geçen aksan",
+    "nl": "Woord van drie: een accent dat over de tel heen gaat",
+    "en": "A word of three: an accent that crosses the beat"
+   },
+   "tip": {
+    "tr": "Onaltılıkları hep çal, her üç notada bir aksan. Vuruş dört onaltılık, kelime üç: aksan her vuruşta başka harfe düşer (1, a, &, e…) ve ancak üç ölçüde bir tekrar 1’e gelir. Kick her vuruşta, saymayı bırakma; aksanı “1 2 3, 1 2 3” diye de say. Eller sayıya göre sağ–sol.",
+    "nl": "Speel steeds alle zestienden, om de drie noten een accent. De tel heeft vier zestienden, het woord drie: het accent valt op elke tel op een andere letter (1, a, &, e…) en komt pas na drie maten weer op 1. De kick speelt op elke tel, blijf tellen; tel het accent ook als “1 2 3, 1 2 3”. De handen rechts–links volgens de telling.",
+    "en": "Keep playing all the sixteenths, an accent every three notes. The beat has four sixteenths, the word three: the accent falls on a different letter in every beat (1, a, &, e…) and only lands on 1 again after three bars. The kick plays every beat, keep counting; also count the accent as “1 2 3, 1 2 3”. Hands right–left by the count."
+   },
+   "lines": [
+    {
+     "bars": [
+      {
+       "SN": "XxxXxxXxxXxxXxxX",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "xxXxxXxxXxxXxxXx",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "xXxxXxxXxxXxxXxx",
+       "BD": "x---x---x---x---"
+      }
+     ],
+     "st": "RLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRL"
+    }
+   ],
+   "easy": [
+    {
+     "e": "alfabe-kelime",
+     "k": "step"
+    },
+    {
+     "t": "ritim-alfabesi"
+    }
+   ]
+  },
+  {
+   "id": "alfabe-5li",
+   "cat": "temel",
+   "level": 5,
+   "ts": "4/4",
+   "sub": 4,
+   "bpm": 60,
+   "goal": 100,
+   "title": {
+    "tr": "Beşli kelime",
+    "nl": "Woord van vijf",
+    "en": "A word of five"
+   },
+   "tip": {
+    "tr": "Aynı fikir beşle: her beş onaltılıkta bir aksan. Aksanın 1’e dönmesi beş ölçü sürer. Önce aksanları “1 2 3 4 5” diye say, sonra vuruşu (kick) dinleyerek; ikisini birden duymak bu çalışmanın amacı.",
+    "nl": "Hetzelfde idee met vijf: om de vijf zestienden een accent. Het duurt vijf maten voordat het accent weer op 1 valt. Tel eerst de accenten als “1 2 3 4 5”, daarna luisterend naar de tel (de kick); allebei tegelijk horen is het doel van deze oefening.",
+    "en": "The same idea with five: an accent every five sixteenths. It takes five bars for the accent to come back to 1. First count the accents as “1 2 3 4 5”, then listen to the beat (the kick); hearing both at once is the point of this exercise."
+   },
+   "lines": [
+    {
+     "bars": [
+      {
+       "SN": "XxxxxXxxxxXxxxxX",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "xxxxXxxxxXxxxxXx",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "xxxXxxxxXxxxxXxx",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "xxXxxxxXxxxxXxxx",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "xXxxxxXxxxxXxxxx",
+       "BD": "x---x---x---x---"
+      }
+     ],
+     "st": "RLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRL"
+    }
+   ],
+   "easy": [
+    {
+     "e": "alfabe-1",
+     "k": "step"
+    },
+    {
+     "t": "ritim-alfabesi"
+    }
+   ]
+  },
+  {
+   "id": "alfabe-332",
+   "cat": "temel",
+   "level": 4,
+   "ts": "4/4",
+   "sub": 4,
+   "bpm": 60,
+   "goal": 100,
+   "title": {
+    "tr": "Ölçüye sığan kelimeler: 3+3+2",
+    "nl": "Woorden die in een maat passen: 3+3+2",
+    "en": "Words that fit a bar: 3+3+2"
+   },
+   "tip": {
+    "tr": "Üçlü kelimeler ikiliyle bitince ölçüye sığar. 1. ölçü: 3+3+2, iki kez. 2. ölçü: 3+3+3+3+4. 3. ölçü: 2+3+3+3+3+2. Aksanlar groove’larda, ataklarda ve Latin ritimlerinde sık duyduğun kalıplar. Onaltılıkları hep çal, aksanı yukarıdan.",
+    "nl": "Woorden van drie passen in een maat als ze eindigen met een woord van twee. Maat 1: 3+3+2, twee keer. Maat 2: 3+3+3+3+4. Maat 3: 2+3+3+3+3+2. Deze accenten hoor je vaak in grooves, fills en Latijnse ritmes. Speel steeds alle zestienden, het accent van hoog.",
+    "en": "Words of three fit a bar when they end with a word of two. Bar 1: 3+3+2, twice. Bar 2: 3+3+3+3+4. Bar 3: 2+3+3+3+3+2. You hear these accents a lot in grooves, fills and Latin rhythms. Keep playing all the sixteenths, the accent from high up."
+   },
+   "lines": [
+    {
+     "bars": [
+      {
+       "SN": "XxxXxxXxXxxXxxXx",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "XxxXxxXxxXxxXxxx",
+       "BD": "x---x---x---x---"
+      },
+      {
+       "SN": "XxXxxXxxXxxXxxXx",
+       "BD": "x---x---x---x---"
+      }
+     ],
+     "st": "RLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRLRL"
+    }
+   ],
+   "easy": [
+    {
+     "e": "alfabe-kelime",
+     "k": "step"
+    },
+    {
+     "e": "alfabe-3lu",
+     "k": "prev"
+    },
+    {
+     "t": "ritim-alfabesi"
+    }
+   ]
+  },
+  {
    "id": "kick-pop",
    "cat": "temel",
    "level": 4,
@@ -104069,9 +104832,73 @@
    ]
   },
   {
-   "id": "shuffle",
+   "id": "ritim-alfabesi",
    "cat": "temel",
    "no": 7,
+   "level": 2,
+   "title": {
+    "tr": "Ritim alfabesi: harfler, kelimeler, cümleler",
+    "nl": "Ritmisch alfabet: letters, woorden, zinnen",
+    "en": "Rhythm alphabet: letters, words, sentences"
+   },
+   "intro": {
+    "tr": "Davul bir dil gibi öğrenilebilir: önce harfler, sonra kelimeler, sonra cümleler. Bir vuruşu dört onaltılığa (1 e & a) bölünce her yer çalınır ya da çalınmaz: 16 ihtimal, yani 16 harf. Üçe bölünce (1 trip let) 8 harf daha. Onaltılık ve triplet ile yazılan her ritim bu harflerden kurulur, vuruş başına bir harf.\nÖnce harfleri trampette, kick vuruşu sayarken çal; sonra harfi aksan yap, bas davula, hi-hat’e ve ghost notaya taşı. Sonunda iki harften kelimeler ve vuruşun üstünden geçen üçlü, beşli kelimeler. Her adımı önce yavaş, yüksek sesle sayarak.",
+    "nl": "Drummen kun je leren als een taal: eerst letters, dan woorden, dan zinnen. Als je een tel in vier zestienden deelt (1 e & a), wordt elke plek gespeeld of niet: 16 mogelijkheden, dus 16 letters. Deel je in drieën (1 trip let), dan komen er 8 letters bij. Elk ritme in zestienden of triolen is uit deze letters gebouwd, één letter per tel.\nSpeel de letters eerst op de snare terwijl de kick de tel telt; maak de letter daarna een accent, en zet hem op de bassdrum, de hi-hat en als ghostnoten. Tot slot woorden van twee letters en woorden van drie en vijf die over de tel heen gaan. Elke stap eerst langzaam, hardop tellend.",
+    "en": "You can learn drumming like a language: first letters, then words, then sentences. Split a beat into four sixteenths (1 e & a) and every spot is either played or not: 16 possibilities, so 16 letters. Split it in three (1 trip let) and there are 8 more. Every rhythm written in sixteenths or triplets is built from these letters, one letter per beat.\nPlay the letters on the snare first while the kick counts the beat; then turn the letter into accents, and move it to the bass drum, the hi-hat and to ghost notes. Finally, words of two letters and words of three and five that cross the beat. Every step slowly at first, counting out loud."
+   },
+   "theory": "ritim-alfabesi",
+   "steps": [
+    {
+     "ex": "alfabe-1"
+    },
+    {
+     "ex": "alfabe-2"
+    },
+    {
+     "ex": "alfabe-3"
+    },
+    {
+     "ex": "alfabe-hepsi"
+    },
+    {
+     "ex": "alfabe-triplet"
+    },
+    {
+     "ex": "alfabe-aksan"
+    },
+    {
+     "ex": "alfabe-kelime"
+    },
+    {
+     "ex": "alfabe-hh"
+    },
+    {
+     "ex": "alfabe-kick"
+    },
+    {
+     "ex": "alfabe-3lu"
+    },
+    {
+     "ex": "alfabe-332"
+    },
+    {
+     "ex": "alfabe-ghost"
+    },
+    {
+     "ex": "alfabe-5li"
+    }
+   ],
+   "tags": "ritim alfabesi harf kelime alfabe rhythm alphabet letters words ritmisch alfabet letters woorden onaltılık triplet aksan ghost okuma",
+   "easy": [
+    {
+     "d": "temel-beat"
+    }
+   ]
+  },
+  {
+   "id": "shuffle",
+   "cat": "temel",
+   "no": 8,
    "level": 2,
    "title": {
     "tr": "Shuffle",
@@ -104126,7 +104953,7 @@
   {
    "id": "bilinen",
    "cat": "temel",
-   "no": 8,
+   "no": 9,
    "level": 2,
    "title": {
     "tr": "Bilinen beat’ler",
@@ -104213,7 +105040,7 @@
   {
    "id": "aksak",
    "cat": "temel",
-   "no": 9,
+   "no": 10,
    "level": 3,
    "title": {
     "tr": "Aksak ölçüler (odd time)",

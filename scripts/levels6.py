@@ -65,6 +65,9 @@ LV = {
     'rud-rata-hazir': 3, 'rud-rata1': 4, 'rud-rata2': 5, 'rud-rata3': 6,
     # mixed reading
     'oku-k-1': 3, 'oku-k-2': 4, 'oku-k-3': 5, 'oku-k-4': 6, 'oku-bs-1': 3, 'oku-bs-2': 5, 'oku-bs-3': 6,
+    # rhythm alphabet (25 Dec)
+    'alfabe-1': 2, 'alfabe-2': 2, 'alfabe-3': 3, 'alfabe-hepsi': 3, 'alfabe-triplet': 3, 'alfabe-aksan': 3, 'alfabe-kick': 4,
+    'alfabe-hh': 3, 'alfabe-ghost': 5, 'alfabe-kelime': 3, 'alfabe-3lu': 4, 'alfabe-5li': 5, 'alfabe-332': 4,
     'ritim-sec': 3,
 }
 # reading levels 1..16 (quarters ... ornaments) and rhythmic solfège 1..13
