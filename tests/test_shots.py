@@ -24,6 +24,7 @@ PAGES = [  # name, hash, what to do before the picture
     ('atak', '#e-form-builder', None),
     ('teori', '#t-shuffle', None),
     ('harfler', '#e-alfabe-1', None),       # rhythm alphabet: letter cards (Harfler/Nota)
+    ('dogacla', '#e-atak-dogacla', None),   # improvised fills: bars and beats only
     ('drill', '#drill-1', None),             # daily drill (its cards follow the date: fixed below)
     ('moeller', '#e-moe-du-r', None),        # the play-along figure (at rest)
     ('moeller-konu', '#d-moeller', None),    # topic page: patience box, video, steps

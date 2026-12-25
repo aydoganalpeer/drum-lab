@@ -104,6 +104,8 @@ Telefonda görülen her takılma bir teste döner. Motoru ya da ağır bir çizi
   `#tabs4`, Ayarlar `openSet`, ana sayfa `viewHome4`; CSS `#ui4css` (hepsi `.ui4` ile sınırlı). Test: `tests/test_ui4.py`.
 - Ritim alfabesi harf kartları (25 Aralık): egzersizde `letters` (`{lane, mode, cap}`), `drawLetters` (vuruş başına kart, `geo` `mini`),
   `letterKey`, "Harfler / Nota" `.abvw` (LS `letView`); harf tabloları `LET4`/`LET3`. Veri `scripts/rhythm_alphabet.py`. Test: `tests/test_letters.py`.
+- Doğaçlama atak (25 Aralık): builder `impfill` (`impState`/`makeImp`/`impControls`), ölçü kutuları `drawPhrase` (`S.ph`), ses her ölçünün
+  başında ölçü numarasını söyler (`ex.barNum`, `S.barv`, kanca `__dlSay`). Veri `scripts/imp_fill.py`. Test: `tests/test_impfill.py`.
 - Günlük drill (deneme): `#drill`, `#drill-N` (`viewDrills`, `viewDrill`, `drillEx`); veri `drills` (`scripts/drills.py`).
   Test: `tests/test_drill.py`.
 - Moeller figürü: `MOE` (3D model, notalardan Down/Up/Tap), `pl.clock()` (oynatıcının salt okunur saati), egzersizde `anim: 'moeller'`;
