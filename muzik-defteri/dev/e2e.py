@@ -2,6 +2,7 @@
 sonra uygulamanın kendi kontrollerini (checks.js) sayfanın içinde koşar. İki kez: Claude'un içindeymiş gibi (sahte claude nesnesiyle)
 ve Claude'un dışında, GitHub adresindeki gibi (/drum-lab/muzik-defteri/ altında, servis çalışanıyla, internet kesilerek).
 Çalıştır (site klasöründen):  python3 dev/e2e.py [ekran görüntüsü klasörü]   sonra: python3 dev/write-run.py
+GitHub sürümündeki Claude sahte bir api.anthropic.com ile denenir (api_route); gerçek API'ye istek gitmez, gerçek anahtar kullanılmaz.
 Aynı adresteki Drum Lab ile birlikte yaşama kontrolü için depo kökü gerekir: klasör depodaysa kendiliğinden bulunur, değilse MD_ROOT=<drum-lab>.
 Gerekenler: playwright (chromium), numpy. Varsa mido ve music21 ile dışa aktarılan dosyalar da doğrulanır."""
 import asyncio, base64, io, json, os, re, struct, sys, threading, time, wave, zipfile, datetime, functools, http.server, subprocess, tempfile, urllib.parse
@@ -32,6 +33,30 @@ window.__saved=[];window.__deny=0;navigator.canShare=d=>!!(d&&d.files&&d.files.l
 navigator.share=async d=>{if(window.__deny){window.__deny--;throw new DOMException('gesture','NotAllowedError')}const f=d.files[0],b=new Uint8Array(await f.arrayBuffer());let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));window.__saved.push([f.name,btoa(s),f.type])};
 '''
 PERS=r"window.__persist=0;try{const st=navigator.storage;if(st){const o=st.persist&&st.persist.bind(st);st.persist=()=>{window.__persist++;return o?o():Promise.resolve(false)}}}catch(e){}"
+KEY='sk-'+'ant-'+'api03-'+'TESTKEY'*4+'-0000'  # uydurma; gerçek anahtar biçimine benzeyen bir yazı depoda durmasın diye parçalı
+WRONG='sk-'+'ant-'+'api03-'+'YANLIS'*5; API_LOG=[]; API_MODE=dict(m='ok')
+ANS=dict(say="Melodin A notasında asılı kalıyor. Altına az hareket koyalım.",cards=[dict(title="Askıda",why="Nefes alan, karar vermeyen bir hava.",do=dict(part="A",chords=["Dm9","G7sus4","Fmaj9","A7sus4"],comp="long",bass="pedal")),dict(title="Ride açık",why="Boşluklu.",do=dict(part="A",drums=dict(steps=2,ride="x..x..x.",kick="o......."))),dict(title="Bozuk",why="",do=dict(chords=["Hx"]))],next=["Daha koyu olsun"])
+def sse_body(text,err=None):
+    """Claude API'sinin akış biçimi: önce düşünme bloğu (cevap değildir), sonra metin parçaları."""
+    ev=[dict(type='message_start',message=dict(id='msg_x',type='message',role='assistant',content=[],model='claude-sonnet-5-6',stop_reason=None,usage=dict(input_tokens=10,output_tokens=1))),
+        dict(type='content_block_start',index=0,content_block=dict(type='thinking',thinking='',signature='')),dict(type='content_block_delta',index=0,delta=dict(type='thinking_delta',thinking='{"say":"bu düşünce, cevap değil"}')),dict(type='content_block_delta',index=0,delta=dict(type='signature_delta',signature='Eq')),dict(type='content_block_stop',index=0),
+        dict(type='content_block_start',index=1,content_block=dict(type='text',text='')),dict(type='ping')]
+    cut=len(text)//2 if err else len(text)
+    ev+=[dict(type='content_block_delta',index=1,delta=dict(type='text_delta',text=text[k:k+23])) for k in range(0,cut,23)]
+    ev+=[dict(type='error',error=err)] if err else [dict(type='content_block_stop',index=1),dict(type='message_delta',delta=dict(stop_reason='end_turn',stop_sequence=None),usage=dict(output_tokens=50)),dict(type='message_stop')]
+    return ''.join(f"event: {e['type']}\ndata: {json.dumps(e,ensure_ascii=False)}\n\n" for e in ev)
+async def api_route(route):
+    rq=route.request; cors={'access-control-allow-origin':'*','access-control-allow-headers':'*','access-control-allow-methods':'POST, OPTIONS'}
+    if rq.method=='OPTIONS': return await route.fulfill(status=204,headers=cors)
+    h=rq.headers; b=json.loads(rq.post_data or '{}'); API_LOG.append((rq.url,h,b)); m=API_MODE['m']; J_=lambda st,t,msg: route.fulfill(status=st,headers={**cors,'content-type':'application/json'},body=json.dumps(dict(type='error',error=dict(type=t,message=msg),request_id='req_x')))
+    if h.get('x-api-key')!=KEY: return await J_(401,'authentication_error','invalid x-api-key')
+    if m=='credit': return await J_(400,'invalid_request_error','Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits.')
+    if m=='noeffort' and 'output_config' in b: return await J_(400,'invalid_request_error','output_config.effort: Extra inputs are not permitted')
+    if m=='down': return await route.abort()
+    if m=='slow': await asyncio.sleep(1.5)
+    last=b['messages'][-1]['content']; text='tamam' if 'Parçanın' not in last else ('İşte öneri:\n```json\n'+json.dumps(ANS,ensure_ascii=False)+'\n```\nUmarım işine yarar.' if m=='fence' else json.dumps(ANS,ensure_ascii=False))
+    try: await route.fulfill(status=200,headers={**cors,'content-type':'text/event-stream; charset=utf-8'},body=sse_body(text,dict(type='overloaded_error',message='Overloaded') if m=='mid' else None))
+    except Exception: pass
 IPHONE='Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
 def rec(cap,name,ok,note=''): RES.append(dict(cap=cap,name=name,st='ok' if ok else 'fail',note=str(note)[:300])); print(('  ok   ' if ok else '  FAIL ')+cap+' '+name+(' :: '+str(note)[:200] if note and not ok else ''))
 class chk:
@@ -76,6 +101,7 @@ async def main():
         await shot(pg,'p_bos')
         async with chk('D23','Claude’daki sürüm: solo değil, servis çalışanı kaydolmuyor, Claude düğmesi yerinde'):
             v=await J(pg,'(async()=>[document.documentElement.classList.contains("solo"),__md.env.solo,!!(navigator.serviceWorker&&await navigator.serviceWorker.getRegistration()),document.getElementById("gAi").textContent,!!document.getElementById("e4"),!!document.getElementById("e0")])()'); need(v==[False,False,False,'Claude',True,False],v)
+            await pg.click('#bSongs'); need(await pg.locator('#ak').count()==0 and await J(pg,'__md.env.api===false&&__md.ping===null'),'Claude’daki sürümde API anahtarı yolu açık'); await pg.click('.x')
         async with chk('D21','Boş ekranda beş başlangıç yolu, yana taşma yok'):
             need(await pg.locator('#empty button').count()==6); need(await J(pg,'document.documentElement.scrollWidth<=innerWidth'))
         async with chk('D1','Mikrofondan mırıldanma melodiye dönüyor'):
@@ -224,6 +250,7 @@ async def main():
             c=await (br or b).new_context(viewport={'width':w,'height':h},device_scale_factor=2 if w<800 else 1,has_touch=touch,permissions=['microphone'] if not br else [],user_agent=ua,accept_downloads=True); pg=await c.new_page()
             pg.on('console',lambda m:serr.append(m.text) if m.type=='error' and 'fonts.g' not in m.text and 'Failed to load resource' not in m.text else None); pg.on('pageerror',lambda e:serr.append('ERR '+str(e)))
             if pre: await pg.add_init_script(pre)
+            await c.route('https://api.anthropic.com/**',api_route)
             await pg.goto(BASE); await pg.wait_for_function('window.__md&&__md.S.loaded===__md.S.total',timeout=40000); await pg.wait_for_timeout(300); return c,pg
         ready="(async()=>{if(!navigator.serviceWorker.controller)return null;const ch=new MessageChannel();return await new Promise(y=>{ch.port1.onmessage=e=>y(e.data);navigator.serviceWorker.controller.postMessage({t:'status'},[ch.port2]);setTimeout(()=>y(null),3000)})})()"
         async def cached(pg,sec=25):
@@ -269,6 +296,49 @@ async def main():
             try: await pg.reload(); await pg.wait_for_function('window.__md&&__md.S.loaded===__md.S.total',timeout=30000)
             finally: NET['down']=False
         await c.close()
+
+        # ---------- GitHub sürümünde Claude: kendi API anahtarıyla (sahte api.anthropic.com) ----------
+        c,pg=await sctx(390,740,pre=SHARE)
+        ASK=lambda t: f"(()=>{{document.getElementById('sayT').value={json.dumps(t)};document.getElementById('sayB').click()}})()"
+        async with chk('D14','GitHub sürümü: bağlı değilken “Claude’u bağla” yolu açık; anahtar olmayan ve yanlış anahtar kabul edilmiyor'):
+            await pg.click('#e5'); await pg.wait_for_timeout(800); await pg.click('#bPlay'); await pg.click('#gAi'); await pg.wait_for_timeout(200); need(await pg.locator('#gAi').text_content()=='Öneri' and await pg.locator('#say').is_hidden())
+            await pg.click('#qs button:has-text("bağla")'); await pg.wait_for_timeout(200); await shot(pg,'a_bagla'); t=await pg.locator('dialog[open]').text_content(); need('API credits' in t and 'platform.claude.com/settings/keys' in t and 'sohbete' in t,t)
+            bad=[r for r in await J(pg,"__md.CHK.run({dev:true,only:'D21'})") if r['st']=='fail']; need(not bad,'; '.join(r['note'] for r in bad))
+            await pg.fill('#akI','merhaba'); await pg.click('#akB'); await pg.wait_for_timeout(200); need('benzemiyor' in await pg.locator('#akM').text_content() and not API_LOG,'anahtar olmayan şey gönderildi')
+            await pg.fill('#akI',WRONG); await pg.click('#akB'); await pg.wait_for_function("document.getElementById('akM').textContent.includes('kabul edilmedi')",timeout=8000); need(await J(pg,'!__md.env.api&&!__md.env.sample&&localStorage.getItem("md.key")===null'))
+        async with chk('D14','Doğru anahtarla bağlanıyor: istek Claude API’sinin istediği biçimde, panel Claude’a dönüyor'):
+            del API_LOG[:]; await pg.fill('#akI',KEY); await pg.click('#akB'); await pg.wait_for_function('__md.env.api&&!document.querySelector("dialog[open]")',timeout=8000); await pg.wait_for_timeout(200)
+            u,h,bd=API_LOG[-1]; need(u=='https://api.anthropic.com/v1/messages' and h.get('x-api-key')==KEY and h.get('anthropic-version')=='2023-06-01' and h.get('anthropic-dangerous-direct-browser-access')=='true' and h.get('content-type')=='application/json',h)
+            need(bd['model']=='claude-sonnet-5-6' and bd['stream'] is True and bd['max_tokens']>=1000 and bd['output_config']=={'effort':'low'} and bd['messages'][-1]['role']=='user',bd)
+            need(await pg.locator('#gAi').text_content()=='Claude' and await pg.locator('#say').is_visible() and await pg.locator('#qs button').count()>=4 and 'Claude bağlandı' in await pg.locator('#log').text_content() and await pg.locator('#qs button:has-text("bağla")').count()==0); await shot(pg,'a_bagli')
+        async with chk('D14','Soru yazılıyor: cevap akarak geliyor, düşünme metni görünmüyor, kartlar dinlenip alınıyor'):
+            del API_LOG[:]; b0=await J(pg,'__md.song.parts.A.ch.join()'); await J(pg,ASK('Daha karanlık olsun')); await pg.wait_for_selector('.card',timeout=8000); await pg.wait_for_timeout(300); need(await pg.locator('.card').count()==2,await pg.locator('.card').count())
+            t=await pg.locator('#log').text_content(); need('Melodin A notasında asılı kalıyor' in t and 'Daha karanlık olsun' in t and 'düşünce' not in t and 'okunamadı' not in t,t[-300:]); await shot(pg,'a_cevap')
+            u,h,bd=API_LOG[-1]; need(bd.get('system','').startswith('Sen Müzik defteri') and 'SADECE şu JSON' in bd['system'],'kurallar system alanında değil'); last=bd['messages'][-1]; need(last['role']=='user' and 'Parçanın şu anki hali' in last['content'] and 'İstek: Daha karanlık olsun' in last['content'] and 'D dorian' in last['content'] and 'Dm9' in last['content'],last['content'][:200])
+            await pg.click('.card >> nth=0 >> button >> nth=0'); await pg.wait_for_timeout(400); need(await J(pg,'!!__md.pv&&__md.S.playing&&__md.song.parts.A.ch.join()')==b0,'dinlerken asıl parça değişti'); await pg.click('.card >> nth=0 >> button.k'); await pg.wait_for_timeout(300); need(await J(pg,'__md.song.parts.A.ch.join()')=='Dm9,,G7sus4,,Fmaj9,,A7sus4,'); await pg.click('#bUndo'); need(await J(pg,'__md.song.parts.A.ch.join()')==b0)
+            if await pg.locator('#ai.open').count()==0: await pg.click('#gAi')
+        async with chk('D14','Karşılıklı konuşma: ikinci soru önceki soruyu ve cevabı da taşıyor, önerilen kısa istek düğme oluyor'):
+            need('Daha koyu olsun' in await pg.locator('#qs').text_content(),'sonraki istek düğmesi yok'); await pg.click('#qs button:has-text("Daha koyu olsun")'); await pg.wait_for_function("document.querySelectorAll('.card').length>=4",timeout=8000)
+            u,h,bd=API_LOG[-1]; R=[m['role'] for m in bd['messages']]; need(R==['user','assistant','user'] and 'Daha karanlık olsun' in bd['messages'][0]['content'] and 'Askıda' in bd['messages'][1]['content'] and 'İstek: Daha koyu olsun' in bd['messages'][2]['content'],R)
+        async with chk('D14','Çitli cevap, kredi bitmesi, kopan bağlantı, yarıda gelen hata ve eski sunucu: hepsinde doğru şey söyleniyor'):
+            n0=await pg.locator('.card').count(); API_MODE['m']='fence'; await J(pg,ASK('Bir de böyle')); await pg.wait_for_function(f"document.querySelectorAll('.card').length>={n0+2}",timeout=8000)
+            for m,w in(('credit','API kredisi'),('down','Bağlantı kurulamadı'),('mid','çok yoğun')):
+                API_MODE['m']=m; await J(pg,ASK('Dene '+m)); await pg.wait_for_function(f"[...document.querySelectorAll('#log .er')].some(e=>e.textContent.includes({json.dumps(w)}))",timeout=8000); need(await pg.locator('#sayB').text_content()=='Sor','düğme “Dur”da kaldı')
+            API_MODE['m']='noeffort'; n1=await pg.locator('.card').count(); await J(pg,ASK('Eski sunucu')); await pg.wait_for_function(f"document.querySelectorAll('.card').length>={n1+2}",timeout=8000); need('output_config' not in API_LOG[-1][2] and 'output_config' in API_LOG[-2][2],'yeniden deneme yok')
+            API_MODE['m']='slow'; await J(pg,ASK('Yavaş')); await pg.wait_for_timeout(350); need(await pg.locator('#sayB').text_content()=='Dur'); await pg.click('#sayB'); await pg.wait_for_function("document.getElementById('log').textContent.includes('Durdurdum.')",timeout=5000); await pg.wait_for_timeout(1500); API_MODE['m']='ok'
+        async with chk('D14','Anahtar ekranda, yedekte ve test kancasında yok; sayfa yenilenince bağlı kalıyor; Donanım kontrolü Claude’u gerçekten yokluyor'):
+            await pg.click('#aiX'); await pg.click('#bSongs'); await pg.click('#bkA'); await pg.wait_for_timeout(300); sv=await J(pg,'__saved'); bk=base64.b64decode(sv[-1][1]).decode(); need('yedek' in sv[-1][0] and KEY not in bk and 'sk-ant' not in bk,'anahtar yedekte')
+            if await pg.locator('dialog[open] .x').count(): await pg.click('.x')
+            need(await J(pg,f"!document.documentElement.outerHTML.includes({json.dumps(KEY)})&&!JSON.stringify(__md.env).includes('sk-ant')&&!Object.keys(__md).some(k=>{{try{{return String(__md[k]).includes({json.dumps(KEY[:20])})}}catch(e){{return false}}}})"),'anahtar sayfada ya da kancada')
+            need(all(u.startswith('https://api.anthropic.com/') for u,h,bd in API_LOG),'anahtar başka adrese gitti')
+            await pg.reload(); await pg.wait_for_function('window.__md&&__md.S.loaded===__md.S.total&&__md.env.sample',timeout=30000); need(await pg.locator('#gAi').text_content()=='Claude' and await J(pg,'__md.env.api'))
+            await pg.click('#bSongs'); await pg.click('#ck'); await pg.wait_for_function('__md.lastChk',timeout=60000); await pg.wait_for_timeout(200); r=await J(pg,'__md.lastChk'); w={x['name']:(x['st'],x['note']) for x in r if x['cap']=='D14'}; need(w.get('Claude bağlantısı')==('ok','Kendi API anahtarınla bağlı.') and w.get('Claude gerçekten cevap veriyor',('',''))[0]=='ok' and not [x for x in r if x['st']=='fail'],w); await shot(pg,'a_kontrol'); await pg.click('.x')
+        async with chk('D14','Boş parçada “Claude’dan kıvılcım” geliyor; bağlantı kesilince anahtar siliniyor, panel önerilere dönüyor'):
+            await pg.click('#bSongs'); await pg.click('#nw'); await pg.wait_for_timeout(300); need(await pg.locator('#e4').count()==1,'kıvılcım düğmesi yok'); n0=await pg.locator('.card').count(); await pg.click('#e4'); await pg.wait_for_function(f"document.querySelectorAll('.card').length>={n0+2}",timeout=8000); await pg.click('#aiX')
+            await pg.click('#bSongs'); await pg.click('#ak'); await pg.wait_for_timeout(200); need('Bağlı.' in await pg.locator('dialog[open]').text_content()); await pg.click('#akT'); await pg.wait_for_function("document.getElementById('akM').textContent.includes('Çalışıyor')",timeout=8000); await shot(pg,'a_baglanti'); await pg.click('#akX'); await pg.wait_for_timeout(300)
+            need(await J(pg,'localStorage.getItem("md.key")===null&&!__md.env.api&&!__md.env.sample&&__md.ping===null') and await pg.locator('#gAi').text_content()=='Öneri' and await pg.locator('#e4').count()==0)
+            await pg.click('#gAi'); await pg.wait_for_timeout(200); need(await pg.locator('#say').is_hidden() and await pg.locator('#qs button:has-text("bağla")').count()==1); await pg.click('#aiX')
+        await c.close()
         # ---------- mikrofonun yedek yolu: kaydedici yoksa ya da kaydı açılamıyorsa ham ses ----------
         for nm,pre in(('kaydedici (MediaRecorder) yokken','window.MediaRecorder=undefined;'),('kaydedicinin dosyası açılamayınca',"(()=>{const P=(self.AudioContext||self.webkitAudioContext).prototype,o=P.decodeAudioData;P.decodeAudioData=function(ab,y,z){if(ab&&ab.byteLength>4&&new DataView(ab).getUint32(0)===0x1A45DFA3){window.__rej=(window.__rej||0)+1;const e=new DOMException('x','EncodingError');z&&z(e);return Promise.reject(e)}return o.apply(this,arguments)}})();")):
             c,pg=await sctx(390,740,pre=pre)
@@ -279,8 +349,8 @@ async def main():
         # ---------- bilgisayar ----------
         c,pg=await sctx(1280,800,touch=False)
         async with chk('D22','GitHub sürümü bilgisayarda: yan panel yok, Öneri düğmesi hazır akorları dinletiyor'):
-            await pg.click('#e5'); await pg.wait_for_timeout(900); await pg.keyboard.press('Space'); need(await J(pg,'getComputedStyle(document.getElementById("ai")).position')=='fixed'); await pg.keyboard.press('2'); await pg.click('#gAi'); await pg.wait_for_timeout(250); need(await pg.locator('#ai.open').count()==1 and await pg.locator('#qs button').count()==1 and await pg.locator('#say').is_hidden())
-            await pg.click('#qs button'); await pg.wait_for_timeout(400); need(await pg.locator('.card').count()>=2,'hazır öneri gelmedi'); await shot(pg,'s_oneri'); await pg.click('#aiX'); need(await J(pg,'document.documentElement.scrollWidth<=innerWidth'))
+            await pg.click('#e5'); await pg.wait_for_timeout(900); await pg.keyboard.press('Space'); need(await J(pg,'getComputedStyle(document.getElementById("ai")).position')=='fixed'); await pg.keyboard.press('2'); await pg.click('#gAi'); await pg.wait_for_timeout(250); need(await pg.locator('#ai.open').count()==1 and [x.strip() for x in await pg.locator('#qs button').all_text_contents()]==['Hızlı akor önerisi','Claude’u bağla'] and await pg.locator('#say').is_hidden())
+            await pg.click('#qs button >> nth=0'); await pg.wait_for_timeout(400); need(await pg.locator('.card').count()>=2,'hazır öneri gelmedi'); await shot(pg,'s_oneri'); await pg.click('#aiX'); need(await J(pg,'document.documentElement.scrollWidth<=innerWidth'))
             bad=[r for r in await J(pg,"__md.CHK.run({dev:true,only:'D21'})") if r['st']=='fail']; need(not bad,'; '.join(r['note'] for r in bad))
         async with chk('D20','Bilgisayarda Ableton paketi düz iniyor, dosyalar geçerli'):
             await pg.click('#bExp')
@@ -350,6 +420,11 @@ async def main():
             async with chk('D1','WebKit’te ses akışından mırıldanma melodiye dönüyor (kaydedici '+('var' if await J(pg,'typeof MediaRecorder')=='function' else 'yok')+')'):
                 await pg.click('#bSongs'); await pg.click('#nw'); await pg.wait_for_timeout(200); await pg.click('#e1'); await pg.wait_for_timeout(200); await pg.uncheck('#hC'); await pg.click('#mic'); await pg.wait_for_timeout(4700); need(await J(pg,'__gum')==1,'akış istenmedi'); await pg.click('#mic'); await pg.wait_for_selector('#rN',timeout=10000); await pg.wait_for_timeout(300)
                 t=await pg.locator('#rN').text_content(); need(t.split()==['D','F','A','G','E','C','D'],t); await shot(pg,'w_mirildan'); await pg.click('#rOk'); await pg.wait_for_timeout(300); need(await J(pg,'__md.song.parts.A.mel.length')==7)
+            async with chk('D14','WebKit’te Claude bağlanıyor ve akan cevaptan kartlar çıkıyor'):
+                # servis çalışanı açıkken bu motorda istek araya alınamıyor; sahte API için ayrı, servis çalışansız bir pencere
+                c2=await wk.new_context(viewport={'width':390,'height':740},device_scale_factor=2,has_touch=True,is_mobile=True,user_agent=IPHONE,service_workers='block'); p2=await c2.new_page(); p2.on('pageerror',lambda e:werr.append(str(e))); await c2.route('https://api.anthropic.com/**',api_route); API_MODE['m']='ok'; del API_LOG[:]
+                await p2.goto(BASE); await p2.wait_for_function('window.__md&&__md.S.loaded===__md.S.total',timeout=60000); await p2.click('#e5'); await p2.wait_for_timeout(900); await p2.click('#bPlay'); await p2.click('#gAi'); await p2.wait_for_timeout(200); await p2.click('#qs button:has-text("bağla")'); await p2.fill('#akI',KEY); await p2.click('#akB'); await p2.wait_for_function('__md.env.api&&!document.querySelector("dialog[open]")',timeout=10000)
+                await J(p2,"(()=>{document.getElementById('sayT').value='Buna akor öner';document.getElementById('sayB').click()})()"); await p2.wait_for_function("document.querySelectorAll('.card').length>=2",timeout=10000); need('asılı kalıyor' in await p2.locator('#log').text_content() and len(API_LOG)==2 and not werr,(len(API_LOG),werr)); await shot(p2,'w_claude'); await c2.close()
             async with chk('D23','WebKit’te uygulamanın kendi kontrolleri kırmızı vermiyor'):
                 r=await J(pg,"__md.CHK.run({light:true})"); bad=[x for x in r if x['st']=='fail']; need(not bad,[(x['cap'],x['name'],x['note']) for x in bad][:4])
             async with chk('D23','WebKit’te servis çalışanı kuruluyor, internet kesikken açılıyor'):

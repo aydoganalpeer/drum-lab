@@ -25,7 +25,7 @@ Aynı dosyalar iki yerde yayınlanır. Sayfa hangisinde olduğunu kendisi anlar 
 | | Claude'daki sürüm | GitHub sürümü (`SOLO`) |
 |---|---|---|
 | Adres | claude.ai/artifact/TTxCuvemYFhkq94mHUuotF | aydoganalpeer.github.io/drum-lab/muzik-defteri/ |
-| Claude ile çalışma (D14) | var | yok; hazır akor önerileri var |
+| Claude ile çalışma (D14) | var (Claude'un kendi bağlantısı) | var: kullanıcının kendi API anahtarıyla; anahtar yoksa hazır akor önerileri |
 | Cihazlar arası eşitleme (D22) | var | yok; parçalar o cihazda, taşımak için yedek dosyası |
 | Telefonda mikrofon (D1) | Claude uygulaması izin vermiyor | tarayıcıdan |
 | Dosya indirme (D20) | Claude'un penceresi | telefonda paylaşma penceresi, bilgisayarda düz indirme |
@@ -33,6 +33,13 @@ Aynı dosyalar iki yerde yayınlanır. Sayfa hangisinde olduğunu kendisi anlar 
 | MIDI klavye (D6) | sayfaya izin verilmiyor | bilgisayarda Chrome, Edge, Firefox; iPhone'da yok |
 
 Yedek dosyası (Parçalar > Hepsini dosyaya al) iki sürümde de açılır: aynı parçanın yenisi kalır.
+
+### GitHub sürümünde Claude
+Sayfa tarayıcıdan doğrudan `api.anthropic.com/v1/messages` adresine konuşur (`app.js`de `mkApi`; model ve adres `API` sabitinde). Anahtarı kullanıcı
+uygulamaya kendisi girer (Öneri > Claude'u bağla); yalnız o cihazın `localStorage`ında (`md.key`) durur. **Anahtar depoya, yedek dosyasına, ekrana,
+test kancasına ya da sohbete girmez; kullanıcıdan sohbette istenmez.** Max planının aylık API kredisi bu kullanımı karşılar (claude.ai > Settings >
+Billing > API credits). Testler gerçek API'ye gitmez: `dev/e2e.py` sahte bir `api.anthropic.com` kurar (akış, düşünme blokları, hatalar).
+Gerçek uç noktaya karşı elle doğrulanan: sahte anahtarla istek gidiyor (CORS geçiyor), 401 doğru okunuyor. Gerçek anahtarla ilk cevap cihazda denenir.
 
 ## Yayın kuralı
 Aşağıdaki koşular sıfır hata vermeden hiçbir sürüm güncellenmez. Sonuç `dev/last-run.json` dosyasına yazılır ve uygulamanın Kontrol ekranında görünür.

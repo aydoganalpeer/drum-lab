@@ -8,3 +8,4 @@ Drum Lab deposunun içinde ayrı bir uygulama: harmonik enstrüman çalmadan par
 - Kırmızı kontrol varken yayın yok; her bulunan hata önce bir kontrole döner; zamanlama kontrolleri (D11) gevşetilmez.
 - Yayın iki yere birlikte yapılır: bu depo (GitHub Pages) ve Claude'daki sayfa (slug d650f6f7-288f-4f8a-bfc2-86ca0befd964).
 - Dosya ekleyip çıkarınca `node dev/sw-list.js`.
+- API anahtarı hiçbir zaman depoya, teste ya da sohbete girmez; kullanıcıdan sohbette isteme. Anahtarı yalnız uygulamadaki alana kendisi yazar.
