@@ -17,7 +17,7 @@ Her özellik, her karar ve her düzeltme bu ölçüyle sınanır.
 8. Sadelik bütçesi: bir ekran tek iş görür.
 
 ## Donanımlar
-D1–D23, adlarıyla `checks.js` içindeki `CAPS` listesinde durur. Her donanımın en az bir kontrolü vardır.
+D1–D24, adlarıyla `checks.js` içindeki `CAPS` listesinde durur. Her donanımın en az bir kontrolü vardır.
 
 ## İki sürüm, tek kod
 Aynı dosyalar iki yerde yayınlanır. Sayfa hangisinde olduğunu kendisi anlar (`index.html`deki ilk betik, `app.js`de `SOLO`).
@@ -70,3 +70,19 @@ açılışta eksik dosyaları kendisi tamamlar (`warm`, kontrolü e2e'de).
 - `sw.js`, `manifest.webmanifest`, `icons/`: GitHub sürümünde ana ekran ve internetsiz açılma
 - `dev/`: kontrol betikleri (`run-checks.js`, `e2e.py`, `sw-list.js`, `write-run.py`) ve son koşunun özeti
 - `s/`: ses örnekleri (CC0: Virtuosity Drums, VCSL, VSCO 2 CE); `lame.min.js`: MP3 kodlayıcı (lamejs)
+
+## Şaşırt ve küme sesler (D24, 25 Aralık 2026)
+
+Alper'in istediği yön: nüans, şaşırtma, disonans, küme (cluster); klişe bir fikir ufak bir detayla başka yere gitsin.
+
+- **Şaşırt** (Melodi ve Akor ekranında, Claude olmadan çalışır; `T.twists`, `T.chTwists`, app.js `twist`): her dokunuşta üç kart,
+  parça aynen kalır, tek bir küçük detay değişir; kart detayı adıyla söyler. Dinle / Al / geri al öteki kartlarla aynı.
+  Melodide sekiz fikir: tek yanlış nota (gam dışı yarım ses), kayan vurgu (bir ölçü bir sekizlik geç), havada kalan cümle,
+  fırlayan nota (oktav), kayan zemin (son notalar yarım ses), susan nota, uzayan nota, yan kapıdan çıkış.
+  Akorda altı fikir: aynı nota başka akor (melodi notası yabancı bir akorun içinde kalır), ışık değişsin (majör-minör),
+  zemin kıpırdamasın (bas ilk akorun kökünde), erken gelen akor, yandan yaklaş (yarım ses üstünden), küme seslerle.
+- **Küme** (Akor ekranında düğme; bölüm başına `cv: ''|'cl'`; `T.cluster`): akor sesleri ve yanlarındaki gerilimler dört sesle,
+  en çok bir beşli içinde, ikili aralıklarla dizilir; üçlü ve yedili korunur, akor sesinin yarım ses üstündeki gerilim alınmaz.
+  Yalnız sesler değişir: vuruşlar, süreler ve bas aynı kalır. MIDI aktarımına da girer. Claude önerisinde `"voicing":"cluster"|"open"`.
+- Telefonda akor araçları iki satır: hiçbir düğme ekranın dışında kalmaz.
+- Yok: perde arası sesler (çeyrek ses).

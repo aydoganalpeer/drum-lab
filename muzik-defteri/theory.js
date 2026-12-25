@@ -40,7 +40,7 @@ const inSc=(s,m)=>pcs(s).includes(((m%12)+12)%12);
 const barT=s=>s.num*Q*4/s.den;
 const pulses=s=>{if(s.den===4)return Array.from({length:s.num},(_,i)=>i*Q);return {6:[0,18],7:[0,12,24],9:[0,18,36],5:[0,18]}[s.num]||[0]};
 const half=s=>s.den===8?({6:18,7:24,5:18}[s.num]||18):Math.ceil(s.num/2)*Q;
-const newPart=(bars=4)=>({bars,mel:[],bass:[],bm:'root',ch:Array(bars*2).fill(''),cm:'long',dr:[]});
+const newPart=(bars=4)=>({bars,mel:[],bass:[],bm:'root',ch:Array(bars*2).fill(''),cm:'long',cv:'',dr:[]});
 const newSong=(o={})=>({v:1,id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:'Yeni parça',bpm:76,num:4,den:4,root:2,scale:'dorian',swing:0,ms:'piano',cs:'piano',parts:{A:newPart()},form:[{p:'A',n:1,on:'mcbd',x:''}],vol:{m:1,c:.8,b:.9,d:.8},skip:[],updated:0,...o});
 function setBars(s,p,n){n=Math.max(1,Math.min(16,n|0));const B=barT(s),L=n*B;p.bars=n;const c=p.ch.slice(0,n*2);while(c.length<n*2)c.push('');p.ch=c;for(const k of['mel','bass'])p[k]=p[k].filter(e=>e[0]<L).map(e=>[e[0],Math.min(e[1],L-e[0]),e[2]]);p.dr=p.dr.filter(e=>e[0]<L)}
 function spans(s,p){const B=barT(s),h=half(s),L=p.bars*B,o=[];p.ch.forEach((c,i)=>{if(!c)return;const x=parse(c);if(!x)return;const t=(i>>1)*B+(i&1?h:0);if(o.length)o[o.length-1].l=t-o[o.length-1].t;o.push({t,l:L-t,c:x,i})});return o}
@@ -54,8 +54,24 @@ function voice(c,prev,keepRoot){
       alts.forEach((w,ai)=>{if(w[0]<47||w[w.length-1]>79)return;const mean=w.reduce((a,b)=>a+b)/w.length;let k=.35*Math.abs(mean-62)-(ai?1:0);if(w[1]-w[0]<3&&w[0]<60)k+=3;for(let i=1;i<w.length;i++)if(w[i]-w[i-1]===1)k+=1;
         if(prev)k+=w.reduce((a,x)=>a+Math.min(...prev.map(y=>Math.abs(x-y))),0)*.8;if(k<bc){bc=k;best=w}})}}
   return best||p.map(x=>60+x)}
+/* ---- küme sesler: akor sesleri ve yanlarındaki gerilimler yan yana, ikili aralıklarla dizilir ---- */
+function cluster(c,prev,keepRoot,s){
+  const cp=[...new Set(c.iv.map(x=>(c.root+x)%12))],sc=s?pcs(s):null,dia=!!sc&&cp.every(x=>sc.includes(x)),
+    ten=(dia?[2,5,6,9]:c.iv.includes(3)?[2,5]:[2,9]).map(x=>(c.root+x)%12).filter(x=>!cp.includes(x)&&!cp.includes((x+11)%12)&&(!dia||sc.includes(x))),
+    pool=[...cp,...ten],g=k=>{const x=c.iv.find(v=>k.includes(v));return x===undefined?-1:(c.root+x)%12},g3=g([3,4])<0?g([2,5]):g([3,4]),g7=g([10,11])<0?g([9]):g([10,11]),
+    col=c.iv.filter(x=>x>11||x===6||x===8).map(x=>(c.root+x)%12),N=[],n=Math.min(4,pool.length);for(let m=55;m<=79;m++)if(pool.includes(m%12))N.push(m);
+  let best=null,bk=-1e9;
+  const go=(w,from)=>{if(w.length<n){for(let j=from;j<N.length&&N[j]<=w[0]+8;j++)go([...w,N[j]],j+1);return}
+    const d=w.slice(1).map((x,i)=>x-w[i]),sec=d.filter(x=>x<=2).length,semi=d.filter(x=>x===1).length,ct=w.filter(x=>cp.includes(x%12)).length;
+    if(d.some(x=>x>4)||sec<Math.min(2,n-1)||ct<Math.min(2,cp.length))return;
+    let k=(w.some(x=>x%12===g3)?2.5:0)+(g7>=0&&w.some(x=>x%12===g7)?2.5:0)+(keepRoot&&w.some(x=>x%12===c.root)?1.5:0)+1.5*col.filter(x=>w.some(y=>y%12===x)).length+.7*sec+(semi===1?.5:semi>1?-.8*(semi-1):0)+.4*ct-.3*Math.abs(w.reduce((a,b)=>a+b)/n-63)-(d.some((x,i)=>x===1&&w[i]<57)?1.5:0);
+    for(let i=1;i<d.length;i++)if(d[i]===1&&d[i-1]===1)k-=3;
+    if(prev)k-=.35*w.reduce((a,x)=>a+Math.min(...prev.map(y=>Math.abs(x-y))),0);
+    if(k>bk){bk=k;best=w}};
+  for(let i=0;i<N.length&&N[i]<=71;i++)go([N[i]],i+1);
+  return best||voice(c,prev,keepRoot)}
 function comp(s,p){const o=[],B=barT(s);let pv=null;if(p.cm==='off')return o;const kr=p.bm==='off';
-  for(const x of spans(s,p)){const v=voice(x.c,pv,kr);pv=v;
+  for(const x of spans(s,p)){const v=p.cv==='cl'?cluster(x.c,pv,kr,s):voice(x.c,pv,kr);pv=v;
     if(p.cm==='long'){for(let t=x.t;t<x.t+x.l;){const e=Math.min(x.t+x.l,(Math.floor(t/B)+1)*B);v.forEach((n,i)=>o.push([t+(i?0:0),e-t,n,.5]));t=e}}
     else if(p.cm==='broken'){const st=6,seq=[...v,...v.slice(1,-1).reverse()];for(let t=x.t,i=0;t<x.t+x.l;t+=st,i++)o.push([t,Math.min(st*3,x.t+x.l-t),seq[i%seq.length],i%seq.length?.42:.52])}
     else{for(let b=Math.floor(x.t/B)*B;b<x.t+x.l;b+=B){for(const[d,l,vv]of[[0,9,.55],[s.den===8?half(s):18,8,.45]]){const t=b+d;if(t>=x.t&&t<x.t+x.l)v.forEach(n=>o.push([t,Math.min(l,x.t+x.l-t),n,vv]))}}}}
@@ -124,6 +140,54 @@ function contours(s,p,seed=0){const ev=[...p.mel].sort((a,b)=>a[0]-b[0]||b[2]-a[
       if(i===n-1&&n>1){const ok=fin==='home'?m=>m%12===s.root:m=>m%12===(s.root+7)%12||m%12===lad[home+1]%12,c=[];for(let j=Math.max(0,pv-4);j<=Math.min(lad.length-1,pv+4);j++)if(ok(lad[j]))c.push(j);if(c.length)idx=c.sort((u,v)=>Math.abs(u-idx)-Math.abs(v-idx)||u-v)[0]}
       idx=Math.max(0,Math.min(lad.length-1,idx));pv=idx;return[e[0],e[1],lad[idx]]});
     return{name,why,mel}})}
+/* ---- şaşırt: parça aynen kalır, tek bir küçük detay değişir ---- */
+const FLAT=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
+function twists(s,p,seed=0){
+  const ev=[...p.mel].sort((a,b)=>a[0]-b[0]||b[2]-a[2]).map(e=>[e[0],e[1],e[2]]),n=ev.length,B=barT(s),L=p.bars*B;if(n<3)return[];
+  const idx=ev.map((_,i)=>i),mid=idx.filter(i=>i>0&&i<n-1),cp=()=>ev.map(e=>[...e]),bar=e=>Math.floor(e[0]/B)+1,nm=m=>nn(s,m,false),okR=m=>m.every(e=>e[2]>=48&&e[2]<=96),
+    out=(m,d)=>!inSc(s,m+d)?d:!inSc(s,m-d)?-d:0,PL=pulses(s);
+  const build=v=>{const o=[],pick=a=>a.length?a[v%a.length]:undefined,add=(id,name,why,mel)=>{if(mel&&okR(mel)&&JSON.stringify(mel)!==JSON.stringify(ev))o.push({id,name,why,mel})};
+    {const i=pick(mid.filter(i=>ev[i][1]>=6).sort((a,b)=>ev[b][1]-ev[a][1]||b-a));
+      if(i!==undefined){const m=cp(),d=out(ev[i][2],v%2?1:-1);if(d){m[i][2]+=d;add('wrong','Tek yanlış nota',`${bar(ev[i])}. ölçüdeki ${nm(ev[i][2])} yarım ses ${d>0?'yukarıda':'aşağıda'} (${nm(m[i][2])}): gamın dışında tek bir nota. Gerisi aynı.`,m)}}}
+    {const bo=e=>Math.floor(e[0]/B),b=pick([...new Set(ev.map(bo))].filter(b=>ev.filter(e=>bo(e)===b).length>=2).reverse());
+      if(b!==undefined){const m=[];ev.forEach((e,i)=>{if(bo(e)!==b){m.push([...e]);return}const t=e[0]+6,nx=ev.slice(i+1).find(x=>bo(x)!==b),l=Math.min(e[1],Math.min(L,nx?nx[0]:L)-t);if(l>=3)m.push([t,l,e[2]])});
+        add('shift','Kayan vurgu',`${b+1}. ölçü bir sekizlik geç giriyor. Notalar aynı, vurgu yer değiştiriyor.`,m)}}
+    {const m=cp();m.pop();add('hang','Havada kalan cümle','Son nota yok. Cümle bitmiyor, soru gibi havada kalıyor.',m)}
+    {const i=pick([...mid].sort((a,b)=>Math.abs(a-.6*n)-Math.abs(b-.6*n)||a-b));
+      if(i!==undefined){const m=cp(),d=ev[i][2]+12<=86?12:-12;m[i][2]+=d;add('leap','Fırlayan nota',`${bar(ev[i])}. ölçüdeki ${nm(ev[i][2])} bir oktav ${d>0?'yukarıda':'aşağıda'}. Aynı nota, beklenmedik yerden.`,m)}}
+    {const lb=Math.floor(ev[n-1][0]/B);let c=idx.filter(i=>Math.floor(ev[i][0]/B)===lb);if(c.length===n||c.length<2)c=idx.slice(-Math.max(2,Math.floor(n/3)));
+      const d=v%2?-1:1,m=cp();c.forEach(i=>m[i][2]+=d);add('slip','Kayan zemin',`Son ${c.length} nota yarım ses ${d>0?'yukarıda':'aşağıda'}. Cümle bildik yoldan gidiyor, sonunda zemin kayıyor.`,m)}
+    {let c=mid.filter(i=>ev[i][0]%B===0).concat(mid.filter(i=>ev[i][0]%B!==0&&PL.includes(ev[i][0]%B)));if(!c.length)c=[...mid].sort((a,b)=>ev[b][1]-ev[a][1]||a-b);const i=pick(c);
+      if(i!==undefined){const m=cp();m.splice(i,1);add('rest','Susan nota',ev[i][0]%B===0?`${bar(ev[i])}. ölçünün başındaki nota yok: beklenen yerde sessizlik.`:`${bar(ev[i])}. ölçüdeki ${nm(ev[i][2])} yok: beklenen yerde sessizlik.`,m)}}
+    {const i=pick(idx.filter(i=>i+1<n-1&&ev[i+1][0]>ev[i][0]).sort((a,b)=>Math.abs(a-.4*n)-Math.abs(b-.4*n)||a-b));
+      if(i!==undefined){const m=cp();m[i][1]=ev[i+1][0]+ev[i+1][1]-ev[i][0];m.splice(i+1,1);add('hold','Uzayan nota',`${bar(ev[i])}. ölçüdeki ${nm(ev[i][2])} uzuyor ve sonraki notayı yutuyor: melodi bir an yerinde duruyor.`,m)}}
+    {const m=cp(),e=m[n-1],d=out(e[2],v%2?-1:1);if(d){e[2]+=d;add('end','Yan kapıdan çıkış',`Son nota ${nm(ev[n-1][2])} değil, yarım ses ${d>0?'yukarısı':'aşağısı'} (${nm(e[2])}): cümle eve yan kapıdan giriyor.`,m)}}
+    return o};
+  return turn(build,seed)}
+/* her dokunuşta sıradaki üç fikir; liste bitince aynı fikirlerin başka yerleri */
+function turn(build,seed){const K=build(0).length;if(!K)return[];const o=[];for(let j=0;j<Math.min(3,K);j++){const a=seed*3+j,A=build(Math.floor(a/K)),x=A.find(y=>y.id===build(0)[a%K].id)||build(0)[a%K];if(!o.some(y=>y.id===x.id))o.push(x)}return o}
+function chTwists(s,p,seed=0){
+  const sp=spans(s,p);if(!sp.length)return[];const SP=spell(s),sc=pcs(s),nm=m=>SP[((m%12)+12)%12],rn=m=>{m=((m%12)+12)%12;return sc.includes(m)?SP[m]:FLAT[m]},B=barT(s),
+    at=i=>(i>>1)+1+'. ölçü'+(i&1?'nün ikinci yarısında':'de'),bars=ch=>Array.from({length:p.bars},(_,i)=>ch[2*i]+(ch[2*i+1]?' | '+ch[2*i+1]:'')),
+    set=(i,sym)=>{const c=[...p.ch];c[i]=sym;return{chords:bars(c)}},sl=c=>c.sym.includes('/')?c.sym.slice(c.sym.indexOf('/')):'',later=[...sp.slice(1).reverse(),sp[0]];
+  const OPT=[[11,'maj7','büyük yedilisi'],[4,'maj7','üçlüsü'],[2,'m9','dokuzlusu'],[6,'maj7#11','artık dörtlüsü'],[10,'m7','yedilisi'],[7,'maj7','beşlisi'],[3,'m7','üçlüsü'],[5,'7sus4','dörtlüsü']],
+    FL={'':'m',m:'',maj7:'m7',m7:'maj7','7':'m7',maj9:'m9',m9:'maj9','9':'m9','6':'m6',m6:'6',add9:'madd9',madd9:'add9','69':'m69',m69:'69'};
+  const build=v=>{const o=[],pick=a=>a.length?a[v%a.length]:undefined,add=(id,name,why,d)=>{if(d)o.push({id,name,why,do:d})};
+    {const cs=sp.map(x=>{let b=null;for(const e of p.mel){const ov=Math.min(e[0]+e[1],x.t+x.l)-Math.max(e[0],x.t);if(ov>=6&&(!b||ov>b.ov))b={ov,n:e[2],x}}return b}).filter(Boolean).sort((a,b)=>(a.x.i===0)-(b.x.i===0)||b.ov-a.ov),c=pick(cs);
+      if(c){const m=c.n%12,r0=Math.floor(v/cs.length);for(let j=0;j<OPT.length;j++){const[iv,q,role]=OPT[(j+r0)%OPT.length],root=(m-iv+12)%12,y=parse(rn(root)+q);
+          if(!y||root===c.x.c.root||y.iv.every(z=>sc.includes((root+z)%12)))continue;
+          add('reh','Aynı nota, başka akor',`${at(c.x.i)} melodideki ${nm(m)} aynı kalıyor, altındaki akor ${c.x.c.sym} yerine ${y.sym}: aynı nota artık akorun ${role}.`,set(c.x.i,y.sym));break}}}
+    {const x=pick(later.filter(x=>Object.hasOwn(FL,x.c.q)));
+      if(x){const sym=x.c.rn+FL[x.c.q]+sl(x.c);add('flip','Işık değişsin',`${at(x.i)} ${x.c.sym} yerine ${sym}: kök aynı, ışık değişiyor.`,set(x.i,sym))}}
+    {const f=sp[0].c,bn=sl(f)?sl(f).slice(1):f.rn,x=['root','two','walk'].includes(p.bm)?pick(sp.slice(1).filter(x=>x.c.bass===x.c.root&&x.c.root!==f.bass)):undefined;
+      if(x){const sym=x.c.sym+'/'+bn;add('ped','Zemin kıpırdamasın',`${at(x.i)} akor değişiyor ama bas yerinden oynamıyor (${sym}): üstte hareket, altta inat.`,set(x.i,sym))}}
+    {const c=[];for(let b=1;b<p.bars;b++)if(p.ch[2*b]&&!p.ch[2*b-1]){const pr=chordAt(sp,b*B-1);if(!pr||pr.c.sym!==p.ch[2*b])c.push(b)}
+      const b=pick(c);if(b!==undefined){const ch=[...p.ch];ch[2*b-1]=ch[2*b];ch[2*b]='';add('early','Erken gelen akor',`${b+1}. ölçünün akoru yarım ölçü erken geliyor: zemin melodiden önce kayıyor.`,{chords:bars(ch)})}
+      const e=pick([...c].reverse().concat(p.ch[0]&&!p.ch[2*p.bars-1]?[0]:[]));
+      if(e!==undefined){const y=parse(p.ch[2*e]),i=e?2*e-1:2*p.bars-1,sym=y&&rn(y.root+1)+y.q;if(sym&&parse(sym))add('side','Yandan yaklaş',e?`${e+1}. ölçüye girmeden yarım ölçü ${sym}: hedefe yarım ses üstünden yaklaşıyor.`:`Son ölçünün ikinci yarısında ${sym}: başa dönerken ilk akora yarım ses üstünden yaklaşıyor.`,set(i,sym))}}
+    if(p.cv!=='cl'&&p.cm!=='off')add('cluster','Küme seslerle','Akorlar aynı, sesleri yan yana diziliyor: ikili aralıklar birbirine sürtüyor, renk bulanıyor.',{voicing:'cluster'});
+    return o};
+  return turn(build,seed)}
 /* vuruşlardan düz melodi: her nota bir sonrakine kadar, en çok iki vuruş */
 function fromTaps(s,p,on){const L=p.bars*barT(s),r=60+s.root-(s.root>8?12:0)+7,t=[...new Set(on)].filter(x=>x>=0&&x<L).sort((a,b)=>a-b);return t.map((x,i)=>[x,Math.max(3,Math.min((t[i+1]??L)-x,2*Q)),r])}
 const toDo=(s,k,mel)=>({part:k,melody:mel.map(e=>[Math.floor(e[0]/barT(s))+1,(e[0]%barT(s))/Q+1,e[1]/Q,nn(s,e[2])])});
@@ -131,7 +195,7 @@ const toDo=(s,k,mel)=>({part:k,melody:mel.map(e=>[Math.floor(e[0]/barT(s))+1,(e[
 const rnd=x=>Math.round(x*100)/100;
 function describe(s,cur){const B=barT(s);const bb=t=>[Math.floor(t/B)+1,rnd((t%B)/Q+1)];
   let o=`Ad: ${s.name}\nTon: ${spell(s)[s.root]} ${s.scale} | Tempo: ${s.bpm} | Ölçü: ${s.num}/${s.den} | ${s.swing?'swing':'düz'} çalım\nAçık bölüm: ${cur}\n`;
-  for(const[k,p]of Object.entries(s.parts)){o+=`\n[${k}] ${p.bars} ölçü\nmelodi: ${p.mel.length?JSON.stringify([...p.mel].sort((a,b)=>a[0]-b[0]).map(e=>[...bb(e[0]),rnd(e[1]/Q),nn(s,e[2])])):'yok'}\nakorlar: ${p.ch.some(Boolean)?JSON.stringify(Array.from({length:p.bars},(_,i)=>p.ch[2*i]+(p.ch[2*i+1]?' | '+p.ch[2*i+1]:''))):'yok'}\nakor çalımı: ${p.cm}; bas: ${p.bm}${p.bm==='own'?' '+JSON.stringify(p.bass.map(e=>[...bb(e[0]),rnd(e[1]/Q),nn(s,e[2])])):''}\n`;
+  for(const[k,p]of Object.entries(s.parts)){o+=`\n[${k}] ${p.bars} ölçü\nmelodi: ${p.mel.length?JSON.stringify([...p.mel].sort((a,b)=>a[0]-b[0]).map(e=>[...bb(e[0]),rnd(e[1]/Q),nn(s,e[2])])):'yok'}\nakorlar: ${p.ch.some(Boolean)?JSON.stringify(Array.from({length:p.bars},(_,i)=>p.ch[2*i]+(p.ch[2*i+1]?' | '+p.ch[2*i+1]:''))):'yok'}\nakor çalımı: ${p.cm}${p.cv==='cl'?', küme seslerle':''}; bas: ${p.bm}${p.bm==='own'?' '+JSON.stringify(p.bass.map(e=>[...bb(e[0]),rnd(e[1]/Q),nn(s,e[2])])):''}\n`;
     const g=p.dr.some(e=>e[0]%6)?(p.dr.every(e=>e[0]%4===0)?4:3):6;o+=`davul: ${p.dr.length?'(vuruş başına '+Q/g+' adım) '+DR.map(([id])=>{const h=p.dr.filter(e=>e[1]===id);if(!h.length)return'';let r='';for(let t=0;t<p.bars*B;t+=g){const x=h.find(e=>Math.abs(e[0]-t)<g/2);r+=x?(x[2]>.77?'X':x[2]<.5?'o':'x'):'.';if((t+g)%B===0)r+='|'}return id+':'+r}).filter(Boolean).join('  '):'yok'}\n`}
   for(const[k,p]of Object.entries(s.parts)){const cl=clashes(s,p);if(cl.length)o+=`\n[${k}] akorla sürtüşen uzun notalar: ${cl.map(c=>nn(s,c.n)+' ('+(Math.floor(c.t/B)+1)+'. ölçü, '+c.sym+')').join(', ')}`}
   return o+`\nTrafik: ${s.form.map(f=>f.p+(f.n>1?'×'+f.n:'')+'('+f.on+')'+(f.x?' "'+f.x+'"':'')).join(' → ')}`}
@@ -142,7 +206,7 @@ function patch(song,d,cur){const s=JSON.parse(JSON.stringify(song));if(!d||typeo
   if(d.key){const m=/^([A-G](?:b|#)?)\s*-?\s*(\S+)/.exec(String(d.key).trim()),k=m&&(SCN[m[2].toLowerCase()]||m[2].toLowerCase());if(m&&SCALES[k]){s.root=pcOf(m[1]);s.scale=k}}
   if(d.bpm)s.bpm=Math.max(30,Math.min(260,Math.round(+d.bpm)||s.bpm));if(typeof d.swing==='boolean')s.swing=d.swing?1:0;
   const ds=Array.isArray(d.parts)?d.parts:[d];
-  for(const x of ds){if(!x||typeof x!=='object'||!['bars','melody','chords','bass','comp','drums'].some(k=>x[k]!=null))continue;
+  for(const x of ds){if(!x||typeof x!=='object'||!['bars','melody','chords','bass','comp','drums','voicing'].some(k=>x[k]!=null))continue;
     const pn=String(x.part||'').trim().toUpperCase(),name=/^[A-D]$/.test(pn)?pn:cur;let p=s.parts[name];if(!p){p=s.parts[name]=newPart(Math.max(1,Math.min(16,+x.bars||s.parts[cur].bars)));if(!s.form.some(f=>f.p===name))s.form.push({p:name,n:1,on:'mcbd',x:''})}
     const B=barT(s),mel=Array.isArray(x.melody)?x.melody.map(E4):null;let ch=x.chords;if(typeof ch==='string')ch=ch.split(/[|,]/);ch=Array.isArray(ch)?ch.map(c=>Array.isArray(c)?c.join(' | '):String(c??'')):null;
     const need=Math.min(16,Math.max(+x.bars||0,...(mel?mel.map(e=>Math.floor(+e[0])||0):[0]),ch?ch.length:0));if(need>p.bars||(+x.bars&&need!==p.bars))setBars(s,p,need);const L=p.bars*B;
@@ -150,7 +214,7 @@ function patch(song,d,cur){const s=JSON.parse(JSON.stringify(song));if(!d||typeo
     if(mel){const m=notes(mel,48,96);if(!m.length&&mel.length)throw Error('melodi okunamadı');p.mel=m}
     if(ch){const c=[];for(let i=0;i<p.bars;i++){const hv=String(ch[i]??'').split('|');for(let j=0;j<2;j++){const z=(hv[j]||'').trim();if(!z||/^(%|-+|—|N\.?C\.?|x|\/+)$/i.test(z)){c.push('');continue}const y=parse(z,true);if(!y)throw Error('akor okunamadı: '+z);c.push(y.sym)}}if(!c.some(Boolean))throw Error('akor yok');p.ch=c;if(p.cm==='off')p.cm='long'}
     if(Array.isArray(x.bass)){p.bass=notes(x.bass.map(E4),28,55);p.bm='own'}else if(['root','two','pedal','walk','off'].includes(x.bass))p.bm=x.bass;
-    if(['long','broken','comp','off'].includes(x.comp))p.cm=x.comp;
+    if(['long','broken','comp','off'].includes(x.comp))p.cm=x.comp;if(['cluster','open'].includes(x.voicing))p.cv=x.voicing==='cluster'?'cl':'';
     if(x.drums&&typeof x.drums==='object'){const rows={};for(const k in x.drums){const id=DK[k.toLowerCase().replace(/[^a-z]/g,'')],v=x.drums[k];if(id)rows[id]=Array.isArray(v)?v.join('|'):String(v||'')}
       let st=+x.drums.steps;if(![1,2,3,4].includes(st)){const r=Object.values(rows).find(Boolean)||'',c=(r.includes('|')?r.split('|')[0]:r).replace(/\s/g,'').length,g=c/(B/Q);st=[1,2,3,4].includes(g)?g:2}
       const g=Q/st,o=[];for(const[id]of DR){const r=(rows[id]||'').replace(/[|\s]/g,'');if(!r)continue;for(let t=0,i=0;t<L;t+=g,i++){const c=r[i%r.length];if(c==='X')o.push([t,id,.95]);else if(c==='x')o.push([t,id,.65]);else if(c==='o'||c==='g')o.push([t,id,.35])}}if(!o.length)throw Error('davul okunamadı');p.dr=o.sort((a,b)=>a[0]-b[0])}}
@@ -182,5 +246,5 @@ function sse(){let buf='';return chunk=>{buf+=chunk;const out=[];let i;while((i=
    new: burada yok | same: aynı hali zaten burada | replace: buradaki son taşımadan beri değişmemiş, gelen daha yeni | older: buradaki değişmemiş ama gelen daha eski
    both: buradaki de değişmiş (ya da hiç taşınmamış): gelen alınır, buradaki ayrı parça olarak saklanır. Hiçbir durumda iş kaybolmaz. */
 function moveVerdict(l,s,moved){if(!l||l.del)return'new';const lu=l.updated||0,su=s.updated||0;if(lu===su)return'same';if(moved===undefined||lu!==moved)return'both';return su>lu?'replace':'older'}
-return{moveVerdict,jsonFrom,sse,mergeSongs,Q,ROOTS,SCALES,METERS,DR,parse,spell,nn,noteNum,keyName,pcs,inSc,barT,pulses,half,newPart,newSong,setBars,spans,chordAt,voice,comp,bassLine,warp,events,formSeq,cands,fit,suggest,progress,groove,describe,patch,midi,zip,pcOf,clashes,contours,fromTaps,toDo}})();
+return{moveVerdict,jsonFrom,sse,mergeSongs,Q,ROOTS,SCALES,METERS,DR,parse,spell,nn,noteNum,keyName,pcs,inSc,barT,pulses,half,newPart,newSong,setBars,spans,chordAt,voice,cluster,comp,bassLine,warp,events,formSeq,cands,fit,suggest,progress,groove,describe,patch,midi,zip,pcOf,clashes,contours,twists,chTwists,fromTaps,toDo}})();
 if(typeof module!=='undefined')module.exports=T;
