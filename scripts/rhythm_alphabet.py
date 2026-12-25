@@ -46,7 +46,7 @@ def X(i, lv, goal, title, tip, bars, letters, st=None, sub=4, bpm=60):
 CAP_SN = {"lane": "SN", "cap": T("Trampetin harfleri, vuruş başına bir. Kick her vuruşta çalar.", "De letters van de snare, één per tel. De kick speelt op elke tel.", "The snare’s letters, one per beat. The kick plays every beat.")}
 CAP_ACC = {"lane": "SN", "mode": "acc", "cap": T("Harf = aksanlar (güçlü notalar); aradaki onaltılıklar hafif çalınır. Kick her vuruşta.", "Letter = de accenten (harde noten); de zestienden ertussen speel je zacht. Kick op elke tel.", "Letter = the accents (loud notes); the sixteenths in between are played soft. Kick on every beat.")}
 CAP_FLAM = {"lane": "SN", "cap": T("Harfin her noktası bir flam. Kick her vuruşta.", "Elke stip van de letter is een flam. Kick op elke tel.", "Every dot of the letter is a flam. Kick on every beat.")}
-CAP_BD = {"lane": "BD", "cap": T("Bas davulun harfleri. Hi-hat sekizlik, trampet 2 ve 4’te.", "De letters van de bassdrum. Hi-hat in achtsten, snare op 2 en 4.", "The bass drum’s letters. Eighth-note hi-hat, snare on 2 and 4.")}
+CAP_BD = {"lane": "BD", "cap": T("Bas davulun harfleri. Ostinato: hi-hat sekizlik, trampet 2 ve 4’te.", "De letters van de bassdrum. Ostinato: hi-hat in achtsten, snare op 2 en 4.", "The bass drum’s letters. Ostinato: eighth-note hi-hat, snare on 2 and 4.")}
 CAP_HH = {"lane": "HH", "cap": T("Hi-hat’in harfleri. Kick 1 ve 3’te, trampet 2 ve 4’te.", "De letters van de hi-hat. Kick op 1 en 3, snare op 2 en 4.", "The hi-hat’s letters. Kick on 1 and 3, snare on 2 and 4.")}
 CAP_GH = {"lane": "SN", "mode": "ghost", "cap": T("Ghost notaların harfleri. 2 ve 4’te aksanlı trampet (orada P), hi-hat sekizlik, kick 1 ve 3’te.", "De letters van de ghostnoten. Op 2 en 4 de snare met accent (daar P), hi-hat in achtsten, kick op 1 en 3.", "The ghost notes’ letters. The accented snare on 2 and 4 (P there), eighth-note hi-hat, kick on 1 and 3.")}
 
@@ -63,8 +63,11 @@ E5 = [{"SN": L3[x] * 4, "BD": Q3} for x in 'QRSTUVWX'] + [{"SN": ''.join(L3[x] f
 E6 = [{"SN": ''.join('X' if c == 'x' else 'x' for c in L4[x]) * 4, "BD": Q4} for x in 'ABCDIJHM']
 E7 = [snare(list(w)) for w in ('ABCD', 'EFGH', 'IJKL', 'MNOP')]                      # the same letters, left hand leads
 E8 = [snare([x] * 4, flam=True) for x in 'ACIHEJ']
-E9 = [{"HH": HH8, "SN": BB, "BD": L4[x] + '----' + L4[x] + '----'} for x in 'IHEMNKO']
-E10 = [{"HH": L4[x] * 4, "SN": BB, "BD": B13} for x in 'AICMKNO']
+# on the kit the letters are read in sixteenths on every beat, A to P, two bars each (Alper, 25 Dec 03:13, with the
+# method's bass drum letters clip: ostinato hi-hat in eighths + snare on 2 and 4, the kick reads the alphabet)
+AP = 'ABCDEFGHIJKLMNOP'
+E9 = [{"HH": HH8, "SN": BB, "BD": L4[x] * 4} for x in AP for _ in range(2)]
+E10 = [{"HH": L4[x] * 4, "SN": BB, "BD": B13} for x in AP for _ in range(2)]
 E11 = [{"HH": HH8, "SN": L4[x].replace('x', 'g') + 'X---' + L4[x].replace('x', 'g') + 'X---', "BD": B13} for x in 'DBJGL']
 E12 = [snare([p, q, p, q]) for p, q in ('AG', 'HF', 'IJ', 'EG', 'MB', 'NC')]
 
@@ -126,16 +129,16 @@ new = [
       "Elke stip van de letter is een flam: vlak voor de hoofdslag een heel zachte voorslag met de andere hand. Op volgorde A, C, I, H, E, J. De hoofdslag volgt de telling (rechts op 1 en &, links op e en a), de voorslag is altijd de andere hand. De twee noten niet tegelijk, maar vlak na elkaar: “flam”.",
       "Every dot of the letter is a flam: a very soft grace note with the other hand just before the main stroke. In order A, C, I, H, E, J. The main stroke follows the count (right on 1 and &, left on e and a), the grace note is always the other hand. The two notes not together but just after each other: “flam”."),
     E8, CAP_FLAM, st_grid(E8)),
-  X("alfabe-kick", 4, 100, T("Set harfleri: bas davul", "Drumstelletters: bassdrum", "Kit letters: bass drum"),
-    T("Groove’da harfi kick çalar: hi-hat sekizlik, trampet 2 ve 4’te sabit; kick 1’de ve 3’te bir harf. Sırayla I (temel rock beat), H, E, M, N, K, O. Her harfi kendi başına tekrar et, sonra art arda. 16’lık kick kombinasyonları konusunda bu yerlerle kurulmuş başka groove’lar var.",
-      "In de groove speelt de kick de letter: hi-hat in achtsten, snare vast op 2 en 4; de kick speelt op 1 en 3 een letter. Op volgorde I (de basis-rockbeat), H, E, M, N, K, O. Herhaal elke letter apart, daarna achter elkaar. Het onderwerp Zestiende kickcombinaties heeft meer grooves met deze plekken.",
-      "In the groove the kick plays the letter: eighth-note hi-hat, the snare fixed on 2 and 4; the kick plays a letter on 1 and 3. In order I (the basic rock beat), H, E, M, N, K, O. Repeat each letter on its own, then in a row. The topic Sixteenth-note kick combinations has more grooves built on these spots."),
-    E9, CAP_BD),
-  X("alfabe-hh", 3, 100, T("Set harfleri: hi-hat", "Drumstelletters: hi-hat", "Kit letters: hi-hat"),
-    T("Kick 1 ve 3’te, trampet 2 ve 4’te sabit; hi-hat her vuruşta aynı harfi çalar. Sırayla A (dörtlük), I (sekizlik), C (vuruşun arası, disko), M, K, N, O (tek elle onaltılık). Hi-hat’in harfi değişince groove’un hissi değişir: aynı beat, başka kelime.",
-      "Kick op 1 en 3, snare vast op 2 en 4; de hi-hat speelt op elke tel dezelfde letter. Op volgorde A (kwarten), I (achtsten), C (tussen de tellen, disco), M, K, N, O (zestienden met één hand). Als de letter van de hi-hat verandert, verandert het gevoel: dezelfde beat, een ander woord.",
-      "Kick on 1 and 3, the snare fixed on 2 and 4; the hi-hat plays the same letter on every beat. In order A (quarters), I (eighths), C (between the beats, disco), M, K, N, O (one-handed sixteenths). When the hi-hat’s letter changes, the feel changes: the same beat, another word."),
-    E10, CAP_HH),
+  X("alfabe-kick", 4, 90, T("Set harfleri: bas davul", "Drumstelletters: bassdrum", "Kit letters: bass drum"),
+    T("Eller bir ostinato çalar ve hiç değişmez: hi-hat sekizlik, trampet 2 ve 4’te. Altta bas davul alfabeyi onaltılık okur: her vuruşta aynı harf, her harf iki ölçü, A’dan P’ye. Önce ostinatoyu oturt, sonra kick’i ekle. Vuruşun kendisinde kick olmayan harflerde (B, C, D, F, G, J, L, P) eller saati tutar, kick araya düşer: orada yavaşla. Hedef 90 BPM.",
+      "De handen spelen een ostinato dat nooit verandert: hi-hat in achtsten, snare op 2 en 4. Daaronder leest de bassdrum het alfabet in zestienden: op elke tel dezelfde letter, elke letter twee maten, van A tot P. Zet eerst het ostinato neer, voeg dan de kick toe. Bij letters zonder kick op de tel zelf (B, C, D, F, G, J, L, P) houden de handen de tijd en valt de kick ertussen: speel daar langzamer. Doel 90 BPM.",
+      "The hands play an ostinato that never changes: eighth-note hi-hat, snare on 2 and 4. Underneath, the bass drum reads the alphabet in sixteenths: the same letter on every beat, each letter for two bars, A to P. Get the ostinato steady first, then add the kick. In the letters with no kick on the beat itself (B, C, D, F, G, J, L, P) the hands keep the time and the kick falls in between: slow down there. Goal 90 BPM."),
+    E9, CAP_BD, bpm=70),
+  X("alfabe-hh", 4, 90, T("Set harfleri: hi-hat", "Drumstelletters: hi-hat", "Kit letters: hi-hat"),
+    T("Kick 1 ve 3’te, trampet 2 ve 4’te, hiç değişmez; hi-hat (sağ el) alfabeyi onaltılık okur: her vuruşta aynı harf, her harf iki ölçü, A’dan P’ye. Sağ el zamanı tutmadığı için saati kick ve trampet taşır, iç saatin güçlenir. Hedef 90 BPM.",
+      "Kick op 1 en 3, snare op 2 en 4, die veranderen nooit; de hi-hat (rechterhand) leest het alfabet in zestienden: op elke tel dezelfde letter, elke letter twee maten, van A tot P. De rechterhand houdt de tijd niet, dus dragen kick en snare de tijd: zo wordt je innerlijke klok sterker. Doel 90 BPM.",
+      "Kick on 1 and 3, snare on 2 and 4, they never change; the hi-hat (right hand) reads the alphabet in sixteenths: the same letter on every beat, each letter for two bars, A to P. The right hand isn’t keeping time, so the kick and snare carry it, and your inner clock gets stronger. Goal 90 BPM."),
+    E10, CAP_HH, bpm=70),
   X("alfabe-ghost", 5, 90, T("Set harfleri: ghost nota", "Drumstelletters: ghostnoten", "Kit letters: ghost notes"),
     T("Trampet 2 ve 4’te aksanlı; 1’de ve 3’te sol el bir harfi ghost notayla (çok hafif, baget trampetin hemen üstünden) çalar. Sırayla D, B, J, G, L. Hi-hat sekizlik ve kick 1 ve 3’te hiç değişmez. Ghost duyulmayacak kadar hafif değil ama aksanın yanında fısıltı gibi.",
       "Snare met accent op 2 en 4; op 1 en 3 speelt de linkerhand een letter als ghostnoten (heel zacht, de stok vlak boven de snare). Op volgorde D, B, J, G, L. De hi-hat in achtsten en de kick op 1 en 3 veranderen nooit. Een ghostnoot is niet onhoorbaar, maar naast het accent klinkt hij als gefluister.",
@@ -244,7 +247,7 @@ lesson = {"id": "ritim-alfabesi", "title": T("Ritim alfabesi", "Het ritmische al
       "Letters side by side make a word: one letter on 1 and 3, another on 2 and 4 (A G A G). A word can also have a different length than the beat: an accent every three sixteenths crosses the beat, becomes a different letter on every beat and comes back to 1 after three bars. From words you build sentences: grooves, fills, solos. If you can’t read a sentence, split it into letters, beat by beat.")},
     EX(E13, T("3’lü gruplama: harfler aksanları gösterir.", "Groepen van drie: de letters tonen de accenten.", "Groups of three: the letters show the accents."), CAP_ACC, st=st_grid(E13)),
     {"t": "h", "text": T("Sette", "Op het drumstel", "On the kit")},
-    EX([E9[3]], T("Harf bas davulda: kick 1’de ve 3’te M.", "De letter op de bassdrum: kick op 1 en 3 M.", "The letter on the bass drum: kick on 1 and 3 M."), CAP_BD),
+    EX([E9[2 * AP.index('M')]], T("Harf bas davulda: hi-hat ve trampet ostinatosunun altında her vuruşta M.", "De letter op de bassdrum: onder het ostinato van hi-hat en snare op elke tel M.", "The letter on the bass drum: M on every beat under the hi-hat and snare ostinato."), CAP_BD),
     {"t": "h", "text": T("Çalmaya başla", "Begin met spelen", "Start playing")},
     {"t": "songs", "items": ["alfabe-1", "alfabe-hepsi", "alfabe-aksan", "alfabe-kick", "alfabe-3lu"]},
   ]}

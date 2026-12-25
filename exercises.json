@@ -91325,24 +91325,24 @@
    "level": 4,
    "ts": "4/4",
    "sub": 4,
-   "bpm": 60,
-   "goal": 100,
+   "bpm": 70,
+   "goal": 90,
    "title": {
     "tr": "Set harfleri: bas davul",
     "nl": "Drumstelletters: bassdrum",
     "en": "Kit letters: bass drum"
    },
    "tip": {
-    "tr": "Groove’da harfi kick çalar: hi-hat sekizlik, trampet 2 ve 4’te sabit; kick 1’de ve 3’te bir harf. Sırayla I (temel rock beat), H, E, M, N, K, O. Her harfi kendi başına tekrar et, sonra art arda. 16’lık kick kombinasyonları konusunda bu yerlerle kurulmuş başka groove’lar var.",
-    "nl": "In de groove speelt de kick de letter: hi-hat in achtsten, snare vast op 2 en 4; de kick speelt op 1 en 3 een letter. Op volgorde I (de basis-rockbeat), H, E, M, N, K, O. Herhaal elke letter apart, daarna achter elkaar. Het onderwerp Zestiende kickcombinaties heeft meer grooves met deze plekken.",
-    "en": "In the groove the kick plays the letter: eighth-note hi-hat, the snare fixed on 2 and 4; the kick plays a letter on 1 and 3. In order I (the basic rock beat), H, E, M, N, K, O. Repeat each letter on its own, then in a row. The topic Sixteenth-note kick combinations has more grooves built on these spots."
+    "tr": "Eller bir ostinato çalar ve hiç değişmez: hi-hat sekizlik, trampet 2 ve 4’te. Altta bas davul alfabeyi onaltılık okur: her vuruşta aynı harf, her harf iki ölçü, A’dan P’ye. Önce ostinatoyu oturt, sonra kick’i ekle. Vuruşun kendisinde kick olmayan harflerde (B, C, D, F, G, J, L, P) eller saati tutar, kick araya düşer: orada yavaşla. Hedef 90 BPM.",
+    "nl": "De handen spelen een ostinato dat nooit verandert: hi-hat in achtsten, snare op 2 en 4. Daaronder leest de bassdrum het alfabet in zestienden: op elke tel dezelfde letter, elke letter twee maten, van A tot P. Zet eerst het ostinato neer, voeg dan de kick toe. Bij letters zonder kick op de tel zelf (B, C, D, F, G, J, L, P) houden de handen de tijd en valt de kick ertussen: speel daar langzamer. Doel 90 BPM.",
+    "en": "The hands play an ostinato that never changes: eighth-note hi-hat, snare on 2 and 4. Underneath, the bass drum reads the alphabet in sixteenths: the same letter on every beat, each letter for two bars, A to P. Get the ostinato steady first, then add the kick. In the letters with no kick on the beat itself (B, C, D, F, G, J, L, P) the hands keep the time and the kick falls in between: slow down there. Goal 90 BPM."
    },
    "letters": {
     "lane": "BD",
     "cap": {
-     "tr": "Bas davulun harfleri. Hi-hat sekizlik, trampet 2 ve 4’te.",
-     "nl": "De letters van de bassdrum. Hi-hat in achtsten, snare op 2 en 4.",
-     "en": "The bass drum’s letters. Eighth-note hi-hat, snare on 2 and 4."
+     "tr": "Bas davulun harfleri. Ostinato: hi-hat sekizlik, trampet 2 ve 4’te.",
+     "nl": "De letters van de bassdrum. Ostinato: hi-hat in achtsten, snare op 2 en 4.",
+     "en": "The bass drum’s letters. Ostinato: eighth-note hi-hat, snare on 2 and 4."
     }
    },
    "lines": [
@@ -91351,37 +91351,162 @@
       {
        "HH": "x-x-x-x-x-x-x-x-",
        "SN": "----x-------x---",
-       "BD": "x-x-----x-x-----"
+       "BD": "x---x---x---x---"
       },
       {
        "HH": "x-x-x-x-x-x-x-x-",
        "SN": "----x-------x---",
-       "BD": "x--x----x--x----"
+       "BD": "x---x---x---x---"
       },
       {
        "HH": "x-x-x-x-x-x-x-x-",
        "SN": "----x-------x---",
-       "BD": "xx------xx------"
+       "BD": "-x---x---x---x--"
       },
       {
        "HH": "x-x-x-x-x-x-x-x-",
        "SN": "----x-------x---",
-       "BD": "x-xx----x-xx----"
+       "BD": "-x---x---x---x--"
       },
       {
        "HH": "x-x-x-x-x-x-x-x-",
        "SN": "----x-------x---",
-       "BD": "xx-x----xx-x----"
+       "BD": "--x---x---x---x-"
       },
       {
        "HH": "x-x-x-x-x-x-x-x-",
        "SN": "----x-------x---",
-       "BD": "xxx-----xxx-----"
+       "BD": "--x---x---x---x-"
       },
       {
        "HH": "x-x-x-x-x-x-x-x-",
        "SN": "----x-------x---",
-       "BD": "xxxx----xxxx----"
+       "BD": "---x---x---x---x"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "---x---x---x---x"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "xx--xx--xx--xx--"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "xx--xx--xx--xx--"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "-xx--xx--xx--xx-"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "-xx--xx--xx--xx-"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "--xx--xx--xx--xx"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "--xx--xx--xx--xx"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "x--xx--xx--xx--x"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "x--xx--xx--xx--x"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "x-x-x-x-x-x-x-x-"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "x-x-x-x-x-x-x-x-"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "-x-x-x-x-x-x-x-x"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "-x-x-x-x-x-x-x-x"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "xxx-xxx-xxx-xxx-"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "xxx-xxx-xxx-xxx-"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "-xxx-xxx-xxx-xxx"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "-xxx-xxx-xxx-xxx"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "x-xxx-xxx-xxx-xx"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "x-xxx-xxx-xxx-xx"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "xx-xxx-xxx-xxx-x"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "xx-xxx-xxx-xxx-x"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "xxxxxxxxxxxxxxxx"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "xxxxxxxxxxxxxxxx"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "----------------"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "----------------"
       }
      ]
     }
@@ -91395,20 +91520,20 @@
   {
    "id": "alfabe-hh",
    "cat": "temel",
-   "level": 3,
+   "level": 4,
    "ts": "4/4",
    "sub": 4,
-   "bpm": 60,
-   "goal": 100,
+   "bpm": 70,
+   "goal": 90,
    "title": {
     "tr": "Set harfleri: hi-hat",
     "nl": "Drumstelletters: hi-hat",
     "en": "Kit letters: hi-hat"
    },
    "tip": {
-    "tr": "Kick 1 ve 3’te, trampet 2 ve 4’te sabit; hi-hat her vuruşta aynı harfi çalar. Sırayla A (dörtlük), I (sekizlik), C (vuruşun arası, disko), M, K, N, O (tek elle onaltılık). Hi-hat’in harfi değişince groove’un hissi değişir: aynı beat, başka kelime.",
-    "nl": "Kick op 1 en 3, snare vast op 2 en 4; de hi-hat speelt op elke tel dezelfde letter. Op volgorde A (kwarten), I (achtsten), C (tussen de tellen, disco), M, K, N, O (zestienden met één hand). Als de letter van de hi-hat verandert, verandert het gevoel: dezelfde beat, een ander woord.",
-    "en": "Kick on 1 and 3, the snare fixed on 2 and 4; the hi-hat plays the same letter on every beat. In order A (quarters), I (eighths), C (between the beats, disco), M, K, N, O (one-handed sixteenths). When the hi-hat’s letter changes, the feel changes: the same beat, another word."
+    "tr": "Kick 1 ve 3’te, trampet 2 ve 4’te, hiç değişmez; hi-hat (sağ el) alfabeyi onaltılık okur: her vuruşta aynı harf, her harf iki ölçü, A’dan P’ye. Sağ el zamanı tutmadığı için saati kick ve trampet taşır, iç saatin güçlenir. Hedef 90 BPM.",
+    "nl": "Kick op 1 en 3, snare op 2 en 4, die veranderen nooit; de hi-hat (rechterhand) leest het alfabet in zestienden: op elke tel dezelfde letter, elke letter twee maten, van A tot P. De rechterhand houdt de tijd niet, dus dragen kick en snare de tijd: zo wordt je innerlijke klok sterker. Doel 90 BPM.",
+    "en": "Kick on 1 and 3, snare on 2 and 4, they never change; the hi-hat (right hand) reads the alphabet in sixteenths: the same letter on every beat, each letter for two bars, A to P. The right hand isn’t keeping time, so the kick and snare carry it, and your inner clock gets stronger. Goal 90 BPM."
    },
    "letters": {
     "lane": "HH",
@@ -91427,7 +91552,17 @@
        "BD": "x-------x-------"
       },
       {
-       "HH": "x-x-x-x-x-x-x-x-",
+       "HH": "x---x---x---x---",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "-x---x---x---x--",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "-x---x---x---x--",
        "SN": "----x-------x---",
        "BD": "x-------x-------"
       },
@@ -91437,12 +91572,112 @@
        "BD": "x-------x-------"
       },
       {
-       "HH": "x-xxx-xxx-xxx-xx",
+       "HH": "--x---x---x---x-",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "---x---x---x---x",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "---x---x---x---x",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "xx--xx--xx--xx--",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "xx--xx--xx--xx--",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "-xx--xx--xx--xx-",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "-xx--xx--xx--xx-",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "--xx--xx--xx--xx",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "--xx--xx--xx--xx",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "x--xx--xx--xx--x",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "x--xx--xx--xx--x",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "x-x-x-x-x-x-x-x-",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "-x-x-x-x-x-x-x-x",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "-x-x-x-x-x-x-x-x",
        "SN": "----x-------x---",
        "BD": "x-------x-------"
       },
       {
        "HH": "xxx-xxx-xxx-xxx-",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "xxx-xxx-xxx-xxx-",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "-xxx-xxx-xxx-xxx",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "-xxx-xxx-xxx-xxx",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "x-xxx-xxx-xxx-xx",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "x-xxx-xxx-xxx-xx",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "xx-xxx-xxx-xxx-x",
        "SN": "----x-------x---",
        "BD": "x-------x-------"
       },
@@ -91453,6 +91688,21 @@
       },
       {
        "HH": "xxxxxxxxxxxxxxxx",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "xxxxxxxxxxxxxxxx",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "----------------",
+       "SN": "----x-------x---",
+       "BD": "x-------x-------"
+      },
+      {
+       "HH": "----------------",
        "SN": "----x-------x---",
        "BD": "x-------x-------"
       }

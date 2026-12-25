@@ -67,7 +67,7 @@ LV = {
     'oku-k-1': 3, 'oku-k-2': 4, 'oku-k-3': 5, 'oku-k-4': 6, 'oku-bs-1': 3, 'oku-bs-2': 5, 'oku-bs-3': 6,
     # rhythm alphabet (25 Dec)
     'alfabe-1': 2, 'alfabe-2': 2, 'alfabe-3': 3, 'alfabe-hepsi': 3, 'alfabe-triplet': 3, 'alfabe-aksan': 3, 'alfabe-kick': 4,
-    'alfabe-hh': 3, 'alfabe-ghost': 5, 'alfabe-kelime': 3, 'alfabe-3lu': 4, 'alfabe-5li': 5, 'alfabe-332': 4,
+    'alfabe-hh': 4, 'alfabe-ghost': 5, 'alfabe-kelime': 3, 'alfabe-3lu': 4, 'alfabe-5li': 5, 'alfabe-332': 4,
     'alfabe-sol': 3, 'alfabe-flam': 4, 'alfabe-7li': 5, 'alfabe-cumle': 3,
     'ritim-sec': 3,
 }

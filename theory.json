@@ -1647,9 +1647,9 @@
     {
      "t": "ex",
      "cap": {
-      "tr": "Harf bas davulda: kick 1’de ve 3’te M.",
-      "nl": "De letter op de bassdrum: kick op 1 en 3 M.",
-      "en": "The letter on the bass drum: kick on 1 and 3 M."
+      "tr": "Harf bas davulda: hi-hat ve trampet ostinatosunun altında her vuruşta M.",
+      "nl": "De letter op de bassdrum: onder het ostinato van hi-hat en snare op elke tel M.",
+      "en": "The letter on the bass drum: M on every beat under the hi-hat and snare ostinato."
      },
      "ex": {
       "ts": "4/4",
@@ -1658,9 +1658,9 @@
       "letters": {
        "lane": "BD",
        "cap": {
-        "tr": "Bas davulun harfleri. Hi-hat sekizlik, trampet 2 ve 4’te.",
-        "nl": "De letters van de bassdrum. Hi-hat in achtsten, snare op 2 en 4.",
-        "en": "The bass drum’s letters. Eighth-note hi-hat, snare on 2 and 4."
+        "tr": "Bas davulun harfleri. Ostinato: hi-hat sekizlik, trampet 2 ve 4’te.",
+        "nl": "De letters van de bassdrum. Ostinato: hi-hat in achtsten, snare op 2 en 4.",
+        "en": "The bass drum’s letters. Ostinato: eighth-note hi-hat, snare on 2 and 4."
        }
       },
       "lines": [
@@ -1669,7 +1669,7 @@
          {
           "HH": "x-x-x-x-x-x-x-x-",
           "SN": "----x-------x---",
-          "BD": "x-xx----x-xx----"
+          "BD": "x-xxx-xxx-xxx-xx"
          }
         ]
        }
