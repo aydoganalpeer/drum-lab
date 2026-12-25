@@ -1048,6 +1048,7 @@ const ITEMS=PACK.items;
 const SOLOS=PACK.solos.slice();
 if(typeof ITEMS!=='undefined')SOLOS.push(...ITEMS);
 SOLOS.forEach(d=>{d.c=d.c||'tr';d.g=d.g||'Philly Joe Jones';d.ft=d.ft||{k:[],h:[]};d.str=d.str||[]});
+const sP0=id=>{const d=SOLOS.find(x=>x.id===id);return (d&&d.p0)||100};
 const CATS=[['ph','Phrase'],['tr','Transkripsiyon'],['ok','Okuma'],['ko','Koordinasyon'],['tk','Teknik'],['rd','Rudiman'],['dr','Drill']];
 /* Ari Hoenig gruplama drill'i */
 const DRDEF={ty:'g',sub:'t',n:4,sel:[1],off:0,mode:'lap',bars:8,bpm:120,ft:'0',pl:4,pb:2,pk:1,pp:3};
@@ -1097,7 +1098,7 @@ const TR={el:null,src:null,gT:null,gL:null,gR:null,url:null,name:'',has:false,dr
 const SP={on:false,vt:false,a0:0,c0:0,r:1,i:0,k:0,loop:null,hold:0,q:[],loops:0,timer:null,cinA:-1e9,cinB:-1e9,endT:null,gN:null,gC:null,evT:[],ckT:[],lastBar:-1,raf:false,pend:null};
 const inR=(n,rs)=>(rs||[]).some(([a,b])=>n>=a&&n<=b);
 const sDef=()=>SOLOS.find(x=>x.id===sst.id)||SOLOS[0];
-const sRate=()=>clamp(sst.sp[sst.id]||100,30,120)/100;
+const sRate=()=>clamp(sst.sp[sst.id]||sP0(sst.id),30,120)/100;
 
 function buildSolo(){
  const d=sDef();sst.id=d.id;const bars=[];let tick=0,num=d.pick?0:1,curM=d.bpb||4;
@@ -1119,11 +1120,13 @@ function sBuildEvents(){
  SO.bars.forEach((bar,bi)=>{
   const B=SO.bb[bi];
   if(bar.rest){tie=false;if(d.tr&&sst.time)for(let m=0;m<bar.rest;m++)for(let j=0;j<4;j++){const b=B+m*4+j;SE.push({b,k:'tr'});if(j%2){SE.push({b,k:'fh'});SE.push({b:b+.5+(swOn?.125:0),k:'tr',soft:1})}}return}
-  if(bar.sl){tie=false;if(d.tmE&&sst.time){let p=0;d.tmE.forEach(ev=>{if(ev.n.length){let pt=p;if(swOn&&!ev.tp&&Math.abs(ev.d-12)<.01&&Math.abs(p%24-12)<.01)pt+=(d.tsw?4:3);SE.push({b:B+pt/24,ev,k:'tm'})}p+=ev.d})}return}
+  if(bar.sl)tie=false;
+  if(bar.sl&&!d.os){if(d.tmE&&sst.time){let p=0;d.tmE.forEach(ev=>{if(ev.n.length){let pt=p;if(swOn&&!ev.tp&&Math.abs(ev.d-12)<.01&&Math.abs(p%24-12)<.01)pt+=(d.tsw?4:3);SE.push({b:B+pt/24,ev,k:'tm'})}p+=ev.d})}return}
   const swing=swOn&&!inR(bar.num,d.str);let p=0;
   bar.evs.forEach((ev,ei)=>{if(ev.n.length){if(!tie){let pt=p;if(swing&&!ev.tp&&!ev.q5&&!ev.q7&&!ev.q9&&Math.abs(ev.d-12)<.01&&Math.abs(p%24-12)<.01)pt+=(d.tsw?4:3);SE.push({b:B+pt/24,ev,bi,ei,k:'n'})}tie=!!ev.ti}else tie=false;p+=ev.d});
   if(d.pm&&!bar.rest&&(bar.num-1)%d.pm===0)SE.push({b:B,k:'pm'});
-  if(d.ms&&sst.ost&&sst.ost!=='0'&&bar.len>=96){const o=sst.ost;for(let j=0;j<4;j++){if(o!=='hh'){SE.push({b:B+j,k:'tr'});if(o==='8')SE.push({b:B+j+.5,k:'tr',soft:1});if(o==='sw'&&j%2)SE.push({b:B+j+2/3,k:'tr',soft:1})}if(j%2)SE.push({b:B+j,k:'fh'})}}
+  const oo=d.os?(sst.time?d.os:''):(d.ms&&sst.ost&&sst.ost!=='0'?sst.ost:'');
+  if(oo&&bar.len>=96){const o=oo;for(let j=0;j<4;j++){if(o!=='hh'){SE.push({b:B+j,k:'tr'});if(o==='8')SE.push({b:B+j+.5,k:'tr',soft:1});if(o==='sw'&&j%2)SE.push({b:B+j+2/3,k:'tr',soft:1})}if(j%2)SE.push({b:B+j,k:'fh'})}}
   if((sst.feet||d.c==='dr')&&bar.len>=96){const bk=inR(bar.num,d.ft.k),bh=inR(bar.num,d.ft.h);for(let j=0;j<4;j++){if(bk)SE.push({b:B+j,k:'fk'});if(bh&&j%2)SE.push({b:B+j,k:'fh'})}}
  });
  SE.sort((a,b)=>a.b-b.b);SO.SE=SE;
@@ -1180,7 +1183,7 @@ function sTick(){
  let hz=sEst(now+(SP.look||.15));
  if(SP.loop&&hz>=SP.loop[1]){
   sSched(SP.loop[1]);const cb=sCtxOf(SP.loop[1]);SP.loops++;let nr=0;
-  const au=+sst.auto;if(au&&SP.loops%au===0){const cur=sst.sp[sst.id]||100,np=Math.min(120,cur+(au===4?5:2));if(np!==cur){sst.sp[sst.id]=np;nr=np/100;SP.q.push([cb,()=>{sSpUI();toast('%'+np)}]);persist()}}
+  const au=+sst.auto;if(au&&SP.loops%au===0){const cur=sst.sp[sst.id]||sP0(sst.id),np=Math.min(120,cur+(au===4?5:2));if(np!==cur){sst.sp[sst.id]=np;nr=np/100;SP.q.push([cb,()=>{sSpUI();toast('%'+np)}]);persist()}}
   SP.a0=SP.loop[0];SP.c0=cb;if(nr)SP.r=nr;sResetPtr(SP.loop[0]);SP.cinA=SP.cinB=-1e9;
   if(!SP.vt){const el=TR.el,tgt=SP.loop[0],r2=SP.r;clearTimeout(SP.pend);SP.pend=setTimeout(()=>{if(SP.on&&!SP.vt){el.currentTime=tgt;el.playbackRate=r2}},Math.max(0,(cb-now)*1000-10));SP.hold=cb+.5}
   hz=sEst(now+(SP.look||.15))}
@@ -1239,7 +1242,7 @@ function sListen(){
 }
 function sFeed(sec){if(!SP.on||!A.ctx||!SO)return;const o=SP.look;SP.look=sec;try{for(let k=0;k<4;k++)sTick()}finally{SP.look=o}SP.fed=A.ctx.currentTime+sec}
 function sHistLine(id){const m=$('oMeta');if(!m)return;m.querySelectorAll('.ohs').forEach(e=>{const b=e.previousSibling;if(b&&b.nodeName==='BR')b.remove();e.remove()});const h=sst.hist&&sst.hist[id];if(!h||!h.t)return;const dd=Math.floor((Date.now()-h.t)/864e5);m.insertAdjacentHTML('beforeend','<br><span class="ohs">Son çalışma: '+(dd<1?'bugün':dd===1?'dün':dd+' gün önce')+' · %'+h.p+' · '+h.n+' kez</span>')}
-function sHist(){if(!SO||!SP.w0)return;const ms=Date.now()-SP.w0;SP.w0=0;if(ms<20000)return;if(!sst.hist||typeof sst.hist!=='object')sst.hist={};const id=SO.d.id,h=sst.hist[id]||{n:0,m:0};sst.hist[id]={t:Date.now(),p:sst.sp[id]||100,n:(h.n||0)+1,m:Math.round((h.m||0)+ms/60000)};sst.lastId=id;persist();sHistLine(id)}
+function sHist(){if(!SO||!SP.w0)return;const ms=Date.now()-SP.w0;SP.w0=0;if(ms<20000)return;if(!sst.hist||typeof sst.hist!=='object')sst.hist={};const id=SO.d.id,h=sst.hist[id]||{n:0,m:0};sst.hist[id]={t:Date.now(),p:sst.sp[id]||sP0(id),n:(h.n||0)+1,m:Math.round((h.m||0)+ms/60000)};sst.lastId=id;persist();sHistLine(id)}
 function sStop(){
  sHist();
  if(A.ctx&&SP.gN&&(SP.fed||0)>A.ctx.currentTime+.05){const n=A.ctx.currentTime,g1=SP.gN,g2=SP.gC;[g1,g2].forEach(g=>{try{g.gain.cancelScheduledValues(n);g.gain.setTargetAtTime(0,n,.012)}catch(e){}});setTimeout(()=>{try{g1.disconnect();g2.disconnect()}catch(e){}},250);SP.gN=SP.gC=null}SP.fed=0;
@@ -1253,7 +1256,7 @@ function sSetSpeed(p){p=clamp(Math.round(p),30,120);sst.sp[sst.id]=p;
  if(SP.on&&A.ctx){const now=A.ctx.currentTime;SP.a0=sEst(now);SP.c0=now;SP.r=p/100;if(!SP.vt&&TR.el){TR.el.playbackRate=SP.r;SP.hold=now+.4}}
  else if(TR.el)TR.el.playbackRate=p/100;
  sSpUI();persist()}
-function sSpUI(){if(!SO)return;const p=sst.sp[sst.id]||100;$('oSpV').innerHTML='%'+p+' <small>'+Math.round(trackBpm()*p/100)+' bpm</small>';$('oSpR').value=String(p);Q('#oChips button').forEach(b=>b.classList.toggle('on',+b.dataset.p===p))}
+function sSpUI(){if(!SO)return;const p=sst.sp[sst.id]||sP0(sst.id);$('oSpV').innerHTML='%'+p+' <small>'+Math.round(trackBpm()*p/100)+' bpm</small>';$('oSpR').value=String(p);Q('#oChips button').forEach(b=>b.classList.toggle('on',+b.dataset.p===p))}
 
 /* hizalama */
 function sNowT(){if(SP.on&&!SP.vt&&A.ctx)return sEst(A.ctx.currentTime);return TR.el?TR.el.currentTime:0}
@@ -1362,12 +1365,12 @@ function renderSoloUI(){
  sHistLine(d.id);
  $('oNote').textContent=d.note||'';$('oNoteD').hidden=!d.note;
  const isTr=d.c==='tr';Q('#v-solo .otr').forEach(e=>e.hidden=!isTr);if(!isTr&&sst.tap==='al')sst.tap='loop';
- $('oSwW').hidden=!!d.st;$('oOstW').hidden=!d.ms;$('oFeetW').hidden=isDr||!(d.ft.k.length||d.ft.h.length);$('oTimeL').textContent=d.tm?'Boş ölçülerde (/) groove çalsın':'Kayıt yokken grup ölçülerinde ride';
+ $('oSwW').hidden=!!d.st;$('oOstW').hidden=!d.ms;$('oFeetW').hidden=isDr||!(d.ft.k.length||d.ft.h.length);$('oTimeL').textContent=d.os?'Ride ve hi-hat 2-4 çalsın (time)':d.tm?'Boş ölçülerde (/) groove çalsın':'Kayıt yokken grup ölçülerinde ride';
  $('oCr').textContent=isDr?'Kaynak: Ari Hoenig, Rhythm Training. Aksanlı notalar grubun notaları, aksansız olanlar dizdeki hafif vuruşlar. Yüksek klik her cümlenin 1. ölçüsünü gösterir.':(isTr?'Transkripsiyon: ':'Kaynak: ')+d.by+'. Anahtar: tomlar üstten aşağı: küçük tom (en üst çizgi), tom (en üst boşluk), orta tom (2. çizgi), floor tom (alttan 2. boşluk), ikinci floor tom (alttan 2. çizgi) · trampet çizgisinde üçgen cross-stick · sapta tek eğik çizgi: nota iki kez (çift vuruş) · ⊗ rimshot · trampette x cross-stick, tomlarda x kenar · hi-hat üstte (çubuk), altta (ayak) · o açık · üç çizgi roll · küçük nota flam ya da drag · yay bağ (ikinci nota çalınmaz) · / boş ölçü, zamanı tut.';
  if(sst.loop&&sst.loop[1]>=SO.bars.length)sst.loop=null;oSel=null;
  Q('#oTap button').forEach(b=>b.classList.toggle('on',b.dataset.t===sst.tap));
  ['T','L','R','N','C'].forEach(k=>{$('oV'+k).value=String(sst['v'+k]);$('oV'+k+'o').textContent=sst['v'+k]});
- $('oClick').value=sst.click;$('oAuto').value=String(sst.auto||'0');$('oPre').checked=sst.pre;$('oSw').checked=sst.sw;$('oFeet').checked=sst.feet;$('oOst').value=sst.ost||'0';$('oTime').checked=sst.time;$('oTimeW').hidden=!(d.tr||d.tm);
+ $('oClick').value=sst.click;$('oAuto').value=String(sst.auto||'0');$('oPre').checked=sst.pre;$('oSw').checked=sst.sw;$('oFeet').checked=sst.feet;$('oOst').value=sst.ost||'0';$('oTime').checked=sst.time;$('oTimeW').hidden=!(d.tr||d.tm||d.os);
  const one1=d.ft.k.length===1&&d.ft.k[0][0]===d.ft.k[0][1],fk=d.ft.k.length?'bas davul her vuruşta hafif ('+d.ft.k.map(r=>r[0]===r[1]?r[0]:r[0]+'–'+r[1]).join(', ')+(one1?'. ölçü)':'. ölçüler)'):'',fh=d.ft.h.length?'hi-hat ayak 2 ve 4\'te ('+d.ft.h.map(r=>r[0]+'–'+r[1]).join(', ')+')':'';
  $('oOptH').textContent=(fk||fh?'Ayak katmanı: '+[fk,fh].filter(Boolean).join(', ')+(d.c==='tr'?'. Notada yazmayan bu katmanı transkripsiyonun notu söylüyor. ':'. Notada yazmaz, uygulama hafifçe çalar. '):'')+'Önden 1 ölçü: kayıtla çalarken bir ölçü önceden başlar, kayıt yokken bir ölçü sayar.';
  $('oTrkP').open=sst.open!==false;if(!isTr)$('oTrkP').hidden=true;else $('oTrkP').hidden=false;
@@ -1399,8 +1402,8 @@ function bindSolo(){
  $('oDr').addEventListener('click',drClick);
  $('oLoopAll').onclick=()=>{sst.loop=null;oSel=null;sLoopApply();persist()};
  $('oGo').onclick=sGo;
- $('oM5').onclick=()=>sSetSpeed((sst.sp[sst.id]||100)-5);$('oM1').onclick=()=>sSetSpeed((sst.sp[sst.id]||100)-1);
- $('oP1').onclick=()=>sSetSpeed((sst.sp[sst.id]||100)+1);$('oP5').onclick=()=>sSetSpeed((sst.sp[sst.id]||100)+5);
+ $('oM5').onclick=()=>sSetSpeed((sst.sp[sst.id]||sP0(sst.id))-5);$('oM1').onclick=()=>sSetSpeed((sst.sp[sst.id]||sP0(sst.id))-1);
+ $('oP1').onclick=()=>sSetSpeed((sst.sp[sst.id]||sP0(sst.id))+1);$('oP5').onclick=()=>sSetSpeed((sst.sp[sst.id]||sP0(sst.id))+5);
  $('oSpR').oninput=e=>sSetSpeed(+e.target.value);
  Q('#oChips button').forEach(b=>b.onclick=()=>sSetSpeed(+b.dataset.p));
  ['T','L','R','N','C'].forEach(k=>{$('oV'+k).oninput=e=>{sst['v'+k]=+e.target.value;$('oV'+k+'o').textContent=e.target.value;sVol();persist()}});
@@ -1475,7 +1478,7 @@ function calBars(d){const out=[];
   else if(sl){const k=+(sl[1]||1);for(let j=0;j<k;j++)out.push({k:1,play:0,txt:j?'':txt})}
   else out.push({k:1,play:s?s.split(/\s+/).length:0,txt})});
  let num=d.pick?0:1;out.forEach(b=>{b.num=num;num+=b.k});return out}
-function calChunks(c){const L=SOLOS.filter(x=>x.c===c),out=[];
+function calChunks(c){const L=SOLOS.filter(x=>x.c===c&&!x.ns),out=[];
  L.forEach(d=>{
   if(c==='ph'||c==='ok'){out.push({id:d.id,a:-1,b:-1,whole:1});return}
   const B=calBars(d);
@@ -1491,7 +1494,7 @@ function calPick(list,key){if(!list.length)return null;const i=list.findIndex(x=
 function calNext(list,key){if(!list.length)return '';const i=list.findIndex(x=>ckey(x)===key);return ckey(list[(i<0?0:i+1)%list.length])}
 function calLists(){const kw=[...calChunks('ph'),...calChunks('tr')],ok=calChunks('ok'),ko=calChunks('ko');return {kw,ok,ko}}
 const sById=id=>SOLOS.find(x=>x.id===id);
-function cpct(id){const d=sById(id);return clamp(CAL.pct[id]||CDEF[d&&d.c]||70,30,120)}
+function cpct(id){const d=sById(id);return clamp(CAL.pct[id]||(d&&d.p0)||CDEF[d&&d.c]||70,30,120)}
 function calBlocks(){const {kw,ok,ko}=calLists(),M=calMins(),B=[];
  const useKo=ko.length&&(!ok.length||CAL.n%2===1),w=useKo?calPick(ko,CAL.koK):calPick(ok,CAL.okK);
  if(w)B.push({k:useKo?'ko':'ok',m:M[0],ch:w});
@@ -1578,7 +1581,7 @@ function keyBind(){addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.alt
  const fcs=document.body.classList.contains('fcs'),v=fcs?(document.body.classList.contains('fk-form')?'form':'solo'):ui.tab,k=e.key;
  const go=k===' '||k==='PageDown'||k==='k'||k==='K';
  if(v==='solo'&&SO){if(go){e.preventDefault();$('oGo').click();return}
-  if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();sSetSpeed((sst.sp[sst.id]||100)+(k==='ArrowRight'?1:-1)*(e.shiftKey?1:5));return}
+  if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();sSetSpeed((sst.sp[sst.id]||sP0(sst.id))+(k==='ArrowRight'?1:-1)*(e.shiftKey?1:5));return}
   if((k==='l'||k==='L')&&!fcs){$('oLoopAll').click();return}
   if(k==='PageUp'){e.preventDefault();if(SP.on){sStop();sBtns()}$('oGo').click();return}}
  if(v==='form'){if(go){e.preventDefault();$('fGo').click();return}if(k==='ArrowRight'||k==='ArrowLeft'){e.preventDefault();$(k==='ArrowRight'?'fP':'fM').click();return}}

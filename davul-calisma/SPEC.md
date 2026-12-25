@@ -15,7 +15,7 @@ denenir: Mac 1440×800 (2x) ve telefon 390×844 (3x). Çalınan parça 66 ölç�
 
 | # | Değişmez | Sınır (4x yavaş işlemci) | Şu an |
 |---|---|---|---|
-| 1 | Çalarken kare süresi (nota ve form) | p95 en çok 20 ms, en uzun 50 ms | p95 16,8 ms, en uzun 16,8 ms (form 50 ms) |
+| 1 | Çalarken kare süresi (nota ve form) | p95 en çok 20 ms, en uzun 50 ms (üç kare; ölçüm payı 0,5 ms) | p95 16,8 ms, en uzun 16,8 ms (form 49,9-50,1 ms) |
 | 2 | Çalarken ana iş parçacığında uzun görev | 50 ms'yi aşan yok | yok |
 | 3 | Ses zamanlaması: her vuruş ve klik önceden planlanır | en az 4 ms önce; geç ya da atlanan vuruş 0 | en az 114 ms önce, geç 0 |
 | 4 | Çalarken zoom ya da pencere/telefon döndürme | geç vuruş 0, en uzun görev 120 ms | geç 0, en uzun 76 ms |
