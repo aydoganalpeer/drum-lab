@@ -178,5 +178,9 @@ function mergeSongs(local,list){const got=[];for(const s of Array.isArray(list)?
 function jsonFrom(x){x=String(x==null?'':x).trim();const f=/```(?:json)?\s*([\s\S]*?)```/i.exec(x);if(f)x=f[1].trim();const a=x.indexOf('{'),b=x.lastIndexOf('}');if(a<0||b<=a)return undefined;try{const v=JSON.parse(x.slice(a,b+1));return v&&typeof v==='object'&&!Array.isArray(v)?v:undefined}catch(e){return undefined}}
 /* Claude API'sinin akışını (SSE) okur: parça parça gelen metni verince tamamlanan olayları döndürür; yarım kalan satır sonraki parçayı bekler. */
 function sse(){let buf='';return chunk=>{buf+=chunk;const out=[];let i;while((i=buf.indexOf('\n'))>=0){const ln=buf.slice(0,i).replace(/\r$/,'');buf=buf.slice(i+1);if(ln.slice(0,5)!=='data:')continue;try{const v=JSON.parse(ln.slice(5));if(v&&typeof v==='object')out.push(v)}catch(e){}}return out}}
-return{jsonFrom,sse,mergeSongs,Q,ROOTS,SCALES,METERS,DR,parse,spell,nn,noteNum,keyName,pcs,inSc,barT,pulses,half,newPart,newSong,setBars,spans,chordAt,voice,comp,bassLine,warp,events,formSeq,cands,fit,suggest,progress,groove,describe,patch,midi,zip,pcOf,clashes,contours,fromTaps,toDo}})();
+/* Öbür sürümden tek parça geldi; aynı parça burada da varsa ne olacak? l buradaki, s gelen, moved bu parçanın son taşındığı andaki updated değeri.
+   new: burada yok | same: aynı hali zaten burada | replace: buradaki son taşımadan beri değişmemiş, gelen daha yeni | older: buradaki değişmemiş ama gelen daha eski
+   both: buradaki de değişmiş (ya da hiç taşınmamış): gelen alınır, buradaki ayrı parça olarak saklanır. Hiçbir durumda iş kaybolmaz. */
+function moveVerdict(l,s,moved){if(!l||l.del)return'new';const lu=l.updated||0,su=s.updated||0;if(lu===su)return'same';if(moved===undefined||lu!==moved)return'both';return su>lu?'replace':'older'}
+return{moveVerdict,jsonFrom,sse,mergeSongs,Q,ROOTS,SCALES,METERS,DR,parse,spell,nn,noteNum,keyName,pcs,inSc,barT,pulses,half,newPart,newSong,setBars,spans,chordAt,voice,comp,bassLine,warp,events,formSeq,cands,fit,suggest,progress,groove,describe,patch,midi,zip,pcOf,clashes,contours,fromTaps,toDo}})();
 if(typeof module!=='undefined')module.exports=T;

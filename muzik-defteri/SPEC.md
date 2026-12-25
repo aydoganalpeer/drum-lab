@@ -32,7 +32,9 @@ Aynı dosyalar iki yerde yayınlanır. Sayfa hangisinde olduğunu kendisi anlar 
 | Ana ekran, internetsiz (D23) | yok | manifest + `sw.js` |
 | MIDI klavye (D6) | sayfaya izin verilmiyor | bilgisayarda Chrome, Edge, Firefox; iPhone'da yok |
 
-Yedek dosyası (Parçalar > Hepsini dosyaya al) iki sürümde de açılır: aynı parçanın yenisi kalır.
+Parça bir sürümden ötekine panoyla taşınır: birinde Parçalar > Bu parçayı kopyala (GitHub sürümünde Öneri > Claude'da aç da aynı şey), öbüründe
+Parçalar > Kopyalananı al. Karar `T.moveVerdict`te: buradaki hali son taşımadan beri değişmediyse gelen onun yerine geçer; iki yerde de değiştiyse
+gelen açılır, buradaki "(buradaki hali)" adıyla ayrı parça olarak saklanır. Yedek dosyası (Hepsini dosyaya al) da iki sürümde açılır: aynı parçanın yenisi kalır.
 
 ### GitHub sürümünde Claude
 Sayfa tarayıcıdan doğrudan `api.anthropic.com/v1/messages` adresine konuşur (`app.js`de `mkApi`; model ve adres `API` sabitinde). Anahtarı kullanıcı

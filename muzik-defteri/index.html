@@ -20,7 +20,9 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Hanken Grotesk",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
-button,select,input,textarea{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;min-height:44px;padding:0 14px;border-radius:10px;touch-action:manipulation;-webkit-user-select:none;user-select:none;white-space:nowrap}
+button,select,input,textarea{font:inherit;color:inherit}
+.dl textarea,.dl input[type=password]{min-height:44px;border:2px solid var(--ln);border-radius:10px;padding:8px 10px;background:var(--bg);width:100%;font-size:16px;display:block}
+a.go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}button{border:0;background:none;cursor:pointer;min-height:44px;padding:0 14px;border-radius:10px;touch-action:manipulation;-webkit-user-select:none;user-select:none;white-space:nowrap}
 :focus-visible{outline:3px solid currentColor;outline-offset:-3px}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
