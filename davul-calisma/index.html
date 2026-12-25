@@ -1358,7 +1358,7 @@ function renderSoloUI(){
  $('oSel').innerHTML=sCats.map(c=>{const L=sCatList(c),gs=[...new Set(L.map(x=>x.g))];return (gs.length>1||many)?gs.map(g=>`<optgroup label="${esc((many?cn(c)+' · ':'')+g)}">${L.filter(x=>x.g===g).map(opt).join('')}</optgroup>`).join(''):L.map(opt).join('')}).join('');
  Q('#oCat button').forEach(b=>{b.classList.toggle('on',b.dataset.c===sst.cat);b.hidden=!sCatList(b.dataset.c).length||(!!shf&&!shf.c.includes(b.dataset.c))});$('oCat').hidden=!!shf||Q('#oCat button').filter(b=>!b.hidden).length<2;if($('kbSh'))$('kbSh').textContent=(shf||(typeof shelfOf==='function'?shelfOf(sst.cat):{n:''})).n;
  buildSolo();const d=SO.d,nb=SO.bars.reduce((a,b)=>Math.max(a,b.num+(b.rest||1)-1),0);
- $('oMeta').innerHTML=isDr?esc(d.n)+' · '+esc(d.from)+' · '+nb+' ölçü · '+d.bpm+' bpm':esc(d.g+(d.c==='tr'?'':' · '+d.from))+(d.c==='tr'?' · '+esc(d.from):'')+' · '+nb+' ölçü · '+d.bpm+' bpm'+(isDr?'':(d.tr?' · 4\'lük alışveriş':'')+(d.yt?' · <a href="https://www.youtube.com/watch?v='+encodeURIComponent(d.yt)+'" target="_blank" rel="noopener">Videoyu aç</a>':''));
+ $('oMeta').innerHTML=isDr?esc(d.n)+' · '+esc(d.from)+' · '+nb+' ölçü · '+d.bpm+' bpm':esc(d.g+(d.c==='tr'?'':' · '+d.from))+(d.c==='tr'?' · '+esc(d.from):'')+' · '+nb+' ölçü · '+d.bpm+' bpm'+(isDr?'':(d.tr?' · 4\'lük alışveriş':'')+(d.yt?' · <a href="https://www.youtube.com/watch?v='+encodeURIComponent(d.yt)+(d.yts>0?'&t='+Math.round(d.yts)+'s':'')+'" target="_blank" rel="noopener">Videoyu aç</a>':''));
  sHistLine(d.id);
  $('oNote').textContent=d.note||'';$('oNoteD').hidden=!d.note;
  const isTr=d.c==='tr';Q('#v-solo .otr').forEach(e=>e.hidden=!isTr);if(!isTr&&sst.tap==='al')sst.tap='loop';
@@ -1368,8 +1368,8 @@ function renderSoloUI(){
  Q('#oTap button').forEach(b=>b.classList.toggle('on',b.dataset.t===sst.tap));
  ['T','L','R','N','C'].forEach(k=>{$('oV'+k).value=String(sst['v'+k]);$('oV'+k+'o').textContent=sst['v'+k]});
  $('oClick').value=sst.click;$('oAuto').value=String(sst.auto||'0');$('oPre').checked=sst.pre;$('oSw').checked=sst.sw;$('oFeet').checked=sst.feet;$('oOst').value=sst.ost||'0';$('oTime').checked=sst.time;$('oTimeW').hidden=!(d.tr||d.tm);
- const fk=d.ft.k.length?'bas davul her vuruşta hafif ('+d.ft.k.map(r=>r[0]+'–'+r[1]).join(', ')+'. ölçüler)':'',fh=d.ft.h.length?'hi-hat ayak 2 ve 4\'te ('+d.ft.h.map(r=>r[0]+'–'+r[1]).join(', ')+')':'';
- $('oOptH').textContent=(fk||fh?'Ayak katmanı: '+[fk,fh].filter(Boolean).join(', ')+'. Notada yazmayan bu katmanı transkripsiyonun notu söylüyor. ':'')+'Önden 1 ölçü: kayıtla çalarken bir ölçü önceden başlar, kayıt yokken bir ölçü sayar.';
+ const one1=d.ft.k.length===1&&d.ft.k[0][0]===d.ft.k[0][1],fk=d.ft.k.length?'bas davul her vuruşta hafif ('+d.ft.k.map(r=>r[0]===r[1]?r[0]:r[0]+'–'+r[1]).join(', ')+(one1?'. ölçü)':'. ölçüler)'):'',fh=d.ft.h.length?'hi-hat ayak 2 ve 4\'te ('+d.ft.h.map(r=>r[0]+'–'+r[1]).join(', ')+')':'';
+ $('oOptH').textContent=(fk||fh?'Ayak katmanı: '+[fk,fh].filter(Boolean).join(', ')+(d.c==='tr'?'. Notada yazmayan bu katmanı transkripsiyonun notu söylüyor. ':'. Notada yazmaz, uygulama hafifçe çalar. '):'')+'Önden 1 ölçü: kayıtla çalarken bir ölçü önceden başlar, kayıt yokken bir ölçü sayar.';
  $('oTrkP').open=sst.open!==false;if(!isTr)$('oTrkP').hidden=true;else $('oTrkP').hidden=false;
  sAlUI();sSpUI();sZUI();renderSoloNota();sBtns();if(typeof kitUI==='function')kitUI();
 }
