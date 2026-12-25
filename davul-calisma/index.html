@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Davul çalışma</title>
-<meta name="claude:search" content="Kişisel davul çalışma uygulaması: form üzerinde solo için program, zamanlayıcı, formu gösteren metronom, notalı egzersizler, fikir defteri ve günlük. Nota bölümünde kısa cümleler (phrase), Philly Joe Jones transkripsiyonları ve nota okuma etütleri gerçek davul sesiyle çalar; kendi kaydınla hizalanır, hız yüzde yüzde ayarlanır, kayıt, kanallar, nota sesi ve klik ayrı ayrı açılıp kısılır, ölçü aralığı döngüye alınır. Sade, açık ve koyu temalı arayüz.">
+<title>Drum Practice</title>
+<meta name="claude:search" content="Personal drum practice app: a program for soloing over the form, a timer, a metronome that shows the form, notated exercises, an idea book and a log. The notation section plays short phrases, Philly Joe Jones transcriptions and reading etudes with a real drum sound; it aligns with your own recording, the speed is set in percent, recording, channels, notation sound and click are switched and mixed separately, and a range of bars can be looped. Plain interface with light and dark themes.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#efeee9,#111111);--pan:light-dark(#fbfaf7,#1c1c1b);--ink:light-dark(#141414,#efede7);--mut:light-dark(#66645e,#9d9a91);--line:light-dark(#d8d6cf,#323230);--acc:light-dark(#d4361c,#ff5b3d);--acc2:light-dark(#f6dbd3,#3d1d16);--blue:light-dark(#2b4a68,#8db2d8)}
@@ -25,7 +25,7 @@ select,input,textarea{min-height:44px;border-radius:10px;border:1px solid var(--
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Davul çalışma">
+<meta name="apple-mobile-web-app-title" content="Drum Practice">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#efeee9">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111111">
@@ -52,7 +52,7 @@ main{max-width:760px;margin:0 auto;padding:16px}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));translate:-50% 0;z-index:9;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
 </style>
-<header class="top"><h1>Davul çalışma</h1><small id="st">Bu cihazda</small><claude-share></claude-share></header>
+<header class="top"><h1>Drum Practice</h1><small id="st">On this device</small><claude-share></claude-share></header>
 <main>
 
 <section id="v-bugun" class="view">
@@ -101,32 +101,32 @@ main{max-width:760px;margin:0 auto;padding:16px}
 .vids{display:grid;gap:2px;margin-bottom:8px}
 .vids a{display:flex;align-items:center;min-height:40px;font-weight:500}
 </style>
-<div class="wkline"><span class="kick">Hafta <span id="tW">1</span> / 8</span><span class="kick" id="tDays">Bu hafta 0 / 4 gün</span></div>
+<div class="wkline"><span class="kick">Week <span id="tW">1</span> / 8</span><span class="kick" id="tDays">This week 0 / 4 days</span></div>
 <h2 id="tPiece">C Jam Blues</h2>
-<label class="lab" for="tWant" style="margin-top:0">Bugün ne çalmak istiyorsun?</label>
-<input id="tWant" placeholder="Örn. bridge'de kaybolmadan iki chorus" autocomplete="off">
-<div class="seg" id="tMode" style="margin-top:12px"><button data-m="d30" class="on">Davullu 30</button><button data-m="d15">Davulsuz 15</button><button data-m="d5">Zor gün 5</button></div>
-<div class="ringw"><svg viewBox="0 0 220 220" aria-hidden="true"><circle id="rgT" cx="110" cy="110" r="96"/><circle id="rgP" cx="110" cy="110" r="96" stroke-dasharray="603.19" stroke-dashoffset="603.19"/></svg><div class="rc"><div id="tTime">30:00</div><div id="tBlk">Isınma</div><div id="tNext">5 dk · sonra Form</div></div></div>
+<label class="lab" for="tWant" style="margin-top:0">What do you want to play today?</label>
+<input id="tWant" placeholder="E.g. two choruses without getting lost in the bridge" autocomplete="off">
+<div class="seg" id="tMode" style="margin-top:12px"><button data-m="d30" class="on">With drums 30</button><button data-m="d15">No drums 15</button><button data-m="d5">Hard day 5</button></div>
+<div class="ringw"><svg viewBox="0 0 220 220" aria-hidden="true"><circle id="rgT" cx="110" cy="110" r="96"/><circle id="rgP" cx="110" cy="110" r="96" stroke-dasharray="603.19" stroke-dashoffset="603.19"/></svg><div class="rc"><div id="tTime">30:00</div><div id="tBlk">Warm-up</div><div id="tNext">5 min · then Form</div></div></div>
 <div class="tl" id="tTl"></div>
-<div class="ctl"><button class="pri" id="sGo">Başla</button><button id="sNext">Sonraki</button><button id="sEnd">Bitir</button></div>
+<div class="ctl"><button class="pri" id="sGo">Start</button><button id="sNext">Next</button><button id="sEnd">Finish</button></div>
 <ol class="blks" id="tBlks"></ol>
-<div class="row" style="margin-top:12px"><button id="openSave">Günlüğe yaz</button></div>
+<div class="row" style="margin-top:12px"><button id="openSave">Write to log</button></div>
 <form id="saveF" class="pnl" hidden>
-<h3>Günlüğe yaz</h3>
-<p class="hint">İyi ya da kötü değil, ne olduğunu yaz.</p>
-<label class="lab" for="fNote">Tek cümle: ne oldu?</label>
-<textarea id="fNote" rows="2" placeholder="Bridge'den sonra bir A eksik çaldım."></textarea>
+<h3>Write to log</h3>
+<p class="hint">Not good or bad: write what happened.</p>
+<label class="lab" for="fNote">One sentence: what happened?</label>
+<textarea id="fNote" rows="2" placeholder="I played one A too few after the bridge."></textarea>
 <div class="g2">
-<div><span class="lab">Kopmadan kaç chorus</span><div class="step"><button type="button" id="fChM" aria-label="Azalt">−</button><output id="fChV">0</output><button type="button" id="fChP" aria-label="Arttır">+</button></div></div>
-<div><label class="lab" for="fBest">En iyi 2 ölçü (kayıtta)</label><input id="fBest" placeholder="1:12" autocomplete="off"></div>
+<div><span class="lab">Choruses without getting lost</span><div class="step"><button type="button" id="fChM" aria-label="Decrease">−</button><output id="fChV">0</output><button type="button" id="fChP" aria-label="Increase">+</button></div></div>
+<div><label class="lab" for="fBest">Best 2 bars (on the recording)</label><input id="fBest" placeholder="1:12" autocomplete="off"></div>
 </div>
-<span class="lab">Kayıtta ne duydun?</span>
-<div class="chips" id="fDiag"><button type="button" data-d="bir">"Bir" kaydı</button><button type="button" data-d="bolum">Hangi bölümdeyim?</button><button type="button" data-d="cumle">Tek uzun cümle</button><button type="button" data-d="duz">Düz ve cansız</button><button type="button" data-d="ayni">Hep aynı fikirler</button><button type="button" data-d="yok">Kopmadı</button></div>
+<span class="lab">What did you hear on the recording?</span>
+<div class="chips" id="fDiag"><button type="button" data-d="bir">Recording the "one"</button><button type="button" data-d="bolum">Which section am I in?</button><button type="button" data-d="cumle">One long phrase</button><button type="button" data-d="duz">Flat and lifeless</button><button type="button" data-d="ayni">Always the same ideas</button><button type="button" data-d="yok">Didn't get lost</button></div>
 <p id="fRec"></p>
-<div class="row" style="margin-top:14px"><button class="pri" type="submit">Kaydet</button><button type="button" id="fRecGo" hidden>Önerilen araca git</button></div>
+<div class="row" style="margin-top:14px"><button class="pri" type="submit">Save</button><button type="button" id="fRecGo" hidden>Go to the suggested tool</button></div>
 </form>
-<h3 style="margin-top:28px;font-size:24px">8 haftalık program</h3>
-<p class="hint">Her hafta tek parça, tek form görevi, tek phrase görevi. Test olmadıysa haftayı tekrar et.</p>
+<h3 style="margin-top:28px;font-size:24px">8-week program</h3>
+<p class="hint">Each week one tune, one form task, one phrase task. If the test didn't work, repeat the week.</p>
 <div class="prog" id="pgBar"></div>
 <div id="pgList"></div>
 </section>
@@ -165,34 +165,34 @@ input[type=range]{padding:0;min-height:36px;accent-color:var(--acc);border:0;bac
 .kis{display:flex;gap:10px;align-items:center;justify-content:space-between}
 #fKis{font:700 20px/1.2 "Inter Tight",sans-serif}
 </style>
-<div class="seg" id="fKind"><button data-k="piece" class="on">Parça formu</button><button data-k="ladder">Phrase meydan okuması</button></div>
+<div class="seg" id="fKind"><button data-k="piece" class="on">Tune form</button><button data-k="ladder">Phrase challenge</button></div>
 <label class="lab" for="fPre">Form</label><select id="fPre"></select>
 <div class="ro" id="fRo">
 <div class="pos"><span class="big" id="fSec">A</span><span class="big" id="fBar">1</span><div class="side"><span id="fAlt"></span><div class="dots" id="fDots"><i></i><i></i><i></i><i></i></div></div></div>
-<p id="fInfo">Başlat'a bas: 1 ölçü giriş, sonra form.</p>
+<p id="fInfo">Press Start: 1 bar count-in, then the form.</p>
 <div class="map" id="fMap"></div>
 <p class="legend" id="fLeg"></p>
-<button class="veil" id="fVeil" type="button">Sayı gizli. Neredesin? Dokun, 2 saniye göster.</button>
+<button class="veil" id="fVeil" type="button">Count hidden. Where are you? Tap to show for 2 seconds.</button>
 </div>
 <div class="tp">
-<div class="bpm"><button id="fM" aria-label="Yavaşlat">−5</button><output id="fV">120 <small>bpm</small></output><button id="fP" aria-label="Hızlandır">+5</button><button id="fT">Tap</button></div>
+<div class="bpm"><button id="fM" aria-label="Slow down">−5</button><output id="fV">120 <small>bpm</small></output><button id="fP" aria-label="Speed up">+5</button><button id="fT">Tap</button></div>
 <input type="range" id="fR" min="40" max="320" value="120" aria-label="Tempo">
-<button class="pri go" id="fGo">Başlat</button>
+<button class="pri go" id="fGo">Start</button>
 </div>
 <div class="g2">
-<div><label class="lab" for="fClick">Klik</label><select id="fClick"><option value="all">Her vuruş</option><option value="24">2 ve 4 (hi-hat)</option><option value="bar1">Her ölçünün 1'i</option><option value="every4">4 ölçüde bir (kaçamak yok)</option><option value="sec">Yalnız bölüm başları</option><option value="none">Sessiz (yalnız ekran)</option></select></div>
-<div><label class="lab" for="fAltS">Sırayla</label><select id="fAltS"><option value="none">Kapalı</option><option value="chorus">Chorus: time, solo</option><option value="tr4">4'lük trading</option><option value="tr8">8'lik trading</option><option value="q6">Quincy: 8 chorus, 8 yol</option></select></div>
+<div><label class="lab" for="fClick">Click</label><select id="fClick"><option value="all">Every beat</option><option value="24">2 and 4 (hi-hat)</option><option value="bar1">Beat 1 of every bar</option><option value="every4">Once every 4 bars (no hiding)</option><option value="sec">Section starts only</option><option value="none">Silent (screen only)</option></select></div>
+<div><label class="lab" for="fAltS">In order</label><select id="fAltS"><option value="none">Off</option><option value="chorus">Chorus: time, solo</option><option value="tr4">Trading 4s</option><option value="tr8">Trading 8s</option><option value="q6">Quincy: 8 choruses, 8 ways</option></select></div>
 </div>
-<p class="hint" id="fQ6" hidden>Quincy Davis'in form üstünde solo yolu. Her chorus'ta melodiyi söyle ya da içinden duy: 1 melodi, 2 solistik comp, 3 benzer melodi, 4 rudiment, 5 ustaların dili, 6 net 8'lik cümleler, 7 barline üstü, 8 formun üstü ve sonda net işaret. Her forma birkaç melodi bil. Rhythm changes: Rhythm-A-Ning, Anthropology, Lester Leaps In, Moose the Mooche, The Theme. 16 + 16: There Will Never Be Another You, How High the Moon, On Green Dolphin Street, All of Me, But Not For Me. Blues: Billie's Bounce, Bag's Groove, Mr. P.C., Au Privave, Sandu.</p>
+<p class="hint" id="fQ6" hidden>Quincy Davis's way of soloing over the form. In every chorus sing the melody or hear it inside: 1 melody, 2 soloistic comping, 3 similar melody, 4 rudiments, 5 the language of the masters, 6 clear 8-bar phrases, 7 over the barline, 8 over the form with a clear signal at the end. Know a few melodies for each form. Rhythm changes: Rhythm-A-Ning, Anthropology, Lester Leaps In, Moose the Mooche, The Theme. 16 + 16: There Will Never Be Another You, How High the Moon, On Green Dolphin Street, All of Me, But Not For Me. Blues: Billie's Bounce, Bag's Groove, Mr. P.C., Au Privave, Sandu.</p>
 <div class="g2">
-<label class="ck"><input type="checkbox" id="fBell" checked> Bölüm zili</label>
-<label class="ck"><input type="checkbox" id="fMapOn" checked> Melodi haritası</label>
-<label class="ck"><input type="checkbox" id="fHide"> Sayıyı gizle</label>
+<label class="ck"><input type="checkbox" id="fBell" checked> Section bell</label>
+<label class="ck"><input type="checkbox" id="fMapOn" checked> Melody map</label>
+<label class="ck"><input type="checkbox" id="fHide"> Hide the count</label>
 </div>
 <div class="pnl">
-<div class="kis"><span class="kick">Time çalarken kısıt</span><button id="fKisN">Değiştir</button></div>
-<p id="fKis">Solistle birlikte çal</p>
-<p class="hint" id="fKisD">Bir kayda eşlik ederken ya da melodiyi söylerken, bir chorus boyunca yalnızca bu kuralla comp yap.</p>
+<div class="kis"><span class="kick">Constraint while playing time</span><button id="fKisN">Change</button></div>
+<p id="fKis">Play with the soloist</p>
+<p class="hint" id="fKisD">While playing along with a recording or singing the melody, comp for one chorus using only this rule.</p>
 </div>
 </section>
 
@@ -214,29 +214,29 @@ input[type=range]{padding:0;min-height:36px;accent-color:var(--acc);border:0;bac
 .skt button.on{background:var(--acc);border-color:var(--acc);color:#fff}
 #eHint{margin-top:10px}
 </style>
-<label class="lab" for="eSel" style="margin-top:0">Egzersiz</label>
+<label class="lab" for="eSel" style="margin-top:0">Exercise</label>
 <select id="eSel"></select>
 <div id="eOpts">
-<div class="po" data-for="421"><label class="lab" for="ePair">Fikir çifti</label><select id="ePair"></select><span class="lab">Basamak</span><div class="seg" id="eStage"><button data-s="4">4</button><button data-s="2">2</button><button data-s="1">1</button><button data-s="seq">4 → 2 → 1</button></div></div>
-<div class="po" data-for="skel"><span class="lab">İskelet</span><div class="seg" id="eSk"><button data-s="A">A</button><button data-s="B">B</button><button data-s="C">C</button><button data-s="D">D</button><button data-s="AB">A+B</button><button data-s="R">Rastgele</button></div><div id="eSkT"></div><span class="lab">Dolgu</span><div class="seg" id="eFill"><button data-f="acc">Aksan</button><button data-f="tap">Tap</button><button data-f="buzz">Buzz</button><button data-f="dbl">Double</button><button data-f="trip">Triplet</button></div><span class="lab">El</span><div class="seg" id="eHand"><button data-h="alt">Sırayla</button><button data-h="rh">Sağ el önde</button></div></div>
-<div class="po" data-for="stone"><span class="lab">Grup</span><div class="seg" id="eGrp"><button data-g="3">3'lü</button><button data-g="5">5'li</button><button data-g="7">7'li</button></div><label class="lab" for="eChain">Taşlar</label><select id="eChain"></select><span class="lab">Dolgu</span><div class="seg" id="eSf"><button data-f="acc">Aksan</button><button data-f="rll">R L L</button><button data-f="rlk">R L K</button></div><label class="ck"><input type="checkbox" id="eRes"> Sonda çözüm ölçüsü</label></div>
-<div class="po" data-for="w71"><span class="lab">Basamak</span><div class="seg" id="eW"><button data-w="7">7+1</button><button data-w="6">6+1</button><button data-w="5">5+1</button><button data-w="4">4+1</button><button data-w="3">3+1</button><button data-w="2">2+1</button><button data-w="1">1+1</button><button data-w="m">Merdiven</button></div><span class="lab">Alt bölüm</span><div class="seg" id="eWg"><button data-g="e">Sekizlik</button><button data-g="s">16'lık</button></div></div>
+<div class="po" data-for="421"><label class="lab" for="ePair">Idea pair</label><select id="ePair"></select><span class="lab">Step</span><div class="seg" id="eStage"><button data-s="4">4</button><button data-s="2">2</button><button data-s="1">1</button><button data-s="seq">4 → 2 → 1</button></div></div>
+<div class="po" data-for="skel"><span class="lab">Skeleton</span><div class="seg" id="eSk"><button data-s="A">A</button><button data-s="B">B</button><button data-s="C">C</button><button data-s="D">D</button><button data-s="AB">A+B</button><button data-s="R">Random</button></div><div id="eSkT"></div><span class="lab">Fill</span><div class="seg" id="eFill"><button data-f="acc">Accent</button><button data-f="tap">Tap</button><button data-f="buzz">Buzz</button><button data-f="dbl">Double</button><button data-f="trip">Triplet</button></div><span class="lab">Hand</span><div class="seg" id="eHand"><button data-h="alt">In order</button><button data-h="rh">Right hand lead</button></div></div>
+<div class="po" data-for="stone"><span class="lab">Group</span><div class="seg" id="eGrp"><button data-g="3">3s</button><button data-g="5">5s</button><button data-g="7">7s</button></div><label class="lab" for="eChain">Stones</label><select id="eChain"></select><span class="lab">Fill</span><div class="seg" id="eSf"><button data-f="acc">Accent</button><button data-f="rll">R L L</button><button data-f="rlk">R L K</button></div><label class="ck"><input type="checkbox" id="eRes"> Resolution bar at the end</label></div>
+<div class="po" data-for="w71"><span class="lab">Step</span><div class="seg" id="eW"><button data-w="7">7+1</button><button data-w="6">6+1</button><button data-w="5">5+1</button><button data-w="4">4+1</button><button data-w="3">3+1</button><button data-w="2">2+1</button><button data-w="1">1+1</button><button data-w="m">Ladder</button></div><span class="lab">Subdivision</span><div class="seg" id="eWg"><button data-g="e">Eighths</button><button data-g="s">16ths</button></div></div>
 </div>
-<div class="paper" id="eNota" aria-label="Nota"></div>
-<div class="lp"><span class="hint" id="eLoop">Döngü: tümü. Ölçülere dokunarak aralık seç.</span><button id="eLoopAll">Tümü</button></div>
+<div class="paper" id="eNota" aria-label="Notation"></div>
+<div class="lp"><span class="hint" id="eLoop">Loop: all. Tap bars to pick a range.</span><button id="eLoopAll">All</button></div>
 <div class="tp">
-<div class="bpm"><button id="eM" aria-label="Yavaşlat">−5</button><output id="eV">80 <small>bpm</small></output><button id="eP" aria-label="Hızlandır">+5</button><button id="eT">Tap</button></div>
+<div class="bpm"><button id="eM" aria-label="Slow down">−5</button><output id="eV">80 <small>bpm</small></output><button id="eP" aria-label="Speed up">+5</button><button id="eT">Tap</button></div>
 <input type="range" id="eR" min="30" max="300" value="80" aria-label="Tempo">
-<button class="pri go" id="eGo">Başlat</button>
+<button class="pri go" id="eGo">Start</button>
 </div>
 <div class="g2">
-<div><label class="lab" for="eClick">Klik</label><select id="eClick"><option value="none">Klik yok</option><option value="q">Dörtlük klik</option><option value="hh">2 ve 4 hi-hat</option></select></div>
-<div><label class="lab" for="eAutoN">Otomatik hızlan</label><select id="eAutoN"><option value="0">Kapalı</option><option value="2">2 döngüde +4</option><option value="4">4 döngüde +4</option><option value="8">8 döngüde +4</option></select></div>
+<div><label class="lab" for="eClick">Click</label><select id="eClick"><option value="none">No click</option><option value="q">Quarter-note click</option><option value="hh">Hi-hat on 2 and 4</option></select></div>
+<div><label class="lab" for="eAutoN">Auto speed-up</label><select id="eAutoN"><option value="0">Off</option><option value="2">+4 every 2 loops</option><option value="4">+4 every 4 loops</option><option value="8">+4 every 8 loops</option></select></div>
 </div>
 <div class="g2">
-<label class="ck"><input type="checkbox" id="eCin" checked> Giriş sayımı</label>
-<label class="ck"><input type="checkbox" id="eSw" checked> Swing sekizlik</label>
-<label class="ck"><input type="checkbox" id="eDyn" checked> 80/15/5 dinamik</label>
+<label class="ck"><input type="checkbox" id="eCin" checked> Count-in</label>
+<label class="ck"><input type="checkbox" id="eSw" checked> Swing eighths</label>
+<label class="ck"><input type="checkbox" id="eDyn" checked> 80/15/5 dynamics</label>
 </div>
 <p class="hint" id="eHint"></p>
 </section>
@@ -260,18 +260,18 @@ input[type=range]{padding:0;min-height:36px;accent-color:var(--acc);border:0;bac
 .ia{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .ia button{min-height:40px;font-size:14px}
 </style>
-<h2 style="font-size:30px">Fikir defteri</h2>
-<p class="hint" style="margin-top:6px">Sevdiğin bir phrase'i al ve üç adımda kendinin yap. "Öğrenmem lazım" ile değil, "çalmak istiyorum" ile başla.</p>
-<div class="c3"><div><b>Kopyala</b><span>Kayıttaki gibi: sticking, ses, dinamik.</span></div><div><b>Değiştir</b><span>Kısalt, uzat, tersine çevir, sete dağıt.</span></div><div><b>Bağlam</b><span>Trading'de düşünmeden çıkıyor mu?</span></div></div>
+<h2 style="font-size:30px">Idea book</h2>
+<p class="hint" style="margin-top:6px">Take a phrase you love and make it yours in three steps. Start from "I want to play this", not "I have to learn this".</p>
+<div class="c3"><div><b>Copy</b><span>As on the recording: sticking, sound, dynamics.</span></div><div><b>Change</b><span>Shorten, stretch, reverse, move it around the kit.</span></div><div><b>Context</b><span>Does it come out in trading without thinking?</span></div></div>
 <form id="iF" class="pnl">
-<h3>Yeni fikir</h3>
-<label class="lab" for="iName">Fikir</label><input id="iName" placeholder="Örn. Blade crescendo, eller ve ayaklar" autocomplete="off">
-<label class="lab" for="iSrc">Nereden</label><input id="iSrc" placeholder="Kayıt, dakika ya da video" autocomplete="off">
-<label class="lab" for="iNote">Not</label><textarea id="iNote" rows="2" placeholder="Sticking, ne hoşuna gitti"></textarea>
-<div class="row" style="margin-top:12px"><button class="pri" type="submit">Ekle</button></div>
+<h3>New idea</h3>
+<label class="lab" for="iName">Idea</label><input id="iName" placeholder="E.g. Blade crescendo, hands and feet" autocomplete="off">
+<label class="lab" for="iSrc">Where from</label><input id="iSrc" placeholder="Recording, minute or video" autocomplete="off">
+<label class="lab" for="iNote">Notes</label><textarea id="iNote" rows="2" placeholder="Sticking, what you liked"></textarea>
+<div class="row" style="margin-top:12px"><button class="pri" type="submit">Add</button></div>
 </form>
 <div id="iList"></div>
-<p class="hint" style="margin-top:14px">Akış eşiği: fikri 4'lük trading içinde önce bir kez çal, kalanını rahat olduğun şeylerle doldur. Sonra iki kez, üç kez, iki ölçü boyunca. Akışın bozulduğu basamak bugünün çalışma yeri.</p>
+<p class="hint" style="margin-top:14px">Flow threshold: inside trading 4s play the idea once, and fill the rest with things you're comfortable with. Then twice, three times, for two bars. The step where the flow breaks is today's place to work.</p>
 <style>
 .rmbar{height:8px;background:var(--pan);border-radius:4px;margin-top:10px;overflow:hidden}.rmbar i{display:block;height:100%;background:var(--acc)}
 .rmst{background:var(--pan);border-radius:14px;margin-top:8px;padding:0 12px}
@@ -292,7 +292,7 @@ input[type=range]{padding:0;min-height:36px;accent-color:var(--acc);border:0;bac
 .rmu{font-size:13px;color:var(--mut);margin:6px 0 0;line-height:1.45}.rmu b{color:var(--ink);font-weight:600;margin-right:4px}
 .rmgo{margin-top:10px;min-height:40px;font-size:14px}
 </style>
-<h3 style="margin-top:26px;font-size:22px">Yol haritası</h3><p class="hint" style="margin-top:4px">Quincy Davis'in Jazz Drummer Roadmap'i: 6 aşama, sıralı videolar. İzlediğini işaretle; başlığa dokununca video YouTube'da aranır.</p><div id="rmBox"></div>
+<h3 style="margin-top:26px;font-size:22px">Roadmap</h3><p class="hint" style="margin-top:4px">Quincy Davis's Jazz Drummer Roadmap: 6 stages, videos in order. Tick what you've watched; tap a title to search for the video on YouTube.</p><div id="rmBox"></div>
 </section>
 
 <section id="v-gunluk" class="view">
@@ -312,20 +312,20 @@ details.pnl summary{font:700 19px/1.2 "Inter Tight",sans-serif;cursor:pointer;mi
 .lg p{margin-top:4px}.lg .meta{font-size:14px;color:var(--mut)}
 .lg button{min-height:36px;padding:0 10px;font-size:13px}
 </style>
-<h2 style="font-size:30px">Günlük</h2>
-<div class="stat" style="margin-top:12px"><div><b id="gW">0</b><span>son 7 gün</span></div><div><b id="gN">0</b><span>seans</span></div><div><b id="gM">0</b><span>dakika</span></div></div>
-<span class="lab">Son 4 hafta</span>
+<h2 style="font-size:30px">Log</h2>
+<div class="stat" style="margin-top:12px"><div><b id="gW">0</b><span>last 7 days</span></div><div><b id="gN">0</b><span>sessions</span></div><div><b id="gM">0</b><span>minutes</span></div></div>
+<span class="lab">Last 4 weeks</span>
 <div class="cal" id="gCal"></div>
-<details class="pnl" id="rec"><summary>Kaydı dinle: nerede koptu?</summary>
-<p class="hint" style="margin-top:8px">Metronomla çaldığın bir kaydı aç. Formun ilk "bir"inde Başladı'ya dokun; ekran o anki ölçüyü gösterir. Duyduğun kopmada işaretle.</p>
+<details class="pnl" id="rec"><summary>Listen to a recording: where did it fall apart?</summary>
+<p class="hint" style="margin-top:8px">Open a recording you played with the metronome. Tap Started on the first "one" of the form; the screen shows the current bar. Mark the spot where you hear it fall apart.</p>
 <input type="file" id="rFile" accept="audio/*,video/*" style="margin-top:10px">
 <video id="rVid" playsinline controls></video>
 <div class="g2"><div><label class="lab" for="rForm">Form</label><select id="rForm"></select></div><div><label class="lab" for="rBpm">Tempo</label><input id="rBpm" type="number" inputmode="numeric" min="40" max="320" value="120"></div></div>
-<p id="rPos">Başlamadı</p>
-<div class="row" style="margin-top:10px"><button id="rStart">Başladı</button><button class="pri" id="rMark">Burada koptu</button></div>
+<p id="rPos">Not started</p>
+<div class="row" style="margin-top:10px"><button id="rStart">Started</button><button class="pri" id="rMark">Fell apart here</button></div>
 <p class="hint" id="rMarks" style="margin-top:8px"></p>
 </details>
-<span class="lab">Seanslar</span>
+<span class="lab">Sessions</span>
 <div id="gList"></div>
 </section>
 
@@ -373,101 +373,101 @@ body.sb .ostk{bottom:calc(118px + env(safe-area-inset-bottom))}
 .drg{margin:8px 0 6px;padding-left:20px;font-size:15px;line-height:1.45}
 .drg li{margin:4px 0}
 </style>
-<div class="seg" id="oCat" style="margin-top:0"><button type="button" data-c="ph">Phrase</button><button type="button" data-c="tr">Transkripsiyon</button><button type="button" data-c="ok">Okuma</button><button type="button" data-c="ko">Koordinasyon</button><button type="button" data-c="tk">Teknik</button><button type="button" data-c="rd">Rudiman</button><button type="button" data-c="dr">Drill</button></div>
-<select id="oSel" aria-label="Parça" style="margin-top:10px"></select>
+<div class="seg" id="oCat" style="margin-top:0"><button type="button" data-c="ph">Phrase</button><button type="button" data-c="tr">Transcription</button><button type="button" data-c="ok">Reading</button><button type="button" data-c="ko">Coordination</button><button type="button" data-c="tk">Technique</button><button type="button" data-c="rd">Rudiments</button><button type="button" data-c="dr">Drills</button></div>
+<select id="oSel" aria-label="Piece" style="margin-top:10px"></select>
 <p class="meta" id="oMeta"></p>
-<details class="oinf" id="oNoteD" hidden><summary>Not</summary><p class="meta" id="oNote"></p></details>
+<details class="oinf" id="oNoteD" hidden><summary>Notes</summary><p class="meta" id="oNote"></p></details>
 <div id="oDr" hidden>
-<details class="pnl" id="oDrG"><summary>Ari Hoenig yöntemi</summary>
+<details class="pnl" id="oDrG"><summary>Ari Hoenig's method</summary>
 <ol class="drg">
-<li>Önce alt bölümü duy: dizine sağ-sol triplet (ya da sekizlik) vur, yüksek sesle 1, 2, 3, 4 say. Her seferinde sayarak başla.</li>
-<li>Çok iyi bildiğin bir melodiyi söyle (Blue Monk, Billie's Bounce, bir blues). Her notanın hangi alt bölüme düştüğünü duy.</li>
-<li><b>Diz</b>: hepsini çal, grup notalarını vurgula. <b>Sadece grup</b>: yalnız onları çal, aradakileri içinden duymaya devam et. <b>Sessiz</b>: uygulama yalnız klik çalar, ritmi sen çalarsın.</li>
-<li>Kaydır: grubu 2. ya da 3. notadan başlat. Aynı ritim başka bir ritim gibi duyulur.</li>
-<li>Grubun içinden başka notalar seç (1+3, 1+2, 1+2+3): aynı çekirdekten yeni ritimler çıkar.</li>
-<li>Çok yavaş ve çok hızlı dene. Beyin aynı ritmi farklı tempoda başka ritim gibi algılar.</li>
-<li>Ayaklarla dörtlük tut: bir ayak, öbürü, ikisi, hiç. Sonra dizden ellere, oradan sete taşı.</li>
-<li>Hızlıda melodi yerine ölçü numaralarını say (1'den 8'e). Hep 8 ve 16 ölçülük cümlelerle düşün.</li>
-<li><b>Formda yer</b>: tek bir notanın cümlenin neresine düştüğünü hisset. 2. ölçünün 1. vuruşundaki 3. triplet, 4. ölçüdekinden farklı bir duygu verir.</li>
+<li>First hear the subdivision: tap right-left triplets (or eighths) on your knees and count 1, 2, 3, 4 out loud. Start by counting every time.</li>
+<li>Sing a melody you know very well (Blue Monk, Billie's Bounce, a blues). Hear which subdivision each note falls on.</li>
+<li><b>Knees</b>: play them all, accent the notes of the group. <b>Group only</b>: play only those, keep hearing the ones in between. <b>Silent</b>: the app plays only the click, you play the rhythm.</li>
+<li>Shift: start the group from its 2nd or 3rd note. The same rhythm sounds like a different rhythm.</li>
+<li>Pick other notes inside the group (1+3, 1+2, 1+2+3): new rhythms from the same cell.</li>
+<li>Try very slow and very fast. The brain hears the same rhythm as a different one at a different tempo.</li>
+<li>Keep quarters with the feet: one foot, the other, both, none. Then move it from the knees to the hands, and on to the kit.</li>
+<li>At fast tempos count bar numbers instead of the melody (1 to 8). Always think in 8- and 16-bar phrases.</li>
+<li><b>Place in the form</b>: feel where one single note falls in the phrase. The 3rd triplet on beat 1 of bar 2 feels different from the one in bar 4.</li>
 </ol>
-<p class="hint">Kalıplar: triplette 4'lü ve 7'li grup vuruş içinde 1-2-3 diye ilerler, 5'li ve 8'li grup 1-3-2 diye. 3'lü ve 6'lı grup hep aynı yerde kalır. Sekizlikte 6'lı grup her seferinde bir vuruş geri, 7'li bir sekizlik geri, 9'lu bir sekizlik ileri kayar.</p>
+<p class="hint">Patterns: in triplets, groups of 4 and 7 move 1-2-3 inside the beat, groups of 5 and 8 move 1-3-2. Groups of 3 and 6 always stay in the same place. In eighths a group of 6 moves back a beat each time, a group of 7 an eighth back, a group of 9 an eighth forward.</p>
 </details>
-<details class="pnl" id="oDrQ"><summary>Quincy Davis: akıllı çalışma</summary>
+<details class="pnl" id="oDrQ"><summary>Quincy Davis: smart practice</summary>
 <ol class="drg">
-<li><b>Zoru önce çalış.</b> Dikkat seansın başında en yüksek. Parçanın en zor ölçülerinden başla (örneğin 37-42), sonra baştan al.</li>
-<li><b>İşleri karıştır.</b> 25 dakika transkripsiyon, 10 dakika teknik, 10 dakika time ve feel, sonra transkripsiyona geri dön. Konu değiştirmek beyni hatırlamaya zorlar, kalıcı öğrenme bundan gelir.</li>
-<li><b>Ara ver.</b> Beyin sen çalmayı bıraktıktan sonra da öğrenmeye devam eder. Kısa ve odaklı seanslar uzun maratonlardan iyidir. Amaç dayanıklılık değil, netlik.</li>
-<li><b>Tempo merdiveni (30 dakika).</b> Walking bass ya da klikle time çal: 60, 80, 100, 120, 160, 200, 240, 280, 320 bpm, her tempoda yaklaşık 1,5-2 dakika. Ride sesi, hi-hat 2 ve 4, comping hep aynı rahatlıkta kalsın.</li>
+<li><b>Practise the hard thing first.</b> Attention is highest at the start of the session. Start from the hardest bars of the piece (say 37-42), then take it from the top.</li>
+<li><b>Mix things up.</b> 25 minutes of transcription, 10 of technique, 10 of time and feel, then back to the transcription. Switching topics forces the brain to recall, and that is where lasting learning comes from.</li>
+<li><b>Take breaks.</b> The brain keeps learning after you stop playing. Short, focused sessions beat long marathons. The goal is clarity, not endurance.</li>
+<li><b>Tempo ladder (30 minutes).</b> Play time with a walking bass or a click: 60, 80, 100, 120, 160, 200, 240, 280, 320 bpm, about 1.5-2 minutes at each tempo. Keep the ride sound, the hi-hat on 2 and 4 and the comping equally relaxed throughout.</li>
 </ol>
 </details>
-<span class="lab">Hazır örnekler</span>
+<span class="lab">Presets</span>
 <div class="ochips" id="oDrP" style="margin-top:4px"></div>
-<div class="seg" id="oDrT" style="margin-top:12px"><button type="button" data-v="g">Gruplama</button><button type="button" data-v="p">Formda yer</button></div>
-<div class="seg" id="oDrS" style="margin-top:8px"><button type="button" data-v="t">Triplet</button><button type="button" data-v="e">Sekizlik</button></div>
+<div class="seg" id="oDrT" style="margin-top:12px"><button type="button" data-v="g">Grouping</button><button type="button" data-v="p">Place in the form</button></div>
+<div class="seg" id="oDrS" style="margin-top:8px"><button type="button" data-v="t">Triplet</button><button type="button" data-v="e">Eighths</button></div>
 <div id="oDrGp">
-<span class="lab">Grup</span><div class="ochips dch" id="oDrN"></div>
-<span class="lab">Grupta çalınan notalar</span><div class="ochips dch" id="oDrSel"></div>
-<span class="lab">Kaydırma (grubun ilk notası kaçıncı alt bölümde)</span><div class="ochips dch" id="oDrO"></div>
-<span class="lab">Uzunluk</span><div class="seg" id="oDrB"><button type="button" data-v="8">8 ölçü</button><button type="button" data-v="16">16 ölçü</button></div>
+<span class="lab">Group</span><div class="ochips dch" id="oDrN"></div>
+<span class="lab">Notes played in the group</span><div class="ochips dch" id="oDrSel"></div>
+<span class="lab">Shift (which subdivision the group's first note is on)</span><div class="ochips dch" id="oDrO"></div>
+<span class="lab">Length</span><div class="seg" id="oDrB"><button type="button" data-v="8">8 bars</button><button type="button" data-v="16">16 bars</button></div>
 </div>
 <div id="oDrPp" hidden>
-<span class="lab">Cümle</span><div class="seg" id="oDrL"><button type="button" data-v="4">4 ölçü</button><button type="button" data-v="8">8 ölçü</button></div>
-<span class="lab">Ölçü</span><div class="ochips dch" id="oDrPb"></div>
-<span class="lab">Vuruş</span><div class="ochips dch" id="oDrPk"></div>
-<span class="lab">Vuruşun içinde</span><div class="ochips dch" id="oDrPp2"></div>
+<span class="lab">Phrase</span><div class="seg" id="oDrL"><button type="button" data-v="4">4 bars</button><button type="button" data-v="8">8 bars</button></div>
+<span class="lab">Bar</span><div class="ochips dch" id="oDrPb"></div>
+<span class="lab">Beat</span><div class="ochips dch" id="oDrPk"></div>
+<span class="lab">Inside the beat</span><div class="ochips dch" id="oDrPp2"></div>
 </div>
-<span class="lab">Mod</span><div class="seg" id="oDrM"><button type="button" data-v="lap">Diz</button><button type="button" data-v="clap">Sadece grup</button><button type="button" data-v="mute">Sessiz</button></div>
-<span class="lab">Ayak</span><div class="seg" id="oDrF"><button type="button" data-v="0">Yok</button><button type="button" data-v="k">Her vuruş</button><button type="button" data-v="h">2 ve 4</button></div>
-<span class="lab">Tempo</span><div class="ospd"><button type="button" id="oDrT10" aria-label="10 bpm yavaş">−10</button><button type="button" id="oDrT1" aria-label="1 bpm yavaş">−1</button><output id="oDrBpm">120</output><button type="button" id="oDrU1" aria-label="1 bpm hızlı">+1</button><button type="button" id="oDrU10" aria-label="10 bpm hızlı">+10</button></div>
+<span class="lab">Mode</span><div class="seg" id="oDrM"><button type="button" data-v="lap">Knees</button><button type="button" data-v="clap">Group only</button><button type="button" data-v="mute">Silent</button></div>
+<span class="lab">Foot</span><div class="seg" id="oDrF"><button type="button" data-v="0">None</button><button type="button" data-v="k">Every beat</button><button type="button" data-v="h">2 and 4</button></div>
+<span class="lab">Tempo</span><div class="ospd"><button type="button" id="oDrT10" aria-label="10 bpm slower">−10</button><button type="button" id="oDrT1" aria-label="1 bpm slower">−1</button><output id="oDrBpm">120</output><button type="button" id="oDrU1" aria-label="1 bpm faster">+1</button><button type="button" id="oDrU10" aria-label="10 bpm faster">+10</button></div>
 </div>
 
 <details class="pnl" id="oTrkP">
-<summary>Kayıt ve hizalama</summary>
-<p class="hint" style="margin-top:6px">Parçanın kaydını ses ya da video dosyası olarak seç (mp3, m4a, wav, mp4). Spotify ve Apple Music şarkıları dosya olarak açılmaz. Seçtiğin dosya bu cihazda saklanır.</p>
-<div class="row" style="margin-top:10px"><label class="ofile">Kayıt seç<input type="file" id="oFile" accept="audio/*,video/*,.mp3,.m4a,.aac,.wav,.mp4,.mov"></label><span class="hint" id="oTrkN" style="flex:1"></span><button type="button" id="oTrkX" hidden>Kaldır</button></div>
+<summary>Recording and alignment</summary>
+<p class="hint" style="margin-top:6px">Choose the recording of the piece as an audio or video file (mp3, m4a, wav, mp4). Spotify and Apple Music songs can't be opened as files. The file you choose is stored on this device.</p>
+<div class="row" style="margin-top:10px"><label class="ofile">Choose recording<input type="file" id="oFile" accept="audio/*,video/*,.mp3,.m4a,.aac,.wav,.mp4,.mov"></label><span class="hint" id="oTrkN" style="flex:1"></span><button type="button" id="oTrkX" hidden>Remove</button></div>
 <audio id="oAud" preload="auto" playsinline></audio>
 <div id="oTrkC" hidden>
-<div class="row" style="margin-top:10px"><button type="button" id="oLis" style="min-width:92px">Dinle</button><button type="button" id="oBk" aria-label="5 saniye geri">−5 sn</button><button type="button" id="oFw" aria-label="5 saniye ileri">+5 sn</button><span class="otm" id="oTm" style="margin-left:auto">0:00.0</span></div>
-<input type="range" id="oScr" min="0" max="1000" step="1" value="0" aria-label="Kayıtta konum">
-<span class="lab">Hizalama</span>
-<div class="seg otr" id="oTap" style="margin-top:6px"><button type="button" data-t="loop">Dokununca döngü</button><button type="button" data-t="al">Dokununca hizala</button></div>
+<div class="row" style="margin-top:10px"><button type="button" id="oLis" style="min-width:92px">Listen</button><button type="button" id="oBk" aria-label="5 seconds back">−5 s</button><button type="button" id="oFw" aria-label="5 seconds forward">+5 s</button><span class="otm" id="oTm" style="margin-left:auto">0:00.0</span></div>
+<input type="range" id="oScr" min="0" max="1000" step="1" value="0" aria-label="Position in the recording">
+<span class="lab">Alignment</span>
+<div class="seg otr" id="oTap" style="margin-top:6px"><button type="button" data-t="loop">Tap to loop</button><button type="button" data-t="al">Tap to align</button></div>
 <p class="hint" id="oAlH"></p>
-<div class="oal"><button type="button" class="pri" id="oHere">Burası</button><span class="otm" id="oAlT">Hizalanmadı</span></div>
-<div class="oal"><span class="hint">Kaydır</span><button type="button" data-sh="-0.1">−0,1</button><button type="button" data-sh="-0.01">−0,01</button><button type="button" data-sh="0.01">+0,01</button><button type="button" data-sh="0.1">+0,1</button></div>
-<div class="oal"><button type="button" id="oBeat">Ölçü başı</button><span class="hint" id="oAnN" style="flex:1"></span><button type="button" id="oAnX">Sıfırla</button></div>
+<div class="oal"><button type="button" class="pri" id="oHere">Here</button><span class="otm" id="oAlT">Not aligned</span></div>
+<div class="oal"><span class="hint">Shift</span><button type="button" data-sh="-0.1">−0,1</button><button type="button" data-sh="-0.01">−0,01</button><button type="button" data-sh="0.01">+0,01</button><button type="button" data-sh="0.1">+0,1</button></div>
+<div class="oal"><button type="button" id="oBeat">Bar start</button><span class="hint" id="oAnN" style="flex:1"></span><button type="button" id="oAnX">Reset</button></div>
 </div>
 </details>
 
-<div class="lp"><span class="hint" id="oLoop">Döngü: tümü.</span><button type="button" id="oLoopAll">Tümü</button><div class="ozm" id="oZm"><span>Nota</span><button type="button" id="oZd" aria-label="Notayı küçült">−</button><button type="button" class="ozv" id="oZv" aria-label="Nota boyutunu sıfırla">%100</button><button type="button" id="oZu" aria-label="Notayı büyüt">+</button></div></div>
-<div class="paper" id="oNota" aria-label="Nota"></div>
+<div class="lp"><span class="hint" id="oLoop">Loop: all.</span><button type="button" id="oLoopAll">All</button><div class="ozm" id="oZm"><span>Notation</span><button type="button" id="oZd" aria-label="Smaller notation">−</button><button type="button" class="ozv" id="oZv" aria-label="Reset notation size">100%</button><button type="button" id="oZu" aria-label="Larger notation">+</button></div></div>
+<div class="paper" id="oNota" aria-label="Notation"></div>
 
 <div class="ostk">
-<div class="ospd"><button type="button" id="oM5" aria-label="Yüzde 5 yavaşlat">−5</button><button type="button" id="oM1" aria-label="Yüzde 1 yavaşlat">−1</button><output id="oSpV">%100</output><button type="button" id="oP1" aria-label="Yüzde 1 hızlandır">+1</button><button type="button" id="oP5" aria-label="Yüzde 5 hızlandır">+5</button></div>
-<input type="range" id="oSpR" min="30" max="120" step="1" value="100" aria-label="Hız, yüzde">
-<div class="ogo"><button type="button" class="pri go" id="oGo">Başlat</button><span class="hint" id="oPos"></span></div>
+<div class="ospd"><button type="button" id="oM5" aria-label="5 percent slower">−5</button><button type="button" id="oM1" aria-label="1 percent slower">−1</button><output id="oSpV">100%</output><button type="button" id="oP1" aria-label="1 percent faster">+1</button><button type="button" id="oP5" aria-label="5 percent faster">+5</button></div>
+<input type="range" id="oSpR" min="30" max="120" step="1" value="100" aria-label="Speed, percent">
+<div class="ogo"><button type="button" class="pri go" id="oGo">Start</button><span class="hint" id="oPos"></span></div>
 </div>
-<div class="ochips" id="oChips"><button type="button" data-p="40">%40</button><button type="button" data-p="50">%50</button><button type="button" data-p="60">%60</button><button type="button" data-p="70">%70</button><button type="button" data-p="80">%80</button><button type="button" data-p="90">%90</button><button type="button" data-p="100">%100</button></div>
+<div class="ochips" id="oChips"><button type="button" data-p="40">40%</button><button type="button" data-p="50">50%</button><button type="button" data-p="60">60%</button><button type="button" data-p="70">70%</button><button type="button" data-p="80">80%</button><button type="button" data-p="90">90%</button><button type="button" data-p="100">100%</button></div>
 
 <div class="pnl">
-<h3>Ses</h3>
+<h3>Sound</h3>
 <div class="omx">
-<label for="oVT" class="otr">Kayıt</label><input type="range" id="oVT" class="otr" min="0" max="100" step="1"><output id="oVTo" class="otr"></output>
-<label for="oVL" class="otr">Sol kanal</label><input type="range" id="oVL" class="otr" min="0" max="100" step="1"><output id="oVLo" class="otr"></output>
-<label for="oVR" class="otr">Sağ kanal</label><input type="range" id="oVR" class="otr" min="0" max="100" step="1"><output id="oVRo" class="otr"></output>
-<label for="oVN">Nota sesi</label><input type="range" id="oVN" min="0" max="100" step="1"><output id="oVNo"></output>
-<label for="oVC">Klik</label><input type="range" id="oVC" min="0" max="100" step="1"><output id="oVCo"></output>
+<label for="oVT" class="otr">Recording</label><input type="range" id="oVT" class="otr" min="0" max="100" step="1"><output id="oVTo" class="otr"></output>
+<label for="oVL" class="otr">Left channel</label><input type="range" id="oVL" class="otr" min="0" max="100" step="1"><output id="oVLo" class="otr"></output>
+<label for="oVR" class="otr">Right channel</label><input type="range" id="oVR" class="otr" min="0" max="100" step="1"><output id="oVRo" class="otr"></output>
+<label for="oVN">Notation sound</label><input type="range" id="oVN" min="0" max="100" step="1"><output id="oVNo"></output>
+<label for="oVC">Click</label><input type="range" id="oVC" min="0" max="100" step="1"><output id="oVCo"></output>
 </div>
-<p class="hint otr" style="margin-top:8px">O yılların stereo caz kayıtlarında davul çoğu zaman tek kanalda durur. Kulaklıkla dinle, davulun olduğu kanalı kıs; nota sesini açarsan davul partisini uygulama çalar.</p>
+<p class="hint otr" style="margin-top:8px">On stereo jazz recordings from those years the drums often sit in one channel. Listen on headphones and turn down the channel with the drums; if you turn up the notation sound, the app plays the drum part.</p>
 <div class="g2">
-<div><label class="lab" for="oClick">Klik</label><select id="oClick"><option value="hh">2 ve 4 hi-hat</option><option value="q">Dörtlük klik</option><option value="none">Klik yok</option></select></div>
-<div><label class="lab" for="oAuto">Otomatik hızlan</label><select id="oAuto"><option value="0">Kapalı</option><option value="1">Her döngüde +%2</option><option value="2">2 döngüde +%2</option><option value="4">4 döngüde +%5</option></select></div>
-<div id="oOstW" hidden><label class="lab" for="oOst">Ostinato</label><select id="oOst"><option value="0">Yok</option><option value="hh">Hi-hat ayak 2 ve 4</option><option value="q">Ride dörtlük + hi-hat 2-4</option><option value="8">Ride sekizlik + hi-hat 2-4</option><option value="sw">Swing ride + hi-hat 2-4</option></select></div>
+<div><label class="lab" for="oClick">Click</label><select id="oClick"><option value="hh">Hi-hat on 2 and 4</option><option value="q">Quarter-note click</option><option value="none">No click</option></select></div>
+<div><label class="lab" for="oAuto">Auto speed-up</label><select id="oAuto"><option value="0">Off</option><option value="1">+2% every loop</option><option value="2">+2% every 2 loops</option><option value="4">+5% every 4 loops</option></select></div>
+<div id="oOstW" hidden><label class="lab" for="oOst">Ostinato</label><select id="oOst"><option value="0">None</option><option value="hh">Hi-hat foot on 2 and 4</option><option value="q">Ride quarters + hi-hat 2-4</option><option value="8">Ride eighths + hi-hat 2-4</option><option value="sw">Swing ride + hi-hat 2-4</option></select></div>
 </div>
 <div class="g2">
-<label class="ck"><input type="checkbox" id="oPre"> Önden 1 ölçü</label>
-<label class="ck" id="oSwW"><input type="checkbox" id="oSw"> Swing sekizlik</label>
-<label class="ck" id="oFeetW"><input type="checkbox" id="oFeet"> Ayak katmanı</label>
-<label class="ck" id="oTimeW"><input type="checkbox" id="oTime"> <span id="oTimeL">Kayıt yokken grup ölçülerinde ride</span></label>
+<label class="ck"><input type="checkbox" id="oPre"> 1 bar lead-in</label>
+<label class="ck" id="oSwW"><input type="checkbox" id="oSw"> Swing eighths</label>
+<label class="ck" id="oFeetW"><input type="checkbox" id="oFeet"> Feet layer</label>
+<label class="ck" id="oTimeW"><input type="checkbox" id="oTime"> <span id="oTimeL">Ride in the band's bars when there is no recording</span></label>
 </div>
 <p class="hint" id="oOptH"></p>
 <p class="hint" id="kitSt"></p>
@@ -537,29 +537,29 @@ body.fcs.fk-form #fLeg,body.fcs.fk-form #fVeil,body.fcs.fk-form #fR,body.fcs.fk-
 body.fcs.fk-form .bpm{grid-template-columns:52px minmax(0,1fr) 52px}
 body.fcs .kbk{display:none!important}
 </style>
-<div class="cTop"><h2>Çalış</h2><div class="seg" id="cMin"><button type="button" data-m="30">30 dk</button><button type="button" data-m="20">20 dk</button></div></div>
+<div class="cTop"><h2>Practice</h2><div class="seg" id="cMin"><button type="button" data-m="30">30 min</button><button type="button" data-m="20">20 min</button></div></div>
 <p class="cSub" id="cSub"></p>
 <ol class="cBl" id="cBl"></ol>
-<button type="button" class="pri go" id="cGo">Başla</button>
-<p class="hint" id="cEmpty" hidden>Çalışma içeriği yüklenmemiş. Kütüphane'de Nota içeriğini (paketi) yükle, sonra buraya dön.</p>
+<button type="button" class="pri go" id="cGo">Start</button>
+<p class="hint" id="cEmpty" hidden>No practice content loaded. Load the notation content (the pack) in the Library, then come back here.</p>
 <div class="cEnd" id="cEnd" hidden>
-<h3>Nasıldı?</h3>
+<h3>How was it?</h3>
 <p class="hint" id="cEndS" style="margin-top:4px"></p>
-<div class="cRt" id="cRt"><button type="button" data-r="zor">Zor</button><button type="button" data-r="iyi">İyi</button><button type="button" data-r="kolay">Kolay</button></div>
-<textarea id="cNote" placeholder="Not (isteğe bağlı)"></textarea>
-<button type="button" class="pri" id="cSave" disabled>Kaydet</button>
+<div class="cRt" id="cRt"><button type="button" data-r="zor">Hard</button><button type="button" data-r="iyi">Good</button><button type="button" data-r="kolay">Easy</button></div>
+<textarea id="cNote" placeholder="Note (optional)"></textarea>
+<button type="button" class="pri" id="cSave" disabled>Save</button>
 </div>
 <p class="cMsg" id="cMsg" hidden></p>
 </section>
 <section id="v-kut" class="view">
-<h2>Kütüphane</h2>
-<p class="cSub">Bütün notalar ve araçlar. Seans dışında serbest çalışmak için.</p>
+<h2>Library</h2>
+<p class="cSub">All the notation and tools. For free practice outside a session.</p>
 <style>.pkb{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px}.pkb p{margin:0;font-size:15px;line-height:1.4}.pkb .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pkb.on{padding:8px 12px}.pkb.on p{font-size:14px;color:var(--mut)}.pkb.on .row{margin-top:6px}.pkb.on button{min-height:36px;font-size:14px}</style><div id="pkBox" class="pkb" style="margin-top:14px"></div>
 <ul class="kList" id="kList"></ul>
-<p class="ksc">Klavye ve ayak pedalı: boşluk ya da PageDown başlat/durdur · PageUp baştan · ← → hız ±5 (Shift ile ±1) · + − nota boyutu · L döngüyü kapat · seansta N sonraki blok.</p>
+<p class="ksc">Keyboard and foot pedal: space or PageDown start/stop · PageUp from the top · ← → speed ±5 (±1 with Shift) · + − notation size · L loop off · N next block in a session.</p>
 </section>
 <div id="cHead"><span class="kick" id="chK"></span><h3 id="chT"></h3><p id="chD"></p></div>
-<div id="cBar"><div class="pb"><i id="cbP"></i></div><div class="row"><div><span id="cbN"></span><span id="cbT">0:00</span></div><button type="button" id="cbPause">Dur</button><button type="button" id="cbNext">Sonraki</button><button type="button" id="cbEnd">Bitir</button></div></div>
+<div id="cBar"><div class="pb"><i id="cbP"></i></div><div class="row"><div><span id="cbN"></span><span id="cbT">0:00</span></div><button type="button" id="cbPause">Pause</button><button type="button" id="cbNext">Next</button><button type="button" id="cbEnd">Finish</button></div></div>
 
 </main>
 <style>
@@ -572,7 +572,7 @@ body.fcs .kbk{display:none!important}
 .sbar .sbp i{display:block;height:100%;background:var(--acc);width:0}
 </style>
 <button class="sbar" id="sBar" type="button" hidden><span id="sBarT">Form · 7:32</span><span class="sbp"><i id="sBarP"></i></span></button>
-<nav class="tabs" id="tabs"><a href="#calis" data-v="calis">Çalış</a><a href="#kut" data-v="kut">Kütüphane</a></nav>
+<nav class="tabs" id="tabs"><a href="#calis" data-v="calis">Practice</a><a href="#kut" data-v="kut">Library</a></nav>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.3/build/cjs/vexflow.js" defer></script>
@@ -593,66 +593,66 @@ const TPB=24;
 
 /* ---------- veri ---------- */
 const FORMS={
- blues:{n:'Blues · 12 ölçü (C Jam Blues)',bpm:120,sec:[['',4],['',4,null,1],['',4,null,1]],land:[1,5,11]},
- aaba:{n:'AABA · 32 ölçü (Oleo)',bpm:150,sec:[['A',8],['A',8],['B',8],['A',8]]},
+ blues:{n:'Blues · 12 bars (C Jam Blues)',bpm:120,sec:[['',4],['',4,null,1],['',4,null,1]],land:[1,5,11]},
+ aaba:{n:'AABA · 32 bars (Oleo)',bpm:150,sec:[['A',8],['A',8],['B',8],['A',8]]},
  twnbay:{n:'There Will Never Be Another You',bpm:140,sec:[['A',8,'11001100'],['B',8,'11111100'],['A',8,'11001100'],['C',8,'11111110']]},
  juicy:{n:'Juicy Lucy',bpm:150,sec:[['A',8,'10101111'],['A',8,'10101110'],['B',8,'11111110'],['A',8,'10101110']]},
  joy:{n:'Joy Spring',bpm:140,sec:[['A',8,'1h1h11h1'],['B',8,'1h1h11h1'],['C',8,'1h1h1111'],['A',8,'1h1h11h1']]},
- serenity:{n:'Serenity · 14 ölçü',bpm:130,sec:[['',14,'11111100111100']],hits:[9,10,14]},
+ serenity:{n:'Serenity · 14 bars',bpm:130,sec:[['',14,'11111100111100']],hits:[9,10,14]},
  stable:{n:'Stablemates · 14 + 8 + 14',bpm:160,sec:[['A',14],['B',8],['A',14]]}
 };
 const LADDER={
  l1111:{n:'1 + 1 + 1 + 1',p:[1,1,1,1]},l22:{n:'2 + 2',p:[2,2]},l211:{n:'2 + 1 + 1',p:[2,1,1]},l112:{n:'1 + 1 + 2',p:[1,1,2]},l121:{n:'1 + 2 + 1',p:[1,2,1]},
- l4:{n:'4',p:[4]},l4x4:{n:'4 × 4 · 16 ölçü',p:[4,4,4,4]},l8x4:{n:'8 × 4 · 32 ölçü (1, 2, 3, 4 diye say)',p:[8,8,8,8]}
+ l4:{n:'4',p:[4]},l4x4:{n:'4 × 4 · 16 bars',p:[4,4,4,4]},l8x4:{n:'8 × 4 · 32 bars (count 1, 2, 3, 4)',p:[8,8,8,8]}
 };
 const KIS=[
- ['Solistle birlikte çal','Solistin phrase\'lerini yakalamaya çalış, onunla aynı yerde nefes al.'],
- ['Solistin boşluklarında çal','O konuşurken sus ya da yalnız time, o susunca sen konuş.'],
- ['Olabildiğince sade, destekleyici','Ride ve 2-4 hi-hat, arada çok az nota.'],
- ['Olabildiğince karmaşık','Karmaşık ama time bozulmadan. Tutabildiğin yere kadar.'],
- ['Elvin gibi','Triplet akışı, eller ve ayaklar birbirine karışsın.'],
- ['Yalnız trampet ve kick','Comp sadece bu ikisiyle, sohbet gibi.'],
- ['Her 8 ölçüde bir küçük işaret','Bölüm sonlarını comp ile belli et, başka fill yok.']
+ ['Play with the soloist','Try to catch the soloist\'s phrases, breathe where they breathe.'],
+ ['Play in the soloist\'s gaps','Stay quiet or just play time while they talk; when they stop, you talk.'],
+ ['As simple and supportive as possible','Ride and hi-hat on 2-4, very few notes in between.'],
+ ['As complex as possible','Complex, but without the time falling apart. As far as you can hold it.'],
+ ['Like Elvin','Triplet flow, hands and feet blending into each other.'],
+ ['Snare and kick only','Comp with just these two, like a conversation.'],
+ ['A small signal every 8 bars','Mark the ends of sections with your comping, no other fills.']
 ];
 const V=(n,id,t)=>[n,id,t];
 const WEEKS=[
- {piece:'C Jam Blues',form:'Melodiyi sesli söyle: 1 chorus time, 1 chorus solo.',phrase:"1 ve 2 ölçülük phrase'leri mırıldan, sonra çal.",test:'3 chorus solo, melodi hiç susmadan.',ft:{v:'form',kind:'piece',key:'blues',alt:'chorus',click:'all',map:1},pt:{v:'form',kind:'ladder',key:'l22',click:'all',alt:'none'},vids:[V('Melodiyi soloda sürdürmek','b_rP2aqbyZU',453),V('Groan Method','svSz6zZBykM',211),V('Bas çizgisi söylemek','wjTVWyi_w5M',181)]},
- {piece:'C Jam Blues',form:'Varış noktaları: 1., 5. ve 11. ölçü.',phrase:'Six stroke roll ile 4-2-1.',test:'2 chorus: ikincinin başını boş geç, 5. ölçüde var.',ft:{v:'form',kind:'piece',key:'blues',alt:'none',click:'all',map:1},pt:{v:'ex',id:'421',pair:0,stage:'seq'},vids:[V('Varış noktaları','8SbBFSETxHI',131),V('4-2-1','vcSYpLkUTK4',178)]},
- {piece:'Oleo',form:'Altı adımın ilk dördü: söyle, trampette çal, sete dağıt, melodiyle comp.',phrase:"Bebop başlangıç phrase'leri.",test:'A bölümü trampette, melodiyi söyleyerek.',ft:{v:'form',kind:'piece',key:'aaba',alt:'none',click:'24',map:0},pt:null,pv:['GttqGLoCH7A',260],vids:[V('Altı adım','_T8yAnJleaE',95),V("Başlangıç phrase'leri",'GttqGLoCH7A',260)]},
- {piece:'Oleo',form:"8 ölçülük blokları sesli say, bridge'i farklı çal.",phrase:'İskelet ritim A ve B, 80/15/5 ile.',test:'32 ölçü solo, bridge kayıtta belli oluyor.',ft:{v:'form',kind:'ladder',key:'l8x4',click:'all',alt:'none'},pt:{v:'ex',id:'skel',sk:'AB',fill:'tap',dyn:true},vids:[V('8 ölçülük bloklar','ISqHHxsJB8k',196),V('İskelet ritimler','LRorAjf5dPs',172),V('80/15/5','TvxmgWwVkeo',429),V('Form üstünde solo: 8 yol','lixAoQBOdvA',237)]},
- {piece:'There Will Never Be Another You',form:'Melodi haritası: önce A, sonra B, sonra AB.',phrase:"Blade ya da Elvin'den 2-4 ölçü seç, fikir defterine ekle ve kopyala.",test:'AB haritası, boşluklarıyla.',ft:{v:'form',kind:'piece',key:'twnbay',alt:'none',click:'all',map:1},pt:{v:'fikir'},vids:[V('Harita','8feB3sqJCO8',145),V('Brian Blade','NfeNe53iVkk',232)]},
- {piece:'There Will Never Be Another You',form:'AC, sonra formun tamamı.',phrase:'Aynı fikir: değiştir, sonra akış eşiğiyle parçaya koy.',test:'Tam chorus, harita üstünde kendi fikirlerin.',ft:{v:'form',kind:'piece',key:'twnbay',alt:'none',click:'all',map:1},pt:{v:'fikir'},vids:[V('Kopyala, değiştir, koy','88OdI1VPc1M',388),V('Akış eşiği','88OdI1VPc1M',753)]},
- {piece:'Joy Spring',form:'Haritayı kendin çıkar, sonra buradakiyle karşılaştır.',phrase:"3'lü gruplar: taş 1, 2 ve 3.",test:"1 chorus, içinde en az bir 3'lü geçiş.",ft:{v:'form',kind:'piece',key:'joy',alt:'none',click:'all',map:1},pt:{v:'ex',id:'stone',g:3,chain:0},vids:[V('Joy Spring haritası','Umwq-kNhdKk',185),V("3'lü taşlar",'1Kh4lNKxoZc',162)]},
- {piece:'Kendi seçtiğin parça',form:'Haritaya bakmadan 2 chorus.',phrase:'Öğrendiğin iki fikri serbestçe karıştır.',test:'1. hafta kaydıyla yan yana dinle.',ft:{v:'form',kind:'piece',key:'twnbay',alt:'none',click:'every4',map:0,hide:1},pt:{v:'fikir'},vids:[]}
+ {piece:'C Jam Blues',form:'Sing the melody out loud: 1 chorus of time, 1 chorus of solo.',phrase:"Hum 1- and 2-bar phrases, then play them.",test:'3 choruses of solo, the melody never stops.',ft:{v:'form',kind:'piece',key:'blues',alt:'chorus',click:'all',map:1},pt:{v:'form',kind:'ladder',key:'l22',click:'all',alt:'none'},vids:[V('Keeping the melody going in the solo','b_rP2aqbyZU',453),V('Groan Method','svSz6zZBykM',211),V('Singing the bass line','wjTVWyi_w5M',181)]},
+ {piece:'C Jam Blues',form:'Landing points: bars 1, 5 and 11.',phrase:'4-2-1 with the six stroke roll.',test:'2 choruses: leave the start of the second one empty, land in bar 5.',ft:{v:'form',kind:'piece',key:'blues',alt:'none',click:'all',map:1},pt:{v:'ex',id:'421',pair:0,stage:'seq'},vids:[V('Landing points','8SbBFSETxHI',131),V('4-2-1','vcSYpLkUTK4',178)]},
+ {piece:'Oleo',form:'The first four of the six steps: sing it, play it on the snare, spread it around the kit, comp with the melody.',phrase:"Bebop starter phrases.",test:'A section on the snare, singing the melody.',ft:{v:'form',kind:'piece',key:'aaba',alt:'none',click:'24',map:0},pt:null,pv:['GttqGLoCH7A',260],vids:[V('Six steps','_T8yAnJleaE',95),V("Starter phrases",'GttqGLoCH7A',260)]},
+ {piece:'Oleo',form:"Count the 8-bar blocks out loud, play the bridge differently.",phrase:'Skeleton rhythms A and B, with 80/15/5.',test:'32 bars of solo, the bridge clear on the recording.',ft:{v:'form',kind:'ladder',key:'l8x4',click:'all',alt:'none'},pt:{v:'ex',id:'skel',sk:'AB',fill:'tap',dyn:true},vids:[V('8-bar blocks','ISqHHxsJB8k',196),V('Skeleton rhythms','LRorAjf5dPs',172),V('80/15/5','TvxmgWwVkeo',429),V('Soloing over the form: 8 ways','lixAoQBOdvA',237)]},
+ {piece:'There Will Never Be Another You',form:'Melody map: first A, then B, then AB.',phrase:"Pick 2-4 bars from Blade or Elvin, add them to the idea book and copy them.",test:'AB map, with its spaces.',ft:{v:'form',kind:'piece',key:'twnbay',alt:'none',click:'all',map:1},pt:{v:'fikir'},vids:[V('Map','8feB3sqJCO8',145),V('Brian Blade','NfeNe53iVkk',232)]},
+ {piece:'There Will Never Be Another You',form:'AC, then the whole form.',phrase:'Same idea: change it, then put it into the tune with the flow threshold.',test:'A full chorus, your own ideas over the map.',ft:{v:'form',kind:'piece',key:'twnbay',alt:'none',click:'all',map:1},pt:{v:'fikir'},vids:[V('Copy, change, place','88OdI1VPc1M',388),V('Flow threshold','88OdI1VPc1M',753)]},
+ {piece:'Joy Spring',form:'Work out the map yourself, then compare it with the one here.',phrase:"Groups of 3: stones 1, 2 and 3.",test:"1 chorus with at least one passage in 3s.",ft:{v:'form',kind:'piece',key:'joy',alt:'none',click:'all',map:1},pt:{v:'ex',id:'stone',g:3,chain:0},vids:[V('Joy Spring map','Umwq-kNhdKk',185),V("Stones in 3",'1Kh4lNKxoZc',162)]},
+ {piece:'A tune of your own choice',form:'2 choruses without looking at the map.',phrase:'Freely mix two of the ideas you learned.',test:'Listen side by side with the week 1 recording.',ft:{v:'form',kind:'piece',key:'twnbay',alt:'none',click:'every4',map:0,hide:1},pt:{v:'fikir'},vids:[]}
 ];
 const MODES={d30:[['warm',5],['form',10],['phrase',10],['rec',5]],d15:[['listen',5],['knee',5],['map',5]],d5:[['one',5]]};
 const wk=()=>WEEKS[clamp((S.week|0)-1,0,7)];
 const pieceTool=w=>w.ft&&w.ft.kind==='piece'?w.ft:{v:'form',kind:'piece',key:'blues'};
 const BLK={
- warm:{t:'Isınma',d:()=>'7+1, yavaş. Eller sonraki davula acele etmeden gitsin.',tool:()=>({v:'ex',id:'w71',w:'m'})},
+ warm:{t:'Warm-up',d:()=>'7+1, slow. Let the hands travel to the next drum without rushing.',tool:()=>({v:'ex',id:'w71',w:'m'})},
  form:{t:'Form',d:w=>w.form,tool:w=>w.ft},
  phrase:{t:'Phrase',d:w=>w.phrase,tool:w=>w.pt},
- rec:{t:'Kayıt',d:()=>'1 chorus time, 1 chorus solo. Telefonla kaydet, sonra günlüğe tek cümle yaz.',tool:w=>({...pieceTool(w),alt:'chorus',hide:0})},
- listen:{t:'Dinle ve söyle',d:w=>w.piece+' kaydını bir kez dinle, melodiyi sesli söyle.',tool:()=>null},
- knee:{t:'Dizde phrase',d:()=>"Ayaklarla time, ellerle dizinde 1, 2 ve 4 ölçülük phrase'ler.",tool:()=>({v:'form',kind:'ladder',key:'l211',click:'24',alt:'none'})},
- map:{t:'Harita',d:()=>'Haftanın parçasının melodi haritasını çıkar ya da tekrar et.',tool:w=>({...pieceTool(w),map:1})},
- one:{t:'Tek chorus',d:()=>'Melodiyi söyleyerek tek chorus. Bu da çalışılmış gün sayılır.',tool:w=>pieceTool(w)}
+ rec:{t:'Recording',d:()=>'1 chorus of time, 1 chorus of solo. Record it on your phone, then write one sentence in the log.',tool:w=>({...pieceTool(w),alt:'chorus',hide:0})},
+ listen:{t:'Listen and sing',d:w=>w.piece+': listen to the recording once and sing the melody out loud.',tool:()=>null},
+ knee:{t:'Phrases on the knees',d:()=>"Time with the feet, 1-, 2- and 4-bar phrases with the hands on your knees.",tool:()=>({v:'form',kind:'ladder',key:'l211',click:'24',alt:'none'})},
+ map:{t:'Map',d:()=>'Work out the melody map of the week\'s tune, or go over it again.',tool:w=>({...pieceTool(w),map:1})},
+ one:{t:'One chorus',d:()=>'One chorus singing the melody. This counts as a practice day too.',tool:w=>pieceTool(w)}
 };
 const DIAG={
- bir:['Önce phrase uzunlukları: 2 + 1 + 1 meydan okuması, mırıldanarak.',{v:'form',kind:'ladder',key:'l211',click:'all',alt:'none'}],
- bolum:['Önce melodiyle form: haftanın parçasında melodiyi söyleyerek çal.',null],
- cumle:['Önce melodi haritası: boş ölçüde gerçekten sus.',{v:'form',kind:'piece',key:'twnbay',map:1,alt:'none',click:'all'}],
- duz:['Varış noktası ve dinamik: iskelet ritimde 80/15/5.',{v:'ex',id:'skel',sk:'A',fill:'tap',dyn:true}],
- ayni:['Bir fikri esnet: 4-2-1, sonra fikir defteri.',{v:'ex',id:'421',pair:0,stage:'seq'}],
- yok:['Kopmadı. Haftanın testini dene.',null]
+ bir:['First phrase lengths: the 2 + 1 + 1 challenge, humming.',{v:'form',kind:'ladder',key:'l211',click:'all',alt:'none'}],
+ bolum:['First form with the melody: play the week\'s tune while singing the melody.',null],
+ cumle:['First the melody map: really stop in the empty bars.',{v:'form',kind:'piece',key:'twnbay',map:1,alt:'none',click:'all'}],
+ duz:['Landing point and dynamics: 80/15/5 on the skeleton rhythm.',{v:'ex',id:'skel',sk:'A',fill:'tap',dyn:true}],
+ ayni:['Stretch one idea: 4-2-1, then the idea book.',{v:'ex',id:'421',pair:0,stage:'seq'}],
+ yok:['No breaks. Try the week\'s test.',null]
 };
 const PAIRS=[['Six stroke roll · RLL / RRL','>RLL','RR>L'],['RLR / RLK','>RLR','>RLK'],['Blade · RLLK / RK','>RLLK','>RK'],['Sanchez / Stewart · RLRLLK / RLRLRLR','>RLRLLK','>RLRLRLR']];
 const SK={A:[0,3,6],B:[1,4,7],C:[2,5,6],D:[0,1,5]};
-const TOOLS=[['421','4-2-1: fikri esnetmek'],['skel','İskelet ritim'],['stone','Barline üstü taşlar'],['w71','7+1 ısınma']];
+const TOOLS=[['421','4-2-1: stretching the idea'],['skel','Skeleton rhythm'],['stone','Over-the-barline stones'],['w71','7+1 warm-up']];
 const LIB=[
- {id:'six',n:'Six stroke roll · triplet',bpm:70,src:'t8s>/R t8s/L t8s/L t8s/R t8s/R t8s>/L t8s>/R t8s/L t8s/L t8s/R t8s/R t8s>/L',hint:'Aksanlı R ve son L belirgin, aradaki dört nota alçak.'},
- {id:'para',n:"Paradiddle · 16'lık",bpm:80,src:'16s>/R 16s/L 16s/R 16s/R 16s>/L 16s/R 16s/L 16s/L 16s>/R 16s/L 16s/R 16s/R 16s>/L 16s/R 16s/L 16s/L',hint:'Aksanı tek hareketle düşür, tap\'ler aynı yükseklikten.'},
- {id:'time',n:'Swing time · ride, 2 ve 4 hi-hat',bpm:120,sw:true,src:'qr 8rf 8r qr 8rf 8r',hint:'Ride üst çizgide, hi-hat ayak çizginin altında.'}
+ {id:'six',n:'Six stroke roll · triplet',bpm:70,src:'t8s>/R t8s/L t8s/L t8s/R t8s/R t8s>/L t8s>/R t8s/L t8s/L t8s/R t8s/R t8s>/L',hint:'Accented R and the last L clear, the four notes in between low.'},
+ {id:'para',n:"Paradiddle · 16ths",bpm:80,src:'16s>/R 16s/L 16s/R 16s/R 16s>/L 16s/R 16s/L 16s/L 16s>/R 16s/L 16s/R 16s/R 16s>/L 16s/R 16s/L 16s/L',hint:'Drop the accent in one motion, taps from the same height.'},
+ {id:'time',n:'Swing time · ride, hi-hat on 2 and 4',bpm:120,sw:true,src:'qr 8rf 8r qr 8rf 8r',hint:'Ride on the top line, hi-hat foot below the staff.'}
 ];
 const KEY={s:'c/5',k:'f/4',h:'g/5/x2',f:'d/4/x2',r:'f/5/x2',c:'a/5/x2',t:'e/5',j:'f/5',m:'d/5',l:'a/4',g:'g/4',y:'c/5/t2',x:'c/5/x3',v:'c/5/x2',w:'e/5/x2',u:'a/4/x2'};
 
@@ -672,7 +672,7 @@ let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');
 const A={ctx:null,master:null,noise:null,on:false,tick:0,nt:0,timer:null,prog:null,q:[],kind:''};
 function unlockIOS(){try{const n=800,b=new Uint8Array(44+n),v=new DataView(b.buffer),w=(o,s)=>{for(let i=0;i<s.length;i++)b[o+i]=s.charCodeAt(i)};w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,'data');v.setUint32(40,n,true);b.fill(128,44);const a=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));a.loop=true;a.volume=.01;a.setAttribute('playsinline','');A.keep=a}catch(e){}}
 function ac(){
- if(!A.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C){toast('Bu tarayıcıda ses yok');return null}
+ if(!A.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C){toast('No audio in this browser');return null}
   A.ctx=new C();A.master=A.ctx.createGain();A.master.gain.value=.85;const cp=A.ctx.createDynamicsCompressor();try{cp.threshold.value=-12;cp.knee.value=10;cp.ratio.value=4;cp.attack.value=.004;cp.release.value=.2}catch(e){}A.master.connect(cp);cp.connect(A.ctx.destination);
   const n=A.ctx.sampleRate,b=A.ctx.createBuffer(1,n,n),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;A.noise=b;unlockIOS()}
  if(A.ctx.state!=='running')A.ctx.resume().catch(()=>{});
@@ -713,7 +713,7 @@ async function kitDecode(){
  catch(e){console.warn('kit decode',e);KIT.state='err'}
  kitUI();
 }
-function kitUI(){const el=document.getElementById('kitSt');if(!el)return;el.textContent=KIT.state==='ok'?'Davul sesi: gerçek caz seti (Virtuosity Drums).':KIT.state==='err'?'Gerçek davul sesleri yüklenemedi, yedek sentez sesler çalıyor.':'Davul sesleri yükleniyor…'}
+function kitUI(){const el=document.getElementById('kitSt');if(!el)return;el.textContent=KIT.state==='ok'?'Drum sound: a real jazz kit (Virtuosity Drums).':KIT.state==='err'?'The real drum sounds couldn\'t be loaded; fallback synth sounds are playing.':'Loading drum sounds…'}
 function kitHit(type,t,v,o){
  if(!KIT.ok)return false;let k=type,rate=1;
  if(type==='tom'){const f=o.f||200;k=f>=160?'tomh':'toml';if(f>=160&&f<190)rate=.84;if(f<100)rate=.86;if(f>=230)rate=1.12}
@@ -763,7 +763,7 @@ function sched(){const c=A.ctx;if(!A.on||!c)return;let guard=0;while(A.nt<c.curr
 function raf(){if(!A.on)return;const now=A.ctx.currentTime;while(A.q.length&&A.q[0][0]<=now)A.q.shift()[1]();requestAnimationFrame(raf)}
 function start(prog,kind){if(!ac())return;if(SP.on||(TR.el&&!TR.el.paused))sStop();stop();A.prog=prog;A.kind=kind;A.tick=0;A.nt=A.ctx.currentTime+.1;A.on=true;A.timer=setInterval(sched,25);sched();requestAnimationFrame(raf);wake();goBtns()}
 function stop(){if(A.timer)clearInterval(A.timer);A.timer=null;const p=A.prog,was=A.on;A.on=false;A.q.length=0;A.prog=null;A.kind='';if(was&&p&&p.end)p.end();wake();goBtns()}
-function goBtns(){$('fGo').textContent=A.kind==='form'?'Durdur':'Başlat';$('eGo').textContent=A.kind==='ex'?'Durdur':'Başlat'}
+function goBtns(){$('fGo').textContent=A.kind==='form'?'Stop':'Start';$('eGo').textContent=A.kind==='ex'?'Stop':'Start'}
 let wl=null;async function wake(){const want=A.on||(ses&&ses.run)||SP.on;try{if(want&&!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}else if(!want&&wl){const w=wl;wl=null;await w.release()}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(A.ctx&&(A.on||SP.on))A.ctx.resume().catch(()=>{});wl=null;wake()}});
 
@@ -799,20 +799,20 @@ function renderFormUI(){
  $('fMap').innerHTML=F.rows.map(r=>`<div class="mr"><b>${esc(r.lab)}</b><div class="mcs" style="grid-template-columns:repeat(${F.cols},minmax(0,1fr))">${F.bars.slice(r.start,r.start+r.n).map((b,j)=>{const m=fs.map&&b.m?({1:'p',h:'h',0:''})[b.m]:'';return `<span class="mc ${m}${b.ld?' ld':''}${b.ht?' ht':''}">${b.bi}</span>`}).join('')}</div></div>`).join('');
  cells=Q('.mc',$('fMap'));nowCell=null;
  const hasMap=F.bars.some(b=>b.m),hasLd=F.bars.some(b=>b.ld),hasHt=F.bars.some(b=>b.ht);
- $('fLeg').textContent=[hasMap&&fs.map?'Dolu: melodi konuşuyor, boş: sus, yarım: ölçünün yarısı.':'',hasLd?'Kırmızı nokta: varış noktası.':'',hasHt?'hit: grupla birlikte vurulan yer.':''].filter(Boolean).join(' ');
+ $('fLeg').textContent=[hasMap&&fs.map?'Filled: the melody is talking, empty: rest, half: half of the bar.':'',hasLd?'Red dot: landing point.':'',hasHt?'hit: grupla birlikte vurulan yer.':''].filter(Boolean).join(' ');
  if(!A.on||A.kind!=='form')showBar(0,0,true);
  showBpm('f');
 }
-const Q6=[['Melodi','melodiyi davullarda çal, süsleyerek'],['Solistik comp','time çal ama solist gibi, melodiyi söyleyerek'],['Benzer melodi','melodiye benzeyen yeni bir melodi, sonra ondan uzaklaş'],['Rudiment','basit rudimentler, melodiyi mırıldanarak'],['Ustaların dili','ustalardan phrase\'ler, melodi kafanda'],['Net 8\'lik','motif, riff, tekrar; 8 ölçülük net cümleler'],['Daha serbest','cümleler barline\'ın üstüne taşsın'],['Formun üstü','serbest çal, son 8 ölçüde formu açıkça işaretle']];
+const Q6=[['Melody','play the melody on the drums, embellished'],['Soloistic comping','play time but like a soloist, singing the melody'],['Similar melody','a new melody that resembles the melody, then move away from it'],['Rudiment','simple rudiments, humming the melody'],['Language of the masters','phrases from the masters, the melody in your head'],['Clear 8s','motif, riff, repetition; clear 8-bar phrases'],['Freer','let the phrases spill over the barline'],['Over the form','play free, clearly mark the form in the last 8 bars']];
 function altLab(ch,barAbs){if(fs.alt==='q6'){const k=ch%Q6.length;return (k+1)+' · '+Q6[k][0]}if(fs.alt==='chorus')return ch%2?'SOLO':'TIME';if(fs.alt==='tr4')return Math.floor(barAbs/4)%2?'SOLO':'TIME';if(fs.alt==='tr8')return Math.floor(barAbs/8)%2?'SOLO':'TIME';return ''}
 function showBar(ch,bi,idle){
  const b=F.bars[bi];if(!b)return;
  $('fSec').textContent=b.occ;$('fBar').textContent=b.bi;
  const al=idle?'':altLab(ch,ch*F.bars.length+bi);const ae=$('fAlt');ae.textContent=al;ae.classList.toggle('solo',al==='SOLO'||(fs.alt==='q6'&&!!al));
  let info;
- if(idle)info="Başlat'a bas: 1 ölçü giriş, sonra form.";
- else if(fs.kind==='ladder')info=`${b.blen} ölçülük phrase · ${b.bi}. ölçü${b.last?' · son vuruşta nefes':''}`;
- else info=`Chorus ${ch+1} · formun ${bi+1}/${F.bars.length}. ölçüsü${b.ld?' · varış noktası':''}${b.ht?' · hit':''}${fs.map&&b.m==='0'?' · sus':''}${fs.alt==='q6'?' · '+Q6[ch%Q6.length][1]:''}`;
+ if(idle)info="Press Start: 1 bar count-in, then the form.";
+ else if(fs.kind==='ladder')info=`${b.blen}-bar phrase · bar ${b.bi}${b.last?' · breathe on the last beat':''}`;
+ else info=`Chorus ${ch+1} · bar ${bi+1}/${F.bars.length} of the form${b.ld?' · landing point':''}${b.ht?' · hit':''}${fs.map&&b.m==='0'?' · rest':''}${fs.alt==='q6'?' · '+Q6[ch%Q6.length][1]:''}`;
  $('fInfo').textContent=info;
  if(nowCell)nowCell.classList.remove('now');nowCell=cells[bi]||null;if(nowCell&&!idle)nowCell.classList.add('now');
 }
@@ -821,7 +821,7 @@ function formProg(){
  const cin=4;
  return {bpm:()=>bpmOf(keyF()),
  tick(k,t){if(k%TPB)return;const b=k/TPB-cin;
-  if(b<0){hit('click',t,.9,{f:b===-cin?1500:1000});const n=-b;uiq(t,()=>{$('fSec').textContent='';$('fBar').textContent=n;$('fInfo').textContent='Giriş';showBeat(4-n)});return}
+  if(b<0){hit('click',t,.9,{f:b===-cin?1500:1000});const n=-b;uiq(t,()=>{$('fSec').textContent='';$('fBar').textContent=n;$('fInfo').textContent='Count-in';showBeat(4-n)});return}
   const n=F.bars.length,barAbs=Math.floor(b/4),beat=b%4,ch=Math.floor(barAbs/n),bi=barAbs%n,bar=F.bars[bi];
   const top=bi===0&&beat===0,sec=bar.first&&beat===0;let done=false;
   if(beat===0&&fs.bell&&(top||sec)){hit('bell',t,1,{f:top?1760:1320});done=true}
@@ -837,7 +837,7 @@ function parseBar(str){return str.trim().split(/\s+/).map(tok=>{const m=tok.matc
 function parseSeq(s){const o=[];let acc=0;for(const c of s){if(c==='>'){acc=1;continue}o.push({h:c,a:acc});acc=0}return o}
 function fixRuns(arr){let i=0;while(i<arr.length){if(arr[i].h==='L'&&!arr[i].a){let j=i;while(j<arr.length&&arr[j].h==='L'&&!arr[j].a)j++;if(j-i>=3)for(let k=i;k<j;k++)arr[k].h=(k-i)%2?'R':'L';i=j}else i++}}
 function skelSets(){if(es.cust)return es.cust.map(a=>new Set(a));const m={A:[SK.A],B:[SK.B],C:[SK.C],D:[SK.D],AB:[SK.A,SK.B],R:[es.rand]}[es.sk]||[SK.A];return m.map(a=>new Set(a))}
-function chains(g){const r=[];for(let s=1;s<=g;s++)r.push({n:'Taş '+s,st:[s]});for(let s=1;s<=g;s++)r.push({n:'İkili zincir: '+s+'-'+(s%g+1),st:[s,s%g+1]});for(let s=1;s<=g;s++){const st=[0,1,2,3].map(k=>(s-1+k)%g+1);r.push({n:'Dörtlü zincir: '+st.join('-'),st})}return r}
+function chains(g){const r=[];for(let s=1;s<=g;s++)r.push({n:'Stone '+s,st:[s]});for(let s=1;s<=g;s++)r.push({n:'Chain of two: '+s+'-'+(s%g+1),st:[s,s%g+1]});for(let s=1;s<=g;s++){const st=[0,1,2,3].map(k=>(s-1+k)%g+1);r.push({n:'Chain of four: '+st.join('-'),st})}return r}
 function stepsToBars(steps,grid){
  const d={e:12,t:8,s:6}[grid],per=96/d;let arr=steps;
  if(arr.length%per){let k=1;while(k<8&&(steps.length*k)%per)k++;if((steps.length*k)%per===0&&steps.length*k/per<=8)arr=Array.from({length:k},()=>steps).flat();else{arr=steps.slice();const p=per-arr.length%per;for(let i=0;i<p;i++)arr.push({h:null,a:0})}}
@@ -846,17 +846,17 @@ function stepsToBars(steps,grid){
 }
 function buildEx(){
  const id=es.id;let steps,grid='e',title,hint='',swingable=false;
- if(id==='421'){const P=PAIRS[es.pair]||PAIRS[0],a=parseSeq(P[1]),b=parseSeq(P[2]);const seq=es.stage==='seq'?[4,4,2,2,1,1]:[+es.stage];steps=[];let g=0;seq.forEach(n=>{for(let k=0;k<n;k++){a.forEach(s=>steps.push({...s,g}));g++}for(let k=0;k<n;k++){b.forEach(s=>steps.push({...s,g}));g++}});grid='t';title=P[0];hint='Zor olan parçalar değil, aradaki geçiş. Rahatsa 4 → 2 → 1, sonra ikisini istediğin sayıda karıştır ve sete dağıt.'}
- else if(id==='w71'){const ns=es.w==='m'?[7,6,5,4,3,2,1]:[+es.w],rep=es.w==='m'?2:1;steps=[];let g=0;ns.forEach(n=>{for(let r=0;r<rep;r++){for(let k=0;k<n;k++)steps.push({h:k%2?'L':'R',a:k===0?1:0,g});steps.push({h:'K',a:1,g});g++}});grid=es.wg==='s'?'s':'e';title='7+1';hint='Her grubun son notasıyla eli saat yönünde bir sonraki davula yola çıkar. Hareket acele etmiyorsa tempo artar. Nefesini tutuyorsan yavaşla.'}
+ if(id==='421'){const P=PAIRS[es.pair]||PAIRS[0],a=parseSeq(P[1]),b=parseSeq(P[2]);const seq=es.stage==='seq'?[4,4,2,2,1,1]:[+es.stage];steps=[];let g=0;seq.forEach(n=>{for(let k=0;k<n;k++){a.forEach(s=>steps.push({...s,g}));g++}for(let k=0;k<n;k++){b.forEach(s=>steps.push({...s,g}));g++}});grid='t';title=P[0];hint='The hard part isn\'t the pieces, it\'s the transition between them. If it\'s comfortable, 4 → 2 → 1, then mix the two in any number you like and spread them around the kit.'}
+ else if(id==='w71'){const ns=es.w==='m'?[7,6,5,4,3,2,1]:[+es.w],rep=es.w==='m'?2:1;steps=[];let g=0;ns.forEach(n=>{for(let r=0;r<rep;r++){for(let k=0;k<n;k++)steps.push({h:k%2?'L':'R',a:k===0?1:0,g});steps.push({h:'K',a:1,g});g++}});grid=es.wg==='s'?'s':'e';title='7+1';hint='With the last note of each group, send the hand clockwise to the next drum. If the motion isn\'t rushed, the tempo goes up. If you\'re holding your breath, slow down.'}
  else if(id==='skel'){const sets=skelSets();steps=[];sets.forEach((E,bi)=>{const f=es.fill;
    if(f==='dbl'){for(let j=0;j<8;j++)for(let k=0;k<2;k++)steps.push({h:j%2?'L':'R',a:k===0&&E.has(j)?1:0,e:bi*8+j})}
    else if(f==='trip'){const row=[];for(let p=0;p<12;p++){const part=p%3,beat=(p-part)/3,e=part===0?beat*2:part===2?beat*2+1:null;row.push({a:e!=null&&E.has(e)?1:0,e:e==null?null:bi*8+e})}if(es.hand==='rh'){row.forEach(s=>s.h=s.a?'R':'L');fixRuns(row)}else row.forEach((s,p)=>s.h=p%2?'L':'R');steps.push(...row)}
    else{const row=[];for(let j=0;j<8;j++){const a=E.has(j)?1:0;let h=es.hand==='rh'?(a?'R':'L'):(j%2?'L':'R');if(f==='acc'&&!a)h=null;row.push({h,a,e:bi*8+j,z:f==='buzz'&&!a})}if(es.hand==='rh'&&f!=='acc')fixRuns(row);steps.push(...row)}});
-  grid=es.fill==='dbl'?'s':es.fill==='trip'?'t':'e';swingable=grid==='e';title='İskelet ritim';hint='Dinleyen yalnız aksanları duyar, aradakiler doku. Büyük harf aksan, küçük harf çok kısık tap.'}
+  grid=es.fill==='dbl'?'s':es.fill==='trip'?'t':'e';swingable=grid==='e';title='Skeleton rhythm';hint='The listener only hears the accents; the rest is texture. Capital letter: accent; lower case: very soft tap.'}
  else if(id==='stone'){const g=+es.g,sub={3:[3],5:[2,3],7:[2,2,3]}[g]||[3],starts=[],len={};let o=0;sub.forEach(s=>{starts.push(o);len[o]=s;o+=s});const cs=chains(g),ch=cs[es.chain]||cs[0];steps=[];
   ch.st.forEach(sn=>{for(let j=0;j<8;j++){const idx=(sn-1)*8+j,pos=idx%g;let ss=0;for(const s0 of starts)if(s0<=pos)ss=s0;const pin=pos-ss,sl=len[ss],a=pin===0?1:0;let h;if(es.sf==='acc')h=a?'R':null;else if(es.sf==='rlk')h=pin===0?'R':(sl===3&&pin===2?'K':'L');else h=pin===0?'R':'L';steps.push({h,a:h==='K'?0:a})}});
   if(es.res){steps.push({h:'R',a:1,kk:1});for(let j=1;j<8;j++)steps.push({h:null,a:0})}
-  swingable=true;title=ch.n;const accs=[];ch.st.forEach((sn,ci)=>{const l=[];for(let j=0;j<8;j++){const s=steps[ci*8+j];if(s.a)l.push(Math.floor(j/2)+1+(j%2?'&':''))}accs.push('taş '+sn+': '+l.join(', '))});hint='Aksanlar '+accs.join(' · ')+'. Her taşı önce tek başına çal, sonraki ölçünün 1\'inde çöz.'}
+  swingable=true;title=ch.n;const accs=[];ch.st.forEach((sn,ci)=>{const l=[];for(let j=0;j<8;j++){const s=steps[ci*8+j];if(s.a)l.push(Math.floor(j/2)+1+(j%2?'&':''))}accs.push('stone '+sn+': '+l.join(', '))});hint='Accents '+accs.join(' · ')+'. Play each stone on its own first, and resolve it on beat 1 of the next bar.'}
  else{const lb=LIB.find(x=>x.id===id)||LIB[0];return {id,title:lb.n,bars:lb.src.split('|').map(parseBar),sw:!!lb.sw&&es.sw,swingable:!!lb.sw,hint:lb.hint||''}}
  return {id,title,bars:stepsToBars(steps,grid),sw:swingable&&es.sw,swingable,hint,grid};
 }
@@ -869,7 +869,7 @@ function playEv(ev,t,big){if(!ev.n.length)return;const dy=es.dyn;let v=ev.a===2|
 function exProg(){const cin=es.cin?96:0;let loops=0;
  return {bpm:()=>bpmOf(keyE()),
  tick(k,t){const pos=k-cin;
-  if(pos<0){if(k%TPB===0){const n=4-k/TPB;hit('click',t,k===0?.9:.6,{f:k===0?1500:1000});uiq(t,()=>{$('eLoop').textContent='Giriş '+n})}return}
+  if(pos<0){if(k%TPB===0){const n=4-k/TPB;hit('click',t,k===0?.9:.6,{f:k===0?1500:1000});uiq(t,()=>{$('eLoop').textContent='Lead-in '+n})}return}
   const T=TL,p=pos%T.len;
   if(p===0&&pos>0){loops++;if(es.autoN&&loops%es.autoN===0)uiq(t,()=>{setBpm('e',bpmOf(keyE())+4);toast(bpmOf(keyE())+' bpm')})}
   if(p===0)uiq(t,loopText);
@@ -879,7 +879,7 @@ function exProg(){const cin=es.cin?96:0;let loops=0;
 }
 let lastBar=-1;
 function nowNote(bi,ei){if(nowEl)nowEl.classList.remove('now');nowEl=document.getElementById('vf-e'+bi+'_'+ei)||document.getElementById('fb'+bi+'_'+ei);if(nowEl){nowEl.classList.add('now');if(bi!==lastBar){lastBar=bi;const r=nowEl.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-110)nowEl.scrollIntoView({block:'center',behavior:'smooth'})}}}
-function loopText(){const n=EX?EX.bars.length:0;$('eLoop').textContent=!es.loop||n<2?(n>1?'Döngü: tümü. Ölçülere dokunarak aralık seç.':'Döngü: bu ölçü.'):es.loop[0]===es.loop[1]?`Döngü: ${es.loop[0]+1}. ölçü`:`Döngü: ${es.loop[0]+1}–${es.loop[1]+1}. ölçüler`;barRects.forEach((r,i)=>r.classList.toggle('sel',!!es.loop&&i>=es.loop[0]&&i<=es.loop[1]))}
+function loopText(){const n=EX?EX.bars.length:0;$('eLoop').textContent=!es.loop||n<2?(n>1?'Loop: all. Tap bars to pick a range.':'Loop: this bar.'):es.loop[0]===es.loop[1]?`Loop: bar ${es.loop[0]+1}`:`Loop: bars ${es.loop[0]+1}–${es.loop[1]+1}`;barRects.forEach((r,i)=>r.classList.toggle('sel',!!es.loop&&i>=es.loop[0]&&i<=es.loop[1]))}
 function evLabel(ev){if(!ev.n.length)return '·';if(ev.n.includes('k')&&!ev.n.includes('s'))return 'K';const s=ev.st||(ev.n.includes('r')?'ride':ev.n[0].toUpperCase());return ev.a?s.toUpperCase():s.toLowerCase()+(ev.z?'z':'')}
 function renderNota(){if(!$('v-ex').classList.contains('on'))return;
  const box=$('eNota');barRects=[];nowEl=null;
@@ -910,7 +910,7 @@ function drawBar(VF,c,st,bi){
 }
 function pickBar(i){if(!EX||EX.bars.length<2)return;if(selPend==null){selPend=i;es.loop=[i,i]}else{es.loop=[Math.min(selPend,i),Math.max(selPend,i)];selPend=null}buildTL();loopText();persist()}
 function renderExUI(){
- $('eSel').innerHTML='<optgroup label="Araçlar">'+TOOLS.map(([k,n])=>`<option value="${k}"${k===es.id?' selected':''}>${esc(n)}</option>`).join('')+'</optgroup><optgroup label="Kütüphane">'+LIB.map(x=>`<option value="${x.id}"${x.id===es.id?' selected':''}>${esc(x.n)}</option>`).join('')+'</optgroup>';
+ $('eSel').innerHTML='<optgroup label="Tools">'+TOOLS.map(([k,n])=>`<option value="${k}"${k===es.id?' selected':''}>${esc(n)}</option>`).join('')+'</optgroup><optgroup label="Library">'+LIB.map(x=>`<option value="${x.id}"${x.id===es.id?' selected':''}>${esc(x.n)}</option>`).join('')+'</optgroup>';
  Q('#eOpts .po').forEach(p=>p.classList.toggle('on',p.dataset.for===es.id));
  $('ePair').innerHTML=PAIRS.map((p,i)=>`<option value="${i}"${i==es.pair?' selected':''}>${esc(p[0])}</option>`).join('');
  const on=(sel,attr,val)=>Q(sel+' button').forEach(b=>b.classList.toggle('on',b.dataset[attr]===String(val)));
@@ -919,7 +919,7 @@ function renderExUI(){
  $('eRes').checked=es.res;$('eClick').value=es.click;$('eAutoN').value=String(es.autoN||0);$('eCin').checked=es.cin;$('eSw').checked=es.sw;$('eDyn').checked=es.dyn;
  EX=buildEx();$('eSw').disabled=!EX.swingable;$('eSw').parentElement.style.opacity=EX.swingable?1:.45;
  if(es.loop&&(es.loop[1]>=EX.bars.length))es.loop=null;selPend=null;
- if(es.id==='skel'){const sets=skelSets();$('eSkT').innerHTML=sets.map((E,bi)=>`<div class="skt" data-b="${bi}">${[0,1,2,3,4,5,6,7].map(j=>`<button type="button" data-j="${j}" class="${E.has(j)?'on':''}" aria-label="Aksan ${Math.floor(j/2)+1}${j%2?'&':''}">${j%2?'&':Math.floor(j/2)+1}</button>`).join('')}</div>`).join('')+'<p class="hint" style="margin-top:4px">Kendi iskeletin için vuruşlara dokun.</p>'}
+ if(es.id==='skel'){const sets=skelSets();$('eSkT').innerHTML=sets.map((E,bi)=>`<div class="skt" data-b="${bi}">${[0,1,2,3,4,5,6,7].map(j=>`<button type="button" data-j="${j}" class="${E.has(j)?'on':''}" aria-label="Accent ${Math.floor(j/2)+1}${j%2?'&':''}">${j%2?'&':Math.floor(j/2)+1}</button>`).join('')}</div>`).join('')+'<p class="hint" style="margin-top:4px">Tap the beats to make your own skeleton.</p>'}
  $('eHint').textContent=EX.hint;
  buildTL();renderNota();showBpm('e');
 }
@@ -940,8 +940,8 @@ function chime(n){if(!A.ctx)return;const t=A.ctx.currentTime+.02;for(let i=0;i<n
 function sesTick(quiet){
  if(ses&&!ses.done){const bl=blocksOf(ses.mode);let guard=0;
   while(!ses.done&&elOf()>=bl[ses.i].min*60000&&guard++<10){const over=elOf()-bl[ses.i].min*60000;
-   if(ses.i<bl.length-1){ses.i++;ses.acc=ses.run?0:over;if(ses.run)ses.run=Date.now()-over;if(!quiet){chime(2);toast('Sırada: '+bl[ses.i].t)}}
-   else{ses.done=true;ses.acc=bl[ses.i].min*60000;ses.run=null;if(!quiet){chime(3);toast('Çalışma bitti. Günlüğe bir cümle yaz.');openSave()}wake()}
+   if(ses.i<bl.length-1){ses.i++;ses.acc=ses.run?0:over;if(ses.run)ses.run=Date.now()-over;if(!quiet){chime(2);toast('Up next: '+bl[ses.i].t)}}
+   else{ses.done=true;ses.acc=bl[ses.i].min*60000;ses.run=null;if(!quiet){chime(3);toast('Session finished. Write one sentence in the log.');openSave()}wake()}
    persist()}}
  renderTimer();
 }
@@ -949,63 +949,63 @@ function renderTimer(){
  const mode=ses?ses.mode:ui.mode,bl=blocksOf(mode),w=wk();const total=bl.reduce((s,b)=>s+b.min,0)*60000;
  let i=0,rem=total,doneMs=0,run=false;
  if(ses){i=ses.i;const el=Math.min(bl[i].min*60000,elOf());doneMs=bl.slice(0,i).reduce((s,b)=>s+b.min*60000,0)+el;rem=bl[i].min*60000-el;run=!!ses.run}
- const cur=bl[i];$('tTime').textContent=ses?mmss(rem):mmss(total);$('tBlk').textContent=ses&&ses.done?'Bitti':cur.t;
- $('tNext').textContent=ses&&ses.done?'Günlüğe tek cümle yaz':(cur.min+' dk'+(bl[i+1]?' · sonra '+bl[i+1].t:''));
+ const cur=bl[i];$('tTime').textContent=ses?mmss(rem):mmss(total);$('tBlk').textContent=ses&&ses.done?'Done':cur.t;
+ $('tNext').textContent=ses&&ses.done?'Write one sentence in the log':(cur.min+' min'+(bl[i+1]?' · then '+bl[i+1].t:''));
  $('rgP').setAttribute('stroke-dashoffset',String(603.19*(1-Math.min(1,doneMs/total))));
- $('sGo').textContent=!ses||ses.done?'Başla':run?'Duraklat':'Devam';
+ $('sGo').textContent=!ses||ses.done?'Begin':run?'Pause':'Resume';
  Q('#tMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
  $('tTl').innerHTML=bl.map((b,j)=>`<span style="flex:${b.min}" class="${ses&&(j<i||ses.done)?'done':ses&&j===i?'now':''}"></span>`).join('');
  Q('#tBlks .blk').forEach((li,j)=>{li.classList.toggle('now',!!ses&&!ses.done&&j===i);li.classList.toggle('done',!!ses&&(j<i||ses.done))});
  const sb=$('sBar');const show=!!ses&&!ses.done&&ui.tab!=='bugun';sb.hidden=!show;document.body.classList.toggle('sb',show);
- if(show){$('sBarT').textContent=cur.t+' · '+mmss(rem)+(run?'':' (duraklatıldı)');$('sBarP').style.width=(100*Math.min(1,doneMs/total))+'%'}
+ if(show){$('sBarT').textContent=cur.t+' · '+mmss(rem)+(run?'':' (paused)');$('sBarP').style.width=(100*Math.min(1,doneMs/total))+'%'}
 }
 function renderBlocks(){const w=wk(),mode=ses?ses.mode:ui.mode;
- $('tBlks').innerHTML=blocksOf(mode).map((b,j)=>{const t=b.tool(w);const pv=b.k==='phrase'&&!t&&w.pv;return `<li class="blk"><div class="bt">${b.min}<small style="font-size:12px;font-weight:600"> dk</small></div><div><b>${esc(b.t)}</b><p>${esc(b.d(w))}</p></div>${t?`<button type="button" data-tool="${j}">Aç</button>`:pv?`<a href="${ytl(pv[0],pv[1])}" target="_blank" rel="noopener">Video</a>`:'<span></span>'}</li>`}).join('');
+ $('tBlks').innerHTML=blocksOf(mode).map((b,j)=>{const t=b.tool(w);const pv=b.k==='phrase'&&!t&&w.pv;return `<li class="blk"><div class="bt">${b.min}<small style="font-size:12px;font-weight:600"> min</small></div><div><b>${esc(b.t)}</b><p>${esc(b.d(w))}</p></div>${t?`<button type="button" data-tool="${j}">Open</button>`:pv?`<a href="${ytl(pv[0],pv[1])}" target="_blank" rel="noopener">Video</a>`:'<span></span>'}</li>`}).join('');
  Q('#tBlks [data-tool]').forEach(btn=>btn.onclick=()=>{const b=blocksOf(mode)[+btn.dataset.tool];openTool(b.tool(wk()))});
 }
-function renderToday(){const w=wk();$('tW').textContent=S.week;$('tPiece').textContent=w.piece;$('tDays').textContent='Bu hafta '+daysThisWeek()+' / 4 gün';renderBlocks();renderTimer();renderProgram()}
+function renderToday(){const w=wk();$('tW').textContent=S.week;$('tPiece').textContent=w.piece;$('tDays').textContent='This week '+daysThisWeek()+' / 4 days';renderBlocks();renderTimer();renderProgram()}
 function daysThisWeek(){const D=new Set();for(let i=0;i<7;i++)D.add(dstr(new Date(Date.now()-i*864e5)));return new Set(L.sessions.filter(s=>D.has(s.date)).map(s=>s.date)).size}
 function openSave(){const f=$('saveF');f.hidden=false;fillDraft();setTimeout(()=>f.scrollIntoView({behavior:'smooth',block:'start'}),60)}
-function fillDraft(){$('fNote').value=draft.note;$('fChV').textContent=draft.ch;$('fBest').value=draft.best;$('tWant').value=draft.want||'';Q('#fDiag button').forEach(b=>b.classList.toggle('on',b.dataset.d===draft.diag));const d=DIAG[draft.diag];$('fRec').textContent=d?'Öneri: '+d[0]:'';$('fRecGo').hidden=!(d&&d[1])}
+function fillDraft(){$('fNote').value=draft.note;$('fChV').textContent=draft.ch;$('fBest').value=draft.best;$('tWant').value=draft.want||'';Q('#fDiag button').forEach(b=>b.classList.toggle('on',b.dataset.d===draft.diag));const d=DIAG[draft.diag];$('fRec').textContent=d?'Suggestion: '+d[0]:'';$('fRecGo').hidden=!(d&&d[1])}
 
 /* ---------- program ---------- */
 function renderProgram(){
- $('pgBar').innerHTML=WEEKS.map((w,i)=>`<button type="button" data-w="${i+1}" class="${S.tests&&S.tests[i+1]?'ok':''}${S.week===i+1?' cur':''}" aria-label="Hafta ${i+1}">${i+1}</button>`).join('');
+ $('pgBar').innerHTML=WEEKS.map((w,i)=>`<button type="button" data-w="${i+1}" class="${S.tests&&S.tests[i+1]?'ok':''}${S.week===i+1?' cur':''}" aria-label="Week ${i+1}">${i+1}</button>`).join('');
  Q('#pgBar button').forEach(b=>b.onclick=()=>{const el=$('wk'+b.dataset.w);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
- $('pgList').innerHTML=WEEKS.map((w,i)=>{const n=i+1,cur=S.week===n;return `<article class="wk" id="wk${n}"><header><span class="kick">Hafta ${n}</span><h4>${esc(w.piece)}</h4>${cur?'<span class="bdg">Bu hafta</span>':''}</header>
+ $('pgList').innerHTML=WEEKS.map((w,i)=>{const n=i+1,cur=S.week===n;return `<article class="wk" id="wk${n}"><header><span class="kick">Week ${n}</span><h4>${esc(w.piece)}</h4>${cur?'<span class="bdg">This week</span>':''}</header>
  <dl><dt>Form</dt><dd>${esc(w.form)}</dd><dt>Phrase</dt><dd>${esc(w.phrase)}</dd><dt>Test</dt><dd><label class="ck" style="min-height:0;align-items:flex-start"><input type="checkbox" data-test="${n}"${S.tests&&S.tests[n]?' checked':''}> <span>${esc(w.test)}</span></label></dd></dl>
  ${w.vids.length?`<div class="vids">${w.vids.map(v=>`<a href="${ytl(v[1],v[2])}" target="_blank" rel="noopener">${esc(v[0])} · ${fmtT(v[2])}</a>`).join('')}</div>`:''}
- <div class="row">${w.ft?`<button type="button" data-of="${n}">Form aracı</button>`:''}${w.pt?`<button type="button" data-op="${n}">${w.pt.v==='fikir'?'Fikir defteri':'Phrase aracı'}</button>`:''}${cur?(n<8?`<button type="button" class="pri" data-next="${n}">Sonraki hafta</button>`:''):`<button type="button" data-set="${n}">Bu haftayı seç</button>`}</div></article>`}).join('');
+ <div class="row">${w.ft?`<button type="button" data-of="${n}">Form tool</button>`:''}${w.pt?`<button type="button" data-op="${n}">${w.pt.v==='fikir'?'Idea book':'Phrase tool'}</button>`:''}${cur?(n<8?`<button type="button" class="pri" data-next="${n}">Next week</button>`:''):`<button type="button" data-set="${n}">Choose this week</button>`}</div></article>`}).join('');
  Q('#pgList [data-test]').forEach(c=>c.onchange=()=>{const t={...(S.tests||{})};t[c.dataset.test]=c.checked;saveS({tests:t});renderProgram()});
  Q('#pgList [data-of]').forEach(b=>b.onclick=()=>openTool(WEEKS[b.dataset.of-1].ft));
  Q('#pgList [data-op]').forEach(b=>b.onclick=()=>openTool(WEEKS[b.dataset.op-1].pt));
  Q('#pgList [data-set]').forEach(b=>b.onclick=()=>{saveS({week:+b.dataset.set});renderToday();window.scrollTo({top:0,behavior:'smooth'})});
- Q('#pgList [data-next]').forEach(b=>b.onclick=()=>{saveS({week:+b.dataset.next+1});renderToday();window.scrollTo({top:0,behavior:'smooth'});toast('Hafta '+S.week+': '+wk().piece)});
+ Q('#pgList [data-next]').forEach(b=>b.onclick=()=>{saveS({week:+b.dataset.next+1});renderToday();window.scrollTo({top:0,behavior:'smooth'});toast('Week '+S.week+': '+wk().piece)});
 }
 
 /* ---------- fikirler ---------- */
-const STG=['Kopyala','Değiştir','Bağlam'],FLW=['1 kez','2 kez','3 kez','2 ölçü'];
+const STG=['Copy','Change','Context'],FLW=['once','twice','3 times','2 bars'];
 function renderIdeas(){try{rmRender()}catch(e){}
  const l=L.ideas;
  $('iList').innerHTML=l.length?l.map(x=>`<article class="idea" data-id="${esc(x.id)}"><h4>${esc(x.name)}</h4>${x.src?`<p class="src">${esc(x.src)}</p>`:''}${x.note?`<p class="nt">${esc(x.note)}</p>`:''}
  <div class="stg">${STG.map((s,i)=>`<button type="button" data-st="${i+1}" class="${(x.stage|0)>i?'ok':''}">${s}</button>`).join('')}</div>
- <span class="lab" style="margin:10px 0 0">Akış eşiği (4'lük trading içinde)</span><div class="flw">${FLW.map((s,i)=>`<button type="button" data-fl="${i+1}" class="${(x.flow|0)>i?'ok':''}">${s}</button>`).join('')}</div>
- <div class="ia"><button type="button" data-try="1">Trading'de dene</button><button type="button" data-del="1">Sil</button></div></article>`).join(''):'<p class="hint" style="margin-top:14px">Henüz fikir yok. Bu hafta dinlediğin bir kayıttan 2-4 ölçü ekle.</p>';
+ <span class="lab" style="margin:10px 0 0">Flow threshold (inside trading 4s)</span><div class="flw">${FLW.map((s,i)=>`<button type="button" data-fl="${i+1}" class="${(x.flow|0)>i?'ok':''}">${s}</button>`).join('')}</div>
+ <div class="ia"><button type="button" data-try="1">Try it in trading</button><button type="button" data-del="1">Delete</button></div></article>`).join(''):'<p class="hint" style="margin-top:14px">No ideas yet. Add 2-4 bars from a recording you listened to this week.</p>';
  Q('#iList .idea').forEach(card=>{const id=card.dataset.id,x=L.ideas.find(i=>i.id===id);if(!x)return;
   Q('[data-st]',card).forEach(b=>b.onclick=()=>{const v=+b.dataset.st;putItem('ideas',{...x,stage:(x.stage|0)===v?v-1:v})});
   Q('[data-fl]',card).forEach(b=>b.onclick=()=>{const v=+b.dataset.fl;putItem('ideas',{...x,flow:(x.flow|0)===v?v-1:v})});
   $q(card,'[data-try]').onclick=()=>openTool({v:'form',kind:'piece',key:'blues',alt:'tr4',click:'all',hide:0});
-  const del=$q(card,'[data-del]');del.onclick=()=>{if(del.dataset.sure){delItem('ideas',id)}else{del.dataset.sure=1;del.textContent='Emin misin? Sil';setTimeout(()=>{if(del.isConnected){delete del.dataset.sure;del.textContent='Sil'}},3000)}}});
+  const del=$q(card,'[data-del]');del.onclick=()=>{if(del.dataset.sure){delItem('ideas',id)}else{del.dataset.sure=1;del.textContent='Sure? Delete';setTimeout(()=>{if(del.isConnected){delete del.dataset.sure;del.textContent='Delete'}},3000)}}});
 }
 const $q=(r,s)=>r.querySelector(s);
 
 /* ---------- günlük ---------- */
-const MN={d30:'Davullu 30',d15:'Davulsuz 15',d5:'Zor gün 5',cal:'Çalış'};
+const MN={d30:'With drums 30',d15:'No drums 15',d5:'Hard day 5',cal:'Practice'};
 function renderLog(){
  const l=L.sessions;$('gW').textContent=daysThisWeek();$('gN').textContent=l.length;$('gM').textContent=l.reduce((s,x)=>s+(x.min|0),0);
  const dates=new Set(l.map(x=>x.date)),t0=new Date();const cells=[];for(let k=27;k>=0;k--){const d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()-k);const ds=dstr(d);cells.push(`<i class="${dates.has(ds)?'on':''}${k===0?' td':''}" title="${ds}"></i>`)}$('gCal').innerHTML=cells.join('');
- $('gList').innerHTML=l.length?l.map(x=>`<article class="lg" data-id="${esc(x.id)}"><header><span>${esc(x.date)}${x.week?' · Hafta '+(x.week|0):''} · ${esc(MN[x.mode]||'')}${x.rate?' · '+esc(x.rate):''}${x.min?' · '+(x.min|0)+' dk':''}</span><button type="button" data-del="1">Sil</button></header>${x.want?`<p class="meta">İstek: ${esc(x.want)}</p>`:''}${x.note?`<p>${esc(x.note)}</p>`:''}${x.blocks&&x.blocks.length?`<p class="meta">${x.blocks.map(esc).join('<br>')}</p>`:''}${(m=>m?`<p class="meta">${m}</p>`:'')([x.ch?'Kopmadan '+(x.ch|0)+' chorus':'',x.best?'en iyi 2 ölçü '+esc(x.best):'',x.diag&&DIAG[x.diag]?'duyulan: '+esc(Q('#fDiag [data-d='+x.diag+']')[0]?.textContent||''):''].filter(Boolean).join(' · '))}</article>`).join(''):'<p class="hint">Henüz seans yok. Çalış sekmesinden başla.</p>';
- Q('#gList .lg').forEach(a=>{const del=$q(a,'[data-del]');del.onclick=()=>{if(del.dataset.sure)delItem('sessions',a.dataset.id);else{del.dataset.sure=1;del.textContent='Emin misin?';setTimeout(()=>{if(del.isConnected){delete del.dataset.sure;del.textContent='Sil'}},3000)}}});
+ $('gList').innerHTML=l.length?l.map(x=>`<article class="lg" data-id="${esc(x.id)}"><header><span>${esc(x.date)}${x.week?' · Week '+(x.week|0):''} · ${esc(MN[x.mode]||'')}${x.rate?' · '+esc(({zor:'hard',iyi:'good',kolay:'easy'})[x.rate]||x.rate):''}${x.min?' · '+(x.min|0)+' min':''}</span><button type="button" data-del="1">Delete</button></header>${x.want?`<p class="meta">Want: ${esc(x.want)}</p>`:''}${x.note?`<p>${esc(x.note)}</p>`:''}${x.blocks&&x.blocks.length?`<p class="meta">${x.blocks.map(esc).join('<br>')}</p>`:''}${(m=>m?`<p class="meta">${m}</p>`:'')([x.ch?(x.ch|0)+' choruses without getting lost':'',x.best?'best 2 bars '+esc(x.best):'',x.diag&&DIAG[x.diag]?'heard: '+esc(Q('#fDiag [data-d='+x.diag+']')[0]?.textContent||''):''].filter(Boolean).join(' · '))}</article>`).join(''):'<p class="hint">No sessions yet. Start from the Practice tab.</p>';
+ Q('#gList .lg').forEach(a=>{const del=$q(a,'[data-del]');del.onclick=()=>{if(del.dataset.sure)delItem('sessions',a.dataset.id);else{del.dataset.sure=1;del.textContent='Are you sure?';setTimeout(()=>{if(del.isConnected){delete del.dataset.sure;del.textContent='Delete'}},3000)}}});
 }
 
 /* ---------- depolama ---------- */
@@ -1014,32 +1014,32 @@ function status(t){$('st').textContent=t}
 async function saveS(patch){
  S={...S,...patch};
  if(!DB.cloud){LS.set('S',S);return}
- DB.q=DB.q.then(async()=>{const ref=DB.db.doc(DB.base+'/settings');try{if(!DB.sOk){const sn=await ref.get();const cur=sn.exists?sn.data():{};S={...cur,...patch,tests:{...(cur.tests||{}),...(patch.tests||{})}};DB.sOk=true}await ref.set(JSON.parse(JSON.stringify(S)))}catch(e){toast('Kaydedilemedi, tekrar dene')}});
+ DB.q=DB.q.then(async()=>{const ref=DB.db.doc(DB.base+'/settings');try{if(!DB.sOk){const sn=await ref.get();const cur=sn.exists?sn.data():{};S={...cur,...patch,tests:{...(cur.tests||{}),...(patch.tests||{})}};DB.sOk=true}await ref.set(JSON.parse(JSON.stringify(S)))}catch(e){toast('Couldn\'t save, try again')}});
 }
 function putItem(list,obj){
  const i=L[list].findIndex(x=>x.id===obj.id);if(i>=0)L[list][i]=obj;else L[list].unshift(obj);L[list].sort((a,b)=>(b.at||0)-(a.at||0));
  rerenderList(list);
  if(!DB.cloud){LS.set(list,L[list]);return}
- DB.db.doc(DB.base+'/lists/'+list+'/'+obj.id).set(JSON.parse(JSON.stringify(obj))).catch(e=>toast(e&&e.code==='quota_exceeded'?'Kayıt alanı dolu':'Kaydedilemedi'));
+ DB.db.doc(DB.base+'/lists/'+list+'/'+obj.id).set(JSON.parse(JSON.stringify(obj))).catch(e=>toast(e&&e.code==='quota_exceeded'?'Storage is full':'Couldn\'t save'));
 }
-function delItem(list,id){L[list]=L[list].filter(x=>x.id!==id);rerenderList(list);if(!DB.cloud){LS.set(list,L[list]);return}DB.db.doc(DB.base+'/lists/'+list+'/'+id).delete().catch(()=>toast('Silinemedi'))}
+function delItem(list,id){L[list]=L[list].filter(x=>x.id!==id);rerenderList(list);if(!DB.cloud){LS.set(list,L[list]);return}DB.db.doc(DB.base+'/lists/'+list+'/'+id).delete().catch(()=>toast('Couldn\'t delete'))}
 function rerenderList(list){if(list==='ideas')renderIdeas();else{renderLog();renderToday()}}
 const use=n=>window.claude&&window.claude.use?window.claude.use(n):Promise.resolve(null);
 async function initDB(){
- let timer=setTimeout(()=>{if(!DB.cloud)status('Bu cihazda')},10000);
+ let timer=setTimeout(()=>{if(!DB.cloud)status('On this device')},10000);
  try{const [db,user]=await Promise.all([use('db'),use('user')]);if(!db||!user)return;const id=await user.id();if(!id)return;
-  DB.db=db;DB.base='data/users/'+id;DB.cloud=true;status('Bağlanıyor…');
-  const t2=setTimeout(()=>status('Kayıtlara ulaşılamadı, güncel olmayabilir'),10000);
-  db.doc(DB.base+'/settings').onSnapshot(sn=>{if(sn.exists){S={week:1,tests:{},...sn.data()};DB.sOk=true}else if(!sn.metadata.fromCache)DB.sOk=true;if(!sn.metadata.fromCache){clearTimeout(t2);status('Hesabında kayıtlı')}renderToday();renderLog();if(SO){sRetime();sAlUI();sSpUI()}},e=>{clearTimeout(t2);status('Kayıtlara ulaşılamadı')});
+  DB.db=db;DB.base='data/users/'+id;DB.cloud=true;status('Connecting…');
+  const t2=setTimeout(()=>status('Couldn\'t reach your records; they may be out of date'),10000);
+  db.doc(DB.base+'/settings').onSnapshot(sn=>{if(sn.exists){S={week:1,tests:{},...sn.data()};DB.sOk=true}else if(!sn.metadata.fromCache)DB.sOk=true;if(!sn.metadata.fromCache){clearTimeout(t2);status('Saved to your account')}renderToday();renderLog();if(SO){sRetime();sAlUI();sSpUI()}},e=>{clearTimeout(t2);status('Couldn\'t reach your records')});
   ['sessions','ideas'].forEach(list=>db.collection(DB.base+'/lists/'+list).orderBy('at','desc').limit(500).onSnapshot(q=>{L[list]=q.docs.map(d=>({id:d.id,...d.data()}));rerenderList(list)},e=>{}));
- }catch(e){status('Bu cihazda')}finally{clearTimeout(timer)}
+ }catch(e){status('On this device')}finally{clearTimeout(timer)}
 }
 
 /* ---------- kayıt dinleme ---------- */
 const R={off:null,url:null,marks:[]};
 function recForm(){const Fm=FORMS[$('rForm').value]||FORMS.blues;const bars=[];const occ={},tot={};Fm.sec.forEach(s=>{if(!s[3])tot[s[0]]=(tot[s[0]]||0)+1});let inSec=0,lab='';Fm.sec.forEach(([l,n,m,cont])=>{if(!cont){occ[l]=(occ[l]||0)+1;inSec=0;lab=l?l+(tot[l]>1?occ[l]:''):''}for(let j=0;j<n;j++){inSec++;bars.push({occ:lab,bi:inSec})}});return bars}
-function recPos(){const v=$('rVid');if(R.off==null)return null;const el=v.currentTime-R.off;if(el<0)return {txt:'Henüz başlamadı'};const bpm=+$('rBpm').value||120;const bars=recForm(),barAbs=Math.floor(el*bpm/60/4),bi=barAbs%bars.length,ch=Math.floor(barAbs/bars.length),b=bars[bi];return {txt:`Chorus ${ch+1} · ${b.occ?b.occ+' · ':''}${b.bi}. ölçü`}}
-function recLoop(){const p=recPos();$('rPos').textContent=p?p.txt:'Başlamadı';if(!$('rVid').paused)requestAnimationFrame(recLoop)}
+function recPos(){const v=$('rVid');if(R.off==null)return null;const el=v.currentTime-R.off;if(el<0)return {txt:'Not started yet'};const bpm=+$('rBpm').value||120;const bars=recForm(),barAbs=Math.floor(el*bpm/60/4),bi=barAbs%bars.length,ch=Math.floor(barAbs/bars.length),b=bars[bi];return {txt:`Chorus ${ch+1} · ${b.occ?b.occ+' · ':''}bar ${b.bi}`}}
+function recLoop(){const p=recPos();$('rPos').textContent=p?p.txt:'Not started';if(!$('rVid').paused)requestAnimationFrame(recLoop)}
 
 const PACK=(()=>{try{const p=JSON.parse(localStorage.getItem('davul-calisma-pack')||'null');if(p&&p.kind==='davul-calisma-pack'&&Array.isArray(p.items)&&Array.isArray(p.solos))return p}catch(e){}return {items:[],solos:[]}})();
 const ITEMS=PACK.items;
@@ -1049,22 +1049,22 @@ const SOLOS=PACK.solos.slice();
 if(typeof ITEMS!=='undefined')SOLOS.push(...ITEMS);
 SOLOS.forEach(d=>{d.c=d.c||'tr';d.g=d.g||'Philly Joe Jones';d.ft=d.ft||{k:[],h:[]};d.str=d.str||[]});
 const sP0=id=>{const d=SOLOS.find(x=>x.id===id);return (d&&d.p0)||100};
-const CATS=[['ph','Phrase'],['tr','Transkripsiyon'],['ok','Okuma'],['ko','Koordinasyon'],['tk','Teknik'],['rd','Rudiman'],['dr','Drill']];
+const CATS=[['ph','Phrase'],['tr','Transcription'],['ok','Reading'],['ko','Coordination'],['tk','Technique'],['rd','Rudiments'],['dr','Drills']];
 /* Ari Hoenig gruplama drill'i */
 const DRDEF={ty:'g',sub:'t',n:4,sel:[1],off:0,mode:'lap',bars:8,bpm:120,ft:'0',pl:4,pb:2,pk:1,pp:3};
-const DRILL={id:'drill',c:'dr',g:'Ari Hoenig',n:'Drill',from:'Rhythm Training',by:'Ari Hoenig, Rhythm Training',bpm:120,src:'w-',pick:0,entry:1,eL:"1. ölçünün 1'i",ft:{k:[],h:[]},str:[],noPar:1};
+const DRILL={id:'drill',c:'dr',g:'Ari Hoenig',n:'Drills',from:'Rhythm Training',by:'Ari Hoenig, Rhythm Training',bpm:120,src:'w-',pick:0,entry:1,eL:"Beat 1 of bar 1",ft:{k:[],h:[]},str:[],noPar:1};
 SOLOS.push(DRILL);
 const DRP=[
- ["Triplet 2'li",{ty:'g',sub:'t',n:2,sel:[1],off:0}],["2'li, 2. tripletten",{ty:'g',sub:'t',n:2,sel:[1],off:1}],
- ["3'lü, 3. triplet",{ty:'g',sub:'t',n:3,sel:[1],off:2}],["3'lü, 2. triplet (zayıf nota)",{ty:'g',sub:'t',n:3,sel:[1],off:1}],
- ["4'lü",{ty:'g',sub:'t',n:4,sel:[1],off:0}],["4'lü, 2. tripletten",{ty:'g',sub:'t',n:4,sel:[1],off:1}],
- ["5'li",{ty:'g',sub:'t',n:5,sel:[1],off:0}],["5'li 1+3",{ty:'g',sub:'t',n:5,sel:[1,3],off:0}],["5'li 1+2",{ty:'g',sub:'t',n:5,sel:[1,2],off:0}],["5'li ilk üç",{ty:'g',sub:'t',n:5,sel:[1,2,3],off:0}],
- ["6'lı 1-2-4",{ty:'g',sub:'t',n:6,sel:[1,2,4],off:0}],["7'li",{ty:'g',sub:'t',n:7,sel:[1],off:0}],["7'li üç nota",{ty:'g',sub:'t',n:7,sel:[1,3,5],off:0}],["8'li 3+3+2",{ty:'g',sub:'t',n:8,sel:[1,4,7],off:0}],
- ["Sekizlik, ters vuruş",{ty:'g',sub:'e',n:2,sel:[1],off:1}],["Sekizlik 3'lü (noktalı dörtlük)",{ty:'g',sub:'e',n:3,sel:[1],off:0}],
- ["Sekizlik 4'lü, 2. sekizlikten",{ty:'g',sub:'e',n:4,sel:[1],off:1}],["Sekizlik 4'lü, 4. sekizlikten",{ty:'g',sub:'e',n:4,sel:[1],off:3}],
- ["Sekizlik 5'li",{ty:'g',sub:'e',n:5,sel:[1],off:0}],["Sekizlik 5'li 1+3",{ty:'g',sub:'e',n:5,sel:[1,3],off:0}],["Sekizlik 5'li 1-3-4",{ty:'g',sub:'e',n:5,sel:[1,3,4],off:0}],
- ["Sekizlik 6'lı (noktalı ikilik)",{ty:'g',sub:'e',n:6,sel:[1],off:0}],["Sekizlik 6'lı 1-3-4, &1'den",{ty:'g',sub:'e',n:6,sel:[1,3,4],off:1}],["Sekizlik 7'li",{ty:'g',sub:'e',n:7,sel:[1],off:0}],
- ["Formda: 2. ölçü, 1. vuruşun 3. tripleti",{ty:'p',sub:'t',pl:4,pb:2,pk:1,pp:3}],["Formda: 4. ölçünün 1'i",{ty:'p',sub:'t',pl:4,pb:4,pk:1,pp:1}],["Formda: 4. ölçü, 3. vuruşun 2. tripleti",{ty:'p',sub:'t',pl:4,pb:4,pk:3,pp:2}]];
+ ["Triplets in 2s",{ty:'g',sub:'t',n:2,sel:[1],off:0}],["2s, from the 2nd triplet",{ty:'g',sub:'t',n:2,sel:[1],off:1}],
+ ["3s, 3rd triplet",{ty:'g',sub:'t',n:3,sel:[1],off:2}],["3s, 2nd triplet (weak note)",{ty:'g',sub:'t',n:3,sel:[1],off:1}],
+ ["4s",{ty:'g',sub:'t',n:4,sel:[1],off:0}],["4s, from the 2nd triplet",{ty:'g',sub:'t',n:4,sel:[1],off:1}],
+ ["5s",{ty:'g',sub:'t',n:5,sel:[1],off:0}],["5s 1+3",{ty:'g',sub:'t',n:5,sel:[1,3],off:0}],["5s 1+2",{ty:'g',sub:'t',n:5,sel:[1,2],off:0}],["5s, first three",{ty:'g',sub:'t',n:5,sel:[1,2,3],off:0}],
+ ["6s 1-2-4",{ty:'g',sub:'t',n:6,sel:[1,2,4],off:0}],["7s",{ty:'g',sub:'t',n:7,sel:[1],off:0}],["7s, three notes",{ty:'g',sub:'t',n:7,sel:[1,3,5],off:0}],["8s 3+3+2",{ty:'g',sub:'t',n:8,sel:[1,4,7],off:0}],
+ ["Eighths, offbeat",{ty:'g',sub:'e',n:2,sel:[1],off:1}],["Eighths in 3s (dotted quarter)",{ty:'g',sub:'e',n:3,sel:[1],off:0}],
+ ["Eighths in 4s, from the 2nd eighth",{ty:'g',sub:'e',n:4,sel:[1],off:1}],["Eighths in 4s, from the 4th eighth",{ty:'g',sub:'e',n:4,sel:[1],off:3}],
+ ["Eighths in 5s",{ty:'g',sub:'e',n:5,sel:[1],off:0}],["Eighths in 5s 1+3",{ty:'g',sub:'e',n:5,sel:[1,3],off:0}],["Eighths in 5s 1-3-4",{ty:'g',sub:'e',n:5,sel:[1,3,4],off:0}],
+ ["Eighths in 6s (dotted half)",{ty:'g',sub:'e',n:6,sel:[1],off:0}],["Eighths in 6s 1-3-4, from &1",{ty:'g',sub:'e',n:6,sel:[1,3,4],off:1}],["Eighths in 7s",{ty:'g',sub:'e',n:7,sel:[1],off:0}],
+ ["In the form: bar 2, 3rd triplet of beat 1",{ty:'p',sub:'t',pl:4,pb:2,pk:1,pp:3}],["In the form: beat 1 of bar 4",{ty:'p',sub:'t',pl:4,pb:4,pk:1,pp:1}],["In the form: bar 4, 2nd triplet of beat 3",{ty:'p',sub:'t',pl:4,pb:4,pk:3,pp:2}]];
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 function drFix(){const r=sst.dr={...DRDEF,...(sst.dr&&typeof sst.dr==='object'?sst.dr:{})};r.ty=r.ty==='p'?'p':'g';r.sub=r.sub==='e'?'e':'t';r.n=clamp(Math.round(+r.n)||4,2,9);r.sel=[...new Set((Array.isArray(r.sel)?r.sel:[1]).map(Number).filter(x=>x>=1&&x<=r.n))].sort((a,b)=>a-b);if(!r.sel.length)r.sel=[1];r.off=clamp(Math.round(+r.off)||0,0,r.n-1);r.bpm=clamp(Math.round(+r.bpm)||120,30,320);const per=r.sub==='t'?3:2;r.pl=+r.pl===8?8:4;r.pb=clamp(+r.pb||1,1,r.pl);r.pk=clamp(+r.pk||1,1,4);r.pp=clamp(+r.pp||1,1,per);r.bars=+r.bars===16?16:8;if(!['lap','clap','mute'].includes(r.mode))r.mode='lap';if(!['0','k','h'].includes(String(r.ft)))r.ft='0';r.ft=String(r.ft);return r}
 function drApply(){const r=drFix(),t=r.sub==='t',per=t?3:2,P=per*4,tk=t?'t8':'8',bars=[],L=r.ty==='g'?r.bars:r.pl,sel=new Set(r.sel);
@@ -1072,15 +1072,15 @@ function drApply(){const r=drFix(),t=r.sub==='t',per=t?3:2,P=per*4,tk=t?'t8':'8'
  for(let b=0;b<L;b++){const bt=[];for(let k=0;k<4;k++){const sl=[];for(let j=0;j<per;j++){const i=b*P+k*per+j,on=isOn(b,k,j,i);sl.push(r.mode==='lap'?tk+(on?'s>':'s('):(on?tk+'s':''))}bt.push(r.mode!=='lap'&&sl.every(x=>!x)?'q-':sl.map(x=>x||tk+'-').join(' '))}bars.push(r.mode!=='lap'&&bt.every(x=>x==='q-')?'w-':bt.join(' '))}
  const cyc=r.n/gcd(P,r.n);
  Object.assign(DRILL,{src:bars.join('|'),bpm:r.bpm,st:0,mute:r.mode==='mute',pm:L>4?8:4,cyc,ft:{k:r.ft==='k'?[[1,L]]:[],h:r.ft==='h'?[[1,L]]:[]},
-  n:r.ty==='g'?(t?'Triplet':'Sekizlik')+', '+r.n+({3:"'lü",4:"'lü",6:"'lı",9:"'lu"}[r.n]||"'li")+' grup, çalınan '+r.sel.join('+')+(r.off?', '+(r.off+1)+'. alt bölümden':''):(t?'Triplet':'Sekizlik')+', '+r.pl+' ölçülük cümlede '+r.pb+'. ölçü, '+r.pk+'. vuruş, '+(t?(r.pp===1?'vuruşun kendisi':r.pp+'. triplet'):(r.pp===1?'vuruşun kendisi':'ve (&)')),
-  from:r.ty==='g'?'grup '+cyc+' ölçüde başa döner':'formda yer'})}
+  n:r.ty==='g'?(t?'Triplets':'Eighths')+', groups of '+r.n+', playing '+r.sel.join('+')+(r.off?', from subdivision '+(r.off+1):''):(t?'Triplets':'Eighths')+', '+r.pl+'-bar phrase, bar '+r.pb+', beat '+r.pk+', '+(t?(r.pp===1?'on the beat':'triplet '+r.pp):(r.pp===1?'on the beat':'the and (&)')),
+  from:r.ty==='g'?'the group comes back to the start after '+cyc+' bars':'place in the form'})}
 function drUI(){const r=sst.dr,per=r.sub==='t'?3:2;
  const seg=(id,v)=>Q('#'+id+' button').forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)));
  seg('oDrT',r.ty);seg('oDrS',r.sub);seg('oDrB',r.bars);seg('oDrL',r.pl);seg('oDrM',r.mode);seg('oDrF',r.ft);
  $('oDrGp').hidden=r.ty!=='g';$('oDrPp').hidden=r.ty!=='p';
  const rng=n=>[...Array(n)].map((_,i)=>i+1),chips=(id,arr,on,lab)=>{$(id).innerHTML=arr.map(v=>`<button type="button" data-v="${v}" class="${on(v)?'on':''}">${lab?lab(v):v}</button>`).join('')};
  chips('oDrN',[2,3,4,5,6,7,8,9],v=>v===r.n);chips('oDrSel',rng(r.n),v=>r.sel.includes(v));chips('oDrO',rng(r.n),v=>v===r.off+1);
- chips('oDrPb',rng(r.pl),v=>v===r.pb);chips('oDrPk',[1,2,3,4],v=>v===r.pk);chips('oDrPp2',rng(per),v=>v===r.pp,v=>v===1?'vuruş':per===3?v+'. triplet':'ve (&)');
+ chips('oDrPb',rng(r.pl),v=>v===r.pb);chips('oDrPk',[1,2,3,4],v=>v===r.pk);chips('oDrPp2',rng(per),v=>v===r.pp,v=>v===1?'beat':per===3?'triplet '+v:'and (&)');
  $('oDrBpm').textContent=r.bpm+' bpm';
  if(!$('oDrP').children.length)$('oDrP').innerHTML=DRP.map((p,i)=>`<button type="button" data-i="${i}">${esc(p[0])}</button>`).join('')}
 function drClick(e){const b=e.target.closest('button');if(!b||!$('oDr').contains(b))return;const r=sst.dr,v=b.dataset.v,pid=b.parentElement.id;let ch=true;
@@ -1091,7 +1091,7 @@ function drClick(e){const b=e.target.closest('button');if(!b||!$('oDr').contains
   case 'oDrO':r.off=+v-1;break;case 'oDrPb':r.pb=+v;break;case 'oDrPk':r.pk=+v;break;case 'oDrPp2':r.pp=+v;break;
   case 'oDrP':{const pr=DRP[+b.dataset.i];if(pr){Object.assign(r,pr[1]);toast(pr[0])}break}
   default:ch=false}
- if(ch){const was=SP.on;sStop();sst.loop=null;persist();renderSoloUI();if(was)toast('Ayar değişti, Başlat ile yeniden çal')}}
+ if(ch){const was=SP.on;sStop();sst.loop=null;persist();renderSoloUI();if(was)toast('Setting changed; press Start to play again')}}
 let sst={id:'hot',cat:'',last:{},sp:{},vT:100,vL:100,vR:100,vN:70,vC:50,click:'hh',pre:true,sw:true,feet:true,ost:'0',time:true,auto:'0',loop:null,tap:'loop',open:false};
 let SO=null;
 const TR={el:null,src:null,gT:null,gL:null,gR:null,url:null,name:'',has:false,drag:false};
@@ -1183,7 +1183,7 @@ function sTick(){
  let hz=sEst(now+(SP.look||.15));
  if(SP.loop&&hz>=SP.loop[1]){
   sSched(SP.loop[1]);const cb=sCtxOf(SP.loop[1]);SP.loops++;let nr=0;
-  const au=+sst.auto;if(au&&SP.loops%au===0){const cur=sst.sp[sst.id]||sP0(sst.id),np=Math.min(120,cur+(au===4?5:2));if(np!==cur){sst.sp[sst.id]=np;nr=np/100;SP.q.push([cb,()=>{sSpUI();toast('%'+np)}]);persist()}}
+  const au=+sst.auto;if(au&&SP.loops%au===0){const cur=sst.sp[sst.id]||sP0(sst.id),np=Math.min(120,cur+(au===4?5:2));if(np!==cur){sst.sp[sst.id]=np;nr=np/100;SP.q.push([cb,()=>{sSpUI();toast(np+'%')}]);persist()}}
   SP.a0=SP.loop[0];SP.c0=cb;if(nr)SP.r=nr;sResetPtr(SP.loop[0]);SP.cinA=SP.cinB=-1e9;
   if(!SP.vt){const el=TR.el,tgt=SP.loop[0],r2=SP.r;clearTimeout(SP.pend);SP.pend=setTimeout(()=>{if(SP.on&&!SP.vt){el.currentTime=tgt;el.playbackRate=r2}},Math.max(0,(cb-now)*1000-10));SP.hold=cb+.5}
   hz=sEst(now+(SP.look||.15))}
@@ -1202,7 +1202,7 @@ function sSched(hz){const c=A.ctx,now=c.currentTime,SE=SO.SE;
   A.bus=null}
  while(SP.k<SO.CK.length&&SP.ckT[SP.k]<hz){const b=SO.CK[SP.k],x=SP.ckT[SP.k];SP.k++;if(SP.loop&&x<SP.loop[0]-1e-3&&!(x>=SP.cinA-1e-4&&x<SP.cinB-1e-4))continue;const t=sCtxOf(x);if(t<now-.02)continue;const BPB=SO.d.bpb||4;let bb,nb=BPB;if(b<SO.first-1e-6)bb=(((b-SO.first)%BPB)+BPB)%BPB;else{const bi=sBarAt(b),br=SO.bars[bi];bb=Math.round((b-SO.bb[bi])*1000)/1000;nb=br&&!br.rest?Math.round(br.len/24):4;if(br&&br.rest)bb=((bb%4)+4)%4}
   A.bus=SP.gC;
-  if(x>=SP.cinA-1e-4&&x<SP.cinB-1e-4){const n=BPB-Math.round((x-SP.cinA)/Math.max(.05,(SP.cinB-SP.cinA)/BPB));hit('click',t,bb===0?.9:.6,{f:bb===0?1500:1000});SP.q.push([t,()=>{$('oPos').textContent='Giriş '+Math.max(1,n)}])}
+  if(x>=SP.cinA-1e-4&&x<SP.cinB-1e-4){const n=BPB-Math.round((x-SP.cinA)/Math.max(.05,(SP.cinB-SP.cinA)/BPB));hit('click',t,bb===0?.9:.6,{f:bb===0?1500:1000});SP.q.push([t,()=>{$('oPos').textContent='Lead-in '+Math.max(1,n)}])}
   else if(sst.click==='q')hit('click',t,bb===0?.6:.35,{f:bb===0?1200:900});
   else if(sst.click==='hh'&&(nb===4?bb%2:bb>0))hit('hh',t,.8);
   A.bus=null}
@@ -1213,7 +1213,7 @@ function sRaf(){
  const c=A.ctx;if(c){const now=c.currentTime;while(SP.q.length&&SP.q[0][0]<=now)SP.q.shift()[1]()}
  const el=TR.el,playing=SP.on||(el&&!el.paused);
  if(TR.has&&el){const d=el.duration;if(isFinite(d)&&d>0&&!TR.drag)$('oScr').value=String(Math.round(el.currentTime/d*1000));$('oTm').textContent=fmtS(el.currentTime)+(isFinite(d)?' / '+fmtS(d):'')}
- if(SP.on&&c&&SO&&(SP.vt||sAligned())){const x=sEst(c.currentTime),b=Bt(x),bi=sBarAt(b);if(x>=SP.cinB-1e-3||SP.cinB<0){const bar=SO.bars[bi];let txt='-';if(bar){const n=bar.rest?bar.num+Math.floor((b-SO.bb[bi])/4):bar.num;txt=bar.rest?'Ölçü '+n+' · grup':SO.d.pm?'Ölçü '+(((n-1)%SO.d.pm)+1)+'/'+SO.d.pm:'Ölçü '+n}else if(b<SO.first)txt='Önce';if(txt!==SP.posT){SP.posT=txt;$('oPos').textContent=txt}}
+ if(SP.on&&c&&SO&&(SP.vt||sAligned())){const x=sEst(c.currentTime),b=Bt(x),bi=sBarAt(b);if(x>=SP.cinB-1e-3||SP.cinB<0){const bar=SO.bars[bi];let txt='-';if(bar){const n=bar.rest?bar.num+Math.floor((b-SO.bb[bi])/4):bar.num;txt=bar.rest?'Bar '+n+' · band':SO.d.pm?'Bar '+(((n-1)%SO.d.pm)+1)+'/'+SO.d.pm:'Bar '+n}else if(b<SO.first)txt='Lead-in';if(txt!==SP.posT){SP.posT=txt;$('oPos').textContent=txt}}
   if(bi!==SP.curBi){SP.curBi=bi;Q('#oNota .bh.cur').forEach(r=>r.classList.remove('cur'));const rr=document.querySelector('#oNota .bh[data-bi="'+bi+'"]');if(rr&&SO.bars[bi]&&SO.bars[bi].rest)rr.classList.add('cur')}}
  if(playing||SP.q.length)requestAnimationFrame(sRaf);else SP.raf=false;
 }
@@ -1226,11 +1226,11 @@ function sGo(){
  if(!ac()||!SO)return;stop();sBus();
  const [,,sb,eb]=sLoopRange(),r=sRate();SP.r=r;SP.loops=0;SP.lastBar=-1;SP.q.length=0;
  const useTrk=TR.has&&sAligned();
- if(TR.has&&!sAligned())toast('Kayıt hizalanmadı, yalnız nota çalıyor');
+ if(TR.has&&!sAligned())toast('Recording not aligned; only the notation is playing');
  if(useTrk){trGraph();const el=TR.el,pre=sst.pre?(SO.d.bpb||4):0,tgt=Math.max(0,Tb(sb-pre));SP.vt=false;SP.loop=sLoopOn()?[Tb(sb),Tb(eb)]:null;SP.cinA=SP.cinB=-1e9;SP.endT=null;
   el.playbackRate=r;setPP(el);SP.a0=tgt;SP.c0=A.ctx.currentTime;SP.hold=A.ctx.currentTime+.5;sResetPtr(tgt);SP.on=true;
   try{el.currentTime=tgt}catch(e){}
-  const pp=el.play();if(pp&&pp.catch)pp.catch(()=>{toast('Kayıt çalınamadı');sStop()})}
+  const pp=el.play();if(pp&&pp.catch)pp.catch(()=>{toast('Couldn\'t play the recording');sStop()})}
  else{SP.vt=true;const pre=sst.pre?(SO.d.bpb||4):0;SP.cinA=pre?Tb(sb-pre):-1e9;SP.cinB=pre?Tb(sb):-1e9;SP.a0=Tb(sb-pre);SP.c0=A.ctx.currentTime+.12;SP.loop=sLoopOn()?[Tb(sb),Tb(eb)]:null;SP.endT=sLoopOn()?null:Tb(eb)+.4;sResetPtr(SP.a0);SP.on=true}
  SP.w0=SP.w0||Date.now();clearInterval(SP.timer);SP.timer=setInterval(sTick,25);sTick();sRafStart();wake();sBtns();
 }
@@ -1238,10 +1238,10 @@ function sListen(){
  if(!TR.has)return;const el=TR.el;if(!el.paused||SP.on){sStop();return}
  if(!ac())return;stop();trGraph();sBus();SP.loop=null;SP.vt=false;SP.cinA=SP.cinB=-1e9;SP.endT=null;SP.q.length=0;SP.lastBar=-1;
  el.playbackRate=sRate();setPP(el);
- el.play().then(()=>{SP.r=el.playbackRate;SP.a0=el.currentTime;SP.c0=A.ctx.currentTime;SP.hold=A.ctx.currentTime+.3;sResetPtr(SP.a0);SP.on=true;SP.w0=SP.w0||Date.now();clearInterval(SP.timer);SP.timer=setInterval(sTick,25);sRafStart();sBtns();wake()}).catch(()=>toast('Kayıt çalınamadı'));
+ el.play().then(()=>{SP.r=el.playbackRate;SP.a0=el.currentTime;SP.c0=A.ctx.currentTime;SP.hold=A.ctx.currentTime+.3;sResetPtr(SP.a0);SP.on=true;SP.w0=SP.w0||Date.now();clearInterval(SP.timer);SP.timer=setInterval(sTick,25);sRafStart();sBtns();wake()}).catch(()=>toast('Couldn\'t play the recording'));
 }
 function sFeed(sec){if(!SP.on||!A.ctx||!SO)return;const o=SP.look;SP.look=sec;try{for(let k=0;k<4;k++)sTick()}finally{SP.look=o}SP.fed=A.ctx.currentTime+sec}
-function sHistLine(id){const m=$('oMeta');if(!m)return;m.querySelectorAll('.ohs').forEach(e=>{const b=e.previousSibling;if(b&&b.nodeName==='BR')b.remove();e.remove()});const h=sst.hist&&sst.hist[id];if(!h||!h.t)return;const dd=Math.floor((Date.now()-h.t)/864e5);m.insertAdjacentHTML('beforeend','<br><span class="ohs">Son çalışma: '+(dd<1?'bugün':dd===1?'dün':dd+' gün önce')+' · %'+h.p+' · '+h.n+' kez</span>')}
+function sHistLine(id){const m=$('oMeta');if(!m)return;m.querySelectorAll('.ohs').forEach(e=>{const b=e.previousSibling;if(b&&b.nodeName==='BR')b.remove();e.remove()});const h=sst.hist&&sst.hist[id];if(!h||!h.t)return;const dd=Math.floor((Date.now()-h.t)/864e5);m.insertAdjacentHTML('beforeend','<br><span class="ohs">Last practised: '+(dd<1?'today':dd===1?'yesterday':dd+' days ago')+' · '+h.p+'% · '+h.n+'×</span>')}
 function sHist(){if(!SO||!SP.w0)return;const ms=Date.now()-SP.w0;SP.w0=0;if(ms<20000)return;if(!sst.hist||typeof sst.hist!=='object')sst.hist={};const id=SO.d.id,h=sst.hist[id]||{n:0,m:0};sst.hist[id]={t:Date.now(),p:sst.sp[id]||sP0(id),n:(h.n||0)+1,m:Math.round((h.m||0)+ms/60000)};sst.lastId=id;persist();sHistLine(id)}
 function sStop(){
  sHist();
@@ -1251,27 +1251,27 @@ function sStop(){
  Q('#oNota .vf-stavenote.now').forEach(n=>n.classList.remove('now'));Q('#oNota .bh.cur').forEach(n=>n.classList.remove('cur'));
  $('oPos').textContent='';sBtns();wake();
 }
-function sBtns(){const pl=SP.on||(TR.el&&!TR.el.paused);$('oGo').textContent=pl?'Durdur':'Başlat';$('oLis').textContent=pl?'Durdur':'Dinle'}
+function sBtns(){const pl=SP.on||(TR.el&&!TR.el.paused);$('oGo').textContent=pl?'Stop':'Start';$('oLis').textContent=pl?'Stop':'Listen'}
 function sSetSpeed(p){p=clamp(Math.round(p),30,120);sst.sp[sst.id]=p;
  if(SP.on&&A.ctx){const now=A.ctx.currentTime;SP.a0=sEst(now);SP.c0=now;SP.r=p/100;if(!SP.vt&&TR.el){TR.el.playbackRate=SP.r;SP.hold=now+.4}}
  else if(TR.el)TR.el.playbackRate=p/100;
  sSpUI();persist()}
-function sSpUI(){if(!SO)return;const p=sst.sp[sst.id]||sP0(sst.id);$('oSpV').innerHTML='%'+p+' <small>'+Math.round(trackBpm()*p/100)+' bpm</small>';$('oSpR').value=String(p);Q('#oChips button').forEach(b=>b.classList.toggle('on',+b.dataset.p===p))}
+function sSpUI(){if(!SO)return;const p=sst.sp[sst.id]||sP0(sst.id);$('oSpV').innerHTML=p+'% <small>'+Math.round(trackBpm()*p/100)+' bpm</small>';$('oSpR').value=String(p);Q('#oChips button').forEach(b=>b.classList.toggle('on',+b.dataset.p===p))}
 
 /* hizalama */
 function sNowT(){if(SP.on&&!SP.vt&&A.ctx)return sEst(A.ctx.currentTime);return TR.el?TR.el.currentTime:0}
-function sHere(){if(!TR.has){toast('Önce kaydı seç');return}const t=sNowT(),al=alOf();al.an=[[SO.entry,t]];saveAl(al);toast('Başlangıç: '+fmtS(t)+'. Çalarken ölçü başlarında “Ölçü başı”na dokunarak ince ayar yap.')}
-function sBeat(){if(!TR.has||!sAligned()){toast('Önce “Burası” ile başlangıcı işaretle');return}if(!(SP.on&&!SP.vt)){toast('Kayıt çalarken dokun');return}
- const t=sNowT(),b=Bt(t);let best=null;SO.starts.forEach(s=>{if(best==null||Math.abs(s-b)<Math.abs(best-b))best=s});if(best==null||Math.abs(best-b)>2){toast('Solonun dışında');return}if(Math.abs(best-b)>.5){toast('Ölçünün 1\'ine denk gelmedi, bir sonrakinde tekrar dene');return}
+function sHere(){if(!TR.has){toast('Choose the recording first');return}const t=sNowT(),al=alOf();al.an=[[SO.entry,t]];saveAl(al);toast('Start: '+fmtS(t)+'. While playing, fine-tune by tapping “Bar start” at the start of bars.')}
+function sBeat(){if(!TR.has||!sAligned()){toast('First mark the start with “Here”');return}if(!(SP.on&&!SP.vt)){toast('Tap while the recording is playing');return}
+ const t=sNowT(),b=Bt(t);let best=null;SO.starts.forEach(s=>{if(best==null||Math.abs(s-b)<Math.abs(best-b))best=s});if(best==null||Math.abs(best-b)>2){toast('Outside the solo');return}if(Math.abs(best-b)>.5){toast('That didn\'t land on beat 1 of a bar; try again on the next one');return}
  const al=alOf();al.an=al.an.filter(p=>Math.abs(p[0]-best)>.01);al.an.push([best,t]);saveAl(al);
- const bi=sBarAt(best),bar=SO.bars[bi];toast('Ölçü '+(bar?bar.rest?bar.num+Math.round((best-SO.bb[bi])/4):bar.num:'')+' oturdu')}
-function sAnchorBar(bi){if(!TR.has){toast('Önce kaydı seç');return}if(!(SP.on&&!SP.vt)){toast('Kayıt çalarken, ölçünün 1\'i gelince dokun');return}const t=sNowT(),al=alOf(),B=SO.bb[bi];al.an=al.an.filter(p=>Math.abs(p[0]-B)>.01);al.an.push([B,t]);saveAl(al);toast('Ölçü '+SO.bars[bi].num+' = '+fmtS(t))}
+ const bi=sBarAt(best),bar=SO.bars[bi];toast('Bar '+(bar?bar.rest?bar.num+Math.round((best-SO.bb[bi])/4):bar.num:'')+' aligned')}
+function sAnchorBar(bi){if(!TR.has){toast('Choose the recording first');return}if(!(SP.on&&!SP.vt)){toast('While the recording plays, tap when beat 1 of the bar arrives');return}const t=sNowT(),al=alOf(),B=SO.bb[bi];al.an=al.an.filter(p=>Math.abs(p[0]-B)>.01);al.an.push([B,t]);saveAl(al);toast('Bar '+SO.bars[bi].num+' = '+fmtS(t))}
 function sShift(d){const al=alOf();if(!al.an.length)return;al.an=al.an.map(p=>[p[0],p[1]+d]);saveAl(al)}
-function sAnReset(){const al=alOf();if(!al.an.length)return;const t=Tb(SO.entry);al.an=[[SO.entry,t]];saveAl(al);toast('İnce ayar sıfırlandı')}
+function sAnReset(){const al=alOf();if(!al.an.length)return;const t=Tb(SO.entry);al.an=[[SO.entry,t]];saveAl(al);toast('Fine adjustments reset')}
 function sAlUI(){if(!SO)return;const al=alOf(),d=SO.d;
- $('oAlH').textContent='Kaydı dinle, '+d.eL+' gelince “Burası”ya dokun. Önceki ölçülerde 1\'leri say, tam vuruşta bas. Sonra çalarken ölçü başlarında “Ölçü başı”na dokunarak kaymaları düzelt.';
- $('oAlT').textContent=al.an.length?'Başlangıç '+fmtS(Tb(SO.entry)):'Hizalanmadı';
- $('oAnN').textContent=al.an.length>1?(al.an.length-1)+' ince ayar · '+Math.round(trackBpm())+' bpm':al.an.length?Math.round(trackBpm())+' bpm':'';
+ $('oAlH').textContent='Listen to the recording and tap “Here” at '+d.eL+'. Count the 1s in the bars before it and press exactly on the beat. Then, while playing, tap “Bar start” at the start of bars to correct any drift.';
+ $('oAlT').textContent=al.an.length?'Start '+fmtS(Tb(SO.entry)):'Not aligned';
+ $('oAnN').textContent=al.an.length>1?(al.an.length-1)+' fine adjustments · '+Math.round(trackBpm())+' bpm':al.an.length?Math.round(trackBpm())+' bpm':'';
  $('oAnX').hidden=al.an.length<2}
 
 /* kayıt dosyası (bu cihazda) */
@@ -1280,13 +1280,13 @@ const IDB={db:null,open(){if(this.db)return Promise.resolve(this.db);return new 
  async set(k,v){try{const d=await this.open();return await new Promise(res=>{const tx=d.transaction('t','readwrite');tx.objectStore('t').put(v,k);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false);tx.onabort=()=>res(false)})}catch(e){return false}},
  async del(k){try{const d=await this.open();await new Promise(res=>{const tx=d.transaction('t','readwrite');tx.objectStore('t').delete(k);tx.oncomplete=res;tx.onerror=res})}catch(e){}}};
 function trSet(blob,name){if(TR.url)URL.revokeObjectURL(TR.url);TR.url=blob?URL.createObjectURL(blob):null;TR.has=!!blob;TR.name=name||'';const el=TR.el;if(blob){el.src=TR.url;el.load()}else{el.removeAttribute('src');el.load()}
- $('oTrkN').textContent=blob?name:'Kayıt yok';$('oTrkX').hidden=!blob;$('oTrkC').hidden=!blob;sBtns()}
+ $('oTrkN').textContent=blob?name:'No recording';$('oTrkX').hidden=!blob;$('oTrkC').hidden=!blob;sBtns()}
 async function trLoadFor(id){const v=await IDB.get('trk:'+id);if(id!==sst.id)return;if(v&&v.blob)trSet(v.blob,v.name);else trSet(null,'')}
 
 /* nota */
 let oLastW=0,oSel=null,oRects=[],oGen=0;
 const ZS=[50,60,70,80,90,100,110,125,140,160,180,200,230,260];
-function sZUI(){const z=sst.nz||100;$('oZv').textContent='%'+z;$('oZd').disabled=z<=ZS[0];$('oZu').disabled=z>=ZS[ZS.length-1]}
+function sZUI(){const z=sst.nz||100;$('oZv').textContent=z+'%';$('oZd').disabled=z<=ZS[0];$('oZu').disabled=z>=ZS[ZS.length-1]}
 function sZoom(d){let i=ZS.indexOf(sst.nz||100);if(i<0)i=5;sst.nz=ZS[clamp(i+d,0,ZS.length-1)];persist();sZUI();renderSoloNota()}
 function drawSoloBar(VF,c,st,bar,bi){
  const evs=bar.evs,DM={96:'w',72:'h',48:'h',36:'q',24:'q',18:'8',12:'8',9:'16',6:'16',3:'32'};
@@ -1322,7 +1322,7 @@ function drawSoloBar(VF,c,st,bar,bi){
 function renderSoloNota(){
  if(!SO)return;const box=$('oNota');if(!box.offsetParent&&!document.body.classList.contains('fcs')){SO.dirty=1;return}SO.dirty=0;if(SP.on)sFeed(1.2);oRects=[];const gen=++oGen;
  const VF=window.Vex&&window.Vex.Flow,bars=SO.bars;
- if(!VF){box.innerHTML='<div class="fb">'+bars.map((bar,bi)=>bar.rest?`<div><span>${bar.num}–${bar.num+bar.rest-1}: grup</span></div>`:`<div style="grid-template-columns:repeat(${bar.evs.length},minmax(0,1fr))">${bar.evs.map((ev,ei)=>`<span id="vf-s${bi}_${ei}" class="${ev.a?'a':''}">${esc(evLabel(ev))}</span>`).join('')}</div>`).join('')+'</div>';Q('.fb div',box).forEach((d,i)=>{d.dataset.bi=i;d.classList.add('bh');d.onclick=()=>sPickBar(i);oRects.push(d)});sLoopText();return}
+ if(!VF){box.innerHTML='<div class="fb">'+bars.map((bar,bi)=>bar.rest?`<div><span>${bar.num}–${bar.num+bar.rest-1}: band</span></div>`:`<div style="grid-template-columns:repeat(${bar.evs.length},minmax(0,1fr))">${bar.evs.map((ev,ei)=>`<span id="vf-s${bi}_${ei}" class="${ev.a?'a':''}">${esc(evLabel(ev))}</span>`).join('')}</div>`).join('')+'</div>';Q('.fb div',box).forEach((d,i)=>{d.dataset.bi=i;d.classList.add('bh');d.onclick=()=>sPickBar(i);oRects.push(d)});sLoopText();return}
  box.innerHTML='';const FC=document.body.classList.contains('fcs'),LR=FC?(sst.loop||(bars.length<=4?[0,bars.length-1]:null)):null,W0=box.clientWidth-8,FZa=LR?clamp(W0/330,1.12,1.8):clamp(W0/560,1,1.6),FZ=clamp(FZa*(sst.nz||100)/100,.45,Math.max(1,W0/230)),W=Math.max(230,W0/FZ);oLastW=box.clientWidth;
  const ws=bars.map((b,i)=>{if(b.rest)return 150;const g=b.evs.reduce((a,e)=>a+(e.fl?1:e.dr?2:0),0),n=b.evs.length+g*.6;return Math.max(130,n*(n>12?21:28)+44)+(i===0||b.tsS?34:0)});
  const lines=[];let cur=[],cw=0;ws.forEach((w,i)=>{if(LR&&(i<LR[0]||i>LR[1]))return;const add=w+(cur.length?0:58);if(cur.length&&cw+add>W){lines.push(cur);cur=[];cw=0}cw+=w+(cur.length?0:58);cur.push(i)});if(cur.length)lines.push(cur);
@@ -1332,7 +1332,7 @@ function renderSoloNota(){
  const line=li=>{const ln=lines[li],dv=DV[li],R=new VF.Renderer(dv,VF.Renderer.Backends.SVG);R.resize(Math.round(W*FZ),LHp);const c=R.getContext();if(FZ!==1)c.scale(FZ,FZ);CT[li]=c;const svg=dv.querySelector('svg');if(svg)svg.setAttribute('role','img');
   const tot=ln.reduce((s,i)=>s+ws[i],0)+58,sc=(W-2)/tot,pos=[];let x=1;
   ln.forEach((bi,j)=>{const w=(ws[bi]+(j===0?58:0))*sc,bar=bars[bi];const st=new VF.Stave(x,30,w);if(j===0)st.addClef('percussion');if(bi===0)st.addTimeSignature(bar.tsS||SO.d.ts||'4/4');else if(bar.tsS)st.addTimeSignature(bar.tsS);st.setContext(c).draw();
-   try{if(bar.rest){const mm=new VF.MultiMeasureRest(bar.rest,{});mm.setStave(st);mm.setContext(c).draw();c.save();c.setFont('Arial',12,'normal');c.setFillStyle('#66645e');c.fillText('grup çalıyor',st.getNoteStartX()+4,st.getYForLine(4)+28);c.restore()}else if(bar.sl){const x0=st.getNoteStartX()+6,x1=st.getNoteEndX()-6,ym=st.getYForLine(2),sw=(x1-x0)/4;c.save();c.setLineWidth(3.2);c.setStrokeStyle('#1d1c1a');for(let q=0;q<4;q++){const cx=x0+sw*(q+.5);c.beginPath();c.moveTo(cx-5,ym+8);c.lineTo(cx+5,ym-8);c.stroke()}c.restore()}else NS[bi]=drawSoloBar(VF,c,st,bar,bi)}catch(e){console.warn(e)}
+   try{if(bar.rest){const mm=new VF.MultiMeasureRest(bar.rest,{});mm.setStave(st);mm.setContext(c).draw();c.save();c.setFont('Arial',12,'normal');c.setFillStyle('#66645e');c.fillText('band playing',st.getNoteStartX()+4,st.getYForLine(4)+28);c.restore()}else if(bar.sl){const x0=st.getNoteStartX()+6,x1=st.getNoteEndX()-6,ym=st.getYForLine(2),sw=(x1-x0)/4;c.save();c.setLineWidth(3.2);c.setStrokeStyle('#1d1c1a');for(let q=0;q<4;q++){const cx=x0+sw*(q+.5);c.beginPath();c.moveTo(cx-5,ym+8);c.lineTo(cx+5,ym-8);c.stroke()}c.restore()}else NS[bi]=drawSoloBar(VF,c,st,bar,bi)}catch(e){console.warn(e)}
    if(bar.txt){c.save();c.setFont('Arial',12,'italic');c.setFillStyle('#2b4a68');c.fillText(bar.txt,x+Math.max(j===0?24:22,(j===0?4:3)+(bar.rest?String(bar.num)+'–'+(bar.num+bar.rest-1):String(bar.num)).length*6.6+7),13);c.restore()}
    if(bar.num>0){c.save();c.setFont('Arial',11,'normal');c.setFillStyle('#8a877f');c.fillText(bar.rest?bar.num+'–'+(bar.num+bar.rest-1):String(bar.num),x+(j===0?4:3),13);c.restore()}
    pos.push([x,w,bi]);x+=w});
@@ -1347,10 +1347,10 @@ function renderSoloNota(){
 function sTie(VF,CT,NS,LN,bi,ei,bj,ej){const bars=SO.bars,ev=bars[bi].evs[ei],nb=bars[bj];if(!NS[bi]||!NS[bj])return;
  const a=NS[bi][ei],b=NS[bj][ej],ia=ev.n.map((x,k)=>k),ib=nb.evs[ej].n.length===ev.n.length?ia:[0],ia2=ib===ia?ia:[0];
  try{const c1=CT[LN[bi]],c2=CT[LN[bj]];if(LN[bi]===LN[bj])new VF.StaveTie({first_note:a,last_note:b,first_indices:ia2,last_indices:ib}).setContext(c1).draw();else{new VF.StaveTie({first_note:a,last_note:null,first_indices:ia2,last_indices:ia2}).setContext(c1).draw();new VF.StaveTie({first_note:null,last_note:b,first_indices:ib,last_indices:ib}).setContext(c2).draw()}}catch(e){console.warn(e)}}
-function sPickBar(bi){if(sst.tap==='al'){sAnchorBar(bi);return}const L0=sst.loop;if(oSel===bi||(oSel==null&&L0&&bi>=L0[0]&&bi<=L0[1])){sst.loop=null;oSel=null;sLoopApply();persist();toast('Döngü kapandı');return}if(oSel==null){oSel=bi;sst.loop=[bi,bi]}else{sst.loop=[Math.min(oSel,bi),Math.max(oSel,bi)];oSel=null}sLoopApply();persist()}
+function sPickBar(bi){if(sst.tap==='al'){sAnchorBar(bi);return}const L0=sst.loop;if(oSel===bi||(oSel==null&&L0&&bi>=L0[0]&&bi<=L0[1])){sst.loop=null;oSel=null;sLoopApply();persist();toast('Loop off');return}if(oSel==null){oSel=bi;sst.loop=[bi,bi]}else{sst.loop=[Math.min(oSel,bi),Math.max(oSel,bi)];oSel=null}sLoopApply();persist()}
 function sLoopApply(){if(SP.on&&SO){const [,,sb,eb]=sLoopRange();SP.loop=sLoopOn()?[Tb(sb),Tb(eb)]:null;if(SP.vt)SP.endT=sLoopOn()?null:Tb(eb)+.4}sLoopText()}
 function sLoopText(){if(!SO)return;const L2=sst.loop,bars=SO.bars,nm=i=>{const b=bars[i];return b.rest?b.num+'–'+(b.num+b.rest-1):b.num};
- $('oLoop').textContent=!L2?(SO.d.c==='ph'||SO.d.c==='dr'||SO.d.c==='ko'?'Döngü: tüm phrase. Ölçülere dokunarak daralt.':'Döngü yok, baştan sona çalar. Ölçülere dokunarak aralık seç.'):(L2[0]===L2[1]?'Döngü: '+nm(L2[0])+'. ölçü':'Döngü: '+nm(L2[0])+' → '+nm(L2[1])+'. ölçüler')+(oSel==null?' · kapatmak için döngüye dokun':' · bitiş ölçüsüne dokun');
+ $('oLoop').textContent=!L2?(SO.d.c==='ph'||SO.d.c==='dr'||SO.d.c==='ko'?'Loop: whole phrase. Tap bars to narrow it.':'No loop: plays from start to end. Tap bars to pick a range.'):(L2[0]===L2[1]?'Loop: bar '+nm(L2[0]):'Loop: bars '+nm(L2[0])+' → '+nm(L2[1]))+(oSel==null?' · tap the loop to turn it off':' · tap the end bar');
  oRects.forEach(r=>{const i=+r.dataset.bi;r.classList.toggle('sel',!!L2&&i>=L2[0]&&i<=L2[1])})}
 
 function sCatList(c){return SOLOS.filter(x=>x.c===c)}
@@ -1361,18 +1361,18 @@ function renderSoloUI(){
  $('oSel').innerHTML=sCats.map(c=>{const L=sCatList(c),gs=[...new Set(L.map(x=>x.g))];return (gs.length>1||many)?gs.map(g=>`<optgroup label="${esc((many?cn(c)+' · ':'')+g)}">${L.filter(x=>x.g===g).map(opt).join('')}</optgroup>`).join(''):L.map(opt).join('')}).join('');
  Q('#oCat button').forEach(b=>{b.classList.toggle('on',b.dataset.c===sst.cat);b.hidden=!sCatList(b.dataset.c).length||(!!shf&&!shf.c.includes(b.dataset.c))});$('oCat').hidden=!!shf||Q('#oCat button').filter(b=>!b.hidden).length<2;if($('kbSh'))$('kbSh').textContent=(shf||(typeof shelfOf==='function'?shelfOf(sst.cat):{n:''})).n;
  buildSolo();const d=SO.d,nb=SO.bars.reduce((a,b)=>Math.max(a,b.num+(b.rest||1)-1),0);
- $('oMeta').innerHTML=isDr?esc(d.n)+' · '+esc(d.from)+' · '+nb+' ölçü · '+d.bpm+' bpm':esc(d.g+(d.c==='tr'?'':' · '+d.from))+(d.c==='tr'?' · '+esc(d.from):'')+' · '+nb+' ölçü · '+d.bpm+' bpm'+(isDr?'':(d.tr?' · 4\'lük alışveriş':'')+(d.yt?' · <a href="https://www.youtube.com/watch?v='+encodeURIComponent(d.yt)+(d.yts>0?'&t='+Math.round(d.yts)+'s':'')+'" target="_blank" rel="noopener">Videoyu aç</a>':''));
+ $('oMeta').innerHTML=isDr?esc(d.n)+' · '+esc(d.from)+' · '+nb+' bars · '+d.bpm+' bpm':esc(d.g+(d.c==='tr'?'':' · '+d.from))+(d.c==='tr'?' · '+esc(d.from):'')+' · '+nb+' bars · '+d.bpm+' bpm'+(isDr?'':(d.tr?' · trading 4s':'')+(d.yt?' · <a href="https://www.youtube.com/watch?v='+encodeURIComponent(d.yt)+(d.yts>0?'&t='+Math.round(d.yts)+'s':'')+'" target="_blank" rel="noopener">Open video</a>':''));
  sHistLine(d.id);
  $('oNote').textContent=d.note||'';$('oNoteD').hidden=!d.note;
  const isTr=d.c==='tr';Q('#v-solo .otr').forEach(e=>e.hidden=!isTr);if(!isTr&&sst.tap==='al')sst.tap='loop';
- $('oSwW').hidden=!!d.st;$('oOstW').hidden=!d.ms;$('oFeetW').hidden=isDr||!(d.ft.k.length||d.ft.h.length);$('oTimeL').textContent=d.os?'Ride ve hi-hat 2-4 çalsın (time)':d.tm?'Boş ölçülerde (/) groove çalsın':'Kayıt yokken grup ölçülerinde ride';
- $('oCr').textContent=isDr?'Kaynak: Ari Hoenig, Rhythm Training. Aksanlı notalar grubun notaları, aksansız olanlar dizdeki hafif vuruşlar. Yüksek klik her cümlenin 1. ölçüsünü gösterir.':(isTr?'Transkripsiyon: ':'Kaynak: ')+d.by+'. Anahtar: tomlar üstten aşağı: küçük tom (en üst çizgi), tom (en üst boşluk), orta tom (2. çizgi), floor tom (alttan 2. boşluk), ikinci floor tom (alttan 2. çizgi) · trampet çizgisinde üçgen cross-stick · sapta tek eğik çizgi: nota iki kez (çift vuruş) · ⊗ rimshot · trampette x cross-stick, tomlarda x kenar · hi-hat üstte (çubuk), altta (ayak) · o açık · üç çizgi roll · küçük nota flam ya da drag · yay bağ (ikinci nota çalınmaz) · / boş ölçü, zamanı tut.';
+ $('oSwW').hidden=!!d.st;$('oOstW').hidden=!d.ms;$('oFeetW').hidden=isDr||!(d.ft.k.length||d.ft.h.length);$('oTimeL').textContent=d.os?'Play ride and hi-hat on 2-4 (time)':d.tm?'Play a groove in the empty (/) bars':'Ride in the band\'s bars when there is no recording';
+ $('oCr').textContent=isDr?'Source: Ari Hoenig, Rhythm Training. Accented notes are the notes of the group; unaccented ones are the light taps on the knees. The high click marks bar 1 of each phrase.':(isTr?'Transcription: ':'Source: ')+d.by+'. Key: toms from top to bottom: small tom (top line), tom (top space), mid tom (2nd line), floor tom (2nd space from the bottom), second floor tom (2nd line from the bottom) · triangle on the snare line: cross-stick · single slash on the stem: play the note twice (double stroke) · ⊗ rimshot · x on the snare: cross-stick, x on toms: rim · hi-hat above (stick), below (foot) · o open · three slashes: roll · small note: flam or drag · arc: tie (the second note is not played) · / empty bar, keep time.';
  if(sst.loop&&sst.loop[1]>=SO.bars.length)sst.loop=null;oSel=null;
  Q('#oTap button').forEach(b=>b.classList.toggle('on',b.dataset.t===sst.tap));
  ['T','L','R','N','C'].forEach(k=>{$('oV'+k).value=String(sst['v'+k]);$('oV'+k+'o').textContent=sst['v'+k]});
  $('oClick').value=sst.click;$('oAuto').value=String(sst.auto||'0');$('oPre').checked=sst.pre;$('oSw').checked=sst.sw;$('oFeet').checked=sst.feet;$('oOst').value=sst.ost||'0';$('oTime').checked=sst.time;$('oTimeW').hidden=!(d.tr||d.tm||d.os);
- const one1=d.ft.k.length===1&&d.ft.k[0][0]===d.ft.k[0][1],fk=d.ft.k.length?'bas davul her vuruşta hafif ('+d.ft.k.map(r=>r[0]===r[1]?r[0]:r[0]+'–'+r[1]).join(', ')+(one1?'. ölçü)':'. ölçüler)'):'',fh=d.ft.h.length?'hi-hat ayak 2 ve 4\'te ('+d.ft.h.map(r=>r[0]+'–'+r[1]).join(', ')+')':'';
- $('oOptH').textContent=(fk||fh?'Ayak katmanı: '+[fk,fh].filter(Boolean).join(', ')+(d.c==='tr'?'. Notada yazmayan bu katmanı transkripsiyonun notu söylüyor. ':'. Notada yazmaz, uygulama hafifçe çalar. '):'')+'Önden 1 ölçü: kayıtla çalarken bir ölçü önceden başlar, kayıt yokken bir ölçü sayar.';
+ const one1=d.ft.k.length===1&&d.ft.k[0][0]===d.ft.k[0][1],fk=d.ft.k.length?'soft bass drum on every beat ('+(one1?'bar ':'bars ')+d.ft.k.map(r=>r[0]===r[1]?r[0]:r[0]+'–'+r[1]).join(', ')+')':'',fh=d.ft.h.length?'hi-hat foot on 2 and 4 (bars '+d.ft.h.map(r=>r[0]+'–'+r[1]).join(', ')+')':'';
+ $('oOptH').textContent=(fk||fh?'Feet layer: '+[fk,fh].filter(Boolean).join(', ')+(d.c==='tr'?'. This layer isn\'t written in the notation; the transcription\'s note describes it. ':'. Not written in the notation; the app plays it softly. '):'')+'1 bar lead-in: with a recording it starts one bar early; without one it counts one bar.';
  $('oTrkP').open=sst.open!==false;if(!isTr)$('oTrkP').hidden=true;else $('oTrkP').hidden=false;
  sAlUI();sSpUI();sZUI();renderSoloNota();sBtns();if(typeof kitUI==='function')kitUI();
 }
@@ -1382,8 +1382,8 @@ function bindSolo(){
  $('oSpV').onclick=()=>$('v-solo').querySelector('.ostk').classList.toggle('more');
  $('oSel').onchange=e=>{sStop();sst.id=e.target.value;const it=SOLOS.find(x=>x.id===sst.id);if(it)sst.cat=it.c;sst.last[sst.cat]=sst.id;sst.loop=null;persist();renderSoloUI();trLoadFor(sst.id)};
  Q('#oCat button').forEach(b=>b.onclick=()=>{if(b.dataset.c===sst.cat)return;sStop();sst.cat=b.dataset.c;sst.id='';sst.loop=null;sPickCat();persist();renderSoloUI();trLoadFor(sst.id)});
- $('oFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;sStop();trSet(f,f.name);ac();trGraph();sBus();const ok=await IDB.set('trk:'+sst.id,{blob:f,name:f.name});toast(ok?'Kayıt bu cihazda saklandı':'Kayıt açıldı (bu cihazda saklanamadı)');sAlUI()};
- $('oTrkX').onclick=async()=>{sStop();await IDB.del('trk:'+sst.id);trSet(null,'');toast('Kayıt kaldırıldı')};
+ $('oFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;sStop();trSet(f,f.name);ac();trGraph();sBus();const ok=await IDB.set('trk:'+sst.id,{blob:f,name:f.name});toast(ok?'Recording saved on this device':'Recording opened (couldn\'t be saved on this device)');sAlUI()};
+ $('oTrkX').onclick=async()=>{sStop();await IDB.del('trk:'+sst.id);trSet(null,'');toast('Recording removed')};
  $('oLis').onclick=sListen;
  $('oBk').onclick=()=>{if(TR.el)TR.el.currentTime=Math.max(0,TR.el.currentTime-5)};
  $('oFw').onclick=()=>{if(TR.el)TR.el.currentTime=Math.min(TR.el.duration||1e9,TR.el.currentTime+5)};
@@ -1395,10 +1395,10 @@ function bindSolo(){
  el.addEventListener('seeked',()=>{if(SP.on&&!SP.vt&&A.ctx){SP.a0=el.currentTime;SP.c0=A.ctx.currentTime;SP.hold=A.ctx.currentTime+.3;sResetPtr(SP.a0)}if(!SP.raf)sRaf()});
  el.addEventListener('playing',()=>{if(SP.on&&!SP.vt&&A.ctx){SP.a0=el.currentTime;SP.c0=A.ctx.currentTime;SP.hold=A.ctx.currentTime+.3;sResetPtr(SP.a0)}});
  el.addEventListener('loadedmetadata',()=>{if(!SP.raf)sRaf()});
- el.addEventListener('error',()=>{if(TR.has)toast('Bu dosya çalınamıyor. mp3 ya da m4a dene.')});
+ el.addEventListener('error',()=>{if(TR.has)toast('This file can\'t be played. Try mp3 or m4a.')});
  $('oHere').onclick=sHere;$('oBeat').onclick=sBeat;$('oAnX').onclick=sAnReset;
  Q('[data-sh]').forEach(b=>b.onclick=()=>sShift(+b.dataset.sh));
- Q('#oTap button').forEach(b=>b.onclick=()=>{sst.tap=b.dataset.t;oSel=null;Q('#oTap button').forEach(x=>x.classList.toggle('on',x===b));persist();if(sst.tap==='al')toast('Kayıt çalarken, ölçünün 1\'i gelince o ölçüye dokun')});
+ Q('#oTap button').forEach(b=>b.onclick=()=>{sst.tap=b.dataset.t;oSel=null;Q('#oTap button').forEach(x=>x.classList.toggle('on',x===b));persist();if(sst.tap==='al')toast('While the recording plays, tap a bar when its beat 1 arrives')});
  $('oDr').addEventListener('click',drClick);
  $('oLoopAll').onclick=()=>{sst.loop=null;oSel=null;sLoopApply();persist()};
  $('oGo').onclick=sGo;
@@ -1420,35 +1420,35 @@ function bindSolo(){
 
 /* ---------- yol haritası (Quincy Davis, The Jazz Drummer Roadmap) ---------- */
 const RM=[
- {t:'Zaman ve his',sub:'Puls · ride sesi · hi-hat · zaman',sk:[
-  {t:'Ride cymbal hissi',nt:'Her şeyden önce buradan başla.',v:['How to Improve Your Ride Cymbal Feel',"6 Reasons Your Ride Cymbal Isn't Swinging",'Ride Cymbal LIFT for a Good Sound Feel','Ride Cymbal Finger Technique'],u:['Ücretsiz PDF: 3 Main Ride Cymbal Feels on the Drum Set','Shed with Q: Ride Cymbal Workout'],l:["Miles Davis · Walkin': güçlü dörtlük puls, ride ile grubun ilişkisi",'Sinatra & Ellington · Francis A. & Edward K.: rahat swing, big band içinde dörtlük']},
-  {t:'Hi-hat ve genel his',v:['Learn How to Play the Hi-Hats Correctly','10 Instant Fixes That Could Transform Your Playing']}]},
- {t:'Comping',sub:'Comping · koordinasyon · etkileşim',sk:[
-  {t:'Comping temelleri',v:['Unlock Real Comping Freedom on the Drum Set','Traditional vs Modern Comping for Drums'],u:['Comping Coordination for the Jazz Drummer'],l:['Max Roach + 4: solisti hiç boğmayan comping','Philly Joe Jones, Bill Evans ile: seyrek, zevkli comping']},
-  {t:'Ustaların comping dili',v:['Comp Like Art Blakey, Elvin Jones and Max Roach','This Comping Phrase Was a Game Changer for Me on the Drums',"You're Playing Elvin's Triplets Wrong"],u:['Ücretsiz PDF: Elvin Jones Comping Pattern','Basic Triplet Flow Exercises (Elvin Jones Style)']}]},
- {t:'Parça çalmak',sub:'Blues · form · repertuvar',me:1,sk:[
-  {t:'Form boyunca çalmak',nt:'Egzersizlerin müziğe dönüştüğü yer.',v:['Please Stop Losing the Form on the Drums','Never Lose Form on Your Drum Solo 24 Drummerless Play Along Tracks'],u:['Ücretsiz PDF: Happy Birthday, C Jam Blues & Meet the Flintstones','24 Play Along Tracks: Keep the Form When You Solo','Melodic Comping Etudes (Blues Form)'],app:['form','Form aracı']}]},
- {t:'Ustaların dili',sub:'Dinleme · kelime hazinesi · transkripsiyon',me:1,sk:[
-  {t:'Phrase kelime hazinesi',nt:"Phrase'lerden önce felsefeyle başla.",v:['Stop Wasting Your Time Learning Drum Solos Do This Instead','22 Jazz Phrases for 2022','These Are Some of the Hippest Drum Set Phrases Roy Haynes','He Was One of the Greatest Drummers to Do It Al Foster'],u:['22 Killer Bebop Phrases'],app:['solo','Nota: phrase ve transkripsiyon']},
-  {t:'Rudimentler ve teknik',v:['Solo With These Rudiments and Sound Like a Boss','This Drum Warm Up Was a Game Changer for Me When I Discovered It'],u:['The Ultimate Rudiment Routine: 30 Must-Know Rudiments','Ücretsiz PDF: My Warm Up Routine']},
-  {t:'Phrasing ve solo gelişimi',v:['All Pro Drummers Should Be Able to Do These','How to Develop Better Phrasing on the Drums'],u:['Beyond the Barline: Mastering Over-the-Barline Phrasing']}]},
- {t:'Tam bir caz davulcusu',sub:'Fırça · balad · dokunuş',sk:[
-  {t:'Fırçalar',v:['Brush Essentials Q Tip Jazz Drummer Lesson of the Week','Game-Changing Brush Patterns That Will Transform Your Playing','1 Jazz Brush Pattern in My Opinion'],u:['11 Killer Brush Pattern Diagrams']}]},
- {t:'Dünyanı genişlet',sub:'Aksak ölçüler · phrasing · kendi sesin',me:1,sk:[
-  {t:'Aksak ölçüler',v:['How to Play Odd Meters with Better Flow and a Sense of Groove'],u:['Play Along Pack #3: Odd Meter Songs']},
-  {t:'Ölçü çizgisinin üstünden phrasing',nt:'4. aşamada var; burada daha ileri bir açıdan tekrar.',v:['How to Develop Better Phrasing on the Drums'],u:['Beyond the Barline']},
-  {t:'Hızlı tempo',nt:'1. aşamadaki ride çalışmasının ileri hali.',v:['Improve Your Up Tempo Ride Cymbal Playing']}]}
+ {t:'Time and feel',sub:'Pulse · ride sound · hi-hat · time',sk:[
+  {t:'Ride cymbal feel',nt:'Start here before anything else.',v:['How to Improve Your Ride Cymbal Feel',"6 Reasons Your Ride Cymbal Isn't Swinging",'Ride Cymbal LIFT for a Good Sound Feel','Ride Cymbal Finger Technique'],u:['Free PDF: 3 Main Ride Cymbal Feels on the Drum Set','Shed with Q: Ride Cymbal Workout'],l:["Miles Davis · Walkin': strong quarter-note pulse, the ride's relationship with the band",'Sinatra & Ellington · Francis A. & Edward K.: relaxed swing, quarter notes inside a big band']},
+  {t:'Hi-hat and overall feel',v:['Learn How to Play the Hi-Hats Correctly','10 Instant Fixes That Could Transform Your Playing']}]},
+ {t:'Comping',sub:'Comping · coordination · interaction',sk:[
+  {t:'Comping basics',v:['Unlock Real Comping Freedom on the Drum Set','Traditional vs Modern Comping for Drums'],u:['Comping Coordination for the Jazz Drummer'],l:['Max Roach + 4: comping that never smothers the soloist','Philly Joe Jones with Bill Evans: sparse, tasteful comping']},
+  {t:'The masters\' comping language',v:['Comp Like Art Blakey, Elvin Jones and Max Roach','This Comping Phrase Was a Game Changer for Me on the Drums',"You're Playing Elvin's Triplets Wrong"],u:['Free PDF: Elvin Jones Comping Pattern','Basic Triplet Flow Exercises (Elvin Jones Style)']}]},
+ {t:'Playing tunes',sub:'Blues · form · repertoire',me:1,sk:[
+  {t:'Playing through the form',nt:'Where the exercises turn into music.',v:['Please Stop Losing the Form on the Drums','Never Lose Form on Your Drum Solo 24 Drummerless Play Along Tracks'],u:['Free PDF: Happy Birthday, C Jam Blues & Meet the Flintstones','24 Play Along Tracks: Keep the Form When You Solo','Melodic Comping Etudes (Blues Form)'],app:['form','Form tool']}]},
+ {t:'Language of the masters',sub:'Listening · vocabulary · transcription',me:1,sk:[
+  {t:'Phrase vocabulary',nt:"Start with the philosophy before the phrases.",v:['Stop Wasting Your Time Learning Drum Solos Do This Instead','22 Jazz Phrases for 2022','These Are Some of the Hippest Drum Set Phrases Roy Haynes','He Was One of the Greatest Drummers to Do It Al Foster'],u:['22 Killer Bebop Phrases'],app:['solo','Notation: phrases and transcriptions']},
+  {t:'Rudiments and technique',v:['Solo With These Rudiments and Sound Like a Boss','This Drum Warm Up Was a Game Changer for Me When I Discovered It'],u:['The Ultimate Rudiment Routine: 30 Must-Know Rudiments','Free PDF: My Warm Up Routine']},
+  {t:'Phrasing and solo development',v:['All Pro Drummers Should Be Able to Do These','How to Develop Better Phrasing on the Drums'],u:['Beyond the Barline: Mastering Over-the-Barline Phrasing']}]},
+ {t:'A complete jazz drummer',sub:'Brushes · ballads · touch',sk:[
+  {t:'Brushes',v:['Brush Essentials Q Tip Jazz Drummer Lesson of the Week','Game-Changing Brush Patterns That Will Transform Your Playing','1 Jazz Brush Pattern in My Opinion'],u:['11 Killer Brush Pattern Diagrams']}]},
+ {t:'Widen your world',sub:'Odd meters · phrasing · your own voice',me:1,sk:[
+  {t:'Odd meters',v:['How to Play Odd Meters with Better Flow and a Sense of Groove'],u:['Play Along Pack #3: Odd Meter Songs']},
+  {t:'Phrasing over the barline',nt:'It\'s in stage 4; here again from a more advanced angle.',v:['How to Develop Better Phrasing on the Drums'],u:['Beyond the Barline']},
+  {t:'Fast tempos',nt:'The advanced version of the ride work in stage 1.',v:['Improve Your Up Tempo Ride Cymbal Playing']}]}
 ];
 const rmKey=(a,b,c)=>a+'-'+b+'-'+c;
 const rmYT=t=>'https://www.youtube.com/results?search_query='+encodeURIComponent('Jazz Drum Q Tips Quincy Davis '+t);
 function rmRender(){
  const box=document.getElementById('rmBox');if(!box)return;const done=(S&&S.rm)||{};
  const open=(ui&&ui.rmOpen)||{};let all=0,ok=0;
- const html=RM.map((st,a)=>{let n=0,d=0;const sk=st.sk.map((k,b)=>{const vs=k.v.map((t,c)=>{n++;const key=rmKey(a,b,c),on=!!done[key];if(on)d++;return `<li class="${on?'on':''}"><button type="button" class="rmck" data-rk="${key}" aria-pressed="${on}" aria-label="${on?'İzlendi':'İzlenmedi'}: ${esc(t)}">${on?'✓':''}</button><a href="${rmYT(t)}" target="_blank" rel="noopener">${esc(t)}</a></li>`}).join('');
-   return `<div class="rmsk"><h5>${esc(k.t)}</h5>${k.nt?`<p class="hint">${esc(k.nt)}</p>`:''}<ol>${vs}</ol>${k.u?`<p class="rmu"><b>Çalışma malzemesi</b> ${k.u.map(esc).join(' · ')}</p>`:''}${k.l?`<p class="rmu"><b>Dinle</b> ${k.l.map(esc).join(' · ')}</p>`:''}${k.app?`<button type="button" class="rmgo" data-rgo="${k.app[0]}">${esc(k.app[1])}</button>`:''}</div>`}).join('');
+ const html=RM.map((st,a)=>{let n=0,d=0;const sk=st.sk.map((k,b)=>{const vs=k.v.map((t,c)=>{n++;const key=rmKey(a,b,c),on=!!done[key];if(on)d++;return `<li class="${on?'on':''}"><button type="button" class="rmck" data-rk="${key}" aria-pressed="${on}" aria-label="${on?'Watched':'Not watched'}: ${esc(t)}">${on?'✓':''}</button><a href="${rmYT(t)}" target="_blank" rel="noopener">${esc(t)}</a></li>`}).join('');
+   return `<div class="rmsk"><h5>${esc(k.t)}</h5>${k.nt?`<p class="hint">${esc(k.nt)}</p>`:''}<ol>${vs}</ol>${k.u?`<p class="rmu"><b>Practice material</b> ${k.u.map(esc).join(' · ')}</p>`:''}${k.l?`<p class="rmu"><b>Listen</b> ${k.l.map(esc).join(' · ')}</p>`:''}${k.app?`<button type="button" class="rmgo" data-rgo="${k.app[0]}">${esc(k.app[1])}</button>`:''}</div>`}).join('');
   all+=n;ok+=d;
-  return `<details class="rmst${st.me?' me':''}" data-ra="${a}"${open[a]?' open':''}><summary><span class="rmn">${a+1}</span><span class="rmt"><b>${esc(st.t)}</b><small>${esc(st.sub)}${st.me?' · senin için öncelikli':''}</small></span><span class="rmp">${d}/${n}</span></summary>${sk}</details>`}).join('');
- box.innerHTML=`<div class="rmbar"><i style="width:${all?Math.round(100*ok/all):0}%"></i></div><p class="hint" style="margin-top:6px">${ok}/${all} video izlendi. Aşamalar birikerek ilerler: öne geçtikçe eskilere dön.</p>`+html;
+  return `<details class="rmst${st.me?' me':''}" data-ra="${a}"${open[a]?' open':''}><summary><span class="rmn">${a+1}</span><span class="rmt"><b>${esc(st.t)}</b><small>${esc(st.sub)}${st.me?' · a priority for you':''}</small></span><span class="rmp">${d}/${n}</span></summary>${sk}</details>`}).join('');
+ box.innerHTML=`<div class="rmbar"><i style="width:${all?Math.round(100*ok/all):0}%"></i></div><p class="hint" style="margin-top:6px">${ok}/${all} videos watched. The stages build on each other: as you move ahead, go back to the earlier ones.</p>`+html;
 }
 function rmBind(){
  const box=document.getElementById('rmBox');if(!box)return;
@@ -1460,12 +1460,12 @@ function rmBind(){
 
 /* ---------- Çalış: günlük seans ve Kütüphane ---------- */
 const SHELF=[
- {k:'kw',n:'Kelime',c:['ph','tr'],d:'Kısa phrase\'ler ve tam transkripsiyonlar'},
- {k:'ok',n:'Okuma',c:['ok'],d:'Nota okuma etütleri, baştan sona'},
- {k:'ko',n:'Koordinasyon',c:['ko'],d:'Ride ve hi-hat sabit, altta melodi'},
- {k:'tk',n:'Teknik',c:['tk'],d:'İki sesli karışık ritimler'},
- {k:'rd',n:'Rudiman',c:['rd'],d:'Trampet soloları'},
- {k:'dr',n:'Drill',c:['dr'],d:'Ari Hoenig: gruplama ve formda yer'}];
+ {k:'kw',n:'Vocabulary',c:['ph','tr'],d:'Short phrases and full transcriptions'},
+ {k:'ok',n:'Reading',c:['ok'],d:'Reading etudes, start to end'},
+ {k:'ko',n:'Coordination',c:['ko'],d:'Ride and hi-hat constant, melody underneath'},
+ {k:'tk',n:'Technique',c:['tk'],d:'Mixed two-voice rhythms'},
+ {k:'rd',n:'Rudiments',c:['rd'],d:'Snare solos'},
+ {k:'dr',n:'Drills',c:['dr'],d:'Ari Hoenig: grouping and place in the form'}];
 const CDEF={ph:70,tr:60,ok:80,ko:70};
 let CAL={mins:30,n:0,okK:'',koK:'',kwK:'',pct:{},run:null,end:null,last:''};
 let calTm=null;
@@ -1505,28 +1505,28 @@ function calBlocks(){const {kw,ok,ko}=calLists(),M=calMins(),B=[];
  B.push({k:'fr',m:M[3],fk,bpm,q:Q6[CAL.n%Q6.length]});
  return B}
 function calTitle(b){const d=b.ch&&sById(b.ch.id);
- if(b.k==='ok')return ['Okuma',d.n,'%'+cpct(d.id)];
- if(b.k==='ko')return ['Koordinasyon',d.n+(b.ch.lab?' · '+(/^\d+$/.test(b.ch.lab)?'egzersiz '+b.ch.lab:b.ch.lab):''),'%'+cpct(d.id)];
- if(b.k==='kw')return ['Kelime',d.n+(b.ch.whole?'':' · ölçü '+(b.ch.na===b.ch.nb?b.ch.na:b.ch.na+'–'+b.ch.nb)),'%'+cpct(d.id)];
+ if(b.k==='ok')return ['Reading',d.n,cpct(d.id)+'%'];
+ if(b.k==='ko')return ['Coordination',d.n+(b.ch.lab?' · '+(/^\d+$/.test(b.ch.lab)?'exercise '+b.ch.lab:b.ch.lab):''),cpct(d.id)+'%'];
+ if(b.k==='kw')return ['Vocabulary',d.n+(b.ch.whole?'':' · bar '+(b.ch.na===b.ch.nb?b.ch.na:b.ch.na+'–'+b.ch.nb)),cpct(d.id)+'%'];
  const f=FORMS[b.fk].n.split(' · ')[0];
- if(b.k==='fo')return ['Form',f+' · 4\'lük trading',b.bpm+' bpm'];
- return ['Serbest koro',f+' · '+b.q[0],b.bpm+' bpm']}
+ if(b.k==='fo')return ['Form',f+' · trading 4s',b.bpm+' bpm'];
+ return ['Free chorus',f+' · '+b.q[0],b.bpm+' bpm']}
 function calDesc(b){
- if(b.k==='ok')return 'Baştan sona oku, durma. Hata olursa devam et; sayfa kendisi kayar.';
- if(b.k==='ko')return 'Ride ve hi-hat ayak sabit, melodiye odaklan. Temiz geçince +5\'e bas; hız yarına kalır.';
- if(b.k==='kw')return 'Döngüde çal. Temiz geçince +5\'e bas; hız yarına kalır. Sonunda gözünü notadan ayırıp ezberden çal.';
- if(b.k==='fo')return '4 ölçü time, 4 ölçü solo. Solo ölçülerinde bugünkü kelimeyi çal, yerini ve sonunu değiştirerek.';
- return 'Formun üstünde serbest solo. Bugünün odağı: '+b.q[1]+'.'}
+ if(b.k==='ok')return 'Read from start to end without stopping. If you make a mistake, keep going; the page scrolls by itself.';
+ if(b.k==='ko')return 'Ride and hi-hat foot stay constant; focus on the melody. When it goes cleanly press +5; the speed carries over to tomorrow.';
+ if(b.k==='kw')return 'Play it in a loop. When it goes cleanly press +5; the speed carries over to tomorrow. At the end look away from the page and play it from memory.';
+ if(b.k==='fo')return '4 bars of time, 4 bars of solo. In the solo bars play today\'s vocabulary, changing where it starts and how it ends.';
+ return 'Free solo over the form. Today\'s focus: '+b.q[1]+'.'}
 function calRender(){
  Q('#cMin button').forEach(b=>b.classList.toggle('on',+b.dataset.m===(CAL.mins===20?20:30)));
  const B=calBlocks(),has=B.some(b=>b.k==='kw');
- $('cBl').innerHTML=B.map((b,i)=>{const [a,t,x]=calTitle(b);return `<li><span class="n">${i+1}</span><div><b>${esc(a)}</b><small>${esc(t)} · ${esc(x)}</small></div><span class="m">${b.m} dk</span></li>`}).join('');
+ $('cBl').innerHTML=B.map((b,i)=>{const [a,t,x]=calTitle(b);return `<li><span class="n">${i+1}</span><div><b>${esc(a)}</b><small>${esc(t)} · ${esc(x)}</small></div><span class="m">${b.m} min</span></li>`}).join('');
  $('cEmpty').hidden=has;$('cGo').disabled=!has;
  const d7=new Set();for(let i=0;i<7;i++)d7.add(dstr(new Date(Date.now()-i*864e5)));
  const nd=new Set(L.sessions.filter(s=>d7.has(s.date)).map(s=>s.date)).size;
- $('cSub').textContent=(CAL.mins===20?'20':'30')+' dakika, 4 blok · '+(nd?'son 7 günde '+nd+' gün çalıştın':'bu hafta ilk seans');
+ $('cSub').textContent=(CAL.mins===20?'20':'30')+' minutes, 4 blocks · '+(nd?'practised on '+nd+' of the last 7 days':'first session this week');
  const e=CAL.end;$('cEnd').hidden=!e;$('cGo').hidden=!!e;$('cBl').hidden=!!e;$('cMin').hidden=!!e;
- if(e){$('cEndS').textContent=Math.max(1,Math.round(e.ms/60000))+' dakika · '+e.sum.join(' · ');Q('#cRt button').forEach(b=>b.classList.toggle('on',b.dataset.r===e.rate));$('cSave').disabled=!e.rate}
+ if(e){$('cEndS').textContent=Math.max(1,Math.round(e.ms/60000))+' min · '+e.sum.join(' · ');Q('#cRt button').forEach(b=>b.classList.toggle('on',b.dataset.r===e.rate));$('cSave').disabled=!e.rate}
  $('cMsg').hidden=!CAL.last||!!e;$('cMsg').textContent=CAL.last||'';
 }
 function calHead(view,b,i,n){const h=$('cHead'),s=$(view);s.insertBefore(h,s.firstElementChild&&s.firstElementChild.tagName==='STYLE'?s.firstElementChild.nextSibling:s.firstElementChild);
@@ -1546,9 +1546,9 @@ function calEl(){const r=CAL.run;return r?(r.p?r.acc:r.acc+Date.now()-r.t0):0}
 function calBar(){const r=CAL.run;if(!r||r.i<0)return;const b=r.B[r.i],ms=b.m*60000,el=calEl(),left=ms-el,s=Math.round(Math.abs(left)/1000);
  $('cbN').textContent=(r.i+1)+'/'+r.B.length+' · '+calTitle(b)[0];
  const t=$('cbT');t.textContent=(left<0?'+':'')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');t.classList.toggle('due',left<=0);
- $('cbP').style.width=Math.min(100,el/ms*100)+'%';$('cbPause').textContent=r.p?'Devam':'Dur';
- $('cbNext').textContent=r.i===r.B.length-1?'Bitti':'Sonraki';$('cbNext').classList.toggle('pri',left<=0);
- if(left<=0&&!r.due&&!r.p){r.due=1;try{chime(2)}catch(e){}toast(r.i===r.B.length-1?'Süre doldu. Bitti\'ye bas.':'Süre doldu. Hazır olunca Sonraki.')}}
+ $('cbP').style.width=Math.min(100,el/ms*100)+'%';$('cbPause').textContent=r.p?'Resume':'Pause';
+ $('cbNext').textContent=r.i===r.B.length-1?'Done':'Next';$('cbNext').classList.toggle('pri',left<=0);
+ if(left<=0&&!r.due&&!r.p){r.due=1;try{chime(2)}catch(e){}toast(r.i===r.B.length-1?'Time\'s up. Press Done.':'Time\'s up. Next when you\'re ready.')}}
 function calPause(){const r=CAL.run;if(!r)return;if(r.p){r.t0=Date.now();r.p=0}else{r.acc+=Date.now()-r.t0;r.p=1;sStop();stop()}calSave();calBar()}
 function calExit(){clearInterval(calTm);calTm=null;sStop();stop();const bd=document.body;bd.classList.remove('fcs','fk-solo','fk-form');
  const r=CAL.run;if(r&&r.save){Object.assign(fs,r.save.fs);Object.assign(sst,r.save.sst);persist();renderFormUI();try{renderSoloUI()}catch(e){}}}
@@ -1565,18 +1565,18 @@ function calCommit(){const e=CAL.end;if(!e||!e.rate)return;const rt=e.rate,{kw,o
  const note=$('cNote').value.trim();
  putItem('sessions',{id:'s'+Date.now(),at:Date.now(),date:today(),week:0,mode:'cal',min:Math.max(1,Math.round(e.ms/60000)),note,rate:rt,blocks:e.sum});
  CAL.n=(CAL.n|0)+1;CAL.end=null;$('cNote').value='';
- const nx=calBlocks().find(b=>b.k==='kw');CAL.last='Kaydedildi. Yarın: '+(nx?calTitle(nx).slice(1).join(' · '):'yeni blok')+'.';calSave();calRender()}
+ const nx=calBlocks().find(b=>b.k==='kw');CAL.last='Saved. Tomorrow: '+(nx?calTitle(nx).slice(1).join(' · '):'a new block')+'.';calSave();calRender()}
 function kutRender(){const cnt=c=>SOLOS.filter(x=>c.includes(x.c)).length;
  const rows=SHELF.filter(s=>cnt(s.c)).map(s=>`<li><a href="#solo" data-sh="${s.k}"><b>${esc(s.n)}</b><small>${esc(s.d)}</small><span>${cnt(s.c)}</span></a></li>`);
- rows.push(`<li><a href="#form" data-go="form"><b>Form metronomu</b><small>Blues, AABA ve standartlar; trading, Quincy'nin 8 yolu</small><span></span></a></li>`);
- rows.push(`<li><a href="#fikir" data-go="fikir"><b>Notlar</b><small>Fikir defteri ve Quincy Davis yol haritası</small><span></span></a></li>`);
- rows.push(`<li><a href="#gunluk" data-go="gunluk"><b>Günlük</b><small>Seans kayıtları ve kaydı dinleme</small><span></span></a></li>`);
+ rows.push(`<li><a href="#form" data-go="form"><b>Form metronome</b><small>Blues, AABA and standards; trading, Quincy's 8 ways</small><span></span></a></li>`);
+ rows.push(`<li><a href="#fikir" data-go="fikir"><b>Notes</b><small>Idea book and the Quincy Davis roadmap</small><span></span></a></li>`);
+ rows.push(`<li><a href="#gunluk" data-go="gunluk"><b>Log</b><small>Session records and listening back to a recording</small><span></span></a></li>`);
  const lid=sst.lastId,ld=lid&&SOLOS.find(x=>x.id===lid),lh=ld&&sst.hist&&sst.hist[lid];
- if(ld&&lh){const dd=Math.floor((Date.now()-lh.t)/864e5);rows.unshift(`<li><a href="#solo" class="kgo" data-id="${ld.id}"><b>Kaldığın yerden devam</b><small>${esc(ld.n)} · %${lh.p} · ${dd<1?'bugün':dd===1?'dün':dd+' gün önce'}</small><span></span></a></li>`)}
+ if(ld&&lh){const dd=Math.floor((Date.now()-lh.t)/864e5);rows.unshift(`<li><a href="#solo" class="kgo" data-id="${ld.id}"><b>Continue where you left off</b><small>${esc(ld.n)} · ${lh.p}% · ${dd<1?'today':dd===1?'yesterday':dd+' days ago'}</small><span></span></a></li>`)}
  $('kList').innerHTML=rows.join('');
  Q('#kList a.kgo').forEach(a=>a.onclick=e=>{e.preventDefault();const d=SOLOS.find(x=>x.id===a.dataset.id);if(!d)return;sStop();sst.shelf=shelfOf(d.c).k;sst.cat=d.c;sst.id=d.id;sst.loop=null;persist();go('solo');renderSoloUI();try{trLoadFor(sst.id)}catch(e){}});
  Q('#kList a[data-sh]').forEach(a=>a.onclick=e=>{e.preventDefault();const s=SHELF.find(x=>x.k===a.dataset.sh);sStop();if(sst.shelf!==s.k){sst.shelf=s.k;if(!s.c.includes(sst.cat)){sst.cat=s.c[0];sst.id='';sst.loop=null}}persist();go('solo');renderSoloUI();try{trLoadFor(sst.id)}catch(e){}})}
-function kutBack(){[['v-form','Form metronomu'],['v-solo',''],['v-fikir',null],['v-gunluk',null]].forEach(([id,t])=>{const s=$(id);if(!s||s.querySelector('.kbk'))return;const a=document.createElement('a');a.className='kbk';a.href='#kut';a.innerHTML='Kütüphane'+(t===null?'':t?'<b>'+esc(t)+'</b>':'<b id="kbSh"></b>');let f=s.firstElementChild;while(f&&f.tagName==='STYLE')f=f.nextElementSibling;s.insertBefore(a,f)})}
+function kutBack(){[['v-form','Form metronome'],['v-solo',''],['v-fikir',null],['v-gunluk',null]].forEach(([id,t])=>{const s=$(id);if(!s||s.querySelector('.kbk'))return;const a=document.createElement('a');a.className='kbk';a.href='#kut';a.innerHTML='Library'+(t===null?'':t?'<b>'+esc(t)+'</b>':'<b id="kbSh"></b>');let f=s.firstElementChild;while(f&&f.tagName==='STYLE')f=f.nextElementSibling;s.insertBefore(a,f)})}
 function keyBind(){addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;const t=e.target;if(t&&(t.isContentEditable||(t.matches&&t.matches('input,textarea,select'))))return;
  const fcs=document.body.classList.contains('fcs'),v=fcs?(document.body.classList.contains('fk-form')?'form':'solo'):ui.tab,k=e.key;
  const go=k===' '||k==='PageDown'||k==='k'||k==='K';
@@ -1608,12 +1608,12 @@ function pkInit(){
  const box=document.getElementById('pkBox');if(!box)return;
  const has=PACK.items.length+PACK.solos.length;
  box.className='pkb'+(has?' on':'');
- box.innerHTML=(has?`<p>İçerik paketi bu cihazda: ${has} çalışma.</p>`:`<p><b>İçerik paketi yüklü değil.</b> Transkripsiyonlar, phrase'ler, okuma, koordinasyon ve rudiman çalışmaları ayrı bir dosyada (davul-calisma-icerik.json). Bir kez yükle, sadece bu cihazda kalır.</p>`)
-  +`<div class="row"><button type="button" class="${has?'':'pri'}" id="pkLoad">${has?'Güncelle':'Paketi yükle'}</button>${has?'<button type="button" id="pkDel">Kaldır</button>':''}</div><input type="file" id="pkFile" accept=".json,application/json" hidden>`;
+ box.innerHTML=(has?`<p>Content pack on this device: ${has} items.</p>`:`<p><b>No content pack loaded.</b> Transcriptions, phrases, reading, coordination and rudiment material live in a separate file (davul-calisma-icerik.json). Load it once; it stays on this device only.</p>`)
+  +`<div class="row"><button type="button" class="${has?'':'pri'}" id="pkLoad">${has?'Update':'Load pack'}</button>${has?'<button type="button" id="pkDel">Remove</button>':''}</div><input type="file" id="pkFile" accept=".json,application/json" hidden>`;
  const f=document.getElementById('pkFile');
  document.getElementById('pkLoad').onclick=()=>f.click();
- f.onchange=()=>{const file=f.files&&f.files[0];if(!file)return;const rd=new FileReader();rd.onload=()=>{try{const p=JSON.parse(rd.result);if(!p||p.kind!=='davul-calisma-pack'||!Array.isArray(p.items)||!Array.isArray(p.solos))throw 0;localStorage.setItem('davul-calisma-pack',JSON.stringify(p));try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}toast('Paket yüklendi');setTimeout(()=>location.reload(),400)}catch(e){toast('Bu dosya içerik paketi değil')}};rd.readAsText(file)};
- const del=document.getElementById('pkDel');if(del)del.onclick=()=>{if(!confirm('İçerik paketi bu cihazdan silinsin mi?'))return;try{localStorage.removeItem('davul-calisma-pack')}catch(e){}location.reload()};
+ f.onchange=()=>{const file=f.files&&f.files[0];if(!file)return;const rd=new FileReader();rd.onload=()=>{try{const p=JSON.parse(rd.result);if(!p||p.kind!=='davul-calisma-pack'||!Array.isArray(p.items)||!Array.isArray(p.solos))throw 0;localStorage.setItem('davul-calisma-pack',JSON.stringify(p));try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}toast('Pack loaded');setTimeout(()=>location.reload(),400)}catch(e){toast('This file isn\'t a content pack')}};rd.readAsText(file)};
+ const del=document.getElementById('pkDel');if(del)del.onclick=()=>{if(!confirm('Remove the content pack from this device?'))return;try{localStorage.removeItem('davul-calisma-pack')}catch(e){}location.reload()};
 }
 
 /* ---------- gezinme ---------- */
@@ -1625,9 +1625,9 @@ addEventListener('hashchange',()=>{if(document.body.classList.contains('fcs'))re
 /* ---------- olaylar ---------- */
 function bind(){
  $('sGo').onclick=()=>{ac();if(!ses||ses.done){ses={mode:ui.mode,i:0,acc:0,run:Date.now(),done:false,start:Date.now()};$('saveF').hidden=true}else if(ses.run){ses.acc+=Date.now()-ses.run;ses.run=null}else ses.run=Date.now();persist();wake();renderTimer()};
- $('sNext').onclick=()=>{if(!ses||ses.done)return;const bl=blocksOf(ses.mode);if(ses.i<bl.length-1){ses.i++;ses.acc=0;if(ses.run)ses.run=Date.now();toast('Sırada: '+bl[ses.i].t)}else{ses.done=true;ses.run=null;openSave()}persist();renderTimer();wake()};
+ $('sNext').onclick=()=>{if(!ses||ses.done)return;const bl=blocksOf(ses.mode);if(ses.i<bl.length-1){ses.i++;ses.acc=0;if(ses.run)ses.run=Date.now();toast('Up next: '+bl[ses.i].t)}else{ses.done=true;ses.run=null;openSave()}persist();renderTimer();wake()};
  $('sEnd').onclick=()=>{if(!ses||ses.done){openSave();return}if(ses.run){ses.acc+=Date.now()-ses.run;ses.run=null}ses.done=true;persist();renderTimer();openSave();wake()};
- Q('#tMode button').forEach(b=>b.onclick=()=>{if(ses&&!ses.done&&(ses.run||ses.i||ses.acc)){toast('Önce bu çalışmayı bitir');return}ses=null;ui.mode=b.dataset.m;renderBlocks();renderTimer();persist()});
+ Q('#tMode button').forEach(b=>b.onclick=()=>{if(ses&&!ses.done&&(ses.run||ses.i||ses.acc)){toast('Finish this session first');return}ses=null;ui.mode=b.dataset.m;renderBlocks();renderTimer();persist()});
  $('openSave').onclick=openSave;
  $('tWant').oninput=e=>{draft.want=e.target.value;persist()};
  $('fNote').oninput=e=>{draft.note=e.target.value;persist()};$('fBest').oninput=e=>{draft.best=e.target.value;persist()};
@@ -1635,9 +1635,9 @@ function bind(){
  Q('#fDiag button').forEach(b=>b.onclick=()=>{draft.diag=draft.diag===b.dataset.d?'':b.dataset.d;fillDraft();persist()});
  $('fRecGo').onclick=()=>{const d=DIAG[draft.diag];if(d&&d[1])openTool(d[1])};
  $('saveF').onsubmit=e=>{e.preventDefault();const bl=ses?blocksOf(ses.mode):null;const min=ses&&bl?Math.round((bl.slice(0,ses.i).reduce((s,b)=>s+b.min*60000,0)+Math.min(bl[ses.i].min*60000,elOf()))/60000):0;
-  if(!draft.note.trim()&&!draft.diag&&!min){toast('Tek cümle yaz ya da ne duyduğunu seç');return}
+  if(!draft.note.trim()&&!draft.diag&&!min){toast('Write one sentence or pick what you heard');return}
   const now=Date.now();putItem('sessions',{id:'s'+now,at:now,date:today(),week:S.week,mode:ses?ses.mode:ui.mode,min,note:draft.note.trim(),ch:draft.ch,best:draft.best.trim(),diag:draft.diag,want:(draft.want||'').trim()});
-  const rec=DIAG[draft.diag];draft={note:'',ch:0,best:'',diag:'',want:''};ses=null;persist();fillDraft();$('saveF').hidden=true;renderTimer();toast(rec?'Kaydedildi. '+rec[0]:'Kaydedildi')};
+  const rec=DIAG[draft.diag];draft={note:'',ch:0,best:'',diag:'',want:''};ses=null;persist();fillDraft();$('saveF').hidden=true;renderTimer();toast(rec?'Saved. '+rec[0]:'Saved')};
  $('sBar').onclick=()=>go('bugun');
  // form
  Q('#fKind button').forEach(b=>b.onclick=()=>{fs.kind=b.dataset.k;fs.key=fs.kind==='ladder'?'l22':'blues';if(A.kind==='form')stop();renderFormUI();persist()});
@@ -1665,18 +1665,18 @@ function bind(){
  $('eGo').onclick=()=>{if(A.kind==='ex'){stop();return}buildTL();start(exProg(),'ex')};
  tempoUI('e');
  // fikir
- $('iF').onsubmit=e=>{e.preventDefault();const name=$('iName').value.trim();if(!name){$('iName').focus();return}const now=Date.now();putItem('ideas',{id:'i'+now,at:now,name,src:$('iSrc').value.trim(),note:$('iNote').value.trim(),stage:0,flow:0});$('iF').reset();toast('Eklendi. İlk adım: kopyala.')};
+ $('iF').onsubmit=e=>{e.preventDefault();const name=$('iName').value.trim();if(!name){$('iName').focus();return}const now=Date.now();putItem('ideas',{id:'i'+now,at:now,name,src:$('iSrc').value.trim(),note:$('iNote').value.trim(),stage:0,flow:0});$('iF').reset();toast('Added. First step: copy.')};
  // kayıt
  $('rForm').innerHTML=Object.entries(FORMS).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join('');
- $('rFile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(R.url)URL.revokeObjectURL(R.url);R.url=URL.createObjectURL(f);const v=$('rVid');v.src=R.url;v.style.display='block';R.off=null;R.marks=[];$('rMarks').textContent='';$('rPos').textContent='Başlamadı'};
+ $('rFile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(R.url)URL.revokeObjectURL(R.url);R.url=URL.createObjectURL(f);const v=$('rVid');v.src=R.url;v.style.display='block';R.off=null;R.marks=[];$('rMarks').textContent='';$('rPos').textContent='Not started'};
  $('rVid').onplay=()=>requestAnimationFrame(recLoop);$('rVid').onseeked=recLoop;
  $('rForm').onchange=recLoop;$('rBpm').oninput=recLoop;
- $('rStart').onclick=()=>{const v=$('rVid');if(!v.src){toast('Önce bir kayıt seç');return}R.off=v.currentTime;recLoop();toast('Başlangıç işaretlendi')};
- $('rMark').onclick=()=>{const p=recPos();if(!p||p.txt==='Henüz başlamadı'){toast("Önce formun başında Başladı'ya dokun");return}const v=$('rVid');const m=fmtT(Math.floor(v.currentTime))+' · '+p.txt;R.marks.push(m);$('rMarks').textContent='Kopma: '+R.marks.join(' | ');draft.note=(draft.note?draft.note+' ':'')+'Koptu: '+p.txt+'.';persist();toast('Günlük notuna eklendi')};
+ $('rStart').onclick=()=>{const v=$('rVid');if(!v.src){toast('Choose a recording first');return}R.off=v.currentTime;recLoop();toast('Start marked')};
+ $('rMark').onclick=()=>{const p=recPos();if(!p||p.txt==='Not started yet'){toast("First tap Started at the top of the form");return}const v=$('rVid');const m=fmtT(Math.floor(v.currentTime))+' · '+p.txt;R.marks.push(m);$('rMarks').textContent='Kopma: '+R.marks.join(' | ');draft.note=(draft.note?draft.note+' ':'')+'Koptu: '+p.txt+'.';persist();toast('Added to the log note')};
  let ro;const exBox=$('eNota');let lastW=0;const exResize=new ResizeObserver(()=>{const w=exBox.clientWidth;if(Math.abs(w-lastW)>24&&ui.tab==='ex'&&EX){lastW=w;clearTimeout(ro);ro=setTimeout(renderNota,120)}});exResize.observe(exBox);
 }
 function exChanged(re){if(re)es.loop=null;persist();const playing=A.kind==='ex';renderExUI();if(playing)buildTL()}
-addEventListener('claude:export',e=>{e.detail.setRows('#gList',L.sessions.map(x=>({Tarih:x.date,Hafta:String(x.week),Mod:MN[x.mode]||'',Dakika:String(x.min||0),İstek:x.want||'',Not:x.note||'',Chorus:String(x.ch||0),'En iyi 2 ölçü':x.best||''})));e.detail.setRows('#iList',L.ideas.map(x=>({Fikir:x.name,Kaynak:x.src||'',Not:x.note||'',Adım:STG[(x.stage|0)-1]||'Yeni','Akış eşiği':FLW[(x.flow|0)-1]||'-'})))});
+addEventListener('claude:export',e=>{e.detail.setRows('#gList',L.sessions.map(x=>({Date:x.date,Week:String(x.week),Mode:MN[x.mode]||'',Minutes:String(x.min||0),Want:x.want||'',Note:x.note||'',Chorus:String(x.ch||0),'Best 2 bars':x.best||''})));e.detail.setRows('#iList',L.ideas.map(x=>({Idea:x.name,Source:x.src||'',Note:x.note||'',Step:STG[(x.stage|0)-1]||'New','Flow threshold':FLW[(x.flow|0)-1]||'-'})))});
 
 /* ---------- açılış ---------- */
 function boot(d){

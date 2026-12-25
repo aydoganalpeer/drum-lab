@@ -1,8 +1,8 @@
 {
- "name": "Davul çalışma",
- "short_name": "Davul çalışma",
- "description": "Alper'in kendi davul pratiği: form, solo, phrase, okuma, drill",
- "lang": "tr",
+ "name": "Drum Practice",
+ "short_name": "Drum Practice",
+ "description": "Alper's own drum practice: form, solos, phrases, reading, drills",
+ "lang": "en",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
