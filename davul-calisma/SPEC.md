@@ -46,6 +46,11 @@ Zoom yapınca ya da telefonu döndürünce 530 ms takılıyordu, uzun bir transk
    Çapalar kayıttan ölçülür, dinlemeden: kaba ızgara (`scripts/cd_fit.py`), sonra her vuruş kayıttaki zil atağına oturtulur
    (`scripts/cd_refine.py`; fill, solo ve break'lerde grup vuruşları ya da elle sabitleme). CD sesi sitede ve pakette yoktur:
    Alper kendi cihazından yükler.
+   **CD müziği (25 Aralık, öğleden sonra).** Kullanıcı kendi CD zip'ini cihazında bir kez seçer (`cdLoad` → `cdImport`): uygulama zip'in
+   dizinini okur, çalışmaların istediği parçaları (`cd.d.f`, `cd.n.f` = set/cd/parça) çıkarır ve IndexedDB'de `cdz:`+f altında saklar;
+   hiçbir şey yüklenmez (upload yok). Seçim üç durumlu: **With drums / No drums / Off** (`sst.tk[id]` = d, n, x). Off'ta kayıt yoktur,
+   chart sabit tempoda çalar. Elle seçilen tek dosya (`trk:`+tid) CD deposundan önce gelir; kaldırılınca yuva CD parçasına döner.
+   "App drums" kaydırıcısı nota sesidir (`sst.vN`, `SP.gN`); Sound'daki kaydırıcıyla birlikte hareket eder, müziğe dokunmaz.
 8. **3/4 (25 Aralık 2026).** `/` ölçüleri o anki ölçü birimini izler (`{3/4} /14` = 14 ölçü 3/4). Time katmanı (`os:'sw'`) 3/4'te
    caz vals çalar: ride 1, 2, 2-a, 3 ve hi-hat 2'de (ride kalıbı CD'den ölçüldü). 4/4 davranışı aynı.
 
@@ -61,7 +66,8 @@ Zoom yapınca ya da telefonu döndürünce 530 ms takılıyordu, uzun bir transk
 | `test_calis.py` | Çalış seansı, odak modu, ilerleme, günlük |
 | `test_zoom.py`, `test_loop.py` | Nota boyutu, döngü dokunuşları |
 | `test_q6.py`, `test_rm.py`, `test_gh.py` | Form yolları, yol haritası, telefon uygulaması (paket, çevrimdışı) |
-| `test_cd.py` | CD'li chart: iki parça yuvası, parça yokken sabit tempo, parça yüklüyken ızgara = çapalar, kayıtla çalarken doğru ölçü, Shift / Reset |
+| `test_cd.py` | CD'li chart: parça yuvaları ve Off, parça yokken sabit tempo, parça yüklüyken ızgara = çapalar, kayıtla çalarken doğru ölçü, Shift / Reset |
+| `test_cdzip.py` | CD zip'i bir kez seçilince her chart'ın iki parçası cihazda (bayt bayt aynı), sıkıştırmasız zip ve başka adlar, bozuk / ilgisiz zip, App drums kaydırıcısı, elle seçilen dosyanın önceliği, Library'den kaldırma |
 | `test_lang.py` | Arayüzde ve içerikte Türkçe kalmadığı (uygulama İngilizce) |
 
 Bilinen boşluk: iPhone'daki Safari (WebKit) bu ortamda test edilemiyor. iPhone'da görülen her takılma

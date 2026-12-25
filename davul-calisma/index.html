@@ -336,7 +336,7 @@ details.pnl summary{font:700 19px/1.2 "Inter Tight",sans-serif;cursor:pointer;mi
 #v-solo details.pnl>summary::-webkit-details-marker{display:none}
 #v-solo details.pnl>summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);rotate:45deg;translate:0 -3px;transition:rotate .15s}
 #v-solo details[open].pnl>summary::after{rotate:225deg;translate:0 3px}
-.otk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 2px}.otk[hidden]{display:none}.otk .seg{flex:none;display:inline-flex;width:auto;margin:0}.otk .seg button{padding:0 14px;min-height:40px;white-space:nowrap}.otk .hint{flex:1;min-width:130px;margin:0}.otk .ofile{min-height:40px}
+.otk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 2px}.otk[hidden]{display:none}.otk .seg{flex:none;display:inline-flex;width:auto;margin:0}.otk .seg button{padding:0 14px;min-height:40px;white-space:nowrap}.otk .hint{flex:1;min-width:130px;margin:0}.otk .ofile{min-height:40px}.otk .seg button{padding:0 12px}.otkv{flex:1 1 100%;display:grid;grid-template-columns:auto 1fr 34px;gap:10px;align-items:center}.otkv label{font-size:14px;color:var(--mut);white-space:nowrap}.otkv output{font-size:14px;color:var(--mut);text-align:right;font-variant-numeric:tabular-nums}
 .ofile{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}
 .ofile input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
 .otm{font-variant-numeric:tabular-nums;font-weight:600}
@@ -377,7 +377,7 @@ body.sb .ostk{bottom:calc(118px + env(safe-area-inset-bottom))}
 <div class="seg" id="oCat" style="margin-top:0"><button type="button" data-c="ph">Phrase</button><button type="button" data-c="tr">Transcription</button><button type="button" data-c="ok">Reading</button><button type="button" data-c="bb">Big band</button><button type="button" data-c="ko">Coordination</button><button type="button" data-c="tk">Technique</button><button type="button" data-c="rd">Rudiments</button><button type="button" data-c="dr">Drills</button></div>
 <select id="oSel" aria-label="Piece" style="margin-top:10px"></select>
 <p class="meta" id="oMeta"></p>
-<div class="otk" id="oTk" hidden><div class="seg" id="oTkS"><button type="button" data-k="d">With drums</button><button type="button" data-k="n">No drums</button></div><span class="hint" id="oTkH"></span><label class="ofile" id="oTkL">Load CD track<input type="file" id="oTkF" accept="audio/*,.mp3,.m4a,.aac,.wav"></label></div>
+<div class="otk" id="oTk" hidden><div class="seg" id="oTkS" role="group" aria-label="Music"><button type="button" data-k="d">With drums</button><button type="button" data-k="n">No drums</button><button type="button" data-k="x">Off</button></div><span class="hint" id="oTkH"></span><label class="ofile" id="oTkL">Load CD music<input type="file" id="oTkF" accept=".zip,application/zip,audio/*,.mp3,.m4a,.aac,.wav"></label><div class="otkv"><label for="oVN2">App drums</label><input type="range" id="oVN2" min="0" max="100" step="1"><output id="oVN2o"></output></div></div>
 <details class="oinf" id="oNoteD" hidden><summary>Notes</summary><p class="meta" id="oNote"></p></details>
 <div id="oDr" hidden>
 <details class="pnl" id="oDrG"><summary>Ari Hoenig's method</summary>
@@ -502,6 +502,7 @@ body.sb .ostk{bottom:calc(118px + env(safe-area-inset-bottom))}
 #v-calis [hidden]{display:none!important}
 #v-kut h2{font-size:30px;margin:0}
 .kList{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.cdb{background:var(--pan);border-radius:14px;padding:10px 14px;margin:14px 0 0}.cdb[hidden]{display:none}.cdb p{margin:0;font-size:14px;line-height:1.4;color:var(--mut)}.cdb p b{color:var(--ink)}.cdb .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.cdb .ofile,.cdb button{min-height:38px;font-size:14px}
 .kList a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:var(--pan);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none}
 .kList b{font:700 18px/1.2 "Inter Tight",sans-serif}
 .kList small{grid-column:1;color:var(--mut);font-size:14px;line-height:1.35}
@@ -557,6 +558,7 @@ body.fcs .kbk{display:none!important}
 <h2>Library</h2>
 <p class="cSub">All the notation and tools. For free practice outside a session.</p>
 <style>.pkb{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px}.pkb p{margin:0;font-size:15px;line-height:1.4}.pkb .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.pkb.on{padding:8px 12px}.pkb.on p{font-size:14px;color:var(--mut)}.pkb.on .row{margin-top:6px}.pkb.on button{min-height:36px;font-size:14px}</style><div id="pkBox" class="pkb" style="margin-top:14px"></div>
+<div id="cdBx" class="cdb" hidden></div>
 <ul class="kList" id="kList"></ul>
 <p class="ksc">Keyboard and foot pedal: space or PageDown start/stop · PageUp from the top · ← → speed ±5 (±1 with Shift) · + − notation size · L loop off · N next block in a session.</p>
 </section>
@@ -1140,8 +1142,8 @@ function sBuildEvents(){
 /* CD tracks (charts, 25 Dec): two recording slots per item (with drums 'd' / no drums 'n'), alignment ships with the item (d.cd.an = [[beat,sec],...]).
    tid = storage key of the slot (recording in IDB 'trk:'+tid, the user's own alignment in S.solo[tid]); without d.cd nothing changes (tid = id). */
 let TK={id:null,k:'',tid:'',pre:null};
-function tkRef(){const d=SOLOS.find(x=>x.id===sst.id),cd=d&&d.cd,k=cd?((sst.tk&&sst.tk[sst.id])==='n'?'n':'d'):'',sh=(cd&&cd[k]&&cd[k].sh)||0;
- TK={id:sst.id,k,tid:k==='n'?sst.id+'~n':sst.id,pre:cd&&Array.isArray(cd.an)&&cd.an.length?{an:sh?cd.an.map(p=>[p[0],p[1]+sh]):cd.an,bpm:0}:null}}
+function tkRef(){const d=SOLOS.find(x=>x.id===sst.id),cd=d&&d.cd,w=sst.tk&&sst.tk[sst.id],k=cd?(w==='n'||w==='x'?w:'d'):'',sh=(cd&&cd[k]&&cd[k].sh)||0;   /* 'x' = music off: no recording, steady tempo */
+ TK={id:sst.id,k,tid:k==='n'||k==='x'?sst.id+'~'+k:sst.id,pre:cd&&Array.isArray(cd.an)&&cd.an.length?{an:sh?cd.an.map(p=>[p[0],p[1]+sh]):cd.an,bpm:0}:null}}
 const tkOn=()=>{if(TK.id!==sst.id)tkRef();return TK};
 // a CD item follows the recording's timing only while that CD track is loaded; without it the chart plays at its own steady tempo
 const alSrc=()=>{const T=tkOn(),st=(S.solo&&S.solo[T.tid])||null;if(T.pre)return TR.has?(st||T.pre):null;return st};
@@ -1286,21 +1288,59 @@ function sAlUI(){if(!SO)return;const al=alOf(),d=SO.d;
  $('oAlT').textContent=al.an.length?'Start '+fmtS(Tb(SO.entry)):'Not aligned';
  const T=tkOn(),own=!!(S.solo&&S.solo[T.tid]);
  if(T.pre)$('oAlH').textContent='The alignment for this CD track comes ready. If the notation feels early or late against the music, use Shift; Reset brings the ready alignment back.';
- if(T.pre&&!TR.has)$('oAlT').textContent='Load the CD track to play in sync';
+ if(T.pre&&!TR.has)$('oAlT').textContent=T.k==='x'?'Music off':'Load the CD music to play in sync';
  $('oAnN').textContent=T.pre&&!TR.has?'':T.pre&&!own?'Ready from the CD · '+Math.round(trackBpm())+' bpm':al.an.length>1?(al.an.length-1)+' fine adjustments · '+Math.round(trackBpm())+' bpm':al.an.length?Math.round(trackBpm())+' bpm':'';
  $('oAnX').hidden=T.pre?!own:al.an.length<2;tkUI()}
 function tkUI(){const w=$('oTk');if(!w)return;const T=tkOn(),d=SOLOS.find(x=>x.id===sst.id),on=!!(d&&d.cd);w.hidden=!on;if(!on)return;
  Q('#oTkS button').forEach(b=>{const a=b.dataset.k===T.k;b.classList.toggle('on',a);b.setAttribute('aria-pressed',a?'true':'false')});
- const c=d.cd[T.k]||{};$('oTkH').textContent=(c.t||'')+(TR.has?' · loaded, plays in sync':' · not loaded yet');$('oTkL').hidden=TR.has}
+ const c=d.cd[T.k]||{},off=T.k==='x';$('oTkH').textContent=off?'Music off: steady tempo, app drums only':(c.t||'')+(TR.has?' · plays in sync':' · not on this device yet');$('oTkL').hidden=off||TR.has}
 
 /* kayıt dosyası (bu cihazda) */
 const IDB={db:null,open(){if(this.db)return Promise.resolve(this.db);return new Promise((res,rej)=>{try{const r=indexedDB.open('dc-solo',1);r.onupgradeneeded=()=>r.result.createObjectStore('t');r.onsuccess=()=>{this.db=r.result;res(r.result)};r.onerror=()=>rej(r.error)}catch(e){rej(e)}})},
  async get(k){try{const d=await this.open();return await new Promise(res=>{const q=d.transaction('t').objectStore('t').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})}catch(e){return null}},
  async set(k,v){try{const d=await this.open();return await new Promise(res=>{const tx=d.transaction('t','readwrite');tx.objectStore('t').put(v,k);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false);tx.onabort=()=>res(false)})}catch(e){return false}},
- async del(k){try{const d=await this.open();await new Promise(res=>{const tx=d.transaction('t','readwrite');tx.objectStore('t').delete(k);tx.oncomplete=res;tx.onerror=res})}catch(e){}}};
-function trSet(blob,name){if(TR.url)URL.revokeObjectURL(TR.url);TR.url=blob?URL.createObjectURL(blob):null;TR.has=!!blob;TR.name=name||'';const el=TR.el;if(blob){el.src=TR.url;el.load()}else{el.removeAttribute('src');el.load()}
- $('oTrkN').textContent=blob?name:'No recording';$('oTrkX').hidden=!blob;$('oTrkC').hidden=!blob;if(SO&&tkOn().pre){if(SP.on)sStop();sRetime();sAlUI();sSpUI()}sBtns()}
-async function trLoadFor(id){const tid=id===sst.id?tkOn().tid:id;const v=await IDB.get('trk:'+tid);if(id!==sst.id||tkOn().tid!==tid)return;if(v&&v.blob)trSet(v.blob,v.name);else trSet(null,'');tkUI()}
+ async del(k){try{const d=await this.open();await new Promise(res=>{const tx=d.transaction('t','readwrite');tx.objectStore('t').delete(k);tx.oncomplete=res;tx.onerror=res})}catch(e){}},
+ async keys(){try{const d=await this.open();return await new Promise(res=>{const q=d.transaction('t').objectStore('t').getAllKeys();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([])})}catch(e){return []}},
+ /* recordings: some browsers cannot keep a Blob in IndexedDB, so the bytes are the fallback (and the only form for the CD music); getB gives {blob,name} for either */
+ async setBuf(k,blob,name){try{return await this.set(k,{buf:await blob.arrayBuffer(),type:blob.type||'audio/mpeg',name})}catch(e){return false}},
+ async setB(k,blob,name){return (await this.set(k,{blob,name}))||(await this.setBuf(k,blob,name))},
+ async getB(k){const v=await this.get(k);if(!v)return null;if(v.blob)return v;return v.buf?{blob:new Blob([v.buf],{type:v.type||'audio/mpeg'}),name:v.name}:null}};
+/* CD music (25 Dec): the tracks of a CD the user owns are read once from its zip on this device and kept in IDB under 'cdz:'+f
+   (f = set/cd/track, in d.cd.d.f and d.cd.n.f). Nothing is uploaded. A file picked by hand for one slot ('trk:'+tid) wins over the CD store. */
+const cdWant=()=>{const m=new Map();SOLOS.forEach(d=>{if(d.cd)['d','n'].forEach(k=>{const c=d.cd[k];if(c&&c.f)m.set(c.f,c.t||c.f)})});return m};
+async function cdHave(){const w=cdWant(),ks=new Set(await IDB.keys());let n=0;w.forEach((t,f)=>{if(ks.has('cdz:'+f))n++});return {n,of:w.size}}
+async function zipList(file){   /* central directory of a zip (no zip64): name, method, sizes, offset of the local header */
+ const n=file.size,tl=new DataView(await file.slice(Math.max(0,n-66000)).arrayBuffer());let p=-1;
+ for(let i=tl.byteLength-22;i>=0;i--)if(tl.getUint32(i,true)===0x06054b50){p=i;break}
+ if(p<0)throw new Error('zip');
+ const cnt=tl.getUint16(p+10,true),csz=tl.getUint32(p+12,true),coff=tl.getUint32(p+16,true),cd=new DataView(await file.slice(coff,coff+csz).arrayBuffer()),dec=new TextDecoder(),out=[];let q=0;
+ for(let i=0;i<cnt&&q+46<=cd.byteLength;i++){if(cd.getUint32(q,true)!==0x02014b50)break;const nl=cd.getUint16(q+28,true),el=cd.getUint16(q+30,true),cl=cd.getUint16(q+32,true);
+  out.push({name:dec.decode(new Uint8Array(cd.buffer,q+46,nl)),method:cd.getUint16(q+10,true),csize:cd.getUint32(q+20,true),size:cd.getUint32(q+24,true),off:cd.getUint32(q+42,true)});q+=46+nl+el+cl}
+ return out}
+async function zipGet(file,e){const h=new DataView(await file.slice(e.off,e.off+30).arrayBuffer());if(h.getUint32(0,true)!==0x04034b50)throw new Error('zip');
+ const st=e.off+30+h.getUint16(26,true)+h.getUint16(28,true),raw=file.slice(st,st+e.csize);
+ if(e.method===0)return raw;
+ if(e.method!==8||typeof DecompressionStream==='undefined')throw new Error('method');
+ return await new Response(raw.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob()}
+const CDMIME={mp3:'audio/mpeg',m4a:'audio/mp4',aac:'audio/aac',wav:'audio/wav'};
+async function cdImport(file){   /* -> {n: tracks stored, of: tracks the items ask for, miss: not in the zip, bad: could not be read or stored} */
+ const want=cdWant();let list;try{list=await zipList(file)}catch(e){return {err:1,n:0,of:want.size}}
+ const by=new Map();list.forEach(e=>{const m=/(?:^|\/)cd[ _-]*(\d+)[^\/]*\/0*(\d+)[^\/]*\.(mp3|m4a|aac|wav)$/i.exec(e.name);if(m)by.set(m[1]+'/'+(+m[2]),{e,ext:m[3].toLowerCase()})});
+ let n=0,miss=0,bad=0;
+ for(const f of want.keys()){const hit=by.get(f.split('/').slice(-2).join('/'));if(!hit){miss++;continue}
+  try{const b=await zipGet(file,hit.e),blob=new Blob([b],{type:CDMIME[hit.ext]});if(blob.size!==hit.e.size)throw 0;
+   if(await IDB.setBuf('cdz:'+f,blob,want.get(f)))n++;else bad++}catch(e){bad++}}
+ return {n,of:want.size,miss,bad}}
+async function cdClear(){const ks=await IDB.keys();for(const k of ks)if(String(k).startsWith('cdz:'))await IDB.del(k)}
+async function cdLoad(file){sStop();toast('Reading the CD music…');const r=await cdImport(file);
+ toast(r.err?'This file is not a zip the app can read':r.n?('CD music on this device: '+r.n+' of '+r.of+' tracks'+(r.bad?' ('+r.bad+' could not be stored)':'')):(r.bad?'The tracks could not be read on this browser: load them one by one':'No CD tracks for these charts in this zip'));
+ await trLoadFor(sst.id);if(typeof cdBox==='function')cdBox();return r}
+function trSet(blob,name,cd){if(TR.url)URL.revokeObjectURL(TR.url);TR.url=blob?URL.createObjectURL(blob):null;TR.has=!!blob;TR.name=name||'';const el=TR.el;if(blob){el.src=TR.url;el.load()}else{el.removeAttribute('src');el.load()}
+ $('oTrkN').textContent=blob?name:'No recording';$('oTrkX').hidden=!blob||!!cd;   /* a track from the CD music store is removed in the Library, not here */
+ $('oTrkC').hidden=!blob;if(SO&&tkOn().pre){if(SP.on)sStop();sRetime();sAlUI();sSpUI()}sBtns()}
+async function trLoadFor(id){const tid=id===sst.id?tkOn().tid:id;let v=await IDB.getB('trk:'+tid),cd=0;
+ if(!(v&&v.blob)&&id===sst.id){const d=SOLOS.find(x=>x.id===id),c=d&&d.cd&&d.cd[tkOn().k];if(c&&c.f){v=await IDB.getB('cdz:'+c.f);cd=1}}
+ if(id!==sst.id||tkOn().tid!==tid)return;if(v&&v.blob)trSet(v.blob,v.name,cd);else trSet(null,'');tkUI()}
 
 /* nota */
 let oLastW=0,oSel=null,oRects=[],oGen=0;
@@ -1388,7 +1428,7 @@ function renderSoloUI(){
  $('oCr').textContent=isDr?'Source: Ari Hoenig, Rhythm Training. Accented notes are the notes of the group; unaccented ones are the light taps on the knees. The high click marks bar 1 of each phrase.':(isTr?'Transcription: ':'Source: ')+d.by+'. Key: toms from top to bottom: small tom (top line), tom (top space), mid tom (2nd line), floor tom (2nd space from the bottom), second floor tom (2nd line from the bottom) · triangle on the snare line: cross-stick · single slash on the stem: play the note twice (double stroke) · ⊗ rimshot · x on the snare: cross-stick, x on toms: rim · hi-hat above (stick), below (foot) · o open · three slashes: roll · small note: flam or drag · arc: tie (the second note is not played) · / empty bar, keep time.';
  if(sst.loop&&sst.loop[1]>=SO.bars.length)sst.loop=null;oSel=null;
  Q('#oTap button').forEach(b=>b.classList.toggle('on',b.dataset.t===sst.tap));
- ['T','L','R','N','C'].forEach(k=>{$('oV'+k).value=String(sst['v'+k]);$('oV'+k+'o').textContent=sst['v'+k]});
+ ['T','L','R','N','C'].forEach(k=>{$('oV'+k).value=String(sst['v'+k]);$('oV'+k+'o').textContent=sst['v'+k]});if($('oVN2')){$('oVN2').value=String(sst.vN);$('oVN2o').textContent=sst.vN}
  $('oClick').value=sst.click;$('oAuto').value=String(sst.auto||'0');$('oPre').checked=sst.pre;$('oSw').checked=sst.sw;$('oFeet').checked=sst.feet;$('oOst').value=sst.ost||'0';$('oTime').checked=sst.time;$('oTimeW').hidden=!(d.tr||d.tm||d.os);
  const one1=d.ft.k.length===1&&d.ft.k[0][0]===d.ft.k[0][1],fk=d.ft.k.length?'soft bass drum on every beat ('+(one1?'bar ':'bars ')+d.ft.k.map(r=>r[0]===r[1]?r[0]:r[0]+'–'+r[1]).join(', ')+')':'',fh=d.ft.h.length?'hi-hat foot on 2 and 4 (bars '+d.ft.h.map(r=>r[0]+'–'+r[1]).join(', ')+')':'';
  $('oOptH').textContent=(fk||fh?'Feet layer: '+[fk,fh].filter(Boolean).join(', ')+(d.c==='tr'?'. This layer isn\'t written in the notation; the transcription\'s note describes it. ':'. Not written in the notation; the app plays it softly. '):'')+'1 bar lead-in: with a recording it starts one bar early; without one it counts one bar.';
@@ -1401,10 +1441,13 @@ function bindSolo(){
  $('oSpV').onclick=()=>$('v-solo').querySelector('.ostk').classList.toggle('more');
  $('oSel').onchange=e=>{sStop();sst.id=e.target.value;const it=SOLOS.find(x=>x.id===sst.id);if(it)sst.cat=it.c;sst.last[sst.cat]=sst.id;sst.loop=null;persist();renderSoloUI();trLoadFor(sst.id)};
  Q('#oCat button').forEach(b=>b.onclick=()=>{if(b.dataset.c===sst.cat)return;sStop();sst.cat=b.dataset.c;sst.id='';sst.loop=null;sPickCat();persist();renderSoloUI();trLoadFor(sst.id)});
- const trPick=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;sStop();trSet(f,f.name);ac();trGraph();sBus();const ok=await IDB.set('trk:'+tkOn().tid,{blob:f,name:f.name});toast(ok?'Recording saved on this device':'Recording opened (couldn\'t be saved on this device)');sAlUI()};
+ const trPick=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  if(/\.zip$/i.test(f.name)||/zip/i.test(f.type)){cdLoad(f);return}
+  if(tkOn().k==='x'){sst.tk={...(sst.tk||{}),[sst.id]:'d'};persist();tkRef()}
+  sStop();trSet(f,f.name);ac();trGraph();sBus();const ok=await IDB.setB('trk:'+tkOn().tid,f,f.name);toast(ok?'Recording saved on this device':'Recording opened (couldn\'t be saved on this device)');sAlUI()};
  $('oFile').onchange=trPick;if($('oTkF'))$('oTkF').onchange=trPick;
  Q('#oTkS button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(tkOn().k===k)return;sStop();sst.tk={...(sst.tk||{}),[sst.id]:k};persist();tkRef();if(SO)sRetime();sAlUI();sSpUI();trLoadFor(sst.id)});
- $('oTrkX').onclick=async()=>{sStop();await IDB.del('trk:'+tkOn().tid);trSet(null,'');tkUI();toast('Recording removed')};
+ $('oTrkX').onclick=async()=>{sStop();await IDB.del('trk:'+tkOn().tid);trSet(null,'');tkUI();toast('Recording removed');trLoadFor(sst.id)};
  $('oLis').onclick=sListen;
  $('oBk').onclick=()=>{if(TR.el)TR.el.currentTime=Math.max(0,TR.el.currentTime-5)};
  $('oFw').onclick=()=>{if(TR.el)TR.el.currentTime=Math.min(TR.el.duration||1e9,TR.el.currentTime+5)};
@@ -1427,7 +1470,8 @@ function bindSolo(){
  $('oP1').onclick=()=>sSetSpeed((sst.sp[sst.id]||sP0(sst.id))+1);$('oP5').onclick=()=>sSetSpeed((sst.sp[sst.id]||sP0(sst.id))+5);
  $('oSpR').oninput=e=>sSetSpeed(+e.target.value);
  Q('#oChips button').forEach(b=>b.onclick=()=>sSetSpeed(+b.dataset.p));
- ['T','L','R','N','C'].forEach(k=>{$('oV'+k).oninput=e=>{sst['v'+k]=+e.target.value;$('oV'+k+'o').textContent=e.target.value;sVol();persist()}});
+ ['T','L','R','N','C'].forEach(k=>{$('oV'+k).oninput=e=>{sst['v'+k]=+e.target.value;$('oV'+k+'o').textContent=e.target.value;if(k==='N'&&$('oVN2')){$('oVN2').value=e.target.value;$('oVN2o').textContent=e.target.value}sVol();persist()}});
+ if($('oVN2'))$('oVN2').oninput=e=>{sst.vN=+e.target.value;$('oVN2o').textContent=e.target.value;$('oVN').value=e.target.value;$('oVNo').textContent=e.target.value;sVol();persist()};
  $('oClick').onchange=e=>{sst.click=e.target.value;persist()};$('oAuto').onchange=e=>{sst.auto=e.target.value;persist()};
  $('oPre').onchange=e=>{sst.pre=e.target.checked;persist()};
  const reEv=()=>{sBuildEvents();if(SP.on&&A.ctx)sResetPtr(sEst(A.ctx.currentTime));persist()};
@@ -1483,7 +1527,7 @@ function rmBind(){
 const SHELF=[
  {k:'kw',n:'Vocabulary',c:['ph','tr'],d:'Short phrases and full transcriptions'},
  {k:'ok',n:'Reading',c:['ok'],d:'Reading etudes, start to end'},
- {k:'bb',n:'Big band · chart reading',c:['bb'],d:'Ensemble figures, fills, charts with the CD'},
+ {k:'bb',n:'Big band and chart reading',c:['bb'],d:'Ensemble figures, fills, play-along charts'},
  {k:'ko',n:'Coordination',c:['ko'],d:'Ride and hi-hat constant, melody underneath'},
  {k:'tk',n:'Technique',c:['tk'],d:'Mixed two-voice rhythms'},
  {k:'rd',n:'Rudiments',c:['rd'],d:'Snare solos'},
@@ -1588,6 +1632,12 @@ function calCommit(){const e=CAL.end;if(!e||!e.rate)return;const rt=e.rate,{kw,o
  putItem('sessions',{id:'s'+Date.now(),at:Date.now(),date:today(),week:0,mode:'cal',min:Math.max(1,Math.round(e.ms/60000)),note,rate:rt,blocks:e.sum});
  CAL.n=(CAL.n|0)+1;CAL.end=null;$('cNote').value='';
  const nx=calBlocks().find(b=>b.k==='kw');CAL.last='Saved. Tomorrow: '+(nx?calTitle(nx).slice(1).join(' · '):'a new block')+'.';calSave();calRender()}
+/* CD music line in the Library: shown when the loaded content has CD charts; the zip is read on this device only */
+async function cdBox(){const b=$('cdBx');if(!b)return;const w=cdWant();if(!w.size){b.hidden=true;return}
+ const h=await cdHave();b.hidden=false;
+ b.innerHTML='<p>'+(h.n?'CD music on this device: '+h.n+' of '+h.of+' tracks.':'<b>CD music is not on this device.</b> Load the CD zip once: the charts then play with the recording, with or without drums.')+'</p><div class="row"><label class="ofile'+(h.n?'':' pri')+'">'+(h.n?'Update':'Load CD music')+'<input type="file" id="cdFile" accept=".zip,application/zip"></label>'+(h.n?'<button type="button" id="cdDel">Remove</button>':'')+'</div>';
+ $('cdFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(f)await cdLoad(f)};
+ const x=$('cdDel');if(x)x.onclick=async()=>{if(!confirm('Remove the CD music from this device?'))return;sStop();await cdClear();await trLoadFor(sst.id);cdBox()}}
 function kutRender(){const cnt=c=>SOLOS.filter(x=>c.includes(x.c)).length;
  const rows=SHELF.filter(s=>cnt(s.c)).map(s=>`<li><a href="#solo" data-sh="${s.k}"><b>${esc(s.n)}</b><small>${esc(s.d)}</small><span>${cnt(s.c)}</span></a></li>`);
  rows.push(`<li><a href="#form" data-go="form"><b>Form metronome</b><small>Blues, AABA and standards; trading, Quincy's 8 ways</small><span></span></a></li>`);
@@ -1595,7 +1645,7 @@ function kutRender(){const cnt=c=>SOLOS.filter(x=>c.includes(x.c)).length;
  rows.push(`<li><a href="#gunluk" data-go="gunluk"><b>Log</b><small>Session records and listening back to a recording</small><span></span></a></li>`);
  const lid=sst.lastId,ld=lid&&SOLOS.find(x=>x.id===lid),lh=ld&&sst.hist&&sst.hist[lid];
  if(ld&&lh){const dd=Math.floor((Date.now()-lh.t)/864e5);rows.unshift(`<li><a href="#solo" class="kgo" data-id="${ld.id}"><b>Continue where you left off</b><small>${esc(ld.n)} · ${lh.p}% · ${dd<1?'today':dd===1?'yesterday':dd+' days ago'}</small><span></span></a></li>`)}
- $('kList').innerHTML=rows.join('');
+ $('kList').innerHTML=rows.join('');cdBox();
  Q('#kList a.kgo').forEach(a=>a.onclick=e=>{e.preventDefault();const d=SOLOS.find(x=>x.id===a.dataset.id);if(!d)return;sStop();sst.shelf=shelfOf(d.c).k;sst.cat=d.c;sst.id=d.id;sst.loop=null;persist();go('solo');renderSoloUI();try{trLoadFor(sst.id)}catch(e){}});
  Q('#kList a[data-sh]').forEach(a=>a.onclick=e=>{e.preventDefault();const s=SHELF.find(x=>x.k===a.dataset.sh);sStop();if(sst.shelf!==s.k){sst.shelf=s.k;if(!s.c.includes(sst.cat)){sst.cat=s.c[0];sst.id='';sst.loop=null}}persist();go('solo');renderSoloUI();try{trLoadFor(sst.id)}catch(e){}})}
 function kutBack(){[['v-form','Form metronome'],['v-solo',''],['v-fikir',null],['v-gunluk',null]].forEach(([id,t])=>{const s=$(id);if(!s||s.querySelector('.kbk'))return;const a=document.createElement('a');a.className='kbk';a.href='#kut';a.innerHTML='Library'+(t===null?'':t?'<b>'+esc(t)+'</b>':'<b id="kbSh"></b>');let f=s.firstElementChild;while(f&&f.tagName==='STYLE')f=f.nextElementSibling;s.insertBefore(a,f)})}
@@ -1622,7 +1672,7 @@ function calBind(){
  if(CAL.run&&CAL.run.B&&CAL.run.i>=0&&Date.now()-(CAL.run.s0||0)<3*36e5){const r=CAL.run,el=calEl();setTimeout(()=>{calGo(r.i);CAL.run.acc=el;CAL.run.p=1;calSave();calBar()},0)}
  else CAL.run=null;
  kutRender();calRender();
- try{const D=window.__dc;if(D)Object.defineProperties(D,{CAL:{get:()=>CAL,configurable:true},sst:{get:()=>sst,configurable:true},SO:{get:()=>SO,configurable:true}});if(D){D.calLists=calLists;D.calBlocks=calBlocks;D.calChunks=calChunks;D.SP=SP;D.sStop=sStop}}catch(e){}}
+ try{const D=window.__dc;if(D)Object.defineProperties(D,{CAL:{get:()=>CAL,configurable:true},sst:{get:()=>sst,configurable:true},SO:{get:()=>SO,configurable:true}});if(D){D.calLists=calLists;D.calBlocks=calBlocks;D.calChunks=calChunks;D.SP=SP;D.sStop=sStop;D.IDB=IDB;D.TR=TR;D.cdHave=cdHave;D.cdImport=cdImport;D.zipList=zipList;D.zipGet=zipGet}}catch(e){}}
 
 
 /* ---------- içerik paketi (sadece bu cihazda) ---------- */
