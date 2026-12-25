@@ -1431,30 +1431,46 @@
     "en": "The rhythm alphabet"
    },
    "intro": {
-    "tr": "Vuruş başına bir harf: 16 onaltılık harfi, 8 triplet harfi.",
-    "nl": "Eén letter per tel: 16 zestiendenletters, 8 triolenletters.",
-    "en": "One letter per beat: 16 sixteenth-note letters, 8 triplet letters."
+    "tr": "Vuruş başına bir harf: A’dan P’ye 16 onaltılık harfi, Q’dan X’e 8 triplet harfi.",
+    "nl": "Eén letter per tel: 16 zestiendenletters van A tot P, 8 triolenletters van Q tot X.",
+    "en": "One letter per beat: 16 sixteenth-note letters A to P, 8 triplet letters Q to X."
    },
    "blocks": [
     {
      "t": "p",
      "text": {
-      "tr": "Konuşmayı harflerle öğreniriz; davulda da aynısı olur. Bir vuruşu dört onaltılığa böl ve say: “1 e & a”. Bu dört yerin her biri ya çalınır ya çalınmaz. Bütün ihtimaller 16 tane: tek notalı 4, iki notalı 6, üç notalı 4, dördü birden ve hiç çalmamak. Bunlar ritmin harfleri. Onaltılıkla yazılmış her ritim, vuruş vuruş bu harflerin art arda gelmesidir.",
-      "nl": "Praten leer je met letters; op de drums gaat het net zo. Deel een tel in vier zestienden en tel: “1 e & a”. Elk van die vier plekken wordt gespeeld of niet. Er zijn 16 mogelijkheden: 4 met één noot, 6 met twee, 4 met drie, alle vier, en helemaal niets. Dat zijn de letters van het ritme. Elk ritme in zestienden is, tel voor tel, een rij van deze letters.",
-      "en": "We learn to speak with letters; on the drums it works the same way. Split a beat into four sixteenths and count: “1 e & a”. Each of those four spots is either played or not. There are 16 possibilities: 4 with one note, 6 with two, 4 with three, all four, and nothing at all. Those are the letters of rhythm. Every rhythm written in sixteenths is, beat by beat, a row of these letters."
+      "tr": "Yöntem: Benny Greb, The Language of Drumming (kitap ve DVD). Harflerin adları ve sırası onun alfabesindeki gibi; egzersizler bizim.",
+      "nl": "Methode: Benny Greb, The Language of Drumming (boek en dvd). De namen en de volgorde van de letters zijn als in zijn alfabet; de oefeningen zijn van ons.",
+      "en": "Method: Benny Greb, The Language of Drumming (book and DVD). The names and order of the letters are as in his alphabet; the exercises are our own."
+     }
+    },
+    {
+     "t": "p",
+     "text": {
+      "tr": "Konuşmayı harflerle öğreniriz; davulda da aynısı olur. Bir vuruşu dört onaltılığa böl ve say: “1 e & a”. Bu dört yerin her biri ya çalınır (●) ya çalınmaz (–). Bütün ihtimaller 16 tane: tek notalı A B C D, iki notalı E F G H I J, üç notalı K L M N, dördü birden O ve hiç çalmamak P. Onaltılıkla yazılmış her ritim, vuruş vuruş bu harflerin art arda gelmesidir.",
+      "nl": "Praten leer je met letters; op de drums gaat het net zo. Deel een tel in vier zestienden en tel: “1 e & a”. Elk van die vier plekken wordt gespeeld (●) of niet (–). Er zijn 16 mogelijkheden: met één noot A B C D, met twee E F G H I J, met drie K L M N, alle vier O, en niets P. Elk ritme in zestienden is, tel voor tel, een rij van deze letters.",
+      "en": "We learn to speak with letters; on the drums it works the same way. Split a beat into four sixteenths and count: “1 e & a”. Each of those four spots is either played (●) or not (–). There are 16 possibilities: one note A B C D, two notes E F G H I J, three notes K L M N, all four O, and nothing P. Every rhythm written in sixteenths is, beat by beat, a row of these letters."
      }
     },
     {
      "t": "ex",
      "cap": {
-      "tr": "16 harf, vuruş başına bir: 1, e, &, a; 1 e, e &, & a, 1 &; e a, 1 a, 1 e &, e & a; 1 & a, 1 e a, 1 e & a, boş.",
-      "nl": "16 letters, één per tel: 1, e, &, a; 1 e, e &, & a, 1 &; e a, 1 a, 1 e &, e & a; 1 & a, 1 e a, 1 e & a, leeg.",
-      "en": "16 letters, one per beat: 1, e, &, a; 1 e, e &, & a, 1 &; e a, 1 a, 1 e &, e & a; 1 & a, 1 e a, 1 e & a, empty."
+      "tr": "16 harf, vuruş başına bir.",
+      "nl": "16 letters, één per tel.",
+      "en": "16 letters, one per beat."
      },
      "ex": {
       "ts": "4/4",
       "sub": 4,
       "bpm": 60,
+      "letters": {
+       "lane": "SN",
+       "cap": {
+        "tr": "Trampetin harfleri, vuruş başına bir. Kick her vuruşta çalar.",
+        "nl": "De letters van de snare, één per tel. De kick speelt op elke tel.",
+        "en": "The snare’s letters, one per beat. The kick plays every beat."
+       }
+      },
       "lines": [
        {
         "bars": [
@@ -1463,11 +1479,11 @@
           "BD": "x---x---x---x---"
          },
          {
-          "SN": "xx---xx---xxx-x-",
+          "SN": "xx---xx---xxx--x",
           "BD": "x---x---x---x---"
          },
          {
-          "SN": "-x-xx--xxxx--xxx",
+          "SN": "x-x--x-xxxx--xxx",
           "BD": "x---x---x---x---"
          },
          {
@@ -1475,7 +1491,7 @@
           "BD": "x---x---x---x---"
          }
         ],
-        "st": "R    L    R    LRL   LR   RLR R  L LR  LRLR  LRLR RLRL LRLRL    "
+        "st": "R    L    R    LRL   LR   RLR  LR R  L LRLR  LRLR RLRL LRLRL    "
        }
       ]
      }
@@ -1492,22 +1508,22 @@
      "t": "ul",
      "items": {
       "tr": [
-       "Önce davulsuz: ayağınla vuruşu say, harfi alkışla ve hecelerini söyle.",
+       "Önce davulsuz: ayağınla dörtlük say, harfi alkışla ve hecelerini söyle.",
        "Sonra trampette: kick her vuruşta, eller sayıya göre (1 ve &’de sağ, e ve a’da sol). Çalmadığın yerde el havada iner kalkar.",
        "Her harfi bir ölçü tekrar et, sonra dört harfi art arda. Metronomla yavaş başla, harfi bilince hızlan.",
-       "Harfi kendi başına bilince taşı: aksan yap, bas davula, hi-hat’e, ghost notaya koy."
+       "Harfi bilince taşı: aksan yap, sol elle başla, flam’la çal, bas davula, hi-hat’e, ghost notaya koy."
       ],
       "nl": [
-       "Eerst zonder drums: tel de tel met je voet, klap de letter en zeg de lettergrepen.",
+       "Eerst zonder drums: tel de kwarten met je voet, klap de letter en zeg de lettergrepen.",
        "Dan op de snare: de kick op elke tel, de handen volgens de telling (rechts op 1 en &, links op e en a). Waar je niet speelt, beweegt de hand in de lucht.",
        "Herhaal elke letter een maat, daarna vier letters achter elkaar. Begin langzaam met de metronoom en ga sneller als je de letter kent.",
-       "Ken je de letter op zichzelf, verplaats hem dan: maak er een accent van, zet hem op de bassdrum, de hi-hat, als ghostnoten."
+       "Ken je de letter, verplaats hem dan: maak er accenten van, begin met links, speel hem met flams, zet hem op de bassdrum, de hi-hat, als ghostnoten."
       ],
       "en": [
-       "First without drums: count the beat with your foot, clap the letter and say its syllables.",
+       "First without drums: count quarters with your foot, clap the letter and say its syllables.",
        "Then on the snare: the kick on every beat, the hands by the count (right on 1 and &, left on e and a). Where you don’t play, the hand moves in the air.",
        "Repeat each letter for a bar, then four letters in a row. Start slowly with the metronome and speed up once you know the letter.",
-       "Once you know a letter on its own, move it: make it an accent, put it on the bass drum, the hi-hat, as ghost notes."
+       "Once you know a letter, move it: make it accents, lead with the left, play it with flams, put it on the bass drum, the hi-hat, as ghost notes."
       ]
      }
     },
@@ -1522,22 +1538,30 @@
     {
      "t": "p",
      "text": {
-      "tr": "Vuruşu üçe bölersen (“1 trip let”) üç yerden 8 ihtimal çıkar: shuffle, 6/8 ve swing bu harflerle yazılır.",
-      "nl": "Als je de tel in drieën deelt (“1 trip let”), geven drie plekken 8 mogelijkheden: shuffle, 6/8 en swing worden met deze letters geschreven.",
-      "en": "If you split the beat in three (“1 trip let”), three spots give 8 possibilities: the shuffle, 6/8 and swing are written with these letters."
+      "tr": "Vuruşu üçe bölersen (“1 trip let”) üç yerden 8 harf çıkar: Q R S T U V W X. Shuffle, 6/8 ve swing bu harflerle yazılır.",
+      "nl": "Als je de tel in drieën deelt (“1 trip let”), geven drie plekken 8 letters: Q R S T U V W X. Shuffle, 6/8 en swing worden met deze letters geschreven.",
+      "en": "If you split the beat in three (“1 trip let”), three spots give 8 letters: Q R S T U V W X. The shuffle, 6/8 and swing are written with these letters."
      }
     },
     {
      "t": "ex",
      "cap": {
-      "tr": "8 triplet harfi: 1, trip, let, 1 trip; trip let, 1 let, 1 trip let, boş.",
-      "nl": "8 triolenletters: 1, trip, let, 1 trip; trip let, 1 let, 1 trip let, leeg.",
-      "en": "8 triplet letters: 1, trip, let, 1 trip; trip let, 1 let, 1 trip let, empty."
+      "tr": "8 triplet harfi.",
+      "nl": "8 triolenletters.",
+      "en": "8 triplet letters."
      },
      "ex": {
       "ts": "4/4",
       "sub": 3,
       "bpm": 60,
+      "letters": {
+       "lane": "SN",
+       "cap": {
+        "tr": "Trampetin harfleri, vuruş başına bir. Kick her vuruşta çalar.",
+        "nl": "De letters van de snare, één per tel. De kick speelt op elke tel.",
+        "en": "The snare’s letters, one per beat. The kick plays every beat."
+       }
+      },
       "lines": [
        {
         "bars": [
@@ -1566,22 +1590,31 @@
     {
      "t": "p",
      "text": {
-      "tr": "Harfler yan yana gelince kelime olur: 1 ve 3’te bir harf, 2 ve 4’te başka biri. Kelime vuruştan farklı uzunlukta da olabilir: her üç onaltılıkta bir aksan, vuruşun üstünden geçer ve üç ölçüde bir 1’e döner. Kelimelerden cümleler kurulur: groove’lar, ataklar, sololar. Bir cümleyi okuyamıyorsan, vuruş vuruş harflerine ayır.",
-      "nl": "Letters naast elkaar vormen een woord: de ene letter op 1 en 3, een andere op 2 en 4. Een woord kan ook een andere lengte hebben dan de tel: een accent om de drie zestienden gaat over de tel heen en komt na drie maten weer op 1. Van woorden bouw je zinnen: grooves, fills, solo’s. Kun je een zin niet lezen, splits hem dan tel voor tel in letters.",
-      "en": "Letters side by side make a word: one letter on 1 and 3, another on 2 and 4. A word can also have a different length than the beat: an accent every three sixteenths crosses the beat and comes back to 1 after three bars. From words you build sentences: grooves, fills, solos. If you can’t read a sentence, split it into letters, beat by beat."
+      "tr": "Harfler yan yana gelince kelime olur: 1 ve 3’te bir harf, 2 ve 4’te başka biri (A G A G). Kelime vuruştan farklı uzunlukta da olabilir: her üç onaltılıkta bir aksan vuruşun üstünden geçer, her vuruşta başka bir harf olur ve üç ölçüde bir 1’e döner. Kelimelerden cümleler kurulur: groove’lar, ataklar, sololar. Bir cümleyi okuyamıyorsan vuruş vuruş harflerine ayır.",
+      "nl": "Letters naast elkaar vormen een woord: de ene letter op 1 en 3, een andere op 2 en 4 (A G A G). Een woord kan ook een andere lengte hebben dan de tel: een accent om de drie zestienden gaat over de tel heen, wordt op elke tel een andere letter en komt na drie maten weer op 1. Van woorden bouw je zinnen: grooves, fills, solo’s. Kun je een zin niet lezen, splits hem dan tel voor tel in letters.",
+      "en": "Letters side by side make a word: one letter on 1 and 3, another on 2 and 4 (A G A G). A word can also have a different length than the beat: an accent every three sixteenths crosses the beat, becomes a different letter on every beat and comes back to 1 after three bars. From words you build sentences: grooves, fills, solos. If you can’t read a sentence, split it into letters, beat by beat."
      }
     },
     {
      "t": "ex",
      "cap": {
-      "tr": "Üçlü kelime: her üç onaltılıkta bir aksan, üç ölçüde bir 1’e döner.",
-      "nl": "Woord van drie: om de drie zestienden een accent, na drie maten weer op 1.",
-      "en": "A word of three: an accent every three sixteenths, back on 1 after three bars."
+      "tr": "3’lü gruplama: harfler aksanları gösterir.",
+      "nl": "Groepen van drie: de letters tonen de accenten.",
+      "en": "Groups of three: the letters show the accents."
      },
      "ex": {
       "ts": "4/4",
       "sub": 4,
       "bpm": 60,
+      "letters": {
+       "lane": "SN",
+       "mode": "acc",
+       "cap": {
+        "tr": "Harf = aksanlar (güçlü notalar); aradaki onaltılıklar hafif çalınır. Kick her vuruşta.",
+        "nl": "Letter = de accenten (harde noten); de zestienden ertussen speel je zacht. Kick op elke tel.",
+        "en": "Letter = the accents (loud notes); the sixteenths in between are played soft. Kick on every beat."
+       }
+      },
       "lines": [
        {
         "bars": [
@@ -1614,14 +1647,22 @@
     {
      "t": "ex",
      "cap": {
-      "tr": "Harf bas davulda: hi-hat sekizlik, trampet 2 ve 4’te, kick 1’de ve 3’te “1 & a”.",
-      "nl": "De letter op de bassdrum: hi-hat in achtsten, snare op 2 en 4, kick op 1 en 3 “1 & a”.",
-      "en": "The letter on the bass drum: eighth-note hi-hat, snare on 2 and 4, kick on 1 and 3 “1 & a”."
+      "tr": "Harf bas davulda: kick 1’de ve 3’te M.",
+      "nl": "De letter op de bassdrum: kick op 1 en 3 M.",
+      "en": "The letter on the bass drum: kick on 1 and 3 M."
      },
      "ex": {
       "ts": "4/4",
       "sub": 4,
       "bpm": 60,
+      "letters": {
+       "lane": "BD",
+       "cap": {
+        "tr": "Bas davulun harfleri. Hi-hat sekizlik, trampet 2 ve 4’te.",
+        "nl": "De letters van de bassdrum. Hi-hat in achtsten, snare op 2 en 4.",
+        "en": "The bass drum’s letters. Eighth-note hi-hat, snare on 2 and 4."
+       }
+      },
       "lines": [
        {
         "bars": [
@@ -1648,6 +1689,7 @@
      "items": [
       "alfabe-1",
       "alfabe-hepsi",
+      "alfabe-aksan",
       "alfabe-kick",
       "alfabe-3lu"
      ]

@@ -102,6 +102,8 @@ Telefonda görülen her takılma bir teste döner. Motoru ya da ağır bir çizi
   etiketini `.blab` olarak çizer (etiketli satıra 20 px üst bant, `.row.lab`). Test: `tests/test_labels.py`.
 - Görünüm (17 Aralık, varsayılan): `ui4()` (LS `ui4`, açık; eski görünüm `#tasarim-kapat`, geri `#tasarim`), `applyUI`, `markTab`, sekmeler
   `#tabs4`, Ayarlar `openSet`, ana sayfa `viewHome4`; CSS `#ui4css` (hepsi `.ui4` ile sınırlı). Test: `tests/test_ui4.py`.
+- Ritim alfabesi harf kartları (25 Aralık): egzersizde `letters` (`{lane, mode, cap}`), `drawLetters` (vuruş başına kart, `geo` `mini`),
+  `letterKey`, "Harfler / Nota" `.abvw` (LS `letView`); harf tabloları `LET4`/`LET3`. Veri `scripts/rhythm_alphabet.py`. Test: `tests/test_letters.py`.
 - Günlük drill (deneme): `#drill`, `#drill-N` (`viewDrills`, `viewDrill`, `drillEx`); veri `drills` (`scripts/drills.py`).
   Test: `tests/test_drill.py`.
 - Moeller figürü: `MOE` (3D model, notalardan Down/Up/Tap), `pl.clock()` (oynatıcının salt okunur saati), egzersizde `anim: 'moeller'`;

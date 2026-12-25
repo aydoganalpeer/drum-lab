@@ -68,6 +68,7 @@ LV = {
     # rhythm alphabet (25 Dec)
     'alfabe-1': 2, 'alfabe-2': 2, 'alfabe-3': 3, 'alfabe-hepsi': 3, 'alfabe-triplet': 3, 'alfabe-aksan': 3, 'alfabe-kick': 4,
     'alfabe-hh': 3, 'alfabe-ghost': 5, 'alfabe-kelime': 3, 'alfabe-3lu': 4, 'alfabe-5li': 5, 'alfabe-332': 4,
+    'alfabe-sol': 3, 'alfabe-flam': 4, 'alfabe-7li': 5, 'alfabe-cumle': 3,
     'ritim-sec': 3,
 }
 # reading levels 1..16 (quarters ... ornaments) and rhythmic solfège 1..13
