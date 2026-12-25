@@ -336,6 +336,7 @@ details.pnl summary{font:700 19px/1.2 "Inter Tight",sans-serif;cursor:pointer;mi
 #v-solo details.pnl>summary::-webkit-details-marker{display:none}
 #v-solo details.pnl>summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);rotate:45deg;translate:0 -3px;transition:rotate .15s}
 #v-solo details[open].pnl>summary::after{rotate:225deg;translate:0 3px}
+.otk{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0 2px}.otk[hidden]{display:none}.otk .seg{flex:none;display:inline-flex;width:auto;margin:0}.otk .seg button{padding:0 14px;min-height:40px;white-space:nowrap}.otk .hint{flex:1;min-width:130px;margin:0}.otk .ofile{min-height:40px}
 .ofile{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}
 .ofile input{position:absolute;inset:0;opacity:0;cursor:pointer;min-height:0}
 .otm{font-variant-numeric:tabular-nums;font-weight:600}
@@ -376,6 +377,7 @@ body.sb .ostk{bottom:calc(118px + env(safe-area-inset-bottom))}
 <div class="seg" id="oCat" style="margin-top:0"><button type="button" data-c="ph">Phrase</button><button type="button" data-c="tr">Transcription</button><button type="button" data-c="ok">Reading</button><button type="button" data-c="ko">Coordination</button><button type="button" data-c="tk">Technique</button><button type="button" data-c="rd">Rudiments</button><button type="button" data-c="dr">Drills</button></div>
 <select id="oSel" aria-label="Piece" style="margin-top:10px"></select>
 <p class="meta" id="oMeta"></p>
+<div class="otk" id="oTk" hidden><div class="seg" id="oTkS"><button type="button" data-k="d">With drums</button><button type="button" data-k="n">No drums</button></div><span class="hint" id="oTkH"></span><label class="ofile" id="oTkL">Load CD track<input type="file" id="oTkF" accept="audio/*,.mp3,.m4a,.aac,.wav"></label></div>
 <details class="oinf" id="oNoteD" hidden><summary>Notes</summary><p class="meta" id="oNote"></p></details>
 <div id="oDr" hidden>
 <details class="pnl" id="oDrG"><summary>Ari Hoenig's method</summary>
@@ -433,7 +435,7 @@ body.sb .ostk{bottom:calc(118px + env(safe-area-inset-bottom))}
 <div class="seg otr" id="oTap" style="margin-top:6px"><button type="button" data-t="loop">Tap to loop</button><button type="button" data-t="al">Tap to align</button></div>
 <p class="hint" id="oAlH"></p>
 <div class="oal"><button type="button" class="pri" id="oHere">Here</button><span class="otm" id="oAlT">Not aligned</span></div>
-<div class="oal"><span class="hint">Shift</span><button type="button" data-sh="-0.1">−0,1</button><button type="button" data-sh="-0.01">−0,01</button><button type="button" data-sh="0.01">+0,01</button><button type="button" data-sh="0.1">+0,1</button></div>
+<div class="oal"><span class="hint">Shift</span><button type="button" data-sh="-0.1">−0.1</button><button type="button" data-sh="-0.01">−0.01</button><button type="button" data-sh="0.01">+0.01</button><button type="button" data-sh="0.1">+0.1</button></div>
 <div class="oal"><button type="button" id="oBeat">Bar start</button><span class="hint" id="oAnN" style="flex:1"></span><button type="button" id="oAnX">Reset</button></div>
 </div>
 </details>
@@ -1104,7 +1106,7 @@ function buildSolo(){
  const d=sDef();sst.id=d.id;const bars=[];let tick=0,num=d.pick?0:1,curM=d.bpb||4;
  d.src.split('|').forEach(raw0=>{let txt='',tsS=null;const raw=raw0.replace(/\{(\d+)\/4\}/g,(x,a)=>{curM=+a;tsS=a+'/4';return ' '});const s=raw.replace(/\[([^\]]*)\]/g,(x,a)=>{txt=a.trim();return ' '}).trim(),m=s.match(/^M(\d+)$/),sl=s.match(/^\/(\d*)$/);
   if(m){const k=+m[1];bars.push({num,rest:k,evs:[],len:k*96,st:tick,txt});tick+=k*96;num+=k}
-  else if(sl){const k=+(sl[1]||1);for(let j=0;j<k;j++){bars.push({num,rest:0,sl:1,evs:[],len:96,st:tick,txt:j?'':txt});tick+=96;num++}}
+  else if(sl){const k=+(sl[1]||1),L=curM*24;for(let j=0;j<k;j++){bars.push({num,rest:0,sl:1,evs:[],len:L,st:tick,txt:j?'':txt,m:curM,tsS:j?null:tsS});tick+=L;num++}}
   else{const evs=parseBar(s),len=Math.round(evs.reduce((a,e)=>a+e.d,0));bars.push({num,rest:0,evs,len,st:tick,txt,m:curM,tsS});tick+=len;num++}});
  const b1=bars.find(b=>b.num<=1&&b.num+(b.rest||1)>1)||bars[0],t0=b1.st-(1-b1.num)*96;
  const bb=bars.map(b=>(b.st-t0)/24);
@@ -1126,17 +1128,27 @@ function sBuildEvents(){
   bar.evs.forEach((ev,ei)=>{if(ev.n.length){if(!tie){let pt=p;if(swing&&!ev.tp&&!ev.q5&&!ev.q7&&!ev.q9&&Math.abs(ev.d-12)<.01&&Math.abs(p%24-12)<.01)pt+=(d.tsw?4:3);SE.push({b:B+pt/24,ev,bi,ei,k:'n'})}tie=!!ev.ti}else tie=false;p+=ev.d});
   if(d.pm&&!bar.rest&&(bar.num-1)%d.pm===0)SE.push({b:B,k:'pm'});
   const oo=d.os?(sst.time?d.os:''):(d.ms&&sst.ost&&sst.ost!=='0'?sst.ost:'');
-  if(oo&&bar.len>=96){const o=oo;for(let j=0;j<4;j++){if(o!=='hh'){SE.push({b:B+j,k:'tr'});if(o==='8')SE.push({b:B+j+.5,k:'tr',soft:1});if(o==='sw'&&j%2)SE.push({b:B+j+2/3,k:'tr',soft:1})}if(j%2)SE.push({b:B+j,k:'fh'})}}
-  if((sst.feet||d.c==='dr')&&bar.len>=96){const bk=inR(bar.num,d.ft.k),bh=inR(bar.num,d.ft.h);for(let j=0;j<4;j++){if(bk)SE.push({b:B+j,k:'fk'});if(bh&&j%2)SE.push({b:B+j,k:'fh'})}}
+  const w3=bar.len===72;   // 3/4: jazz waltz (ride 1, 2, 2-a, 3; hi-hat on 2)
+  if(oo&&(bar.len>=96||w3)){const o=oo,nb=w3?3:4;for(let j=0;j<nb;j++){const off=w3?j===1:j%2;if(o!=='hh'){SE.push({b:B+j,k:'tr'});if(o==='8')SE.push({b:B+j+.5,k:'tr',soft:1});if(o==='sw'&&off)SE.push({b:B+j+2/3,k:'tr',soft:1})}if(off)SE.push({b:B+j,k:'fh'})}}
+  if((sst.feet||d.c==='dr')&&(bar.len>=96||w3)){const bk=inR(bar.num,d.ft.k),bh=inR(bar.num,d.ft.h);for(let j=0;j<(w3?3:4);j++){if(bk)SE.push({b:B+j,k:'fk'});if(bh&&(w3?j===1:j%2))SE.push({b:B+j,k:'fh'})}}
  });
  SE.sort((a,b)=>a.b-b.b);SO.SE=SE;
  const CK=[];for(let b=Math.floor(SO.first)-(d.bpb||4);b<Math.ceil(SO.last);b++)CK.push(b);SO.CK=CK;
  sRetime();
 }
 /* zaman haritası: vuruş <-> kayıttaki saniye */
-const alOf=()=>{const a=(S.solo&&S.solo[sst.id])||{};return {an:Array.isArray(a.an)?a.an:[],bpm:a.bpm||0}};
+/* CD tracks (charts, 25 Dec): two recording slots per item (with drums 'd' / no drums 'n'), alignment ships with the item (d.cd.an = [[beat,sec],...]).
+   tid = storage key of the slot (recording in IDB 'trk:'+tid, the user's own alignment in S.solo[tid]); without d.cd nothing changes (tid = id). */
+let TK={id:null,k:'',tid:'',pre:null};
+function tkRef(){const d=SOLOS.find(x=>x.id===sst.id),cd=d&&d.cd,k=cd?((sst.tk&&sst.tk[sst.id])==='n'?'n':'d'):'',sh=(cd&&cd[k]&&cd[k].sh)||0;
+ TK={id:sst.id,k,tid:k==='n'?sst.id+'~n':sst.id,pre:cd&&Array.isArray(cd.an)&&cd.an.length?{an:sh?cd.an.map(p=>[p[0],p[1]+sh]):cd.an,bpm:0}:null}}
+const tkOn=()=>{if(TK.id!==sst.id)tkRef();return TK};
+// a CD item follows the recording's timing only while that CD track is loaded; without it the chart plays at its own steady tempo
+const alSrc=()=>{const T=tkOn(),st=(S.solo&&S.solo[T.tid])||null;if(T.pre)return TR.has?(st||T.pre):null;return st};
+const alOf=()=>{const a=alSrc()||{};return {an:Array.isArray(a.an)?a.an:[],bpm:a.bpm||0}};
 const sAligned=()=>alOf().an.length>0;
-function sPts(){const an=alOf().an.filter(p=>Array.isArray(p)&&isFinite(p[0])&&isFinite(p[1]));if(!an.length)return null;return an.slice().sort((a,b)=>a[0]-b[0])}
+let PTC={k:null,v:null};   // sorted anchors, cached by the identity of the stored array (a save always makes a new array)
+function sPts(){const a=alSrc(),k=a&&a.an;if(PTC.k===k)return PTC.v;let v=null;if(Array.isArray(k)){const an=k.filter(p=>Array.isArray(p)&&isFinite(p[0])&&isFinite(p[1]));if(an.length)v=an.slice().sort((x,y)=>x[0]-y[0])}PTC={k,v};return v}
 const spbBase=()=>60/(alOf().bpm||SO.d.bpm);
 const okS=s=>s>.06&&s<1.5;
 function Tb(b){const p=sPts(),sb=spbBase();if(!p)return b*sb;if(p.length===1)return p[0][1]+(b-p[0][0])*sb;
@@ -1151,7 +1163,7 @@ function Bt(t){const p=sPts(),sb=spbBase();if(!p)return t/sb;if(p.length===1)ret
  const n=p.length;return p[n-1][0]+(t-p[n-1][1])/sl(n-2,n-1)}
 function trackBpm(){const p=sPts();if(p&&p.length>1){const a=p[0],z=p[p.length-1];const s=(z[1]-a[1])/(z[0]-a[0]);if(okS(s))return 60/s}return alOf().bpm||SO.d.bpm}
 function sRetime(){if(!SO)return;SP.evT=SO.SE.map(e=>Tb(e.b));SP.ckT=SO.CK.map(b=>Tb(b))}
-function saveAl(al){saveS({solo:{...(S.solo||{}),[sst.id]:{an:al.an.map(p=>[+(+p[0]).toFixed(4),+(+p[1]).toFixed(3)]),bpm:al.bpm||0}}});sRetime();if(SP.on&&A.ctx)sResetPtr(sEst(A.ctx.currentTime));sAlUI();sSpUI()}
+function saveAl(al){saveS({solo:{...(S.solo||{}),[tkOn().tid]:{an:al.an.map(p=>[+(+p[0]).toFixed(4),+(+p[1]).toFixed(3)]),bpm:al.bpm||0}}});sRetime();if(SP.on&&A.ctx)sResetPtr(sEst(A.ctx.currentTime));sAlUI();sSpUI()}
 
 /* ses */
 function sBus(){if(!A.ctx)return;if(!SP.gN){SP.gN=A.ctx.createGain();SP.gN.connect(A.master);SP.gC=A.ctx.createGain();SP.gC.connect(A.master)}sVol()}
@@ -1267,12 +1279,19 @@ function sBeat(){if(!TR.has||!sAligned()){toast('First mark the start with “He
  const bi=sBarAt(best),bar=SO.bars[bi];toast('Bar '+(bar?bar.rest?bar.num+Math.round((best-SO.bb[bi])/4):bar.num:'')+' aligned')}
 function sAnchorBar(bi){if(!TR.has){toast('Choose the recording first');return}if(!(SP.on&&!SP.vt)){toast('While the recording plays, tap when beat 1 of the bar arrives');return}const t=sNowT(),al=alOf(),B=SO.bb[bi];al.an=al.an.filter(p=>Math.abs(p[0]-B)>.01);al.an.push([B,t]);saveAl(al);toast('Bar '+SO.bars[bi].num+' = '+fmtS(t))}
 function sShift(d){const al=alOf();if(!al.an.length)return;al.an=al.an.map(p=>[p[0],p[1]+d]);saveAl(al)}
-function sAnReset(){const al=alOf();if(!al.an.length)return;const t=Tb(SO.entry);al.an=[[SO.entry,t]];saveAl(al);toast('Fine adjustments reset')}
+function sAnReset(){const T=tkOn();if(T.pre){const o={...(S.solo||{})};delete o[T.tid];saveS({solo:o});sRetime();if(SP.on&&A.ctx)sResetPtr(sEst(A.ctx.currentTime));sAlUI();sSpUI();toast('Back to the CD alignment');return}
+ const al=alOf();if(!al.an.length)return;const t=Tb(SO.entry);al.an=[[SO.entry,t]];saveAl(al);toast('Fine adjustments reset')}
 function sAlUI(){if(!SO)return;const al=alOf(),d=SO.d;
  $('oAlH').textContent='Listen to the recording and tap “Here” at '+d.eL+'. Count the 1s in the bars before it and press exactly on the beat. Then, while playing, tap “Bar start” at the start of bars to correct any drift.';
  $('oAlT').textContent=al.an.length?'Start '+fmtS(Tb(SO.entry)):'Not aligned';
- $('oAnN').textContent=al.an.length>1?(al.an.length-1)+' fine adjustments · '+Math.round(trackBpm())+' bpm':al.an.length?Math.round(trackBpm())+' bpm':'';
- $('oAnX').hidden=al.an.length<2}
+ const T=tkOn(),own=!!(S.solo&&S.solo[T.tid]);
+ if(T.pre)$('oAlH').textContent='The alignment for this CD track comes ready. If the notation feels early or late against the music, use Shift; Reset brings the ready alignment back.';
+ if(T.pre&&!TR.has)$('oAlT').textContent='Load the CD track to play in sync';
+ $('oAnN').textContent=T.pre&&!TR.has?'':T.pre&&!own?'Ready from the CD · '+Math.round(trackBpm())+' bpm':al.an.length>1?(al.an.length-1)+' fine adjustments · '+Math.round(trackBpm())+' bpm':al.an.length?Math.round(trackBpm())+' bpm':'';
+ $('oAnX').hidden=T.pre?!own:al.an.length<2;tkUI()}
+function tkUI(){const w=$('oTk');if(!w)return;const T=tkOn(),d=SOLOS.find(x=>x.id===sst.id),on=!!(d&&d.cd);w.hidden=!on;if(!on)return;
+ Q('#oTkS button').forEach(b=>{const a=b.dataset.k===T.k;b.classList.toggle('on',a);b.setAttribute('aria-pressed',a?'true':'false')});
+ const c=d.cd[T.k]||{};$('oTkH').textContent=(c.t||'')+(TR.has?' · loaded, plays in sync':' · not loaded yet');$('oTkL').hidden=TR.has}
 
 /* kayıt dosyası (bu cihazda) */
 const IDB={db:null,open(){if(this.db)return Promise.resolve(this.db);return new Promise((res,rej)=>{try{const r=indexedDB.open('dc-solo',1);r.onupgradeneeded=()=>r.result.createObjectStore('t');r.onsuccess=()=>{this.db=r.result;res(r.result)};r.onerror=()=>rej(r.error)}catch(e){rej(e)}})},
@@ -1280,8 +1299,8 @@ const IDB={db:null,open(){if(this.db)return Promise.resolve(this.db);return new 
  async set(k,v){try{const d=await this.open();return await new Promise(res=>{const tx=d.transaction('t','readwrite');tx.objectStore('t').put(v,k);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false);tx.onabort=()=>res(false)})}catch(e){return false}},
  async del(k){try{const d=await this.open();await new Promise(res=>{const tx=d.transaction('t','readwrite');tx.objectStore('t').delete(k);tx.oncomplete=res;tx.onerror=res})}catch(e){}}};
 function trSet(blob,name){if(TR.url)URL.revokeObjectURL(TR.url);TR.url=blob?URL.createObjectURL(blob):null;TR.has=!!blob;TR.name=name||'';const el=TR.el;if(blob){el.src=TR.url;el.load()}else{el.removeAttribute('src');el.load()}
- $('oTrkN').textContent=blob?name:'No recording';$('oTrkX').hidden=!blob;$('oTrkC').hidden=!blob;sBtns()}
-async function trLoadFor(id){const v=await IDB.get('trk:'+id);if(id!==sst.id)return;if(v&&v.blob)trSet(v.blob,v.name);else trSet(null,'')}
+ $('oTrkN').textContent=blob?name:'No recording';$('oTrkX').hidden=!blob;$('oTrkC').hidden=!blob;if(SO&&tkOn().pre){if(SP.on)sStop();sRetime();sAlUI();sSpUI()}sBtns()}
+async function trLoadFor(id){const tid=id===sst.id?tkOn().tid:id;const v=await IDB.get('trk:'+tid);if(id!==sst.id||tkOn().tid!==tid)return;if(v&&v.blob)trSet(v.blob,v.name);else trSet(null,'');tkUI()}
 
 /* nota */
 let oLastW=0,oSel=null,oRects=[],oGen=0;
@@ -1332,7 +1351,7 @@ function renderSoloNota(){
  const line=li=>{const ln=lines[li],dv=DV[li],R=new VF.Renderer(dv,VF.Renderer.Backends.SVG);R.resize(Math.round(W*FZ),LHp);const c=R.getContext();if(FZ!==1)c.scale(FZ,FZ);CT[li]=c;const svg=dv.querySelector('svg');if(svg)svg.setAttribute('role','img');
   const tot=ln.reduce((s,i)=>s+ws[i],0)+58,sc=(W-2)/tot,pos=[];let x=1;
   ln.forEach((bi,j)=>{const w=(ws[bi]+(j===0?58:0))*sc,bar=bars[bi];const st=new VF.Stave(x,30,w);if(j===0)st.addClef('percussion');if(bi===0)st.addTimeSignature(bar.tsS||SO.d.ts||'4/4');else if(bar.tsS)st.addTimeSignature(bar.tsS);st.setContext(c).draw();
-   try{if(bar.rest){const mm=new VF.MultiMeasureRest(bar.rest,{});mm.setStave(st);mm.setContext(c).draw();c.save();c.setFont('Arial',12,'normal');c.setFillStyle('#66645e');c.fillText('band playing',st.getNoteStartX()+4,st.getYForLine(4)+28);c.restore()}else if(bar.sl){const x0=st.getNoteStartX()+6,x1=st.getNoteEndX()-6,ym=st.getYForLine(2),sw=(x1-x0)/4;c.save();c.setLineWidth(3.2);c.setStrokeStyle('#1d1c1a');for(let q=0;q<4;q++){const cx=x0+sw*(q+.5);c.beginPath();c.moveTo(cx-5,ym+8);c.lineTo(cx+5,ym-8);c.stroke()}c.restore()}else NS[bi]=drawSoloBar(VF,c,st,bar,bi)}catch(e){console.warn(e)}
+   try{if(bar.rest){const mm=new VF.MultiMeasureRest(bar.rest,{});mm.setStave(st);mm.setContext(c).draw();c.save();c.setFont('Arial',12,'normal');c.setFillStyle('#66645e');c.fillText('band playing',st.getNoteStartX()+4,st.getYForLine(4)+28);c.restore()}else if(bar.sl){const x0=st.getNoteStartX()+6,x1=st.getNoteEndX()-6,ym=st.getYForLine(2),nq=Math.max(1,Math.round(bar.len/24)),sw=(x1-x0)/nq;c.save();c.setLineWidth(3.2);c.setStrokeStyle('#1d1c1a');for(let q=0;q<nq;q++){const cx=x0+sw*(q+.5);c.beginPath();c.moveTo(cx-5,ym+8);c.lineTo(cx+5,ym-8);c.stroke()}c.restore()}else NS[bi]=drawSoloBar(VF,c,st,bar,bi)}catch(e){console.warn(e)}
    if(bar.txt){c.save();c.setFont('Arial',12,'italic');c.setFillStyle('#2b4a68');c.fillText(bar.txt,x+Math.max(j===0?24:22,(j===0?4:3)+(bar.rest?String(bar.num)+'–'+(bar.num+bar.rest-1):String(bar.num)).length*6.6+7),13);c.restore()}
    if(bar.num>0){c.save();c.setFont('Arial',11,'normal');c.setFillStyle('#8a877f');c.fillText(bar.rest?bar.num+'–'+(bar.num+bar.rest-1):String(bar.num),x+(j===0?4:3),13);c.restore()}
    pos.push([x,w,bi]);x+=w});
@@ -1364,7 +1383,7 @@ function renderSoloUI(){
  $('oMeta').innerHTML=isDr?esc(d.n)+' · '+esc(d.from)+' · '+nb+' bars · '+d.bpm+' bpm':esc(d.g+(d.c==='tr'?'':' · '+d.from))+(d.c==='tr'?' · '+esc(d.from):'')+' · '+nb+' bars · '+d.bpm+' bpm'+(isDr?'':(d.tr?' · trading 4s':'')+(d.yt?' · <a href="https://www.youtube.com/watch?v='+encodeURIComponent(d.yt)+(d.yts>0?'&t='+Math.round(d.yts)+'s':'')+'" target="_blank" rel="noopener">Open video</a>':''));
  sHistLine(d.id);
  $('oNote').textContent=d.note||'';$('oNoteD').hidden=!d.note;
- const isTr=d.c==='tr';Q('#v-solo .otr').forEach(e=>e.hidden=!isTr);if(!isTr&&sst.tap==='al')sst.tap='loop';
+ const isTr=d.c==='tr',hasTrk=isTr||!!d.cd;Q('#v-solo .otr').forEach(e=>e.hidden=!hasTrk);if(!hasTrk&&sst.tap==='al')sst.tap='loop';
  $('oSwW').hidden=!!d.st;$('oOstW').hidden=!d.ms;$('oFeetW').hidden=isDr||!(d.ft.k.length||d.ft.h.length);$('oTimeL').textContent=d.os?'Play ride and hi-hat on 2-4 (time)':d.tm?'Play a groove in the empty (/) bars':'Ride in the band\'s bars when there is no recording';
  $('oCr').textContent=isDr?'Source: Ari Hoenig, Rhythm Training. Accented notes are the notes of the group; unaccented ones are the light taps on the knees. The high click marks bar 1 of each phrase.':(isTr?'Transcription: ':'Source: ')+d.by+'. Key: toms from top to bottom: small tom (top line), tom (top space), mid tom (2nd line), floor tom (2nd space from the bottom), second floor tom (2nd line from the bottom) · triangle on the snare line: cross-stick · single slash on the stem: play the note twice (double stroke) · ⊗ rimshot · x on the snare: cross-stick, x on toms: rim · hi-hat above (stick), below (foot) · o open · three slashes: roll · small note: flam or drag · arc: tie (the second note is not played) · / empty bar, keep time.';
  if(sst.loop&&sst.loop[1]>=SO.bars.length)sst.loop=null;oSel=null;
@@ -1373,7 +1392,7 @@ function renderSoloUI(){
  $('oClick').value=sst.click;$('oAuto').value=String(sst.auto||'0');$('oPre').checked=sst.pre;$('oSw').checked=sst.sw;$('oFeet').checked=sst.feet;$('oOst').value=sst.ost||'0';$('oTime').checked=sst.time;$('oTimeW').hidden=!(d.tr||d.tm||d.os);
  const one1=d.ft.k.length===1&&d.ft.k[0][0]===d.ft.k[0][1],fk=d.ft.k.length?'soft bass drum on every beat ('+(one1?'bar ':'bars ')+d.ft.k.map(r=>r[0]===r[1]?r[0]:r[0]+'–'+r[1]).join(', ')+')':'',fh=d.ft.h.length?'hi-hat foot on 2 and 4 (bars '+d.ft.h.map(r=>r[0]+'–'+r[1]).join(', ')+')':'';
  $('oOptH').textContent=(fk||fh?'Feet layer: '+[fk,fh].filter(Boolean).join(', ')+(d.c==='tr'?'. This layer isn\'t written in the notation; the transcription\'s note describes it. ':'. Not written in the notation; the app plays it softly. '):'')+'1 bar lead-in: with a recording it starts one bar early; without one it counts one bar.';
- $('oTrkP').open=sst.open!==false;if(!isTr)$('oTrkP').hidden=true;else $('oTrkP').hidden=false;
+ $('oTrkP').open=sst.open!==false;$('oTrkP').hidden=!hasTrk;
  sAlUI();sSpUI();sZUI();renderSoloNota();sBtns();if(typeof kitUI==='function')kitUI();
 }
 function bindSolo(){
@@ -1382,8 +1401,10 @@ function bindSolo(){
  $('oSpV').onclick=()=>$('v-solo').querySelector('.ostk').classList.toggle('more');
  $('oSel').onchange=e=>{sStop();sst.id=e.target.value;const it=SOLOS.find(x=>x.id===sst.id);if(it)sst.cat=it.c;sst.last[sst.cat]=sst.id;sst.loop=null;persist();renderSoloUI();trLoadFor(sst.id)};
  Q('#oCat button').forEach(b=>b.onclick=()=>{if(b.dataset.c===sst.cat)return;sStop();sst.cat=b.dataset.c;sst.id='';sst.loop=null;sPickCat();persist();renderSoloUI();trLoadFor(sst.id)});
- $('oFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;sStop();trSet(f,f.name);ac();trGraph();sBus();const ok=await IDB.set('trk:'+sst.id,{blob:f,name:f.name});toast(ok?'Recording saved on this device':'Recording opened (couldn\'t be saved on this device)');sAlUI()};
- $('oTrkX').onclick=async()=>{sStop();await IDB.del('trk:'+sst.id);trSet(null,'');toast('Recording removed')};
+ const trPick=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;sStop();trSet(f,f.name);ac();trGraph();sBus();const ok=await IDB.set('trk:'+tkOn().tid,{blob:f,name:f.name});toast(ok?'Recording saved on this device':'Recording opened (couldn\'t be saved on this device)');sAlUI()};
+ $('oFile').onchange=trPick;if($('oTkF'))$('oTkF').onchange=trPick;
+ Q('#oTkS button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(tkOn().k===k)return;sStop();sst.tk={...(sst.tk||{}),[sst.id]:k};persist();tkRef();if(SO)sRetime();sAlUI();sSpUI();trLoadFor(sst.id)});
+ $('oTrkX').onclick=async()=>{sStop();await IDB.del('trk:'+tkOn().tid);trSet(null,'');tkUI();toast('Recording removed')};
  $('oLis').onclick=sListen;
  $('oBk').onclick=()=>{if(TR.el)TR.el.currentTime=Math.max(0,TR.el.currentTime-5)};
  $('oFw').onclick=()=>{if(TR.el)TR.el.currentTime=Math.min(TR.el.duration||1e9,TR.el.currentTime+5)};

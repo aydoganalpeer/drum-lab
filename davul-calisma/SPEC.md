@@ -41,6 +41,13 @@ Zoom yapınca ya da telefonu döndürünce 530 ms takılıyordu, uzun bir transk
 5. **Gizli görünüm çizilmez.** Kapalı Nota sayfası ve kaldırılmış Egzersiz görünümü çizilmez. Nota sayfası
    açılınca çizilir.
 6. **Senkron motoruna dokunan her iş:** bütün testler, `test_perf` dahil.
+7. **CD'li chart'lar (25 Aralık 2026).** Çalışmada `cd` varsa (ölçü başı çapaları + "With drums" / "No drums" parçaları) kaydın
+   zamanlaması yalnızca o CD parçası cihazda yüklüyken kullanılır (`alSrc`). Parça yoksa chart kendi sabit temposunda çalar.
+   Çapalar kayıttan ölçülür, dinlemeden: kaba ızgara (`scripts/cd_fit.py`), sonra her vuruş kayıttaki zil atağına oturtulur
+   (`scripts/cd_refine.py`; fill, solo ve break'lerde grup vuruşları ya da elle sabitleme). CD sesi sitede ve pakette yoktur:
+   Alper kendi cihazından yükler.
+8. **3/4 (25 Aralık 2026).** `/` ölçüleri o anki ölçü birimini izler (`{3/4} /14` = 14 ölçü 3/4). Time katmanı (`os:'sw'`) 3/4'te
+   caz vals çalar: ride 1, 2, 2-a, 3 ve hi-hat 2'de (ride kalıbı CD'den ölçüldü). 4/4 davranışı aynı.
 
 ## Testler
 
@@ -54,6 +61,8 @@ Zoom yapınca ya da telefonu döndürünce 530 ms takılıyordu, uzun bir transk
 | `test_calis.py` | Çalış seansı, odak modu, ilerleme, günlük |
 | `test_zoom.py`, `test_loop.py` | Nota boyutu, döngü dokunuşları |
 | `test_q6.py`, `test_rm.py`, `test_gh.py` | Form yolları, yol haritası, telefon uygulaması (paket, çevrimdışı) |
+| `test_cd.py` | CD'li chart: iki parça yuvası, parça yokken sabit tempo, parça yüklüyken ızgara = çapalar, kayıtla çalarken doğru ölçü, Shift / Reset |
+| `test_lang.py` | Arayüzde ve içerikte Türkçe kalmadığı (uygulama İngilizce) |
 
 Bilinen boşluk: iPhone'daki Safari (WebKit) bu ortamda test edilemiyor. iPhone'da görülen her takılma
 ölçülüp bir teste dönüştürülür.
