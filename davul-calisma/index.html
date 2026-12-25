@@ -374,7 +374,7 @@ body.sb .ostk{bottom:calc(118px + env(safe-area-inset-bottom))}
 .drg{margin:8px 0 6px;padding-left:20px;font-size:15px;line-height:1.45}
 .drg li{margin:4px 0}
 </style>
-<div class="seg" id="oCat" style="margin-top:0"><button type="button" data-c="ph">Phrase</button><button type="button" data-c="tr">Transcription</button><button type="button" data-c="ok">Reading</button><button type="button" data-c="ko">Coordination</button><button type="button" data-c="tk">Technique</button><button type="button" data-c="rd">Rudiments</button><button type="button" data-c="dr">Drills</button></div>
+<div class="seg" id="oCat" style="margin-top:0"><button type="button" data-c="ph">Phrase</button><button type="button" data-c="tr">Transcription</button><button type="button" data-c="ok">Reading</button><button type="button" data-c="bb">Big band</button><button type="button" data-c="ko">Coordination</button><button type="button" data-c="tk">Technique</button><button type="button" data-c="rd">Rudiments</button><button type="button" data-c="dr">Drills</button></div>
 <select id="oSel" aria-label="Piece" style="margin-top:10px"></select>
 <p class="meta" id="oMeta"></p>
 <div class="otk" id="oTk" hidden><div class="seg" id="oTkS"><button type="button" data-k="d">With drums</button><button type="button" data-k="n">No drums</button></div><span class="hint" id="oTkH"></span><label class="ofile" id="oTkL">Load CD track<input type="file" id="oTkF" accept="audio/*,.mp3,.m4a,.aac,.wav"></label></div>
@@ -1051,7 +1051,7 @@ const SOLOS=PACK.solos.slice();
 if(typeof ITEMS!=='undefined')SOLOS.push(...ITEMS);
 SOLOS.forEach(d=>{d.c=d.c||'tr';d.g=d.g||'Philly Joe Jones';d.ft=d.ft||{k:[],h:[]};d.str=d.str||[]});
 const sP0=id=>{const d=SOLOS.find(x=>x.id===id);return (d&&d.p0)||100};
-const CATS=[['ph','Phrase'],['tr','Transcription'],['ok','Reading'],['ko','Coordination'],['tk','Technique'],['rd','Rudiments'],['dr','Drills']];
+const CATS=[['ph','Phrase'],['tr','Transcription'],['ok','Reading'],['bb','Big band'],['ko','Coordination'],['tk','Technique'],['rd','Rudiments'],['dr','Drills']];
 /* Ari Hoenig gruplama drill'i */
 const DRDEF={ty:'g',sub:'t',n:4,sel:[1],off:0,mode:'lap',bars:8,bpm:120,ft:'0',pl:4,pb:2,pk:1,pp:3};
 const DRILL={id:'drill',c:'dr',g:'Ari Hoenig',n:'Drills',from:'Rhythm Training',by:'Ari Hoenig, Rhythm Training',bpm:120,src:'w-',pick:0,entry:1,eL:"Beat 1 of bar 1",ft:{k:[],h:[]},str:[],noPar:1};
@@ -1483,11 +1483,12 @@ function rmBind(){
 const SHELF=[
  {k:'kw',n:'Vocabulary',c:['ph','tr'],d:'Short phrases and full transcriptions'},
  {k:'ok',n:'Reading',c:['ok'],d:'Reading etudes, start to end'},
+ {k:'bb',n:'Big band · chart reading',c:['bb'],d:'Ensemble figures, fills, charts with the CD'},
  {k:'ko',n:'Coordination',c:['ko'],d:'Ride and hi-hat constant, melody underneath'},
  {k:'tk',n:'Technique',c:['tk'],d:'Mixed two-voice rhythms'},
  {k:'rd',n:'Rudiments',c:['rd'],d:'Snare solos'},
  {k:'dr',n:'Drills',c:['dr'],d:'Ari Hoenig: grouping and place in the form'}];
-const CDEF={ph:70,tr:60,ok:80,ko:70};
+const CDEF={ph:70,tr:60,ok:80,bb:80,ko:70};
 let CAL={mins:30,n:0,okK:'',koK:'',kwK:'',pct:{},run:null,end:null,last:''};
 let calTm=null;
 const calSave=()=>LS.set('cal',CAL);
@@ -1501,7 +1502,7 @@ function calBars(d){const out=[];
  let num=d.pick?0:1;out.forEach(b=>{b.num=num;num+=b.k});return out}
 function calChunks(c){const L=SOLOS.filter(x=>x.c===c&&!x.ns),out=[];
  L.forEach(d=>{
-  if(c==='ph'||c==='ok'){out.push({id:d.id,a:-1,b:-1,whole:1});return}
+  if(c==='ph'||c==='ok'||c==='bb'){out.push({id:d.id,a:-1,b:-1,whole:1});return}
   const B=calBars(d);
   if(c==='ko'){let st=-1;const push=e=>{if(st>=0&&e>=st)out.push({id:d.id,a:st,b:e,lab:B[st].txt})};
    B.forEach((b,i)=>{if(b.txt&&b.play){push(i-1);st=i}else if(st<0&&b.play)st=i});push(B.length-1);return}
@@ -1513,7 +1514,7 @@ function calChunks(c){const L=SOLOS.filter(x=>x.c===c&&!x.ns),out=[];
 const ckey=x=>x?x.id+'@'+x.a:'';
 function calPick(list,key){if(!list.length)return null;const i=list.findIndex(x=>ckey(x)===key);return list[i<0?0:i]}
 function calNext(list,key){if(!list.length)return '';const i=list.findIndex(x=>ckey(x)===key);return ckey(list[(i<0?0:i+1)%list.length])}
-function calLists(){const kw=[...calChunks('ph'),...calChunks('tr')],ok=calChunks('ok'),ko=calChunks('ko');return {kw,ok,ko}}
+function calLists(){const kw=[...calChunks('ph'),...calChunks('tr')],ok=[...calChunks('ok'),...calChunks('bb')],ko=calChunks('ko');return {kw,ok,ko}}   /* chart reading stays in the daily reading rotation */
 const sById=id=>SOLOS.find(x=>x.id===id);
 function cpct(id){const d=sById(id);return clamp(CAL.pct[id]||(d&&d.p0)||CDEF[d&&d.c]||70,30,120)}
 function calBlocks(){const {kw,ok,ko}=calLists(),M=calMins(),B=[];
