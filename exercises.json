@@ -91198,61 +91198,6 @@
    ]
   },
   {
-   "id": "alfabe-sol",
-   "cat": "temel",
-   "level": 3,
-   "ts": "4/4",
-   "sub": 4,
-   "bpm": 60,
-   "goal": 100,
-   "title": {
-    "tr": "Sticking: alfabe sol elle",
-    "nl": "Sticking: het alfabet met links",
-    "en": "Sticking: the alphabet left-handed"
-   },
-   "tip": {
-    "tr": "Aynı 16 harf, bu kez sol el başlar: 1 ve &’de sol, e ve a’da sağ. Harfler değişmez, sadece eller yer değiştirir. Amaç iki elin de her harfi aynı rahatlıkla çalması: sağla başlayınca nasıl geliyorsa sol elle de öyle gelene kadar yavaş çal.",
-    "nl": "Dezelfde 16 letters, nu begint de linkerhand: links op 1 en &, rechts op e en a. De letters blijven hetzelfde, alleen de handen ruilen. Het doel: beide handen spelen elke letter even makkelijk. Speel langzaam tot het met links net zo voelt als met rechts.",
-    "en": "The same 16 letters, this time the left hand leads: left on 1 and &, right on e and a. The letters stay the same, only the hands swap. The goal is that both hands play every letter just as easily: play slowly until leading with the left feels like leading with the right."
-   },
-   "letters": {
-    "lane": "SN",
-    "cap": {
-     "tr": "Trampetin harfleri, vuruş başına bir. Kick her vuruşta çalar.",
-     "nl": "De letters van de snare, één per tel. De kick speelt op elke tel.",
-     "en": "The snare’s letters, one per beat. The kick plays every beat."
-    }
-   },
-   "lines": [
-    {
-     "bars": [
-      {
-       "SN": "x----x----x----x",
-       "BD": "x---x---x---x---"
-      },
-      {
-       "SN": "xx---xx---xxx--x",
-       "BD": "x---x---x---x---"
-      },
-      {
-       "SN": "x-x--x-xxxx--xxx",
-       "BD": "x---x---x---x---"
-      },
-      {
-       "SN": "x-xxxx-xxxxx----",
-       "BD": "x---x---x---x---"
-      }
-     ],
-     "st": "L    R    L    RLR   RL   LRL  RL L  R RLRL  RLRL LRLR RLRLR    "
-    }
-   ],
-   "easy": [
-    {
-     "t": "ritim-alfabesi"
-    }
-   ]
-  },
-  {
    "id": "alfabe-kick",
    "cat": "temel",
    "level": 4,
@@ -91445,10 +91390,6 @@
     }
    ],
    "easy": [
-    {
-     "e": "alfabe-sol",
-     "k": "prev"
-    },
     {
      "t": "ritim-alfabesi"
     }
@@ -105387,9 +105328,9 @@
     "en": "Rhythm alphabet: letters, words, sentences"
    },
    "intro": {
-    "tr": "Davul bir dil gibi öğrenilir: önce harfler, sonra kelimeler, sonra cümleler. Vuruşu dört onaltılığa (1 e & a) bölünce her yer çalınır ya da çalınmaz: 16 harf, A’dan P’ye. Üçe bölünce (1 trip let) 8 harf daha, Q’dan X’e. Onaltılık ve triplet ile yazılan her ritim bu harflerden kurulur, vuruş başına bir harf.\nSıra yöntemdeki gibi: önce harfler (davulsuz alkışla, sonra trampette), sonra dinamik ve sticking harfleri, sonra harfler sette (bas davul, hi-hat, ghost), sonra kelimeler (3’lü, 5’li, 7’li gruplamalar) ve bir cümle. Egzersizler harf kartlarıyla açılır; “Nota”ya dokununca aynısı notayla görünür.\nYöntem: Benny Greb, The Language of Drumming (kitap ve DVD). Harflerin adları ve sırası onun alfabesindeki gibi; egzersizler bizim.",
-    "nl": "Drummen leer je als een taal: eerst letters, dan woorden, dan zinnen. Deel een tel in vier zestienden (1 e & a) en elke plek wordt gespeeld of niet: 16 letters, van A tot P. In drieën (1 trip let) komen er 8 bij, van Q tot X. Elk ritme in zestienden of triolen is uit deze letters gebouwd, één letter per tel.\nDe volgorde is die van de methode: eerst de letters (klappen zonder drums, dan op de snare), dan dynamiek- en stickingletters, dan de letters op het drumstel (bassdrum, hi-hat, ghostnoten), dan woorden (groepen van drie, vijf en zeven) en een zin. De oefeningen openen met letterkaarten; tik op “Noten” om hetzelfde in noten te zien.\nMethode: Benny Greb, The Language of Drumming (boek en dvd). De namen en de volgorde van de letters zijn als in zijn alfabet; de oefeningen zijn van ons.",
-    "en": "You learn drumming like a language: first letters, then words, then sentences. Split a beat into four sixteenths (1 e & a) and every spot is either played or not: 16 letters, A to P. Split it in three (1 trip let) and there are 8 more, Q to X. Every rhythm in sixteenths or triplets is built from these letters, one letter per beat.\nThe order is the method’s: first the letters (clapped without drums, then on the snare), then dynamic and sticking letters, then the letters on the kit (bass drum, hi-hat, ghost notes), then words (groups of three, five and seven) and a sentence. The exercises open with letter cards; tap “Notation” to see the same in notes.\nMethod: Benny Greb, The Language of Drumming (book and DVD). The names and order of the letters are as in his alphabet; the exercises are our own."
+    "tr": "Davul bir dil gibi öğrenilir: önce harfler, sonra kelimeler, sonra cümleler. Vuruşu dört onaltılığa (1 e & a) bölünce her yer çalınır ya da çalınmaz: 16 harf, A’dan P’ye. Üçe bölünce (1 trip let) 8 harf daha, Q’dan X’e. Onaltılık ve triplet ile yazılan her ritim bu harflerden kurulur, vuruş başına bir harf.\nSıra yöntemdeki gibi: önce harfler (davulsuz alkışla, sonra trampette), sonra aksanlı (dinamik) harfler, sonra harfler sette (bas davul, hi-hat, ghost), sonra kelimeler (3’lü, 5’li, 7’li gruplamalar) ve bir cümle. Egzersizler harf kartlarıyla açılır; “Nota”ya dokununca aynısı notayla görünür.\nYöntem: Benny Greb, The Language of Drumming (kitap ve DVD). Harflerin adları ve sırası onun alfabesindeki gibi; egzersizler bizim.",
+    "nl": "Drummen leer je als een taal: eerst letters, dan woorden, dan zinnen. Deel een tel in vier zestienden (1 e & a) en elke plek wordt gespeeld of niet: 16 letters, van A tot P. In drieën (1 trip let) komen er 8 bij, van Q tot X. Elk ritme in zestienden of triolen is uit deze letters gebouwd, één letter per tel.\nDe volgorde is die van de methode: eerst de letters (klappen zonder drums, dan op de snare), dan letters met accenten (dynamiek), dan de letters op het drumstel (bassdrum, hi-hat, ghostnoten), dan woorden (groepen van drie, vijf en zeven) en een zin. De oefeningen openen met letterkaarten; tik op “Noten” om hetzelfde in noten te zien.\nMethode: Benny Greb, The Language of Drumming (boek en dvd). De namen en de volgorde van de letters zijn als in zijn alfabet; de oefeningen zijn van ons.",
+    "en": "You learn drumming like a language: first letters, then words, then sentences. Split a beat into four sixteenths (1 e & a) and every spot is either played or not: 16 letters, A to P. Split it in three (1 trip let) and there are 8 more, Q to X. Every rhythm in sixteenths or triplets is built from these letters, one letter per beat.\nThe order is the method’s: first the letters (clapped without drums, then on the snare), then letters with accents (dynamics), then the letters on the kit (bass drum, hi-hat, ghost notes), then words (groups of three, five and seven) and a sentence. The exercises open with letter cards; tap “Notation” to see the same in notes.\nMethod: Benny Greb, The Language of Drumming (book and DVD). The names and order of the letters are as in his alphabet; the exercises are our own."
    },
    "theory": "ritim-alfabesi",
    "steps": [
@@ -105410,9 +105351,6 @@
     },
     {
      "ex": "alfabe-aksan"
-    },
-    {
-     "ex": "alfabe-sol"
     },
     {
      "ex": "alfabe-kick"

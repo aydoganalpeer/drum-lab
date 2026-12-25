@@ -2,7 +2,7 @@
 and DVD). Alper, 25 Dec 2026: "araştır, bunun gibi egzersizler koy ve açıkla", then "notalarla göstermek yerine DVD'de
 anlattığı gibi" -> agreed (02:11, "Yap"): the letters with the method's names (A ●--- … P ----, triplets Q ●-- … X ---,
 as on the method's poster), the exercises shown as letter cards (index.html drawLetters, `letters` on the exercise; one
-tap shows the notes), in the order of the method (letters, then dynamics and sticking on the snare, then the
+tap shows the notes), in the order of the method (letters, then dynamics on the snare, then the
 letters on the kit, then words and a sentence), and the method credited in the lesson and the topic.
 His exercises are not copied (his work, and CLAUDE.md): the letter rows, words and groupings here are my own.
 Run from the repo root: python3 scripts/rhythm_alphabet.py (safe to run twice), then the pipeline (CLAUDE.md)."""
@@ -59,7 +59,6 @@ E3 = [snare([x] * 4) for x in 'KLMNOP'] + [snare(list('KLMN'))]
 E4 = [snare(list(w)) for w in ('ABCD', 'EFGH', 'IJKL', 'MNOP')]
 E5 = [{"SN": L3[x] * 4, "BD": Q3} for x in 'QRSTUVWX'] + [{"SN": ''.join(L3[x] for x in w), "BD": Q3} for w in ('QRST', 'UVWX')]
 E6 = [{"SN": ''.join('X' if c == 'x' else 'x' for c in L4[x]) * 4, "BD": Q4} for x in 'ABCDIJHM']
-E7 = [snare(list(w)) for w in ('ABCD', 'EFGH', 'IJKL', 'MNOP')]                      # the same letters, left hand leads
 # on the kit the letters are read in sixteenths on every beat, A to P, two bars each (Alper, 25 Dec 03:13, with the
 # method's bass drum letters clip: ostinato hi-hat in eighths + snare on 2 and 4, the kick reads the alphabet)
 AP = 'ABCDEFGHIJKLMNOP'
@@ -116,11 +115,6 @@ new = [
       "Alle zestienden worden gespeeld en de letter hoor je als accenten: de stippen van de letter hard en van hoog, de rest zacht en van laag. Op volgorde A, B, C, D, I, J, H, M. De handen spelen steeds rechts–links volgens de telling; alleen de stokhoogte verandert.",
       "All the sixteenths are played and the letter is heard as accents: the letter’s dots loud and from high up, the rest soft and from low. In order A, B, C, D, I, J, H, M. The hands always play right–left by the count; only the stick height changes."),
     E6, CAP_ACC, st_grid(E6)),
-  X("alfabe-sol", 3, 100, T("Sticking: alfabe sol elle", "Sticking: het alfabet met links", "Sticking: the alphabet left-handed"),
-    T("Aynı 16 harf, bu kez sol el başlar: 1 ve &’de sol, e ve a’da sağ. Harfler değişmez, sadece eller yer değiştirir. Amaç iki elin de her harfi aynı rahatlıkla çalması: sağla başlayınca nasıl geliyorsa sol elle de öyle gelene kadar yavaş çal.",
-      "Dezelfde 16 letters, nu begint de linkerhand: links op 1 en &, rechts op e en a. De letters blijven hetzelfde, alleen de handen ruilen. Het doel: beide handen spelen elke letter even makkelijk. Speel langzaam tot het met links net zo voelt als met rechts.",
-      "The same 16 letters, this time the left hand leads: left on 1 and &, right on e and a. The letters stay the same, only the hands swap. The goal is that both hands play every letter just as easily: play slowly until leading with the left feels like leading with the right."),
-    E7, CAP_SN, st_grid(E7, left=True)),
   X("alfabe-kick", 4, 90, T("Set harfleri: bas davul", "Drumstelletters: bassdrum", "Kit letters: bass drum"),
     T("Eller bir ostinato çalar ve hiç değişmez: hi-hat sekizlik, trampet 2 ve 4’te. Altta bas davul alfabeyi onaltılık okur: her vuruşta aynı harf, her harf iki ölçü, A’dan P’ye. Önce ostinatoyu oturt, sonra kick’i ekle. Vuruşun kendisinde kick olmayan harflerde (B, C, D, F, G, J, L, P) eller saati tutar, kick araya düşer: orada yavaşla. Hedef 90 BPM.",
       "De handen spelen een ostinato dat nooit verandert: hi-hat in achtsten, snare op 2 en 4. Daaronder leest de bassdrum het alfabet in zestienden: op elke tel dezelfde letter, elke letter twee maten, van A tot P. Zet eerst het ostinato neer, voeg dan de kick toe. Bij letters zonder kick op de tel zelf (B, C, D, F, G, J, L, P) houden de handen de tijd en valt de kick ertussen: speel daar langzamer. Doel 90 BPM.",
@@ -168,14 +162,14 @@ new = [
     E17, CAP_SN, st_grid(E17)),
 ]
 ORD = ['alfabe-1', 'alfabe-2', 'alfabe-3', 'alfabe-hepsi', 'alfabe-triplet',            # letters
-       'alfabe-aksan', 'alfabe-sol',                                                      # snare: dynamics, sticking
+       'alfabe-aksan',                                                                     # snare: dynamics
        'alfabe-kick', 'alfabe-hh', 'alfabe-ghost',                                        # on the kit
        'alfabe-kelime', 'alfabe-3lu', 'alfabe-332', 'alfabe-5li', 'alfabe-7li',            # words
        'alfabe-cumle']                                                                    # a sentence
 new.sort(key=lambda e: ORD.index(e['id']))
 steps = [e['id'] for e in new]
 E = d['exercises']; mine = {e['id'] for e in new}
-E[:] = [e for e in E if e['id'] not in ('alfabe-flam',)]   # removed 25 Dec
+E[:] = [e for e in E if e['id'] not in ('alfabe-flam', 'alfabe-sol')]   # removed 25 Dec (Alper)
 old = [e['id'] for e in E if e['id'] in mine]
 at = [e['id'] for e in E].index(old[0]) if old else ([e['id'] for e in E].index('kick-hiphop') + 1)
 E[:] = [e for e in E if e['id'] not in mine]
@@ -186,9 +180,9 @@ CREDIT = T("Yöntem: Benny Greb, The Language of Drumming (kitap ve DVD). Harfle
 topic = {"id": "ritim-alfabesi", "cat": "temel", "no": 7, "level": 2,
   "title": T("Ritim alfabesi: harfler, kelimeler, cümleler", "Ritmisch alfabet: letters, woorden, zinnen", "Rhythm alphabet: letters, words, sentences"),
   "intro": T(
-    "Davul bir dil gibi öğrenilir: önce harfler, sonra kelimeler, sonra cümleler. Vuruşu dört onaltılığa (1 e & a) bölünce her yer çalınır ya da çalınmaz: 16 harf, A’dan P’ye. Üçe bölünce (1 trip let) 8 harf daha, Q’dan X’e. Onaltılık ve triplet ile yazılan her ritim bu harflerden kurulur, vuruş başına bir harf.\nSıra yöntemdeki gibi: önce harfler (davulsuz alkışla, sonra trampette), sonra dinamik ve sticking harfleri, sonra harfler sette (bas davul, hi-hat, ghost), sonra kelimeler (3’lü, 5’li, 7’li gruplamalar) ve bir cümle. Egzersizler harf kartlarıyla açılır; “Nota”ya dokununca aynısı notayla görünür.\n" + CREDIT['tr'],
-    "Drummen leer je als een taal: eerst letters, dan woorden, dan zinnen. Deel een tel in vier zestienden (1 e & a) en elke plek wordt gespeeld of niet: 16 letters, van A tot P. In drieën (1 trip let) komen er 8 bij, van Q tot X. Elk ritme in zestienden of triolen is uit deze letters gebouwd, één letter per tel.\nDe volgorde is die van de methode: eerst de letters (klappen zonder drums, dan op de snare), dan dynamiek- en stickingletters, dan de letters op het drumstel (bassdrum, hi-hat, ghostnoten), dan woorden (groepen van drie, vijf en zeven) en een zin. De oefeningen openen met letterkaarten; tik op “Noten” om hetzelfde in noten te zien.\n" + CREDIT['nl'],
-    "You learn drumming like a language: first letters, then words, then sentences. Split a beat into four sixteenths (1 e & a) and every spot is either played or not: 16 letters, A to P. Split it in three (1 trip let) and there are 8 more, Q to X. Every rhythm in sixteenths or triplets is built from these letters, one letter per beat.\nThe order is the method’s: first the letters (clapped without drums, then on the snare), then dynamic and sticking letters, then the letters on the kit (bass drum, hi-hat, ghost notes), then words (groups of three, five and seven) and a sentence. The exercises open with letter cards; tap “Notation” to see the same in notes.\n" + CREDIT['en']),
+    "Davul bir dil gibi öğrenilir: önce harfler, sonra kelimeler, sonra cümleler. Vuruşu dört onaltılığa (1 e & a) bölünce her yer çalınır ya da çalınmaz: 16 harf, A’dan P’ye. Üçe bölünce (1 trip let) 8 harf daha, Q’dan X’e. Onaltılık ve triplet ile yazılan her ritim bu harflerden kurulur, vuruş başına bir harf.\nSıra yöntemdeki gibi: önce harfler (davulsuz alkışla, sonra trampette), sonra aksanlı (dinamik) harfler, sonra harfler sette (bas davul, hi-hat, ghost), sonra kelimeler (3’lü, 5’li, 7’li gruplamalar) ve bir cümle. Egzersizler harf kartlarıyla açılır; “Nota”ya dokununca aynısı notayla görünür.\n" + CREDIT['tr'],
+    "Drummen leer je als een taal: eerst letters, dan woorden, dan zinnen. Deel een tel in vier zestienden (1 e & a) en elke plek wordt gespeeld of niet: 16 letters, van A tot P. In drieën (1 trip let) komen er 8 bij, van Q tot X. Elk ritme in zestienden of triolen is uit deze letters gebouwd, één letter per tel.\nDe volgorde is die van de methode: eerst de letters (klappen zonder drums, dan op de snare), dan letters met accenten (dynamiek), dan de letters op het drumstel (bassdrum, hi-hat, ghostnoten), dan woorden (groepen van drie, vijf en zeven) en een zin. De oefeningen openen met letterkaarten; tik op “Noten” om hetzelfde in noten te zien.\n" + CREDIT['nl'],
+    "You learn drumming like a language: first letters, then words, then sentences. Split a beat into four sixteenths (1 e & a) and every spot is either played or not: 16 letters, A to P. Split it in three (1 trip let) and there are 8 more, Q to X. Every rhythm in sixteenths or triplets is built from these letters, one letter per beat.\nThe order is the method’s: first the letters (clapped without drums, then on the snare), then letters with accents (dynamics), then the letters on the kit (bass drum, hi-hat, ghost notes), then words (groups of three, five and seven) and a sentence. The exercises open with letter cards; tap “Notation” to see the same in notes.\n" + CREDIT['en']),
   "theory": "ritim-alfabesi",
   "steps": [{"ex": s} for s in steps],
   "tags": "ritim alfabesi harf kelime cümle alfabe rhythm alphabet letters words syntax benny greb language of drumming ritmisch alfabet onaltılık triplet aksan ghost",
@@ -219,15 +213,15 @@ lesson = {"id": "ritim-alfabesi", "title": T("Ritim alfabesi", "Het ritmische al
       ["Önce davulsuz: ayağınla dörtlük say, harfi alkışla ve hecelerini söyle.",
        "Sonra trampette: kick her vuruşta, eller sayıya göre (1 ve &’de sağ, e ve a’da sol). Çalmadığın yerde el havada iner kalkar.",
        "Her harfi bir ölçü tekrar et, sonra dört harfi art arda. Metronomla yavaş başla, harfi bilince hızlan.",
-       "Harfi bilince taşı: aksan yap, sol elle başla, bas davula, hi-hat’e, ghost notaya koy."],
+       "Harfi bilince taşı: aksan yap, bas davula, hi-hat’e, ghost notaya koy."],
       ["Eerst zonder drums: tel de kwarten met je voet, klap de letter en zeg de lettergrepen.",
        "Dan op de snare: de kick op elke tel, de handen volgens de telling (rechts op 1 en &, links op e en a). Waar je niet speelt, beweegt de hand in de lucht.",
        "Herhaal elke letter een maat, daarna vier letters achter elkaar. Begin langzaam met de metronoom en ga sneller als je de letter kent.",
-       "Ken je de letter, verplaats hem dan: maak er accenten van, begin met links, zet hem op de bassdrum, de hi-hat, als ghostnoten."],
+       "Ken je de letter, verplaats hem dan: maak er accenten van, zet hem op de bassdrum, de hi-hat, als ghostnoten."],
       ["First without drums: count quarters with your foot, clap the letter and say its syllables.",
        "Then on the snare: the kick on every beat, the hands by the count (right on 1 and &, left on e and a). Where you don’t play, the hand moves in the air.",
        "Repeat each letter for a bar, then four letters in a row. Start slowly with the metronome and speed up once you know the letter.",
-       "Once you know a letter, move it: make it accents, lead with the left, put it on the bass drum, the hi-hat, as ghost notes."])},
+       "Once you know a letter, move it: make it accents, put it on the bass drum, the hi-hat, as ghost notes."])},
     {"t": "h", "text": T("Triplet harfleri", "Triolenletters", "Triplet letters")},
     {"t": "p", "text": T("Vuruşu üçe bölersen (“1 trip let”) üç yerden 8 harf çıkar: Q R S T U V W X. Shuffle, 6/8 ve swing bu harflerle yazılır.",
                          "Als je de tel in drieën deelt (“1 trip let”), geven drie plekken 8 letters: Q R S T U V W X. Shuffle, 6/8 en swing worden met deze letters geschreven.",
