@@ -58,6 +58,48 @@ async def api_route(route):
     try: await route.fulfill(status=200,headers={**cors,'content-type':'text/event-stream; charset=utf-8'},body=sse_body(text,dict(type='overloaded_error',message='Overloaded') if m=='mid' else None))
     except Exception: pass
 IPHONE='Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1'
+# ---- sahte söyleyen: uygulamanın tıklarını izler; aynı ses saatinde, tıka göre söyler ve (hoparlör gibi) tıkı gecikmeyle mikrofona sızdırır ----
+FAKE=r"""window.__ticks=[];window.__bs=0;window.__fk={lat:.13,bleed:1,mode:'sing',seq:[],beat:.75,dest:null,armed:false};
+(()=>{const OS=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(when){const f=this.frequency.value,F=window.__fk;if((f===5600||f===6800)&&F.dest&&this.context===F.dest.context){window.__ticks.push([f,when]);const c=this.context;
+  if(F.bleed){const o=c.createOscillator(),g=c.createGain(),t=when+F.lat;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.06,t+.0004);g.gain.setTargetAtTime(0,t+.0004,.004);o.connect(g);g.connect(F.dest);OS.call(o,t);o.stop(t+.03)}
+  if(F.armed){F.armed=false;const bt=F.beat,t1=when+4*bt+F.lat;
+    if(F.mode==='sing'){const sp=bt/12;F.seq.forEach(([p,l,m],i)=>{const nx=F.seq[i+1],t=t1+p*sp,d=Math.min(l*sp*.9,nx?(nx[0]-p)*sp-.045:9),o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter(),l2=c.createBiquadFilter();o.type='sawtooth';o.frequency.value=440*2**((m-69)/12);lp.type=l2.type='lowpass';lp.frequency.value=l2.frequency.value=1600;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.25,t+.006);g.gain.setValueAtTime(.25,t+d-.03);g.gain.linearRampToValueAtTime(0,t+d);o.connect(lp);lp.connect(l2);l2.connect(g);g.connect(F.dest);OS.call(o,t);o.stop(t+d+.01)})}
+    if(F.mode==='clap'){for(let i=0;i<8;i++){const t=t1+i*bt,o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=900;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.003);g.gain.setTargetAtTime(0,t+.003,.02);o.connect(g);g.connect(F.dest);OS.call(o,t);o.stop(t+.12)}}}}
+  return OS.apply(this,arguments)};
+ const BS=AudioBufferSourceNode.prototype.start;AudioBufferSourceNode.prototype.start=function(){if(this.buffer&&this.buffer.duration>7)window.__bs++;return BS.apply(this,arguments)};
+ const gum=async()=>{const c=__md.S.ensure(),F=window.__fk;F.dest=c.createMediaStreamDestination();F.armed=true;return F.dest.stream};try{Object.defineProperty(MediaDevices.prototype,'getUserMedia',{value:gum,configurable:true,writable:true})}catch(e){}try{if(!navigator.mediaDevices)Object.defineProperty(navigator,'mediaDevices',{value:{},configurable:true});Object.defineProperty(navigator.mediaDevices,'getUserMedia',{value:gum,configurable:true,writable:true})}catch(e){}})();
+"""
+SEQ=[[0,6,62],[6,6,65],[12,3,69],[15,3,67],[18,6,65],[24,12,62],[36,6,60],[42,6,62],[48,6,65],[54,6,65],[60,12,64],[72,24,62]]
+async def sung_take(pg,J,need,lat,bleed):
+    """Mırıldan penceresi açıkken: tıkla söyle, bitir, kontrol ekranını bekle. Dönen: (tıklar, kontrol durumu)"""
+    bpm=await J(pg,'__md.song.bpm'); beat=60/bpm
+    await J(pg,"(()=>{window.__ticks.length=0;Object.assign(__fk,{lat:%s,bleed:%d,mode:'sing',seq:%s,beat:%s})})()"%(lat,bleed,json.dumps(SEQ),beat))
+    await pg.click('#mic'); await pg.wait_for_timeout(int((4+8.6)*beat*1000+700)); lab=await pg.locator('#mic').text_content(); await pg.click('#mic'); await pg.wait_for_selector('#rN',timeout=12000); await pg.wait_for_timeout(300)
+    tk=await J(pg,'__ticks'); rv=await J(pg,'({how:__md.rv.tk.how,lag:__md.rv.tk.click?__md.rv.tk.click.lag:null,lat:__md.rv.tk.lat,grid:__md.rv.fit.grid,out:__md.rv.out,info:document.getElementById("rI").textContent})')
+    need('ölçü' in lab and 'Söyle' in lab,'kayıt sırasında düğme: '+lab); return tk,rv,beat
+async def hum_checks(pg,J,need,chk,shot,pfx,saved=True):
+    async with chk('D1',pfx+'Tıkla söyle (hoparlör): tık kayıt boyunca sürüyor, gecikme kayıttaki tıktan ölçülüyor, ritim tam oturuyor'):
+        await pg.click('#e1'); await pg.wait_for_timeout(200); need(await pg.locator('#hC').is_checked() and await pg.locator('#hK').count()==1,'tıkla söyle varsayılan değil'); tk,rv,beat=await sung_take(pg,J,need,.13,1)
+        gaps=[b[1]-a[1] for a,b in zip(tk,tk[1:])]; need(len(tk)>=12 and tk[0][0]==6800 and tk[1][0]==5600 and tk[4][0]==6800 and all(abs(g-beat)<.001 for g in gaps),('tıklar',len(tk),gaps[:4]))
+        need(rv['how']=='click' and .13<=rv['lag']<.33 and rv['grid']==3 and 'Tıkı kayıtta duydum' in rv['info'],rv); need([e[0] for e in rv['out']]==[s[0] for s in SEQ],('başlangıçlar',[e[0] for e in rv['out']])); need(all((e[2]-s[2])%12==0 for e,s in zip(rv['out'],SEQ)),'sesler'); need(all(abs(e[1]-s[1])<=3 for e,s in zip(rv['out'],SEQ)),'uzunluklar'); await shot(pg,'w_tikla' if pfx else 'p_tikla')
+    async with chk('D1',pfx+'Kontrol ekranı: bir adım kaydırma, en küçük notayı elle seçme, kayıtla notaları birlikte dinleme'):
+        P='__md.rv.out.map(e=>e[0])'; p0=[s[0] for s in SEQ]; await pg.click('#rR'); need(await J(pg,P)==[x+3 for x in p0],'geç'); await pg.click('#rL'); await pg.click('#rL'); g2=await J(pg,P); need(g2[:-1]==[x-3 for x in p0][1:] and g2[-1]>=90 and 'Ölçü başından önce başlayan 1 nota' in await pg.locator('#rI').text_content(),('erken',g2)); await pg.click('#rR'); need(await J(pg,P)==p0)
+        await pg.select_option('#rG','6'); q=await J(pg,P); need(all(x%6==0 for x in q) and len(q)<len(p0),('sekizlik',q)); await pg.select_option('#rG','0'); need(await J(pg,P)==p0,'kendisi bulsun')
+        n0=await J(pg,'__bs'); await pg.click('#rC'); await pg.wait_for_timeout(500); need(await J(pg,'__md.S.playing') and await J(pg,'__bs')==n0+1,'kayıt ve notalar birlikte çalmıyor'); await pg.click('#rB'); await pg.wait_for_timeout(200)
+    async with chk('D1',pfx+'Yanlış çıkan kayıt indirilebiliyor: ses ve bulunanlar dosyada; onaylanan melodi parçaya giriyor'):
+        if saved:
+            await pg.click('#rX'); await pg.wait_for_timeout(700); sv=dict((x[0],x[1]) for x in await J(pg,'__saved')); need('mirildanma-kaydi.json' in sv,list(sv)); d=json.loads(base64.b64decode(sv['mirildanma-kaydi.json'])); pcm=base64.b64decode(d['pcm'])
+            need(d['v']==1 and d['sr'] in(16000,22050) and d['how']=='click' and len(pcm)>d['sr']*2*6 and [e[0] for e in d['out']]==[s[0] for s in SEQ] and len(d['raw'])==len(SEQ) and len(d['clicks'])>=12,{k:v for k,v in d.items() if k not in('pcm','raw','out','clicks')})
+        await pg.click('#rOk'); await pg.wait_for_timeout(400); need(await J(pg,'__md.song.parts.A.mel.map(e=>e[0])')==[s[0] for s in SEQ],'parçaya giren başlangıçlar')
+        if await J(pg,'__md.S.playing'): await pg.click('#bPlay')
+    async with chk('D1',pfx+'Kulaklık ayarı: sekiz vuruştan gecikme bulunup saklanıyor; hoparlörde ayara gerek olmadığı söyleniyor'):
+        await pg.click('[data-t=m]'); await pg.wait_for_timeout(100); await pg.click('#tHum'); await pg.wait_for_timeout(200); await pg.click('#hK'); await pg.wait_for_timeout(200)
+        await J(pg,"Object.assign(__fk,{lat:.21,bleed:0,mode:'clap',beat:.6})"); await pg.click('#mic'); await pg.wait_for_function("document.getElementById('hT').textContent.includes('Tamam')||document.getElementById('mic').textContent==='Yeniden'",timeout=15000); tx=await pg.locator('#hT').text_content(); need('Tamam: gecikme' in tx,tx); ms=int(re.search(r'(\d+) ms',tx).group(1)); need(170<ms<380,ms)
+        need(abs(await J(pg,"JSON.parse(localStorage.getItem('md.humLat')).v")*1000-ms)<1)
+        await J(pg,"Object.assign(__fk,{lat:.09,bleed:1,mode:'clap',beat:.6})"); await pg.click('#mic'); await pg.wait_for_function("document.getElementById('hT').textContent.includes('hoparlör')",timeout=15000); need(abs(await J(pg,"JSON.parse(localStorage.getItem('md.humLat')).v")*1000-ms)<1,'hoparlör ölçümü kulaklık ayarını ezdi')
+    async with chk('D1',pfx+'Kulaklıkla (tık kayıtta yok) ayar kullanılıyor, ritim yine tam; ayar yoksa uyarı ve kaydırma var'):
+        await pg.click('#kB'); await pg.wait_for_timeout(200); need('Kulaklık ayarı kayıtlı' in await pg.locator('#hL').text_content()); tk,rv,beat=await sung_take(pg,J,need,.21,0); need(rv['how']=='cal' and rv['lag'] is None and 'Kulaklık ayarını kullandım' in rv['info'],rv); need([e[0] for e in rv['out']]==[s[0] for s in SEQ],('başlangıçlar',[e[0] for e in rv['out']]))
+        await pg.click('#rNo'); await pg.wait_for_timeout(200); await J(pg,"localStorage.removeItem('md.humLat')"); tk,rv,beat=await sung_take(pg,J,need,.21,0); need(rv['how']=='guess' and 'duyamadım' in rv['info'] and await pg.locator('#rL').count()==1,rv); await pg.click('.x'); await pg.wait_for_timeout(150)
 def rec(cap,name,ok,note=''): RES.append(dict(cap=cap,name=name,st='ok' if ok else 'fail',note=str(note)[:300])); print(('  ok   ' if ok else '  FAIL ')+cap+' '+name+(' :: '+str(note)[:200] if note and not ok else ''))
 class chk:
     def __init__(s,cap,name): s.cap,s.name=cap,name
@@ -192,6 +234,10 @@ async def main():
         for t in 'mcbdt':
             await pg.click(f'[data-t={t}]'); await pg.wait_for_timeout(120)
             for r in await J(pg,"__md.CHK.run({dev:true,only:'D21'})"): rec(r['cap'],r['name']+f' (390 piksel, {t})',r['st']!='fail',r['note'])
+        await c.close()
+        # ---------- telefon: tıkla mırıldanma (sahte söyleyen, uygulamanın kendi ses saatinde) ----------
+        c,pg=await ctx(390,740,pre=FAKE)
+        await hum_checks(pg,J,need,chk,shot,'')
         await c.close()
         # ---------- telefon: Şaşırt ve küme sesler ----------
         c,pg=await ctx(390,740); TS="document.getElementById('toast').textContent"; MEL='JSON.stringify(__md.song.parts.A.mel)'; CH='__md.song.parts.A.ch.join()'
@@ -405,12 +451,12 @@ async def main():
         async with chk('D23','Kopyalama izni verilmezse parça elle kopyalanacak biçimde gösteriliyor'):
             await J(pc,"(()=>{navigator.clipboard.writeText=()=>Promise.reject(new Error('izin yok'));document.execCommand=()=>false})()"); await pc.click('#bSongs'); await pc.click('#mvC'); await pc.wait_for_selector('#mvO',timeout=4000); d=json.loads(await pc.locator('#mvO').input_value()); need(d['songs'][0]['name']=='Claude’da değişti' and 'kopyalayamadı' in await pc.locator('dialog[open]').text_content()); await shot(pc,'m_elle'); await pc.click('.x')
         await cs.close(); await cc.close()
-        # ---------- mikrofonun yedek yolu: kaydedici yoksa ya da kaydı açılamıyorsa ham ses ----------
-        for nm,pre in(('kaydedici (MediaRecorder) yokken','window.MediaRecorder=undefined;'),('kaydedicinin dosyası açılamayınca',"(()=>{const P=(self.AudioContext||self.webkitAudioContext).prototype,o=P.decodeAudioData;P.decodeAudioData=function(ab,y,z){if(ab&&ab.byteLength>4&&new DataView(ab).getUint32(0)===0x1A45DFA3){window.__rej=(window.__rej||0)+1;const e=new DOMException('x','EncodingError');z&&z(e);return Promise.reject(e)}return o.apply(this,arguments)}})();")):
+        # ---------- mikrofon ham sesten okunur: kaydedici (MediaRecorder) olsa da olmasa da ----------
+        for nm,pre in(('kaydedici (MediaRecorder) yokken','window.MediaRecorder=undefined;'),('kaydedicinin dosyası açılamaz olsa da (kaydedici kullanılmıyor)',"(()=>{const P=(self.AudioContext||self.webkitAudioContext).prototype,o=P.decodeAudioData;P.decodeAudioData=function(ab,y,z){if(ab&&ab.byteLength>4&&new DataView(ab).getUint32(0)===0x1A45DFA3){window.__rej=(window.__rej||0)+1;const e=new DOMException('x','EncodingError');z&&z(e);return Promise.reject(e)}return o.apply(this,arguments)}})();")):
             c,pg=await sctx(390,740,pre=pre)
             async with chk('D1','Mikrofon: '+nm+' ham sesten melodi çıkıyor'):
                 await pg.click('#e1'); await pg.wait_for_timeout(200); await pg.uncheck('#hC'); await pg.click('#mic'); await pg.wait_for_timeout(4700); await pg.click('#mic'); await pg.wait_for_selector('#rN',timeout=8000); await pg.wait_for_timeout(300)
-                t=await pg.locator('#rN').text_content(); need(t.split()==['D','F','A','G','E','C','D'],t); need('yok' in nm or await J(pg,'window.__rej')>=1,'yedek yol denenmedi'); await pg.click('#rOk'); await pg.wait_for_timeout(300); need(await J(pg,'__md.song.parts.A.mel.length')==7)
+                t=await pg.locator('#rN').text_content(); need(t.split()==['D','F','A','G','E','C','D'],t); need(not await J(pg,'window.__rej||0'),'mikrofon yolu kaydedici dosyasına gitti'); await pg.click('#rOk'); await pg.wait_for_timeout(300); need(await J(pg,'__md.song.parts.A.mel.length')==7)
             await c.close()
         # ---------- bilgisayar ----------
         c,pg=await sctx(1280,800,touch=False)
@@ -481,6 +527,10 @@ async def main():
         try: wk=await p.webkit.launch()
         except Exception as e: wk=None; print('  (WebKit yok, iPhone motoru kontrolü atlandı: '+str(e)[:80]+')')
         if wk:
+            # tıkla mırıldanma, iPhone'un motorunda (sahte söyleyen)
+            cw=await wk.new_context(viewport={'width':390,'height':740},device_scale_factor=2,has_touch=True,is_mobile=True,user_agent=IPHONE); pw=await cw.new_page(); herr=[]; pw.on('pageerror',lambda e:herr.append(str(e)))
+            await pw.add_init_script(FAKE); await pw.goto(BASE); await pw.wait_for_function('window.__md&&__md.S.loaded===__md.S.total',timeout=60000); await pw.wait_for_timeout(300)
+            await hum_checks(pw,J,need,chk,shot,'WebKit: ',saved=False); rec('D1','WebKit: mırıldanma akışında sayfa hatası yok',not herr,herr); await cw.close()
             werr=[]; c=await wk.new_context(viewport={'width':390,'height':740},device_scale_factor=2,has_touch=True,is_mobile=True,user_agent=IPHONE); pg=await c.new_page(); pg.on('pageerror',lambda e:werr.append(str(e)))
             # bu motorda sahte mikrofon yok: aynı melodiyi üreten bir ses akışı mikrofonun yerine geçer
             await pg.add_init_script("window.__gum=0;const __f=async()=>{window.__gum++;const C=new (self.AudioContext||self.webkitAudioContext)(),o=C.createOscillator(),g=C.createGain(),d=C.createMediaStreamDestination();o.type='sawtooth';let t=C.currentTime+.3;g.gain.value=0;for(const[m,du]of[[50,.375],[53,.375],[57,.75],[55,.375],[52,.375],[48,.375],[50,1.1]]){o.frequency.setValueAtTime(440*2**((m-69)/12),t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.04);g.gain.setValueAtTime(.2,t+du-.06);g.gain.linearRampToValueAtTime(0,t+du);t+=du}o.connect(g);g.connect(d);o.start();return d.stream};try{Object.defineProperty(MediaDevices.prototype,'getUserMedia',{value:__f,configurable:true,writable:true})}catch(e){}try{Object.defineProperty(navigator.mediaDevices,'getUserMedia',{value:__f,configurable:true,writable:true})}catch(e){}")

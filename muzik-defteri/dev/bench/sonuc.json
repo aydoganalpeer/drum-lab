@@ -1,0 +1,235 @@
+{
+ "tarih": "2026-12-26",
+ "tohum": 11,
+ "yeni": {
+  "hoparlor": {
+   "kayit": 112,
+   "tam": 89,
+   "bulunan": 98.2,
+   "fazla": 1.5,
+   "ses": 98.4,
+   "uzunluk": 99.3
+  },
+  "kulaklik_ayarli": {
+   "kayit": 38,
+   "tam": 79,
+   "bulunan": 92.5,
+   "fazla": 6.1,
+   "ses": 98.2,
+   "uzunluk": 99.2
+  },
+  "kulaklik_ayarsiz": {
+   "kayit": 38,
+   "tam": 68,
+   "bulunan": 77.2,
+   "fazla": 22.0,
+   "ses": 94.4,
+   "uzunluk": 98.4
+  },
+  "hece": {
+   "aa": {
+    "kayit": 12,
+    "tam": 100,
+    "bulunan": 100,
+    "fazla": 0,
+    "ses": 100,
+    "uzunluk": 100
+   },
+   "da": {
+    "kayit": 17,
+    "tam": 100,
+    "bulunan": 100,
+    "fazla": 0,
+    "ses": 100,
+    "uzunluk": 99.5
+   },
+   "daba": {
+    "kayit": 18,
+    "tam": 100,
+    "bulunan": 100,
+    "fazla": 0,
+    "ses": 99,
+    "uzunluk": 99.5
+   },
+   "du": {
+    "kayit": 17,
+    "tam": 100,
+    "bulunan": 100,
+    "fazla": 0,
+    "ses": 100,
+    "uzunluk": 100
+   },
+   "la": {
+    "kayit": 18,
+    "tam": 56,
+    "bulunan": 84.7,
+    "fazla": 12.6,
+    "ses": 97.6,
+    "uzunluk": 97
+   },
+   "mm": {
+    "kayit": 17,
+    "tam": 100,
+    "bulunan": 100,
+    "fazla": 0,
+    "ses": 100,
+    "uzunluk": 98.9
+   },
+   "na": {
+    "kayit": 17,
+    "tam": 82,
+    "bulunan": 93.8,
+    "fazla": 7.1,
+    "ses": 97.3,
+    "uzunluk": 99.5
+   },
+   "nani": {
+    "kayit": 17,
+    "tam": 59,
+    "bulunan": 94.8,
+    "fazla": 2.1,
+    "ses": 93.5,
+    "uzunluk": 98.9
+   },
+   "ta": {
+    "kayit": 17,
+    "tam": 88,
+    "bulunan": 99.5,
+    "fazla": 0.5,
+    "ses": 97.8,
+    "uzunluk": 100
+   }
+  },
+  "ritim": {
+   "ceyrek": {
+    "kayit": 12,
+    "tam": 100,
+    "bulunan": 100,
+    "fazla": 0,
+    "ses": 100,
+    "uzunluk": 100
+   },
+   "dortbar": {
+    "kayit": 12,
+    "tam": 83,
+    "bulunan": 98.7,
+    "fazla": 0,
+    "ses": 100,
+    "uzunluk": 99.6
+   },
+   "noktali": {
+    "kayit": 12,
+    "tam": 67,
+    "bulunan": 92.5,
+    "fazla": 6.7,
+    "ses": 93.7,
+    "uzunluk": 99.1
+   },
+   "onaltilik": {
+    "kayit": 12,
+    "tam": 83,
+    "bulunan": 99.1,
+    "fazla": 0,
+    "ses": 94.9,
+    "uzunluk": 100
+   },
+   "sekizlik": {
+    "kayit": 12,
+    "tam": 100,
+    "bulunan": 100,
+    "fazla": 0,
+    "ses": 100,
+    "uzunluk": 100
+   },
+   "senkop": {
+    "kayit": 12,
+    "tam": 92,
+    "bulunan": 91.7,
+    "fazla": 8.3,
+    "ses": 100,
+    "uzunluk": 100
+   },
+   "sicrama": {
+    "kayit": 11,
+    "tam": 91,
+    "bulunan": 100,
+    "fazla": 1,
+    "ses": 100,
+    "uzunluk": 100
+   },
+   "sus": {
+    "kayit": 11,
+    "tam": 91,
+    "bulunan": 100,
+    "fazla": 1.5,
+    "ses": 100,
+    "uzunluk": 92.4
+   },
+   "tekrar": {
+    "kayit": 11,
+    "tam": 73,
+    "bulunan": 89.5,
+    "fazla": 8.6,
+    "ses": 100,
+    "uzunluk": 99.2
+   },
+   "tekrar16": {
+    "kayit": 10,
+    "tam": 80,
+    "bulunan": 96.3,
+    "fazla": 1.3,
+    "ses": 95.5,
+    "uzunluk": 99.4
+   },
+   "uclu": {
+    "kayit": 12,
+    "tam": 83,
+    "bulunan": 97.9,
+    "fazla": 3.4,
+    "ses": 99.3,
+    "uzunluk": 99.3
+   },
+   "uzun": {
+    "kayit": 11,
+    "tam": 91,
+    "bulunan": 100,
+    "fazla": 2.2,
+    "ses": 97.7,
+    "uzunluk": 97.7
+   },
+   "yarimses": {
+    "kayit": 12,
+    "tam": 92,
+    "bulunan": 94.4,
+    "fazla": 3.8,
+    "ses": 100,
+    "uzunluk": 99
+   }
+  },
+  "tik": {
+   "bulunan": 112,
+   "kayit": 112,
+   "ortanca_ms": 0.51,
+   "en_kotu_ms": 8.5
+  },
+  "izgara_dogru": "143/150"
+ },
+ "eski": {
+  "hepsi": {
+   "kayit": 187,
+   "tam": 58,
+   "bulunan": 82.2,
+   "fazla": 6.8,
+   "ses": 94,
+   "uzunluk": 98.3
+  },
+  "eski_akis": {
+   "kayit": 37,
+   "tam": 57,
+   "bulunan": 81.6,
+   "fazla": 7.5,
+   "ses": 96.4,
+   "uzunluk": 99.1
+  }
+ }
+}

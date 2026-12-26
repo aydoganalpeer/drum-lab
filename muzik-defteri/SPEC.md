@@ -86,3 +86,35 @@ Alper'in istediği yön: nüans, şaşırtma, disonans, küme (cluster); klişe 
   Yalnız sesler değişir: vuruşlar, süreler ve bas aynı kalır. MIDI aktarımına da girer. Claude önerisinde `"voicing":"cluster"|"open"`.
 - Telefonda akor araçları iki satır: hiçbir düğme ekranın dışında kalmaz.
 - Yok: perde arası sesler (çeyrek ses).
+
+## En önemli iş: söyleneni doğru algılamak (D1, Alper 26 Aralık 2026)
+
+Defter, söyleneni olduğu gibi yazar: önce ritim (her nota doğru vuruşta, doğru uzunlukta), sonra ses. Bunu bozan özellik girmez.
+
+Yöntem (`hum.js`, `app.js` `humDlg` / `calDlg` / `review`):
+- **Tık kayıt boyunca sürer** (eskiden yalnız sayarken çalıyordu, söylerken tempo kayıyordu). Tık tiz ve kısa (5,6 / 6,8 kHz, `H.CLICK`);
+  ses 3 kHz altında okunur, tık sesi bozmaz.
+- **Kayıt ses saatine bağlı** (`micCap`: her parça kendi zamanına konur, düşen parça boşluk kalır). MediaRecorder kullanılmaz.
+- **Gecikme kayıttan ölçülür** (`H.clickLag`): hoparlörde tık mikrofona sızar, planlanan tık anlarıyla karşılaştırılır.
+  Kulaklıkta tık sızmaz: bir kerelik **Kulaklık ayarı** (sekiz tıkın üstüne "ta"; `md.humLat`). İkisi de yoksa tahmin + uyarı + "◀ Erken / Geç ▶".
+- **Nota başı sesin atağından** bulunur (dört bantta enerji yükselişi), perde izinden değil. Patlamalı hecede (ta, da, ba) nota başı
+  patlamadır; sesli ünsüzde (na, la) ünlünün açıldığı an; perde ünsüz sırasında değiştiyse zaman, ardından gelen açılmanınki.
+  Aynı sesin tekrarı ayrı notadır. Emin olunamayan adaylar yalnız ızgaraya oturuyorsa nota sayılır.
+- **Alt bölme kayıttan bulunur** (`H.fit`): her vuruş için dörtlük / sekizlik / onaltılık / üçleme, olabilirlik karşılaştırmasıyla;
+  tek bir gevşek nota ritmi inceltmez. Sabit erken/geç söyleme (±50 ms) kendiliğinden düzeltilir.
+- Ölçü başından önce başlayan notalar son ölçünün sonuna yazılır (`H.wrap`).
+- Kontrol ekranı: kayıtla notaları **birlikte** dinleme, bir adım kaydırma, en küçük notayı elle seçme,
+  **kaydı indir** (yanlış çıkan kayıt Claude'a gönderilir, tezgâha gerçek örnek olarak girer; ses depoya konmaz).
+
+Ölçü: `dev/bench/` (bilinen ritimlerle söylenmiş 187 kayıt; ayarda kullanılmayan tohumla). 26 Aralık 2026, `dev/bench/sonuc.json`:
+
+| | ritmi tam doğru kayıt | bulunan nota | fazladan nota |
+| --- | --- | --- | --- |
+| Eski kod | %58 | %82,2 | %6,8 |
+| Yeni, hoparlör | %89 | %98,2 | %1,5 |
+| Yeni, kulaklık (ayarlı) | %79 | %92,5 | %6,1 |
+| Yeni, kulaklık (ayarsız) | %68 | %77,2 | %22,0 |
+
+Heceye göre (yeni): da, du, daba, kapalı ağız, tek nefes %100; ta %88; na %82; nani %59; la %56. Tık 112 kayıttan 112'sinde bulundu,
+gecikme hatası ortanca 0,5 ms. Bilinen zayıflık: kesintisiz "la la / na na". Hedef: hoparlörde %95; her yayında tezgâh yeniden koşar,
+sonuç düşerse yayın yok. Sentetik ses gerçek sesin yerini tutmaz: gerçek telefonda ve gerçek sesle doğrulanmadı.

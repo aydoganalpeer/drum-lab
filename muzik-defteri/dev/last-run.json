@@ -1,13 +1,13 @@
 {
- "date": "25 Aralık 2026",
- "pass": 218,
- "total": 218,
- "node": 51,
- "browser": 167,
+ "date": "26 Aralık 2026",
+ "pass": 245,
+ "total": 245,
+ "node": 59,
+ "browser": 186,
  "caps": {
   "D1": [
-   17,
-   17
+   44,
+   44
   ],
   "D2": [
    11,
