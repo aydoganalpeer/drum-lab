@@ -9,12 +9,14 @@ Her özellik, her karar ve her düzeltme bu ölçüyle sınanır.
 ## İlkeler
 1. Kulak karar verir; teoriyi uygulama taşır.
 2. Davulcunun gücünden başla: ritim, form, dinamik.
-3. Ekranda her an tek bir sonraki adım.
+3. Ekranda en çok tek bir sonraki adım; yapacak bir şey yoksa ipucu da yok. İpuçları kapatılabilir.
 4. Zaman kutsaldır: çalma kaymaz, nota düşmez, ses kaybolmaz. Hiçbir özellik bunun önüne geçmez.
 5. Hiçbir şey kaybolmaz: geri al, önce dinle, kendiliğinden kayıt.
 6. Dürüstlük: Claude müziği duymaz; çalışmayan şey açıkça yazılır.
 7. Parça yazanındır.
 8. Sadelik bütçesi: bir ekran tek iş görür.
+9. Önce bütünlük ve akış (Alper, 28 Aralık 2026): parça çok basit, klişe bile olabilir; önemli olan bütünlüğü olması ve akması. Şaşırtma
+   yalnız istendiğinde. Uygulamadaki Claude dahil hiçbir öneri bunun önüne geçmez.
 
 ## Donanımlar
 D1–D24, adlarıyla `checks.js` içindeki `CAPS` listesinde durur. Her donanımın en az bir kontrolü vardır.
@@ -146,3 +148,25 @@ uzayacağını da seçebileyim."
   vurulmaz. "Çalarken yaz" döngünün içine yazar. Parça ve bölüme özeldir, kaydedilmez; öneri dinlerken ve Trafik'te uygulanmaz.
 - **Akor uzunluğu** (`T.CLEN`, `chHits`, `p.cl` bölümün, `p.cx` tek akorun ayarı): dörtlük, ikilik, 1, 2, 4 ölçü, sonraki akora kadar. Süre dolunca
   aynı akor yeniden vurulur; ölçü çizgisine göre sayılır. "Uzun" çalımda geçerli. En kısa akor değişimi hâlâ yarım ölçü.
+
+## Sakin ekran, parçaya bakış, geçişler (D13, D14, D15, D21, D22; Alper 28 Aralık 2026)
+
+Alper: "Aşağı taraflarını göremiyorum" (bilgisayarda), "uygulamayı olabilecek en iyi haline getir … beni darlamayacak hale getir",
+"daha detaylı analiz edebilmen lazım", "önemli olan bütünlüğü olması ve akıyor olması".
+
+- **Kesilen ekran altı**: geniş yerleşimde `body` ızgarasının satırı `auto` idi; Claude sohbeti uzadıkça bütün uygulama ekrandan taşıyordu.
+  Artık `grid-template-rows:minmax(0,1fr)`: sohbet kendi içinde kayar. Kontrol: üç pencere boyunda 30 paragraflık sohbet (`tall_checks`).
+- **İpucu çubuğu** (`STEPS`, `stepFor`, `gShow`): yapacak adım kalmayınca kaybolur; Parçalar > "İpuçları: açık/kapalı" (`md.tips`). Sürtüşen nota
+  artık çubukta değil "Parçama bak"ta (D8); nota alanındaki işareti duruyor.
+- **Nota alanı** (`autoWin`, `T.viewAuto`, `T.fitNs`): notaların çevresi, en az bir buçuk oktav. Bölümler toplam 21 yarım sese sığıyorsa hepsi aynı
+  pencereyi kullanır. Yazarken kaymaz; yalnız dışarıda bir nota belirince yeniden kurulur. Tuşlar notaların ortasındaki oktavda açılır (`autoPo`).
+- **Parçaya bakış** (`T.look`): sayılabilen bulgular (Trafik'te hiç çalmayan katman, trafikte olmayan bölüm, boş ölçüler, sert geçiş, neredeyse aynı
+  bölümler, sürtüşen nota, açık son). Yargı vermez. "Parçama bak" Claude'suz çalışır; madde (`ptEl`, `goTo`) o bölüme ve ölçüye götürür.
+- **Claude** (`RULES`, `T.analyze`): her istekle hesaplanan döküm gider (bölümlerin ritmi, ses aralığı, ortak notalar, geçişler, bulgular). Cevapta
+  `points:[{part,bar,layer,text}]` dokunulur maddeler olur. "Ayrıntılı incele" ya da istekte analiz/ayrıntı/incele geçerse `effort:'high'`, yoksa
+  `medium`. "Her kart setinde biri şaşırtsın" kuralı kalktı.
+- **Geçişi dinle** (Trafik, `play({pre:2})`): önceki bölümün son iki ölçüsünden girer. Hiç çalmayan katman için "Hepsinde aç" / "Böyle kalsın".
+- **Çalma ve kopyalama**: ölçü menüsünde "Buradan çal" (bilgisayarda ⇧ Boşluk, `play({at})`), döngüdeki ölçüleri birlikte kopyalama.
+- **Taşıma**: bilgisayarda parça doğrudan ⌘V ile gelir, ⌘C ile kopyalanır (yazı alanı ya da pencere açıkken değil).
+- Sekiz bölüm (A–H). Tempo 320'ye kadar; mırıldanma 220'nin üstünde sekizlik kaçırdığı için pencere yavaşlatmayı söyler (ölçüldü: 220'de doğru,
+  240'ta hatalı).
