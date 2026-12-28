@@ -152,10 +152,10 @@ async def bar_checks(pg,J,need,chk,shot,pfx,wide=False):
         r=await J(pg,"[__md.S.playing,__md.ui.bar,"+BN+".findIndex(c=>c.classList.contains('now')),Math.floor(__md.S.pos()/48)]"); need(r[0] and r[1]==(7 if wide else 8) and r[2]==r[3] and r[2] in(0,1),r)
         await pg.click('#bPlay'); await pg.wait_for_timeout(200); need(await J(pg,BN+".every(c=>!c.classList.contains('now'))"),'durunca çizgi kalmamalı')
         await pg.click('#bPlay'); await pg.wait_for_timeout(450); r=await J(pg,'[__md.S.playing,__md.ui.bar]'); await pg.click('#bPlay'); need(r==[True,0],r)
-    async with chk('D5',pfx+'Ölçü şeridi yalnız gereken yerde: akor ve trafikte yok, bas ve davulda var'):
+    async with chk('D5',pfx+'Ölçü şeridi melodi, akor, bas ve davulda var; trafikte yok'):
         out=[]
         for t in 'ctbdm': await pg.click(f'[data-t={t}]'); await pg.wait_for_timeout(200); out.append(await J(pg,"document.getElementById('bn').hidden"))
-        need(out==[True,True,False,False,False],out)
+        need(out==[False,True,False,False,False],out)
     async with chk('D15',pfx+'Bölüm birer ölçü uzayıp kısalıyor: 11, 12, 13 ve geri'):
         await pg.click('#bBars'); await pg.wait_for_timeout(200); need(await pg.locator('#bCnt').text_content()=='11 ölçü'); await pg.click('#bPls'); await pg.click('#bPls'); await pg.wait_for_timeout(150)
         r=await J(pg,"[__md.song.parts.A.bars,__md.song.parts.A.ch.length,document.getElementById('bCnt').textContent,document.getElementById('bn').children.length,__md.ui.bar]"); need(r==[13,26,'13 ölçü',13,13-v],r)
@@ -164,11 +164,11 @@ async def bar_checks(pg,J,need,chk,shot,pfx,wide=False):
         for k in range(5): await pg.click('#bUndo')
         await pg.wait_for_timeout(150); need(await J(pg,'JSON.stringify(__md.song.parts.A.mel)')==mel0 and await J(pg,'__md.song.parts.A.bars')==11,'geri alınca 11 ölçüye dönmeli')
     if wide:
-        async with chk('D5','Geniş ekranda 6 ölçünün son ikisi de görünüyor; hepsi sığınca şerit kayboluyor'):
+        async with chk('D5','Geniş ekranda 6 ölçünün son ikisi de görünüyor; hepsi sığınca sayfa düğmeleri kalkıyor'):
             await pg.click('#bBars'); await pg.wait_for_timeout(150)
             for k in range(5): await pg.click('#bMin')
             await pg.click('.x'); await pg.wait_for_timeout(200); await J(pg,"document.getElementById('pR').click()"); s=await bn_st(pg); await pg.wait_for_timeout(250); s2=await bn_st(pg); need(s==s2 and s[0]==2 and s[2]=='3–6 / 6' and s[1]==[2,3,4,5],(s,s2))
-            await pg.click('#bBars'); await pg.wait_for_timeout(150); await pg.click('#bMin'); await pg.click('#bMin'); await pg.click('.x'); await pg.wait_for_timeout(200); need(await J(pg,"[document.getElementById('bn').hidden,__md.ui.bar,!document.getElementById('pR')]")==[True,0,True])
+            await pg.click('#bBars'); await pg.wait_for_timeout(150); await pg.click('#bMin'); await pg.click('#bMin'); await pg.click('.x'); await pg.wait_for_timeout(200); need(await J(pg,"[document.getElementById('bn').hidden,__md.ui.bar,!document.getElementById('pR')]")==[False,0,True])
     else:
         async with chk('D21',pfx+'Ölçü şeridi 16 ölçüde de ekrana sığıyor'):
             await pg.click('#bBars'); await pg.wait_for_timeout(150)
@@ -178,6 +178,69 @@ async def bar_checks(pg,J,need,chk,shot,pfx,wide=False):
                 await pg.set_viewport_size({'width':w,'height':740}); await pg.wait_for_timeout(250)
                 g=await J(pg,"(()=>{const e=document.getElementById('bn'),r=e.getBoundingClientRect(),W=[...e.children].map(c=>c.getBoundingClientRect().width),T=[...e.children].map(c=>c.scrollWidth<=c.clientWidth+1);return[e.children.length,r.right<=innerWidth,Math.min(...W)>=15,T.every(Boolean),document.documentElement.scrollWidth<=innerWidth]})()"); need(g==[16,True,True,True,True],(w,g))
             await pg.set_viewport_size({'width':390,'height':740}); await pg.wait_for_timeout(150); x,y=await bn_xy(pg,15); await pg.mouse.click(x,y); s=await bn_st(pg); need(s[0]==14 and s[1]==[14,15],s); await shot(pg,('w_' if pfx else 'p_')+'olcu_seridi_16')
+# ---- dikey gezinme (üst/alt oktav) ve ölçü döngüsü ----
+STARTS="(()=>{const o=AudioBufferSourceNode.prototype.start;window.__st=[];AudioBufferSourceNode.prototype.start=function(t){window.__st.push(+(t||0));return o.apply(this,arguments)}})();\n"
+async def cell(pg,r,tk): return await pg.evaluate("(()=>{const G=__md.G,b=document.getElementById('roll').getBoundingClientRect();return[b.left+G.gut+(%s-G.x0)*G.tw,b.top+G.top+(%s+.5)*G.rh]})()"%(tk,r))
+async def loop_checks(pg,J,need,chk,shot,pfx,wide=False):
+    await pg.evaluate("document.getElementById('bSongs').click()"); await pg.wait_for_timeout(250); await pg.click(".li[data-id='ptestbars'] button"); await pg.wait_for_timeout(400); tag='d_' if wide else 'w_' if pfx else 'p_'
+    MEL='JSON.stringify(__md.song.parts.A.mel)'; mel0=await J(pg,MEL); R="__md.G.R.map(r=>r.m)"
+    async with chk('D5',pfx+'▲ bir üst oktavı gösteriyor, notalar yerinden oynamıyor, oraya dokununca üst oktavda nota yazılıyor'):
+        r0=await J(pg,R); g=await J(pg,"['vU','vD'].map(i=>{const b=document.getElementById(i).getBoundingClientRect(),k=document.getElementById('roll').getBoundingClientRect(),e=document.elementFromPoint(b.left+b.width/2,b.top+b.height/2);return[b.width>=40&&b.height>=32,b.top>=k.top-1&&b.bottom<=k.bottom+1,e&&e.id===i]})"); need(g==[[True]*3]*2,g)
+        await pg.click('#vU'); await pg.wait_for_timeout(150); r1=await J(pg,R); need(r1[0]==r0[0]+12 or r1[-1]==r0[-1]+12,(r0,r1)); need(await J(pg,MEL)==mel0,'notalar oynadı'); need(len(r1)>=8 and '▼' in await pg.locator('#vD').text_content() and await pg.locator('#vD').text_content()!='▼',await pg.locator('#vD').text_content())
+        x,y=await cell(pg,0,27); await pg.mouse.click(x,y); await pg.wait_for_timeout(120); m=await J(pg,"__md.song.parts.A.mel.map(e=>e[2])"); need(max(m)==r1[0] and len(m)==11,(m,r1[0])); await shot(pg,tag+'ust_oktav')
+        await pg.click('#bUndo'); need(await J(pg,MEL)==mel0); await pg.click('#vD'); await pg.wait_for_timeout(120); need((await J(pg,R))[-1]==r0[-1],'▼ geri dönmedi')
+    async with chk('D5',pfx+'Nota adları sürüklenince alan parmağı izliyor; dokununca yalnız ses veriyor'):
+        r0=await J(pg,R); x,y=await cell(pg,2,0); x=(await pg.locator('#roll').bounding_box())['x']+20; rh=await J(pg,'__md.G.rh')
+        await pg.mouse.move(x,y); await pg.mouse.down(); seen=[]
+        for k in range(1,11): await pg.mouse.move(x,y+rh*k/2); await pg.wait_for_timeout(25); seen.append((await J(pg,R))[-1])
+        await pg.mouse.up(); await pg.wait_for_timeout(120); r1=await J(pg,R); up=await J(pg,'__md.T.scStep(__md.song,%d,5)'%r0[-1]); need(r1[-1]==up and seen==sorted(seen) and len(set(seen))>=4,(r0[-1],r1[-1],up,seen)); need(await J(pg,MEL)==mel0,'sürükleme nota değiştirdi')
+        await pg.mouse.click(x,y); await pg.wait_for_timeout(120); need(await J(pg,R)==r1 and await J(pg,MEL)==mel0,'dokunma alanı oynattı')
+    async with chk('D5',pfx+'C8’e kadar çıkılıyor, orada da ses var; tuşlar görünen oktava geliyor'):
+        for k in range(6): await pg.click('#vU'); await pg.wait_for_timeout(40)
+        await pg.wait_for_timeout(120); r=await J(pg,R); need(105<=r[0]<=108,r); po=await J(pg,"[...document.querySelectorAll('#keys [data-m]')].map(b=>+b.dataset.m)"); need(po[0]>=r[-1]-12 and max(po)<=108 and po[0]>=84,(po,r)); lab=await pg.locator('#keys .r').first.text_content(); need(lab.strip()[-1].isdigit(),lab)
+        z=await J(pg,"(async()=>{const o=[];for(const ms of['piano','vibe'])for(const n of[96,102,108]){const b=await __md.S.render([{t:0,l:12,k:'m',n,v:.75}],12,120,ms,'piano',.5),d=b.getChannelData(0);let p=0;for(let i=0;i<d.length;i++)p=Math.max(p,Math.abs(d[i]));o.push([ms,n,+p.toFixed(3)])}return o})()"); need(all(a[2]>.02 for a in z),z)
+        for k in range(12): await pg.click('#vD'); await pg.wait_for_timeout(25)
+        await pg.wait_for_timeout(120); r=await J(pg,R); need(36<=r[-1]<=39,r)
+    async with chk('D5',pfx+'Başka bölüme ya da katmana geçince alan yine bütün notaları gösteriyor'):
+        await pg.click('[data-t=b]'); await pg.wait_for_timeout(150); need(await J(pg,'__md.view')==None and not await J(pg,"document.getElementById('vU').hidden")); await pg.click('[data-t=d]'); await pg.wait_for_timeout(150); need(await J(pg,"document.getElementById('vU').hidden")); await pg.evaluate("document.getElementById('bSongs').click()"); await pg.wait_for_timeout(250); await pg.click(".li[data-id='ptestbars'] button"); await pg.wait_for_timeout(300); await pg.click('[data-t=m]'); await pg.wait_for_timeout(200); need(await J(pg,'__md.view')==None and await J(pg,"(()=>{const R=__md.G.R.map(r=>r.m);return __md.song.parts.A.mel.every(e=>R.includes(e[2]))})()"))
+    POS="(async()=>{const o=[],t=performance.now();while(performance.now()-t<%d){const p=__md.S.pos();if(p!==null)o.push(p);await new Promise(r=>setTimeout(r,15))}return[Math.min(...o),Math.max(...o),o.filter((p,i)=>i&&p<o[i-1]-20).length,"+BN+".map((c,i)=>c.classList.contains('lp')?i:-1).filter(i=>i>=0)]})()"
+    async with chk('D12',pfx+'Ölçü döngüsü: iki ölçüye dokununca yalnız onlar dönüyor, dönüş kaymasız'):
+        g=await J(pg,"(()=>{const b=document.getElementById('lpB').getBoundingClientRect(),s=document.getElementById('bn').getBoundingClientRect();return[b.width>=40,b.height>=34,b.right<=s.left,s.right<=innerWidth]})()"); need(g==[True]*4,g)
+        await pg.click('#lpB'); need(await J(pg,"document.getElementById('bn').classList.contains('pk')")); x,y=await bn_xy(pg,2); await pg.mouse.click(x,y); x,y=await bn_xy(pg,3); await pg.mouse.click(x,y); await pg.wait_for_timeout(150)
+        need(await J(pg,'__md.loop')=={'a':2,'b':4} and await J(pg,"document.getElementById('lpB').getAttribute('aria-pressed')")=='true',await J(pg,'__md.loop')); await shot(pg,tag+'dongu')
+        await J(pg,"window.__st.length=0"); await pg.click('#bPlay'); await pg.wait_for_timeout(120); r=await J(pg,POS%14500); need(r[0]>=95.9 and r[1]<192.1 and r[2]>=2 and r[3]==[2,3],r)
+        st=await J(pg,'window.__st'); bpm=await J(pg,'__md.song.bpm'); L=96*60/bpm/12; st=sorted(st); need(len(st)>=5,st); d=[st[i+2]-st[i] for i in range(len(st)-2)]; need(all(abs(q-L)<.001 for q in d),(L,d)); need(abs((st[1]-st[0])-54*60/bpm/12)<.001,(st[:3]))
+    async with chk('D12',pfx+'Çalarken şeridi sürükleyip başka ölçüler seçiliyor: çalma durmuyor, vuruş kaymıyor'):
+        await J(pg,"window.__p0=__md.S.P"); ph=await J(pg,"(()=>{const P=__md.S.P;return((__md.S.ctx.currentTime-P.t0)/P.sp%48+48)%48-__md.S.ctx.currentTime/P.sp%48})()")
+        await pg.click('#lpB'); need(await J(pg,'__md.loop')==None); await pg.click('#lpB'); x0,y=await bn_xy(pg,5); x1,_=await bn_xy(pg,8); await pg.mouse.move(x0,y); await pg.mouse.down()
+        for k in range(1,9): await pg.mouse.move(x0+(x1-x0)*k/8,y)
+        await pg.mouse.up(); await pg.wait_for_timeout(120); need(await J(pg,'__md.loop')=={'a':5,'b':9},await J(pg,'__md.loop')); r=await J(pg,"[__md.S.playing,__md.S.P===window.__p0]"); need(r==[True,True],r)
+        ph2=await J(pg,"(()=>{const P=__md.S.P;return((__md.S.ctx.currentTime-P.t0)/P.sp%48+48)%48-__md.S.ctx.currentTime/P.sp%48})()"); dd=(ph2-ph)%48; need(min(dd,48-dd)<.05,(ph,ph2)); r=await J(pg,POS%2500); need(r[0]>=239.9 and r[1]<432.1 and r[3]==[5,6,7,8],r); need(await J(pg,'__md.ui.bar<=8&&__md.ui.bar+__md.G.vis>5'),'görüntü döngüde değil')
+        await pg.click('#lpB'); await pg.wait_for_timeout(100); need(await J(pg,'[__md.loop,__md.S.playing]')==[None,True]); await pg.click('#bPlay')
+    async with chk('D12',pfx+'Tek ölçü döngüsü; “Çalarken yaz” döngünün içine yazıyor'):
+        await pg.click('#lpB'); x,y=await bn_xy(pg,4); await pg.mouse.click(x,y); await pg.wait_for_timeout(350); await pg.mouse.click(x,y); await pg.wait_for_timeout(120); need(await J(pg,'__md.loop')=={'a':4,'b':5}); m0=await J(pg,"__md.song.parts.A.mel.length")
+        await pg.click('#bRec'); await pg.wait_for_function('__md.S.pos()>200&&__md.S.pos()<215',timeout=12000,polling=15); await pg.evaluate("(()=>{const b=document.querySelector('#keys [data-m]');b.setPointerCapture=()=>{};b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:1}));setTimeout(()=>b.onpointerup(),160)})()"); await pg.wait_for_timeout(450); await pg.click('#bRec'); await pg.wait_for_timeout(150)
+        n=await J(pg,"__md.song.parts.A.mel.filter(e=>e[0]>=192&&e[0]<240)"); need(len(n)==1 and n[0][0]+n[0][1]<=240 and await J(pg,"__md.song.parts.A.mel.length")==m0+1,(n,m0)); await pg.click('#bUndo'); need(await J(pg,MEL)==mel0)
+    async with chk('D12',pfx+'Döngü akor ekranında sürüyor ve şeritte görünüyor; Trafik parçanın tamamını çalıyor'):
+        await pg.click('[data-t=c]'); await pg.wait_for_timeout(200); need(await J(pg,"[document.getElementById('bn').hidden,__md.loop&&__md.loop.a,"+BN+".length]")==[False,4,11]); x,y=await bn_xy(pg,7); await pg.mouse.click(x,y); await pg.wait_for_timeout(150); need(await J(pg,"[__md.ui.slot,"+BN+".findIndex(c=>c.classList.contains('on'))]")==[14,7]); g=await J(pg,"(()=>{const c=document.getElementById('dom').querySelector('[data-i=\"14\"]').getBoundingClientRect(),k=document.getElementById('dom').getBoundingClientRect();return c.top>=k.top-1&&c.bottom<=k.bottom+1})()"); need(g,'seçilen ölçü görünmüyor'); await shot(pg,tag+'dongu_akor')
+        await pg.click('[data-t=t]'); await pg.wait_for_timeout(150); await pg.click('#bPlay'); await pg.wait_for_timeout(500); r=await J(pg,"[document.getElementById('bnr').hidden,__md.loop,__md.S.pos()<60,__md.S.P.len]"); await pg.click('#bPlay'); need(r==[True,None,True,528],r); await pg.click('[data-t=m]'); await pg.wait_for_timeout(150); need(await J(pg,'__md.loop')=={'a':4,'b':5}); await pg.click('#lpB')
+    if not wide:
+        async with chk('D21',pfx+'Üst çubuktaki düğmelerin yazısı sığıyor'):
+            for w in (393,360):
+                await pg.set_viewport_size({'width':w,'height':740}); await pg.wait_for_timeout(150); g=await J(pg,"[...document.querySelectorAll('#top button:not([hidden])')].filter(b=>b.id!=='bSongs'&&b.offsetWidth).map(b=>[b.id,b.scrollWidth<=b.clientWidth+1,b.getBoundingClientRect().right<=innerWidth])"); need(all(a[1] and a[2] for a in g) and len(g)>=4,(w,g))
+            await pg.set_viewport_size({'width':390,'height':740})
+async def clen_checks(pg,J,need,chk,shot,pfx):
+    tag='w_' if pfx else 'p_'
+    async with chk('D9',pfx+'Akor uzunluğu ekrandan seçiliyor: tek akora ya da hepsine; çalarken de değişiyor, geri alınıyor'):
+        await pg.evaluate("document.getElementById('bSongs').click()"); await pg.wait_for_timeout(250); await pg.click(".li[data-id='ptestbars'] button"); await pg.wait_for_timeout(300); await pg.click('[data-t=c]'); await pg.wait_for_timeout(200)
+        need(await pg.locator('#bLen').count()==0,'akor yokken uzunluk düğmesi olmamalı'); await pg.click('#keys button >> nth=0'); await pg.wait_for_timeout(150); await pg.click('[data-i="8"]'); await pg.wait_for_timeout(100); await pg.click('#keys button >> nth=2'); await pg.wait_for_timeout(150)
+        need(await J(pg,"[...document.querySelectorAll('.vb')].every(b=>!b.offsetWidth)"),'▲ ▼ akor ekranında görünmemeli'); need('1 ölçü' in await pg.locator('#bLen').text_content())
+        hits="(()=>[...new Set(__md.T.comp(__md.song,__md.song.parts.A).map(e=>e[0]/48))].sort((a,b)=>a-b))()"; h0=await J(pg,hits); need(h0==list(range(11)),h0)
+        await pg.click('#bLen'); await pg.wait_for_timeout(200); g=await J(pg,"[...document.querySelectorAll('#dlg [data-c]')].map(b=>{const r=b.getBoundingClientRect();return r.height>=40&&r.left>=0&&r.right<=innerWidth})"); need(len(g)==12 and all(g),g); await shot(pg,tag+'akor_uzunlugu'); await pg.click('#dlg [data-w="a"] [data-c="2"]'); await pg.wait_for_timeout(150); h=await J(pg,hits); need(h==[0,2,4,6,8,10],h); need('2 ölçü' in await pg.locator('#bLen').text_content())
+        await pg.click('#bPlay'); await pg.wait_for_timeout(300); await pg.click('#bLen'); await pg.wait_for_timeout(150); await pg.click('#dlg [data-w="1"] [data-c="q"]'); await pg.wait_for_timeout(150); h=await J(pg,hits); need(h[:3]==[0,2,4] and h[2:7]==[4,4.25,4.5,4.75,5] and len(h)==2+28,h); need(await J(pg,'__md.S.playing'),'çalma durdu'); await pg.click('#bPlay')
+        await pg.click('[data-i="0"]'); await pg.wait_for_timeout(100); need('2 ölçü' in await pg.locator('#bLen').text_content()); await pg.click('#bUndo'); await pg.click('#bUndo'); await pg.wait_for_timeout(100); need(await J(pg,hits)==h0,'geri alınmadı')
+        for k in range(2): await pg.click('#bUndo')
+        await pg.click('[data-t=m]')
 def rec(cap,name,ok,note=''): RES.append(dict(cap=cap,name=name,st='ok' if ok else 'fail',note=str(note)[:300])); print(('  ok   ' if ok else '  FAIL ')+cap+' '+name+(' :: '+str(note)[:200] if note and not ok else ''))
 class chk:
     def __init__(s,cap,name): s.cap,s.name=cap,name
@@ -319,7 +382,9 @@ async def main():
         await c.close()
         # ---------- ölçü şeridi ve tek sayılı bölüm uzunlukları: telefon ve geniş ekran ----------
         c,pg=await ctx(390,740,pre=SEEDB); await bar_checks(pg,J,need,chk,shot,''); await c.close()
+        c,pg=await ctx(390,740,pre=SEEDB+STARTS); await loop_checks(pg,J,need,chk,shot,''); await clen_checks(pg,J,need,chk,shot,''); await c.close()
         c,pg=await ctx(1500,820,touch=False,pre=SEEDB); await bar_checks(pg,J,need,chk,shot,'Geniş ekran: ',wide=True); await c.close()
+        c,pg=await ctx(1500,820,touch=False,pre=SEEDB+STARTS); await loop_checks(pg,J,need,chk,shot,'Geniş ekran: ',wide=True); await c.close()
         # ---------- telefon: Şaşırt ve küme sesler ----------
         c,pg=await ctx(390,740); TS="document.getElementById('toast').textContent"; MEL='JSON.stringify(__md.song.parts.A.mel)'; CH='__md.song.parts.A.ch.join()'
         TIT="[...document.querySelectorAll('.card b')].map(b=>b.textContent)"
@@ -615,6 +680,9 @@ async def main():
             cw=await wk.new_context(viewport={'width':390,'height':740},device_scale_factor=2,has_touch=True,is_mobile=True,user_agent=IPHONE); pw=await cw.new_page(); berr=[]; pw.on('pageerror',lambda e:berr.append(str(e)))
             await pw.add_init_script(SEEDB); await pw.goto(BASE); await pw.wait_for_function('window.__md&&__md.S.loaded===__md.S.total',timeout=60000); await pw.wait_for_timeout(300)
             await bar_checks(pw,J,need,chk,shot,'WebKit: '); rec('D5','WebKit: ölçü şeridinde sayfa hatası yok',not berr,berr); await cw.close()
+            cw=await wk.new_context(viewport={'width':390,'height':740},device_scale_factor=2,has_touch=True,is_mobile=True,user_agent=IPHONE); pw=await cw.new_page(); lerr=[]; pw.on('pageerror',lambda e:lerr.append(str(e)))
+            await pw.add_init_script(SEEDB+STARTS); await pw.goto(BASE); await pw.wait_for_function('window.__md&&__md.S.loaded===__md.S.total',timeout=60000); await pw.wait_for_timeout(300)
+            await loop_checks(pw,J,need,chk,shot,'WebKit: '); await clen_checks(pw,J,need,chk,shot,'WebKit: '); rec('D12','WebKit: oktav ve döngü akışında sayfa hatası yok',not lerr,lerr); await cw.close()
             werr=[]; c=await wk.new_context(viewport={'width':390,'height':740},device_scale_factor=2,has_touch=True,is_mobile=True,user_agent=IPHONE); pg=await c.new_page(); pg.on('pageerror',lambda e:werr.append(str(e)))
             # bu motorda sahte mikrofon yok: aynı melodiyi üreten bir ses akışı mikrofonun yerine geçer
             await pg.add_init_script("window.__gum=0;const __f=async()=>{window.__gum++;const C=new (self.AudioContext||self.webkitAudioContext)(),o=C.createOscillator(),g=C.createGain(),d=C.createMediaStreamDestination();o.type='sawtooth';let t=C.currentTime+.3;g.gain.value=0;for(const[m,du]of[[50,.375],[53,.375],[57,.75],[55,.375],[52,.375],[48,.375],[50,1.1]]){o.frequency.setValueAtTime(440*2**((m-69)/12),t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.04);g.gain.setValueAtTime(.2,t+du-.06);g.gain.linearRampToValueAtTime(0,t+du);t+=du}o.connect(g);g.connect(d);o.start();return d.stream};try{Object.defineProperty(MediaDevices.prototype,'getUserMedia',{value:__f,configurable:true,writable:true})}catch(e){}try{Object.defineProperty(navigator.mediaDevices,'getUserMedia',{value:__f,configurable:true,writable:true})}catch(e){}")

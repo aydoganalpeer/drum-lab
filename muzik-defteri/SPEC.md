@@ -125,9 +125,24 @@ Alper: "Ölçüleri kaydırabileyim, nota seçmeden. 8. ölçüden 1. ölçüye 
 
 - **Ölçü şeridi** (`#bn`, `bn()`): araç çubuğuyla nota alanı arasında, bölümün bütün ölçüleri numaralı hücreler. Dokun: o ölçüye git.
   Sürükle: sayfalar parmağı izler. Şerit nota yazmaz, seçmez. Görünen ölçüler dolu, nota olan ölçünün altında nokta, çalan ölçünün
-  üstünde çizgi. Yalnız bölüm ekrana sığmadığında ve Melodi, Bas, Davul ekranlarında görünür. Klavyede ← → Home End.
+  üstünde çizgi. Melodi, Akor, Bas ve Davul ekranlarında görünür (Akor'da ölçünün akorunu seçer), tek ölçülük bölümde ve Trafik'te yok. Klavyede ← → Home End.
 - **Sayfalar** (`T.pageOf`, `T.pageFix`, `T.pageStep`): sayfalar görünen ölçü sayısının katlarında başlar, son sayfa sona yaslanır
   (11 ölçü ikişer: 1–2 … 9–10, 10–11). Eskiden son sayfa geri kırpılıyordu: 11 ölçünün 11.'si, geniş ekranda 6 ölçünün 5–6.'sı hiç
   görünmüyordu; çalma o ölçüdeyken sayfa göstergesi her karede yeniden kuruluyordu.
 - **Çalarken gezinme** (`fol`): çalarken elle gezilince görüntü çalan yeri izlemeyi bırakır; yeniden Çal'a basınca izler.
 - **Bölüm uzunluğu**: hazır uzunlukların yanında "− 1 ölçü / + 1 ölçü" (1–16). Uzatınca görüntü yeni son ölçüye gider.
+
+## Üst oktavlar, ölçü döngüsü, akor uzunluğu (D5, D12, D9; Alper 28 Aralık 2026)
+
+Alper: "Daha üst oktavda bir şey yazmak istiyorum ama çıkamıyorum. Ölçüleri spesifik seçip looplayabileyim. Akorların ne kadar
+uzayacağını da seçebileyim."
+
+- **Dikey pencere** (`vw`, `viewBy`, `T.viewAuto/viewWin/viewShift`): kendi hâlinde bütün notalar görünür. ▲ ▼ (`#vU`, `#vD`) bir oktav,
+  nota adlarını sürüklemek adım adım, bilgisayarda tekerlek ve ↑ ↓ kaydırır. Notalar oynamaz; dışarıda kalan nota sayısı okun yanında.
+  Melodi C2–C8 (`T.VR`). Tuşlar görünen oktava gelir, kök tuşta oktav numarası var. Eskiden notası olan bölümde alan yalnız var olan
+  notaları kapsıyordu; "Oktav +" görüntüyü değil melodinin tamamını taşıyordu (artık adı "Melodi ↑ oktav").
+- **Ölçü döngüsü** (`lp`, `loopOf`, `T.loopEv`, `#lpB`): düğme, sonra ilk ve son ölçüye dokunmak ya da şeritte sürüklemek; aynı ölçüye iki kez
+  dokunmak tek ölçü. Çalarken seçilir: çalma durmaz, vuruş kaymaz (`S.update`, `off`). Süren akor ve bas döngü başında yeniden vurulur, melodi
+  vurulmaz. "Çalarken yaz" döngünün içine yazar. Parça ve bölüme özeldir, kaydedilmez; öneri dinlerken ve Trafik'te uygulanmaz.
+- **Akor uzunluğu** (`T.CLEN`, `chHits`, `p.cl` bölümün, `p.cx` tek akorun ayarı): dörtlük, ikilik, 1, 2, 4 ölçü, sonraki akora kadar. Süre dolunca
+  aynı akor yeniden vurulur; ölçü çizgisine göre sayılır. "Uzun" çalımda geçerli. En kısa akor değişimi hâlâ yarım ölçü.
