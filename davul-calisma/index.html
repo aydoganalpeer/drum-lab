@@ -1370,7 +1370,8 @@ function drawSoloBar(VF,c,st,bar,bi){
  const beams=[];let run=[],rb=-1,p=0;const flush=()=>{if(run.length>1)try{beams.push(new VF.Beam(run))}catch(e){}run=[]};
  evs.forEach((ev,ei)=>{const bt=Math.floor((p+.001)/24),short=ev.n.length&&ev.d<23.9&&!(ev.tp&&ev.d>8.1);if(bt!==rb){flush();rb=bt}if(short)run.push(notes[ei]);else flush();p+=ev.d});flush();
  new VF.Formatter().joinVoices([v]).format([v],Math.max(40,st.getNoteEndX()-st.getNoteStartX()-14));
- beams.forEach(b=>{try{b.postFormat()}catch(e){}});
+ notes.forEach(n=>{try{n.setStave(st)}catch(e){}});   /* the note heights must be known before the beams are fitted, or the stems of lower notes stop short of the beam */
+ beams.forEach(b=>{try{b.render_options.flat_beams=true;b.render_options.flat_beam_offset=Math.min(...b.notes.map(n=>n.getStemExtents().topY));b.postFormat()}catch(e){}});   /* flat, at the height of the highest note's stem */
  tups.forEach(t=>{try{t.setTupletLocation(VF.Tuplet.LOCATION_TOP)}catch(e){}});v.draw(c,st);beams.forEach(b=>b.setContext(c).draw());tups.forEach(t=>t.setContext(c).draw());
  const inT=new Set();tups.forEach(t=>t.notes.forEach(n=>inT.add(n)));const top0=st.getYForLine(0);
  const tip=n=>{let y=Math.min(...n.getYs())-8;if(n.hasStem&&n.hasStem()){try{y=Math.min(y,n.getStemExtents().topY)}catch(e){}}return y};const inB=new Map();beams.forEach(b=>{const y=Math.min(...b.notes.map(tip));b.notes.forEach(n=>inB.set(n,y))});

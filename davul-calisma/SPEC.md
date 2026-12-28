@@ -68,6 +68,7 @@ Zoom yapınca ya da telefonu döndürünce 530 ms takılıyordu, uzun bir transk
 | `test_q6.py`, `test_rm.py`, `test_gh.py` | Form yolları, yol haritası, telefon uygulaması (paket, çevrimdışı) |
 | `test_cd.py` | CD'li chart: parça yuvaları ve Off, parça yokken sabit tempo, parça yüklüyken ızgara = çapalar, kayıtla çalarken doğru ölçü, Shift / Reset |
 | `test_cdzip.py` | CD zip'i bir kez seçilince her chart'ın iki parçası cihazda (bayt bayt aynı), sıkıştırmasız zip ve başka adlar, bozuk / ilgisiz zip, App drums kaydırıcısı, elle seçilen dosyanın önceliği, Library'den kaldırma |
+| `test_stems.py` | Bütün sayfalarda kirişli her notanın sapı kirişe değer (ride, trampet ve bas davul aynı kirişteyken de) |
 | `test_lang.py` | Arayüzde ve içerikte Türkçe kalmadığı (uygulama İngilizce) |
 
 Bilinen boşluk: iPhone'daki Safari (WebKit) bu ortamda test edilemiyor. iPhone'da görülen her takılma
