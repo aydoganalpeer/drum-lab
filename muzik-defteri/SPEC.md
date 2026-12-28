@@ -118,3 +118,16 @@ Yöntem (`hum.js`, `app.js` `humDlg` / `calDlg` / `review`):
 Heceye göre (yeni): da, du, daba, kapalı ağız, tek nefes %100; ta %88; na %82; nani %59; la %56. Tık 112 kayıttan 112'sinde bulundu,
 gecikme hatası ortanca 0,5 ms. Bilinen zayıflık: kesintisiz "la la / na na". Hedef: hoparlörde %95; her yayında tezgâh yeniden koşar,
 sonuç düşerse yayın yok. Sentetik ses gerçek sesin yerini tutmaz: gerçek telefonda ve gerçek sesle doğrulanmadı.
+
+## Ölçü şeridi ve tek sayılı bölümler (D5, D15, Alper 28 Aralık 2026)
+
+Alper: "Ölçüleri kaydırabileyim, nota seçmeden. 8. ölçüden 1. ölçüye kolaylıkla geçebileyim." Bölümler 11 ya da 13 ölçü de olabiliyor.
+
+- **Ölçü şeridi** (`#bn`, `bn()`): araç çubuğuyla nota alanı arasında, bölümün bütün ölçüleri numaralı hücreler. Dokun: o ölçüye git.
+  Sürükle: sayfalar parmağı izler. Şerit nota yazmaz, seçmez. Görünen ölçüler dolu, nota olan ölçünün altında nokta, çalan ölçünün
+  üstünde çizgi. Yalnız bölüm ekrana sığmadığında ve Melodi, Bas, Davul ekranlarında görünür. Klavyede ← → Home End.
+- **Sayfalar** (`T.pageOf`, `T.pageFix`, `T.pageStep`): sayfalar görünen ölçü sayısının katlarında başlar, son sayfa sona yaslanır
+  (11 ölçü ikişer: 1–2 … 9–10, 10–11). Eskiden son sayfa geri kırpılıyordu: 11 ölçünün 11.'si, geniş ekranda 6 ölçünün 5–6.'sı hiç
+  görünmüyordu; çalma o ölçüdeyken sayfa göstergesi her karede yeniden kuruluyordu.
+- **Çalarken gezinme** (`fol`): çalarken elle gezilince görüntü çalan yeri izlemeyi bırakır; yeniden Çal'a basınca izler.
+- **Bölüm uzunluğu**: hazır uzunlukların yanında "− 1 ölçü / + 1 ölçü" (1–16). Uzatınca görüntü yeni son ölçüye gider.

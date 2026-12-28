@@ -42,6 +42,12 @@ const pulses=s=>{if(s.den===4)return Array.from({length:s.num},(_,i)=>i*Q);retur
 const half=s=>s.den===8?({6:18,7:24,5:18}[s.num]||18):Math.ceil(s.num/2)*Q;
 const newPart=(bars=4)=>({bars,mel:[],bass:[],bm:'root',ch:Array(bars*2).fill(''),cm:'long',cv:'',dr:[]});
 const newSong=(o={})=>({v:1,id:'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:'Yeni parça',bpm:76,num:4,den:4,root:2,scale:'dorian',swing:0,ms:'piano',cs:'piano',parts:{A:newPart()},form:[{p:'A',n:1,on:'mcbd',x:''}],vol:{m:1,c:.8,b:.9,d:.8},skip:[],updated:0,...o});
+/* Görünen pencere: sayfalar vis'in katlarında başlar, son sayfa sona yaslanır (11 ölçü ikişer: 1–2 … 9–10, 10–11). Böylece her ölçü görünür, boş alan kalmaz. */
+function pageOf(b,vis,n){vis=Math.max(1,Math.min(vis|0,n));b=Math.max(0,Math.min(n-1,b|0));return Math.max(0,Math.min(b-b%vis,n-vis))}
+function pageFix(bar,vis,n){vis=Math.max(1,Math.min(vis|0,n));const last=Math.max(0,n-vis);bar=Math.max(0,Math.min(bar|0,last));return bar===last?bar:bar-bar%vis}
+function pageStep(bar,vis,n,d){vis=Math.max(1,Math.min(vis|0,n));const last=Math.max(0,n-vis);bar=pageFix(bar,vis,n);return d>0?Math.min(last,bar-bar%vis+vis):bar%vis?bar-bar%vis:Math.max(0,bar-vis)}
+/* Ölçü şeridi için: hangi ölçüde nota var. dur: olayın ikinci alanı uzunluk mu (melodi, bas) yoksa değil mi (davul). */
+function barFill(ev,B,n,dur){const f=new Array(n).fill(false);for(const e of ev){const a=Math.floor((e[0]+1e-6)/B),z=dur?Math.floor((e[0]+Math.max(+e[1]||0,1e-3)-1e-3)/B):a;for(let b=Math.max(0,a);b<=Math.min(n-1,z);b++)f[b]=true}return f}
 function setBars(s,p,n){n=Math.max(1,Math.min(16,n|0));const B=barT(s),L=n*B;p.bars=n;const c=p.ch.slice(0,n*2);while(c.length<n*2)c.push('');p.ch=c;for(const k of['mel','bass'])p[k]=p[k].filter(e=>e[0]<L).map(e=>[e[0],Math.min(e[1],L-e[0]),e[2]]);p.dr=p.dr.filter(e=>e[0]<L)}
 function spans(s,p){const B=barT(s),h=half(s),L=p.bars*B,o=[];p.ch.forEach((c,i)=>{if(!c)return;const x=parse(c);if(!x)return;const t=(i>>1)*B+(i&1?h:0);if(o.length)o[o.length-1].l=t-o[o.length-1].t;o.push({t,l:L-t,c:x,i})});return o}
 const chordAt=(sp,t)=>{let r=null;for(const x of sp)if(x.t<=t)r=x;return r};
@@ -246,5 +252,5 @@ function sse(){let buf='';return chunk=>{buf+=chunk;const out=[];let i;while((i=
    new: burada yok | same: aynı hali zaten burada | replace: buradaki son taşımadan beri değişmemiş, gelen daha yeni | older: buradaki değişmemiş ama gelen daha eski
    both: buradaki de değişmiş (ya da hiç taşınmamış): gelen alınır, buradaki ayrı parça olarak saklanır. Hiçbir durumda iş kaybolmaz. */
 function moveVerdict(l,s,moved){if(!l||l.del)return'new';const lu=l.updated||0,su=s.updated||0;if(lu===su)return'same';if(moved===undefined||lu!==moved)return'both';return su>lu?'replace':'older'}
-return{moveVerdict,jsonFrom,sse,mergeSongs,Q,ROOTS,SCALES,METERS,DR,parse,spell,nn,noteNum,keyName,pcs,inSc,barT,pulses,half,newPart,newSong,setBars,spans,chordAt,voice,cluster,comp,bassLine,warp,events,formSeq,cands,fit,suggest,progress,groove,describe,patch,midi,zip,pcOf,clashes,contours,twists,chTwists,fromTaps,toDo}})();
+return{moveVerdict,jsonFrom,sse,mergeSongs,Q,ROOTS,SCALES,METERS,DR,parse,spell,nn,noteNum,keyName,pcs,inSc,barT,pulses,half,newPart,newSong,setBars,pageOf,pageFix,pageStep,barFill,spans,chordAt,voice,cluster,comp,bassLine,warp,events,formSeq,cands,fit,suggest,progress,groove,describe,patch,midi,zip,pcOf,clashes,contours,twists,chTwists,fromTaps,toDo}})();
 if(typeof module!=='undefined')module.exports=T;
