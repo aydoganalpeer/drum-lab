@@ -19,7 +19,7 @@ Her özellik, her karar ve her düzeltme bu ölçüyle sınanır.
    yalnız istendiğinde. Uygulamadaki Claude dahil hiçbir öneri bunun önüne geçmez.
 
 ## Donanımlar
-D1–D24, adlarıyla `checks.js` içindeki `CAPS` listesinde durur. Her donanımın en az bir kontrolü vardır.
+D1–D25, adlarıyla `checks.js` içindeki `CAPS` listesinde durur. Her donanımın en az bir kontrolü vardır.
 
 ## İki sürüm, tek kod
 Aynı dosyalar iki yerde yayınlanır. Sayfa hangisinde olduğunu kendisi anlar (`index.html`deki ilk betik, `app.js`de `SOLO`).
@@ -170,3 +170,23 @@ Alper: "Aşağı taraflarını göremiyorum" (bilgisayarda), "uygulamayı olabil
 - **Taşıma**: bilgisayarda parça doğrudan ⌘V ile gelir, ⌘C ile kopyalanır (yazı alanı ya da pencere açıkken değil).
 - Sekiz bölüm (A–H). Tempo 320'ye kadar; mırıldanma 220'nin üstünde sekizlik kaçırdığı için pencere yavaşlatmayı söyler (ölçüldü: 220'de doğru,
   240'ta hatalı).
+
+## Yazma tarzı (D25, Alper 28 Aralık 2026)
+
+Alper: "Her parça yazma tarzı farklı … Önemli olan Jakob Bro tarzında improvizeye açık bir melodi olsun, melodinin bir formu olsun; o formda
+akorlarda esnetip istediğimiz yere gidebilelim. Akoru gitarcıya bulduracağım. … Diğer yandan ritmik bir yapı bulurum, onun üstüne layer'larım."
+
+Tarz parçanın içinde durur (`song.st`), her an değişir, hiçbir notaya dokunmaz. Yalnız uygulamanın ne sorduğunu ve ne önerdiğini değiştirir.
+
+| | Melodi ve form (`mel`) | Ritim ve katmanlar (`rit`) | Serbest (`''`) |
+|---|---|---|---|
+| Asıl yazı | melodi ve formu | groove ve katman sırası | hepsi |
+| İpuçları | melodi, B, form, doğaçlamaya açık yer, kâğıt | davul, bas, kısa motif, katmanların girişi | eskisi gibi |
+| Söylenmez | akor, bas ya da davul eksikliği; sürtüşen nota | boş ölçü, benzer bölüm, yoğunluk farkı | |
+| Tek dokunuş (Trafik) | tema, açık, tema (`T.formIdeas`) | katman katman (`T.formIdeas`) | |
+| Lead sheet | akorsuz (kutuyla açılır) | akorlu | akorlu |
+
+- **Açık blok** (`form[].o`): Trafik'te "Doğaçlama". O blokta melodi susar, form sürer; lead sheet'te, metinde ve Claude'a giden tarifte görünür.
+- Seçim yeri: boş parçada başlangıç ekranı, sonra Parçalar > "Bu parçanın yazma tarzı". Seçmek zorunlu değil.
+- Claude'a tarz her istekle gider (`T.describe`); kuralları `RULES` içindeki "Yazma tarzı" bölümünde.
+- Dört ve daha çok ayrı bölüm arka arkaya gelip hiçbiri dönmüyorsa `T.look` bunu söyler (`return`): bütünlük.
