@@ -203,4 +203,15 @@ Alper: "Akorları piyano yerine Bill Frisell veya Jakob Bro tarzı elektronikler
 - Akorlar birbirine bulaşmaz (29 Aralık'ta bulundu: her ölçüde akor değişince eskisi yenisinin 0,9'u kadar duyuluyordu; delay'den). Akor
   değişmeden 0,45 s önce sönmeye başlar, delay'e gidişi daha da erken kesilir; son akorda kesilmez. Kontrolü: yarım ses kayan iki akorda eskisi
   yenisinin dörtte birinden az.
+- Akor geç kalmaz (29 Aralık'ta bulundu: açılış 0,5 s sürüyordu, akor bir vuruş geç oturuyordu). Açılış en çok 0,16 s; kontrolü: çeyrek
+  saniyede sesin en az 0,6'sı yerinde.
 - Yalnız ses değişir: notalar, vuruşlar ve akorlar aynı kalır.
+
+## Bas akordu (D10, 29 Aralık 2026)
+
+Alper: "Bir şeyler kötü duyuluyor, anlamıyorum." Ölçünce çıktı: kontrbas örneklerinden la (A1) atakta 33 sent tizdi, sol (G0) 23 sent pesti.
+Her bas örneğinin kendi kayması `MEL.bass`'ta üçüncü sayı olarak yazılı (sent) ve çalarken geri alınır. Kontrolü: 28-57 arası her nota
+en çok 15 sent kayık. Yeni örnek eklenince önce akordu ölçülür.
+
+Açık konu: bu ses kontrolleri WebKit'te mırıldanma kontrolünden önce koşunca mırıldanmada bir nota kopuyordu (4 koşunun 4'ünde); sona alınınca
+kopmuyor. Nedeni kesin bulunmadı. Şüphe: kayıt ana iş parçacığında (ScriptProcessor), sayfa meşgulken ses parçası kaçıyor. Kalıcı çözüm AudioWorklet.
