@@ -49,12 +49,13 @@ function pump(){if(!P)return;const c=ctx,now=c.currentTime,ah=document.hidden?1.
   let guard=0;while(P&&guard++<4000){const L=P.ev.length;if(P.i>=L){if(!P.loop){if(now>P.t0+P.len*P.sp+.05){stop();onend()}return}if(!P.len)return;if(P.t0+P.len*P.sp>now+ah)return;P.t0+=P.len*P.sp;P.i=0;P.lap++;if(!L)return;continue}
     const e=P.ev[P.i],at=P.t0+e.t*P.sp;if(at>=now+ah)return;P.i++;if(at<now-.06)continue;const v=voice(G,e,Math.max(at,now),e.l*P.sp,e.k==='c'?P.cs:P.ms);live.add({v,at})}
   if(live.size>40)for(const x of live)if(x.v.end<now)live.delete(x)}
-function start(o){stop();const c=ensure();unmute();const sp=60/o.bpm/12;P={...o,sp,t0:0,i:0,lap:0,cnt:[]};G.tempo(sp);G.echo(true);const base=c.currentTime+.07;const from=o.from||0;let t=base;if(o.count){o.count.forEach(([tk,n])=>P.cnt.push({at:base+tk*sp,n}));t=base+o.countLen*sp}P.t0=t-from*sp;P.i=P.ev.findIndex(e=>e.t>=from-.001);if(P.i<0)P.i=P.ev.length;clearInterval(tm);tm=setInterval(pump,25);pump();
+function start(o){stop();const c=ensure();unmute();const sp=60/o.bpm/12;P={...o,sp,t0:0,i:0,lap:0,cnt:[]};G.tempo(sp);G.echo(true);const base=c.currentTime+.07;const from=o.from||0;let t=base;if(o.count){o.count.forEach(([tk,n])=>P.cnt.push({at:base+tk*sp,n}));t=base+o.countLen*sp}P.t0=t-from*sp;P.s0=t;P.i=P.ev.findIndex(e=>e.t>=from-.001);if(P.i<0)P.i=P.ev.length;clearInterval(tm);tm=setInterval(pump,25);pump();
   const c0=c.currentTime,me=P;setTimeout(()=>{if(P===me&&ctx.currentTime-c0<.05){rebuild();start({...o,count:null})}},700)}
 function update(o){if(!P)return;const now=ctx.currentTime,edge=Math.max(now,now+.02);let tk=(now-P.t0)/P.sp;const sp=60/o.bpm/12;if(tk<0&&P.loop&&P.lap&&P.len){P.t0-=P.len*P.sp;P.lap--;tk+=P.len}/* off: ölçü döngüsünün bölüm içindeki başı. Döngü değişince çalan yer içindeyse sürer, değilse aynı vuruştan döngüye girer. */const cin=tk<0,od=cin?0:(P.off||0)-(o.off||0);if(o.len!==P.len||sp!==P.sp||od){tk+=od;if(P.loop&&o.len&&!cin)tk=((tk%o.len)+o.len)%o.len;P.t0=now-tk*sp}
   for(const x of live)if(x.at>edge){kill(x.v,now,.002);live.delete(x)}Object.assign(P,o,{sp});const lim=(edge-P.t0)/sp;P.i=P.ev.findIndex(e=>e.t>lim);if(P.i<0)P.i=P.ev.length}
 function stop(){clearInterval(tm);tm=null;const was=P;P=null;if(ctx&&was){const n=ctx.currentTime;G.echo(false);for(const x of live)kill(x.v,n,.03);live.clear()}}
-const pos=()=>{if(!P)return null;let t=(ctx.currentTime-lat()-P.t0)/P.sp;if(P.loop&&P.len&&t<0&&P.lap)t+=P.len;return t<0?t:t+(P.off||0)};
+/* ortadan başlarken ilk ses duyulana kadar yer başlangıçtır; yoksa bir an önceki ölçü sayılır */
+const pos=()=>{if(!P)return null;if(P.from>0&&!P.count&&ctx.currentTime-lat()<P.s0)return P.from+(P.off||0);let t=(ctx.currentTime-lat()-P.t0)/P.sp;if(P.loop&&P.len&&t<0&&P.lap)t+=P.len;return t<0?t:t+(P.off||0)};
 /* ---- elle çalma ---- */
 const held={};
 function on(id,e,inst){ensure();unmute();off(id);const v=voice(G,e,ctx.currentTime+.001,e.k==='d'?0:30,inst);held[id]=v}

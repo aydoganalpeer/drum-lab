@@ -125,14 +125,34 @@ sonuç düşerse yayın yok. Sentetik ses gerçek sesin yerini tutmaz: gerçek t
 
 Alper: "Ölçüleri kaydırabileyim, nota seçmeden. 8. ölçüden 1. ölçüye kolaylıkla geçebileyim." Bölümler 11 ya da 13 ölçü de olabiliyor.
 
-- **Ölçü şeridi** (`#bn`, `bn()`): araç çubuğuyla nota alanı arasında, bölümün bütün ölçüleri numaralı hücreler. Dokun: o ölçüye git.
-  Sürükle: sayfalar parmağı izler. Şerit nota yazmaz, seçmez. Görünen ölçüler dolu, nota olan ölçünün altında nokta, çalan ölçünün
+- **Ölçü şeridi** (`#bn`, `bn()`): araç çubuğuyla nota alanı arasında, bölümün bütün ölçüleri numaralı hücreler. Dokun: o ölçü en solda açılır.
+  Sürükle: görüntü parmağı izler. Şerit nota yazmaz, seçmez. Görünen ölçüler dolu, nota olan ölçünün altında nokta, çalan ölçünün
   üstünde çizgi. Melodi, Akor, Bas ve Davul ekranlarında görünür (Akor'da ölçünün akorunu seçer), tek ölçülük bölümde ve Trafik'te yok. Klavyede ← → Home End.
-- **Sayfalar** (`T.pageOf`, `T.pageFix`, `T.pageStep`): sayfalar görünen ölçü sayısının katlarında başlar, son sayfa sona yaslanır
-  (11 ölçü ikişer: 1–2 … 9–10, 10–11). Eskiden son sayfa geri kırpılıyordu: 11 ölçünün 11.'si, geniş ekranda 6 ölçünün 5–6.'sı hiç
-  görünmüyordu; çalma o ölçüdeyken sayfa göstergesi her karede yeniden kuruluyordu.
+- **Görünen yer** (`T.pageOf`, `T.pageFix`, `T.pageStep`): sabit sayfa yok (29 Aralık 2026, aşağıda "Yakınlaştırma"). Görüntü her yerden
+  başlayabilir, son ölçü sona yaslanır.
+- **Oradan çal** (`st`, `stBar`, `startAt`; Alper 29 Aralık 2026: "ölçünün üzerine tıklayıp oradan play yapınca oradan çalsın"): şeritte ya da nota
+  alanının üstündeki ölçü numarasında dokunulan ölçü başlangıç olur, hücrede küçük ▸ durur. Çal ve Boşluk oradan başlar, bölüm sonunda başa döner.
+  1'e dokununca (ya da Home) yine baştan. ‹ ›, kaydırma ve yakınlaştırma başlangıcı değiştirmez. Döngü açıkken başlangıç döngünün içindeyse geçerli,
+  değilse döngünün başından çalar. Bölüm ya da parça değişince silinir; "Çalarken yaz" ve Trafik bunu kullanmaz.
+  Ortadan başlarken ilk ses duyulana kadar `S.pos()` başlangıcı verir (eskiden bir an önceki ölçüyü veriyor, görüntü bir ölçü geri kayıyordu).
 - **Çalarken gezinme** (`fol`): çalarken elle gezilince görüntü çalan yeri izlemeyi bırakır; yeniden Çal'a basınca izler.
 - **Bölüm uzunluğu**: hazır uzunlukların yanında "− 1 ölçü / + 1 ölçü" (1–16). Uzatınca görüntü yeni son ölçüye gider.
+
+## Yakınlaştırma ve kesintisiz kaydırma (D5, Alper 29 Aralık 2026)
+
+Alper: "Bu MIDI çubuğunu yaklaşıp uzaklaştırabileyim, ölçüleri daha büyük ya da daha küçük görebileyim. 4. ölçünün sonuna bir şey
+yapamıyorum, direkt diğer sayfaya geçiyor. Odaklanamıyorum." Neden: görüntü sabit çiftlerle açılıyordu (3–4, 5–6), 4'ün sonu ile 5'in başı
+aynı anda hiç görünmüyordu.
+
+- **Yakınlaştırma** (`ui.zm`, `zoomTo`, `T.zoomStep`): araç çubuğunda büyüteç − ve + (`#zO`, `#zI`), klavyede − ve +, izleme dörtgeninde ya da telefonda
+  iki parmak, bilgisayarda Ctrl/⌘ + tekerlek. Yarım ölçüden bölümün tamamına. Parmağın ya da imlecin altındaki yer yerinde kalır; düğmede son
+  dokunulan ölçü görünür kalır. Seçim cihazda saklanır, bölüm değişince sürer. Hiç seçilmediyse eskisi gibi ekrana göre.
+- **Kaydırma**: ‹ › ve ← → bir ölçü; izleme dörtgeninde yana iki parmak (⇧ + tekerlek) kesintisiz; ölçü şeridinde dokunulan ölçü en solda açılır.
+  Yani 4'e dokununca 4–5 birlikte görünür.
+- **Kenarda sürükleme**: nota sağ ya da sol kenara sürüklenip orada tutulursa görüntü yavaşça kayar, nota ölçü çizgisini aşıp uzar.
+- **Çok uzaktayken** hücreler parmağa yetmiyorsa (dokunmada 10, farede 5,5 pikselden dar) dokunmak nota yazmaz, oraya yaklaşır.
+- **Çalarken** bir notaya dokunulursa görüntü çalan yeri izlemeyi bırakır, çalışılan yerde kalır; yeniden Çal'a basınca izler.
+- İki parmak değince ilk parmağın başlattığı nota geri alınır, yakınlaştırma nota yazmaz.
 
 ## Üst oktavlar, ölçü döngüsü, akor uzunluğu (D5, D12, D9; Alper 28 Aralık 2026)
 
@@ -213,8 +233,10 @@ Alper: "Bir şeyler kötü duyuluyor, anlamıyorum." Ölçünce çıktı: kontrb
 Her bas örneğinin kendi kayması `MEL.bass`'ta üçüncü sayı olarak yazılı (sent) ve çalarken geri alınır. Kontrolü: 28-57 arası her nota
 en çok 15 sent kayık. Yeni örnek eklenince önce akordu ölçülür.
 
-Açık konu: bu ses kontrolleri WebKit'te mırıldanma kontrolünden önce koşunca mırıldanmada bir nota kopuyordu (4 koşunun 4'ünde); sona alınınca
-kopmuyor. Nedeni kesin bulunmadı. Şüphe: kayıt ana iş parçacığında (ScriptProcessor), sayfa meşgulken ses parçası kaçıyor. Kalıcı çözüm AudioWorklet.
+Not (29 Aralık 2026): WebKit'te mırıldanma kontrolünde bazen nota kopuyordu, nedeni bulundu. Deneme makinesinde o motorun ses saati kayıt başlarken bazen
+yaklaşık 1 saniye donup zıplıyor ve mikrofon akışından ses kayboluyor; eski ve yeni sürümde aynı, yan yana ölçüldü. Kontrol artık saati ayrıca izliyor:
+donmuş kayıt geçersiz sayılıp yenisi alınıyor (en çok sekiz), donmayan kayıtta bütün notalar isteniyor. Gerçek iPhone'da böyle bir donma görülmedi ama
+ölçülmedi de. Kaydı ayrı iş parçacığına almak (AudioWorklet) hâlâ iyi bir fikir; gecikme ayarları değişeceği için mırıldanma ölçümüyle birlikte yapılmalı.
 
 ## Riff: melodinin altında ikinci ses (D26, 29 Aralık 2026)
 
