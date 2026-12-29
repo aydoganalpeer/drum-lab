@@ -51,7 +51,7 @@ const VR={m:[36,108],b:[24,72]};
 function scStep(s,m,k){while(!inSc(s,m))m++;const d=k<0?-1:1;for(let n=Math.abs(k);n>0;){m+=d;if(inSc(s,m))n--}return m}
 function viewAuto(s,ns,l,oct=0){const b=l==='b',z=b?4:2;let lo=(b?24:60)+(s.root+12-z)%12+z-(s.root>=9&&l==='m'?12:0)+oct*12,hi=lo+(b?16:17);if(ns.length){const[mn,mx]=VR[l];lo=Math.min(...ns)-2;hi=Math.max(...ns)+2;for(let k=0;hi-lo<(b?16:17);k++)k%2?hi++:lo--;if(hi>mx){lo-=hi-mx;hi=mx}if(lo<mn){hi=Math.max(hi,Math.min(mx,hi+mn-lo));lo=mn}lo=Math.min(lo,...ns);hi=Math.max(hi,...ns)}return{lo,hi}}
 /* pencere hangi notalara göre kurulsun: bölümler birbirine yakın aralıktaysa hepsine (bölüm değişince satırlar yerinden oynamasın), değilse yalnız açık bölüme */
-function fitNs(s,k,l,oct=0){const f=p=>(l==='b'?(p.bm==='own'?p.bass:bassLine(s,p)):p.mel).map(e=>e[2]),own=f(s.parts[k]);if(!own.length&&oct)return own;const all=Object.values(s.parts).flatMap(f);return all.length&&Math.max(...all)-Math.min(...all)<=21?all:own}
+function fitNs(s,k,l,oct=0){const f=p=>(l==='b'?(p.bm==='own'?p.bass:bassLine(s,p)):[...p.mel,...(p.rf||[])]).map(e=>e[2]),own=f(s.parts[k]);if(!own.length&&oct)return own;const all=Object.values(s.parts).flatMap(f);return all.length&&Math.max(...all)-Math.min(...all)<=21?all:own}
 function viewWin(s,ns,l,oct,w){const a=w||viewAuto(s,ns,l,oct),lo=scStep(s,a.lo,0);let n=0;for(let m=lo;m<=a.hi;m++)if(inSc(s,m))n++;return{lo,n:Math.max(8,Math.min(16,n))}}
 function viewShift(s,w,k,l){const[mn,mx]=VR[l];let lo=scStep(s,w.lo,0);for(let i=Math.abs(k);i>0;i--){const x=scStep(s,lo,k<0?-1:1);if(k<0?x<mn:scStep(s,x,w.n-1)>mx)break;lo=x}return lo}
 /* Ölçü döngüsü: olayların a–z arası, başa çekilmiş. Döngüyü aşan ses kesilir; önceden süren akor ve bas, başta yenisi yoksa yeniden vurulur. */
@@ -62,7 +62,7 @@ function pageFix(bar,vis,n){vis=Math.max(1,Math.min(vis|0,n));const last=Math.ma
 function pageStep(bar,vis,n,d){vis=Math.max(1,Math.min(vis|0,n));const last=Math.max(0,n-vis);bar=pageFix(bar,vis,n);return d>0?Math.min(last,bar-bar%vis+vis):bar%vis?bar-bar%vis:Math.max(0,bar-vis)}
 /* Ölçü şeridi için: hangi ölçüde nota var. dur: olayın ikinci alanı uzunluk mu (melodi, bas) yoksa değil mi (davul). */
 function barFill(ev,B,n,dur){const f=new Array(n).fill(false);for(const e of ev){const a=Math.floor((e[0]+1e-6)/B),z=dur?Math.floor((e[0]+Math.max(+e[1]||0,1e-3)-1e-3)/B):a;for(let b=Math.max(0,a);b<=Math.min(n-1,z);b++)f[b]=true}return f}
-function setBars(s,p,n){n=Math.max(1,Math.min(16,n|0));const B=barT(s),L=n*B;p.bars=n;const c=p.ch.slice(0,n*2);while(c.length<n*2)c.push('');p.ch=c;for(const k of['mel','bass'])p[k]=p[k].filter(e=>e[0]<L).map(e=>[e[0],Math.min(e[1],L-e[0]),e[2]]);p.dr=p.dr.filter(e=>e[0]<L);for(const k in p.cx||{})if(+k>=n*2)delete p.cx[k]}
+function setBars(s,p,n){n=Math.max(1,Math.min(16,n|0));const B=barT(s),L=n*B;p.bars=n;const c=p.ch.slice(0,n*2);while(c.length<n*2)c.push('');p.ch=c;for(const k of['mel','bass','rf'])if(p[k])p[k]=p[k].filter(e=>e[0]<L).map(e=>[e[0],Math.min(e[1],L-e[0]),e[2]]);p.dr=p.dr.filter(e=>e[0]<L);for(const k in p.cx||{})if(+k>=n*2)delete p.cx[k]}
 function spans(s,p){const B=barT(s),h=half(s),L=p.bars*B,o=[];p.ch.forEach((c,i)=>{if(!c)return;const x=parse(c);if(!x)return;const t=(i>>1)*B+(i&1?h:0);if(o.length)o[o.length-1].l=t-o[o.length-1].t;o.push({t,l:L-t,c:x,i})});return o}
 const chordAt=(sp,t)=>{let r=null;for(const x of sp)if(x.t<=t)r=x;return r};
 function voice(c,prev,keepRoot){
@@ -111,8 +111,11 @@ function bassLine(s,p){if(p.bm==='own')return p.bass.map(e=>[...e,.7]);if(p.bm==
         if(m<28)m+=12;o.push([x.t+k*st,Math.min(st,end-x.t-k*st),m,k?.62:.72]);cur=m}pv=cur}});
   return o}
 const warp=(s,t)=>{if(!s.swing)return t;const q=Math.floor(t/Q)*Q,r=t-q;return q+(r<=6?r*8/6:8+(r-6)*4/6)};
+/* riff: melodinin altındaki ikinci ses (D26) */
+const rfVol=s=>s.vol&&s.vol.r!=null?+s.vol.r:.6;
 function events(s,name,on='mcbd'){const p=s.parts[name],o=[];if(!p)return o;const w=(t,l)=>{const a=warp(s,t);return[a,warp(s,t+l)-a]};
   if(on.includes('m'))for(const e of p.mel){const[t,l]=w(e[0],e[1]);o.push({t,l,k:'m',n:e[2],v:.72+(e[0]%barT(s)===0?.08:0)})}
+  if(on.includes('m')&&p.rf){const v=.72*rfVol(s);for(const e of p.rf){const[t,l]=w(e[0],e[1]);if(v>0)o.push({t,l,k:'m',n:e[2],v,r:1})}}
   if(on.includes('c'))for(const e of comp(s,p)){const[t,l]=w(e[0],e[1]);o.push({t,l,k:'c',n:e[2],v:e[3]})}
   if(on.includes('b'))for(const e of bassLine(s,p)){const[t,l]=w(e[0],e[1]);o.push({t,l,k:'b',n:e[2],v:e[3]})}
   if(on.includes('d'))for(const e of p.dr){const[t]=w(e[0],3);o.push({t,l:3,k:'d',n:e[1],v:e[2]})}
@@ -219,7 +222,7 @@ const toDo=(s,k,mel)=>({part:k,melody:mel.map(e=>[Math.floor(e[0]/barT(s))+1,(e[
 const rnd=x=>Math.round(x*100)/100;
 /* ---- parçaya bakış ---- look: kurala bağlı, yeri belli bulgular (Claude olmadan da çalışır). analyze: Claude'a giden ayrıntılı döküm. İkisi de yargı vermez, yalnız sayar. */
 const GEN={A:'A’nın',B:'B’nin',C:'C’nin',D:'D’nin',E:'E’nin',F:'F’nin',G:'G’nin',H:'H’nin'},LAYN={m:'Melodi',c:'Akorlar',b:'Bas',d:'Davul'};
-const hasL=(p,k)=>k==='m'?p.mel.length>0:k==='c'?p.ch.some(Boolean)&&p.cm!=='off':k==='b'?p.bm==='own'&&p.bass.length>0:p.dr.length>0;
+const hasL=(p,k)=>k==='m'?p.mel.length>0||!!(p.rf&&p.rf.length):k==='c'?p.ch.some(Boolean)&&p.cm!=='off':k==='b'?p.bm==='own'&&p.bass.length>0:p.dr.length>0;
 const cpc=c=>[...new Set(c.iv.map(k=>(c.root+k)%12))];
 const byT=L=>[...L].sort((a,b)=>a[0]-b[0]||b[2]-a[2]);
 function alike(p,q){const K=new Set(q.mel.map(e=>e[0]+':'+e[2])),n=p.mel.filter(e=>K.has(e[0]+':'+e[2])).length;return{n,r:n/Math.max(1,Math.min(p.mel.length,q.mel.length))}}
@@ -260,7 +263,7 @@ function analyze(s){const B=barT(s),used=[...new Set(s.form.map(f=>f.p))].filter
 const melReg=s=>{const N=Object.values(s.parts).flatMap(p=>p.mel.map(e=>e[2]));return N.length?nn(s,Math.min(...N))+'–'+nn(s,Math.max(...N)):'C4–A5'};
 function describe(s,cur){const B=barT(s);const bb=t=>[Math.floor(t/B)+1,rnd((t%B)/Q+1)];
   let o=`Ad: ${s.name}\nTon: ${spell(s)[s.root]} ${s.scale} | Tempo: ${s.bpm} | Ölçü: ${s.num}/${s.den} | ${s.swing?'swing':'düz'} çalım\nYazma tarzı: ${STYLES.find(x=>x[0]===styleOf(s))[1]}\nMelodi alanı: ${melReg(s)}\nAçık bölüm: ${cur}\n`;
-  for(const[k,p]of Object.entries(s.parts)){o+=`\n[${k}] ${p.bars} ölçü\nmelodi: ${p.mel.length?JSON.stringify([...p.mel].sort((a,b)=>a[0]-b[0]).map(e=>[...bb(e[0]),rnd(e[1]/Q),nn(s,e[2])])):'yok'}\nakorlar: ${p.ch.some(Boolean)?JSON.stringify(Array.from({length:p.bars},(_,i)=>p.ch[2*i]+(p.ch[2*i+1]?' | '+p.ch[2*i+1]:''))):'yok'}\nakor çalımı: ${p.cm}${p.cm==='long'&&(p.cl||Object.keys(p.cx||{}).length)?', uzunluk '+[...new Set([p.cl||'',...Object.values(p.cx||{})])].map(k=>CLEN.find(c=>c[0]===k)?.[1]||'').join(' ve ').toLowerCase():''}${p.cv==='cl'?', küme seslerle':''}; bas: ${p.bm}${p.bm==='own'?' '+JSON.stringify(p.bass.map(e=>[...bb(e[0]),rnd(e[1]/Q),nn(s,e[2])])):''}\n`;
+  for(const[k,p]of Object.entries(s.parts)){o+=`\n[${k}] ${p.bars} ölçü\nmelodi: ${p.mel.length?JSON.stringify([...p.mel].sort((a,b)=>a[0]-b[0]).map(e=>[...bb(e[0]),rnd(e[1]/Q),nn(s,e[2])])):'yok'}${p.rf&&p.rf.length?`\nriff (melodinin altındaki ikinci ses): ${JSON.stringify([...p.rf].sort((a,b)=>a[0]-b[0]).map(e=>[...bb(e[0]),rnd(e[1]/Q),nn(s,e[2])]))}`:''}\nakorlar: ${p.ch.some(Boolean)?JSON.stringify(Array.from({length:p.bars},(_,i)=>p.ch[2*i]+(p.ch[2*i+1]?' | '+p.ch[2*i+1]:''))):'yok'}\nakor çalımı: ${p.cm}${p.cm==='long'&&(p.cl||Object.keys(p.cx||{}).length)?', uzunluk '+[...new Set([p.cl||'',...Object.values(p.cx||{})])].map(k=>CLEN.find(c=>c[0]===k)?.[1]||'').join(' ve ').toLowerCase():''}${p.cv==='cl'?', küme seslerle':''}; bas: ${p.bm}${p.bm==='own'?' '+JSON.stringify(p.bass.map(e=>[...bb(e[0]),rnd(e[1]/Q),nn(s,e[2])])):''}\n`;
     const g=p.dr.some(e=>e[0]%6)?(p.dr.every(e=>e[0]%4===0)?4:3):6;o+=`davul: ${p.dr.length?'(vuruş başına '+Q/g+' adım) '+DR.map(([id])=>{const h=p.dr.filter(e=>e[1]===id);if(!h.length)return'';let r='';for(let t=0;t<p.bars*B;t+=g){const x=h.find(e=>Math.abs(e[0]-t)<g/2);r+=x?(x[2]>.77?'X':x[2]<.5?'o':'x'):'.';if((t+g)%B===0)r+='|'}return id+':'+r}).filter(Boolean).join('  '):'yok'}\n`}
   for(const[k,p]of Object.entries(s.parts)){const cl=clashes(s,p);if(cl.length)o+=`\n[${k}] akorla sürtüşen uzun notalar: ${cl.map(c=>nn(s,c.n)+' ('+(Math.floor(c.t/B)+1)+'. ölçü, '+c.sym+')').join(', ')}`}
   return o+`\nTrafik: ${s.form.map(f=>f.p+(f.n>1?'×'+f.n:'')+'('+f.on+')'+(f.o?' doğaçlama':'')+(f.x?' "'+f.x+'"':'')).join(' → ')}`}
@@ -289,13 +292,13 @@ function patch(song,d,cur){const s=JSON.parse(JSON.stringify(song));if(!d||typeo
 const vlq=n=>{const b=[n&127];while(n>>=7)b.unshift((n&127)|128);return b}, be=(n,k)=>Array.from({length:k},(_,i)=>(n>>>(8*(k-1-i)))&255), enc=new TextEncoder();
 function track(list){list.sort((a,b)=>a.t-b.t||a.o-b.o);let l=0;const o=[];for(const e of list){o.push(...vlq(Math.max(0,e.t-l)),...e.b);l=Math.max(l,e.t)}o.push(0,255,47,0);return[77,84,114,107,...be(o.length,4),...o]}
 const meta=(t,k,b,o=0)=>({t,o,b:[255,k,...vlq(b.length),...b]});
-function midi(s,which){const F=formSeq(s),X=40,names={m:'Melodi',c:'Akor',b:'Bas',d:'Davul'},T0=[meta(0,3,[...enc.encode(s.name)]),meta(0,81,be(Math.round(6e7/s.bpm),3)),meta(0,88,[s.num,Math.log2(s.den),24,8])];
-  const list=k=>{const o=[meta(0,3,[...enc.encode(names[k])])],ch={m:0,c:1,b:2,d:9}[k],on={};for(const e of F.ev)if(e.k===k){const n=k==='d'?DR.find(d=>d[0]===e.n)[2]:e.n,a=Math.round(e.t*X),b=Math.max(a+10,Math.round((e.t+e.l)*X)-2);(on[n]=on[n]||[]).push([a,b,Math.max(1,Math.min(127,Math.round(e.v*115)))])}
+function midi(s,which){const F=formSeq(s),X=40,names={m:'Melodi',r:'Riff',c:'Akor',b:'Bas',d:'Davul'},is=(e,k)=>k==='r'?!!e.r:e.k===k&&!e.r,T0=[meta(0,3,[...enc.encode(s.name)]),meta(0,81,be(Math.round(6e7/s.bpm),3)),meta(0,88,[s.num,Math.log2(s.den),24,8])];
+  const list=k=>{const o=[meta(0,3,[...enc.encode(names[k])])],ch={m:0,c:1,b:2,r:3,d:9}[k],on={};for(const e of F.ev)if(is(e,k)){const n=k==='d'?DR.find(d=>d[0]===e.n)[2]:e.n,a=Math.round(e.t*X),b=Math.max(a+10,Math.round((e.t+e.l)*X)-2);(on[n]=on[n]||[]).push([a,b,Math.max(1,Math.min(127,Math.round(e.v*115)))])}
     for(const n in on){on[n].sort((a,b)=>a[0]-b[0]);on[n].forEach((e,i)=>{const nx=on[n][i+1];if(nx&&nx[0]===e[0])return;const end=nx?Math.min(e[1],nx[0]-1):e[1];o.push({t:e[0],o:2,b:[144|ch,+n,e[2]]},{t:end,o:1,b:[128|ch,+n,0]})})}o.push({t:Math.round(F.len*X),o:3,b:[255,1,0]});return o};
   const hd=(f,n)=>[77,84,104,100,...be(6,4),...be(f,2),...be(n,2),...be(480,2)];
   if(which)return new Uint8Array([...hd(0,1),...track([...T0.slice(1),...list(which)])]);
   const mk=F.bl.map(b=>meta(Math.round(b.t*X),6,[...enc.encode(b.p+(s.form[b.i].n>1?' x'+s.form[b.i].n:'')+(s.form[b.i].x?' '+s.form[b.i].x:''))]));
-  const ks=[...'mcbd'].filter(k=>F.ev.some(e=>e.k===k));return new Uint8Array([...hd(1,ks.length+1),...track([...T0,...mk]),...ks.flatMap(k=>track(list(k)))])}
+  const ks=[...'mrcbd'].filter(k=>F.ev.some(e=>is(e,k)));return new Uint8Array([...hd(1,ks.length+1),...track([...T0,...mk]),...ks.flatMap(k=>track(list(k)))])}
 const CT=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[i]=c>>>0}return t})();
 const crc=b=>{let c=~0>>>0;for(const x of b)c=CT[(c^x)&255]^(c>>>8);return(~c)>>>0};
 function zip(files){const le=(n,k)=>Array.from({length:k},(_,i)=>Math.floor(n/2**(8*i))&255),P=[],C=[];let off=0;for(const[name,data]of files){const n=enc.encode(name),d=typeof data==='string'?enc.encode(data):data,h=[...le(20,2),...le(2048,2),0,0,0,0,...le(0x5a21,2),...le(crc(d),4),...le(d.length,4),...le(d.length,4),...le(n.length,2),0,0];
@@ -311,5 +314,5 @@ function sse(){let buf='';return chunk=>{buf+=chunk;const out=[];let i;while((i=
    new: burada yok | same: aynı hali zaten burada | replace: buradaki son taşımadan beri değişmemiş, gelen daha yeni | older: buradaki değişmemiş ama gelen daha eski
    both: buradaki de değişmiş (ya da hiç taşınmamış): gelen alınır, buradaki ayrı parça olarak saklanır. Hiçbir durumda iş kaybolmaz. */
 function moveVerdict(l,s,moved){if(!l||l.del)return'new';const lu=l.updated||0,su=s.updated||0;if(lu===su)return'same';if(moved===undefined||lu!==moved)return'both';return su>lu?'replace':'older'}
-return{moveVerdict,jsonFrom,sse,mergeSongs,Q,ROOTS,SCALES,METERS,DR,parse,spell,nn,noteNum,keyName,pcs,inSc,barT,pulses,half,newPart,newSong,setBars,STYLES,styleOf,formIdeas,fitNs,hasL,look,analyze,edges,CLEN,chHits,VR,scStep,viewAuto,viewWin,viewShift,loopEv,pageOf,pageFix,pageStep,barFill,spans,chordAt,voice,cluster,comp,bassLine,warp,events,formSeq,cands,fit,suggest,progress,groove,describe,patch,midi,zip,pcOf,clashes,contours,twists,chTwists,fromTaps,toDo}})();
+return{rfVol,moveVerdict,jsonFrom,sse,mergeSongs,Q,ROOTS,SCALES,METERS,DR,parse,spell,nn,noteNum,keyName,pcs,inSc,barT,pulses,half,newPart,newSong,setBars,STYLES,styleOf,formIdeas,fitNs,hasL,look,analyze,edges,CLEN,chHits,VR,scStep,viewAuto,viewWin,viewShift,loopEv,pageOf,pageFix,pageStep,barFill,spans,chordAt,voice,cluster,comp,bassLine,warp,events,formSeq,cands,fit,suggest,progress,groove,describe,patch,midi,zip,pcOf,clashes,contours,twists,chTwists,fromTaps,toDo}})();
 if(typeof module!=='undefined')module.exports=T;

@@ -19,7 +19,7 @@ Her özellik, her karar ve her düzeltme bu ölçüyle sınanır.
    yalnız istendiğinde. Uygulamadaki Claude dahil hiçbir öneri bunun önüne geçmez.
 
 ## Donanımlar
-D1–D25, adlarıyla `checks.js` içindeki `CAPS` listesinde durur. Her donanımın en az bir kontrolü vardır.
+D1–D26, adlarıyla `checks.js` içindeki `CAPS` listesinde durur. Her donanımın en az bir kontrolü vardır.
 
 ## İki sürüm, tek kod
 Aynı dosyalar iki yerde yayınlanır. Sayfa hangisinde olduğunu kendisi anlar (`index.html`deki ilk betik, `app.js`de `SOLO`).
@@ -215,3 +215,14 @@ en çok 15 sent kayık. Yeni örnek eklenince önce akordu ölçülür.
 
 Açık konu: bu ses kontrolleri WebKit'te mırıldanma kontrolünden önce koşunca mırıldanmada bir nota kopuyordu (4 koşunun 4'ünde); sona alınınca
 kopmuyor. Nedeni kesin bulunmadı. Şüphe: kayıt ana iş parçacığında (ScriptProcessor), sayfa meşgulken ses parçası kaçıyor. Kalıcı çözüm AudioWorklet.
+
+## Riff: melodinin altında ikinci ses (D26, 29 Aralık 2026)
+
+Neden: "Leo Hornstraat 28"de riff temanın altında dönüyor ve bölümün akoruna göre nota değiştiriyor. Uygulamada bölüm başına tek melodi vardı.
+
+- Veri: bölümde isteğe bağlı `rf` dizisi, `mel` ile aynı biçimde (`[tik, uzunluk, nota]`). Yoksa bölüm eskisi gibidir, eski parçalara hiçbir şey yazılmaz.
+- Çalma: melodi katmanıyla birlikte çalar ve susar, melodiden hafiftir (`vol.r`, varsayılan 0,6; Sesler'de Riff kaydırıcısı).
+- Düzenleme: Melodi ekranında Melodi / Riff düğmesi hangi sesi yazdığını seçer. Koyma, sürükleme, silme, ölçü kopyalama, tuşlarla yazma,
+  oktav ve temizleme yalnız seçili sese dokunur. Öbür ses gölge olarak görünür. Mırıldan, Ritmi vur, Şaşırt ve Ritme ses ver hep melodiye yazar.
+- Ölçü sayısı, ikiye katlama ve gam değişimi iki sesi birlikte taşır. Lead sheet yalnız melodiyi yazar. MIDI'de riff kendi izinde ve dosyasındadır.
+- Uygulamanın içindeki Claude riff'i görür (`T.describe`).

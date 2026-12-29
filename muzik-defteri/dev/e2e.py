@@ -356,6 +356,23 @@ async def gtr_checks(pg,J,need,chk,shot,pfx):
         await pg.evaluate("document.getElementById('bSongs').click()"); await pg.wait_for_timeout(200); await pg.click(".li[data-id='pakis'] button"); await pg.wait_for_timeout(200); await pg.click('[data-t=c]'); await pg.locator('button:visible',has_text='Ses').first.click(); await pg.click('dialog [data-cs=gtr]'); need(await J(pg,'__md.song.cs')=='gtr'); await shot(pg,'gitar_sesler' if not pfx else 'gitar_sesler_'+pfx[0]); await pg.keyboard.press('Escape'); await pg.click('#bPlay'); z=[]
         for k in range(12): await pg.wait_for_timeout(250); z.append(await J(pg,'__md.S.echo()'))
         need(await J(pg,'__md.S.playing') and max(z)>.002,('çalarken yankı yok',z)); await pg.click('#bPlay'); await pg.wait_for_timeout(1500); e=await J(pg,'__md.S.echo()'); need(e<max(z)*.05,('durunca yankı',e,max(z))); await pg.click('#bUndo')
+# ---------- riff: ikinci ses (D26) ----------
+async def riff_checks(pg,J,need,chk,shot,pfx):
+    tag='w_' if 'WebKit' in pfx else 'g_' if pfx else 'p_'; MEL='JSON.stringify(__md.song.parts.A.mel)'; RF='(__md.song.parts[__md.ui.part].rf||[])'
+    async def cell(col,row):
+        b=await pg.locator('#roll').bounding_box(); return b['x']+60+col*28,b['y']+60+row*30
+    async def tap(col,row): x,y=await cell(col,row); await pg.mouse.click(x,y); await pg.wait_for_timeout(200)
+    async with chk('D26',pfx+'“+ Riff” ile ikinci ses açılıyor; dokununca riff yazılıyor, melodi yerinde kalıyor; geri alınıyor'):
+        await pg.evaluate("document.getElementById('bSongs').click()"); await pg.wait_for_timeout(200); await pg.click(".li[data-id='pakis'] button"); await pg.wait_for_timeout(250); await pg.click('[data-p=A]'); await pg.click('[data-t=m]'); m0=await J(pg,MEL); need(await J(pg,"!Object.values(__md.song.parts).some(p=>p.rf)"),'eski parçaya riff alanı yazılmış'); need(await pg.locator('#tHum').count()==1)
+        await pg.locator('#tRa').scroll_into_view_if_needed(); await pg.click('#tRa'); await pg.wait_for_timeout(200); need(await pg.locator('#tRf [aria-pressed=true]').text_content()=='Riff'); need(await J(pg,"(()=>{const r=document.getElementById('tRf').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth})()"),'Melodi/Riff düğmesi görünmüyor'); need(await pg.locator('#tHum').count()==0 and await pg.locator('#tTw').count()==0,'riff yazarken melodi araçları duruyor')
+        await tap(1,2); await tap(4,4); n=await J(pg,RF+'.length'); need(n==2,('riff notası',n)); need(await J(pg,MEL)==m0,'melodi değişti'); await shot(pg,tag+'riff'); await pg.click('#bUndo'); need(await J(pg,RF+'.length')==1); await pg.click('#bRedo'); need(await J(pg,RF+'.length')==2)
+    async with chk('D26',pfx+'Melodi / Riff düğmesi sesi değiştiriyor; her dokunuş yalnız seçili sese; silme de öyle'):
+        await pg.click('#tRf [data-v=mel]'); await pg.wait_for_timeout(200); need(await pg.locator('#tHum').count()==1); r0=await J(pg,'JSON.stringify('+RF+')'); n0=await J(pg,'__md.song.parts.A.mel.length'); await tap(6,1); need(await J(pg,'__md.song.parts.A.mel.length')!=n0,'melodiye nota gelmedi'); need(await J(pg,'JSON.stringify('+RF+')')==r0,'riff değişti'); await pg.click('#bUndo'); await pg.click('#tRf [data-v=rf]'); await pg.wait_for_timeout(200); m0=await J(pg,MEL); await tap(1,2); need(await J(pg,RF+'.length')==1,'riff notası silinmedi'); need(await J(pg,MEL)==m0,'silerken melodi değişti'); await pg.click('#bUndo')
+    async with chk('D26',pfx+'Riff çalarken duyuluyor (melodiden hafif), oktavı ve düzeyi ayrı ayarlanıyor, sayfa sağlam'):
+        e=await J(pg,"(()=>{const T=__md.T,s=__md.song,E=T.events(s,'A');return[E.filter(e=>e.r).length,Math.max(...E.filter(e=>e.r).map(e=>e.v)),Math.min(...E.filter(e=>e.k==='m'&&!e.r).map(e=>e.v))]})()") if await J(pg,'!!__md.T') else None
+        need(e is None or (e[0]==2 and e[1]<e[2]),e); m0=await J(pg,MEL); a=await J(pg,RF+'.map(e=>e[2])'); await pg.locator('#tOd').scroll_into_view_if_needed(); await pg.click('#tOd'); b=await J(pg,RF+'.map(e=>e[2])'); need([x-12 for x in a]==b and await J(pg,MEL)==m0,(a,b)); await pg.click('#bUndo')
+        await pg.locator('#tMix').scroll_into_view_if_needed(); await pg.click('#tMix'); await pg.wait_for_selector('dialog [data-v=r]'); await J(pg,"(()=>{const i=document.querySelector('dialog [data-v=r]');i.value='1';i.dispatchEvent(new Event('input',{bubbles:true}))})()"); need(await J(pg,'__md.song.vol.r')==1); await pg.keyboard.press('Escape'); await pg.click('#bPlay'); await pg.wait_for_timeout(900); need(await J(pg,'__md.S.playing')); await pg.click('#bPlay')
+        bad=[r for r in await J(pg,"__md.CHK.run({dev:true,only:'D21'})") if r['st']=='fail']; need(not bad,'; '.join(r['name']+' '+r['note'] for r in bad)); bad=[r for r in await J(pg,"__md.CHK.run({only:'D26'})") if r['st']=='fail']; need(not bad,'; '.join(r['name']+' '+r['note'] for r in bad)); need(await J(pg,'document.documentElement.scrollWidth<=innerWidth'),'yana taşıyor')
 async def tall_checks(ctx,J,need,chk,shot):
     for w,h in((1440,870),(1280,640),(1024,560)):
         c,pg=await ctx(w,h,touch=False,pre=SEEDF)
@@ -498,6 +515,8 @@ async def main():
         await tall_checks(ctx,J,need,chk,shot)
         c,pg=await ctx(390,740,pre=SEEDF); await style_checks(pg,J,need,chk,shot,''); await c.close()
         c,pg=await ctx(390,740,pre=SEEDF); await gtr_checks(pg,J,need,chk,shot,''); await c.close()
+        c,pg=await ctx(390,740,pre=SEEDF); await riff_checks(pg,J,need,chk,shot,''); await c.close()
+        c,pg=await ctx(1500,820,touch=False,pre=SEEDF); await riff_checks(pg,J,need,chk,shot,'Geniş ekran: '); await c.close()
         c,pg=await ctx(1500,820,touch=False,pre=SEEDF); await style_checks(pg,J,need,chk,shot,'Geniş ekran: '); await c.close()
         # ---------- telefon: Şaşırt ve küme sesler ----------
         c,pg=await ctx(390,740); TS="document.getElementById('toast').textContent"; MEL='JSON.stringify(__md.song.parts.A.mel)'; CH='__md.song.parts.A.ch.join()'
@@ -832,7 +851,7 @@ async def main():
                 try: await pg.reload(); await pg.wait_for_function('window.__md&&__md.S.loaded===__md.S.total',timeout=40000); need(await J(pg,"__md.song.name==='Claude’da değişti'&&Object.values(__md.songs).some(s=>s.parts.A.mel.length===7)"),'parçalar yerinde değil')
                 finally: NET['down']=False
             # gitar ve bas akordu: mikrofon kontrollerinden sonra, kendi sayfasında (uzun çevrimdışı kayıtlar yapıyor)
-            cw=await wk.new_context(viewport={'width':390,'height':740},device_scale_factor=2,has_touch=True,is_mobile=True,user_agent=IPHONE); pw=await cw.new_page(); await pw.add_init_script(SEEDF); await pw.goto(BASE); await pw.wait_for_function('window.__md&&__md.S.loaded===__md.S.total',timeout=60000); await pw.wait_for_timeout(300); await gtr_checks(pw,J,need,chk,shot,'WebKit: '); await cw.close()
+            cw=await wk.new_context(viewport={'width':390,'height':740},device_scale_factor=2,has_touch=True,is_mobile=True,user_agent=IPHONE); pw=await cw.new_page(); await pw.add_init_script(SEEDF); await pw.goto(BASE); await pw.wait_for_function('window.__md&&__md.S.loaded===__md.S.total',timeout=60000); await pw.wait_for_timeout(300); await gtr_checks(pw,J,need,chk,shot,'WebKit: '); await riff_checks(pw,J,need,chk,shot,'WebKit: '); await cw.close()
             await c.close(); await wk.close()
     rec('D21','Sayfada hata yok',not errs,'; '.join(dict.fromkeys(errs))[:300])
     httpd.shutdown()
