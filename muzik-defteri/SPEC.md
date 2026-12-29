@@ -71,7 +71,7 @@ açılışta eksik dosyaları kendisi tamamlar (`warm`, kontrolü e2e'de).
 - `checks.js`: donanım kontrolleri (Node'da, tarayıcıda ve uygulamanın içinde aynı dosya)
 - `sw.js`, `manifest.webmanifest`, `icons/`: GitHub sürümünde ana ekran ve internetsiz açılma
 - `dev/`: kontrol betikleri (`run-checks.js`, `e2e.py`, `sw-list.js`, `write-run.py`) ve son koşunun özeti
-- `s/`: ses örnekleri (CC0: Virtuosity Drums, VCSL, VSCO 2 CE); `lame.min.js`: MP3 kodlayıcı (lamejs)
+- `s/`: ses örnekleri (CC0: Virtuosity Drums, VCSL, VSCO 2 CE, Karoryfer Black And Green Guitars); `lame.min.js`: MP3 kodlayıcı (lamejs)
 
 ## Şaşırt ve küme sesler (D24, 25 Aralık 2026)
 
@@ -190,3 +190,14 @@ Tarz parçanın içinde durur (`song.st`), her an değişir, hiçbir notaya doku
 - Seçim yeri: boş parçada başlangıç ekranı, sonra Parçalar > "Bu parçanın yazma tarzı". Seçmek zorunlu değil.
 - Claude'a tarz her istekle gider (`T.describe`); kuralları `RULES` içindeki "Yazma tarzı" bölümünde.
 - Dört ve daha çok ayrı bölüm arka arkaya gelip hiçbiri dönmüyorsa `T.look` bunu söyler (`return`): bütünlük.
+
+## Ambient gitar (D10, Alper 29 Aralık 2026)
+
+Alper: "Akorları piyano yerine Bill Frisell veya Jakob Bro tarzı elektroniklerle çal." Sesler > Akoru çalan > Ambient gitar (`cs:'gtr'`).
+
+- Ses: gerçek elektro gitar kayıtlarından (CC0, Karoryfer Black And Green Guitars) uzun, tutulmuş 12 nota (`s/g_*.mp3`). Her notanın kendi
+  armonikleri kendi oranında tutulur, perdesi kaymaz (ölçüldü: en çok 4 sent).
+- Çalış (`voice`): ses pedalı gibi açılır (vuruş duyulmaz), 1,5 saniyede söner; notalar sağa sola hafif dağılır.
+- Pedallar (`graph`): tempoya bağlı (noktalı sekizlik) iki kulağa sırayla giden delay, her turda koyulaşır, sonu reverb'e karışır.
+  Yalnız gitar girer; öteki sesler değişmedi. Durunca yankı da kapanır (`G.echo`). MP3'ün sonuna 6 saniye kuyruk.
+- Yalnız ses değişir: notalar, vuruşlar ve akorlar aynı kalır.
