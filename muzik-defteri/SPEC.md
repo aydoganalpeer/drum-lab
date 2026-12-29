@@ -200,4 +200,7 @@ Alper: "Akorları piyano yerine Bill Frisell veya Jakob Bro tarzı elektronikler
 - Çalış (`voice`): ses pedalı gibi açılır (vuruş duyulmaz), 1,5 saniyede söner; notalar sağa sola hafif dağılır.
 - Pedallar (`graph`): tempoya bağlı (noktalı sekizlik) iki kulağa sırayla giden delay, her turda koyulaşır, sonu reverb'e karışır.
   Yalnız gitar girer; öteki sesler değişmedi. Durunca yankı da kapanır (`G.echo`). MP3'ün sonuna 6 saniye kuyruk.
+- Akorlar birbirine bulaşmaz (29 Aralık'ta bulundu: her ölçüde akor değişince eskisi yenisinin 0,9'u kadar duyuluyordu; delay'den). Akor
+  değişmeden 0,45 s önce sönmeye başlar, delay'e gidişi daha da erken kesilir; son akorda kesilmez. Kontrolü: yarım ses kayan iki akorda eskisi
+  yenisinin dörtte birinden az.
 - Yalnız ses değişir: notalar, vuruşlar ve akorlar aynı kalır.
