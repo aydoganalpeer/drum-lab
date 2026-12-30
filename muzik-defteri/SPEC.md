@@ -27,25 +27,32 @@ Aynı dosyalar iki yerde yayınlanır. Sayfa hangisinde olduğunu kendisi anlar 
 | | Claude'daki sürüm | GitHub sürümü (`SOLO`) |
 |---|---|---|
 | Adres | claude.ai/artifact/TTxCuvemYFhkq94mHUuotF | aydoganalpeer.github.io/drum-lab/muzik-defteri/ |
-| Claude ile çalışma (D14) | var (Claude'un kendi bağlantısı) | var: kullanıcının kendi API anahtarıyla; anahtar yoksa hazır akor önerileri |
+| Claude ile çalışma (D14) | "Claude'a götür": soru ve parça sohbete gider | aynı; ayrıca kendi API anahtarını girmiş cihazda içeride sohbet |
 | Cihazlar arası eşitleme (D22) | var | yok; parçalar o cihazda, taşımak için yedek dosyası |
 | Telefonda mikrofon (D1) | Claude uygulaması izin vermiyor | tarayıcıdan |
 | Dosya indirme (D20) | Claude'un penceresi | telefonda paylaşma penceresi, bilgisayarda düz indirme |
 | Ana ekran, internetsiz (D23) | yok | manifest + `sw.js` |
 | MIDI klavye (D6) | sayfaya izin verilmiyor; "Klavyeyle çal" parçayı kopyalayıp öbür sürümü açar | bilgisayarda Chrome, Edge, Firefox; iPhone'da yok |
 
-Parça bir sürümden ötekine panoyla taşınır: birinde Parçalar > Bu parçayı kopyala (GitHub sürümünde Öneri > Claude'da aç da aynı şey), öbüründe
+Parça bir sürümden ötekine panoyla taşınır: birinde Parçalar > Bu parçayı kopyala , öbüründe
 Parçalar > Kopyalananı al. Karar `T.moveVerdict`te: buradaki hali son taşımadan beri değişmediyse gelen onun yerine geçer; iki yerde de değiştiyse
 gelen açılır, buradaki "(buradaki hali)" adıyla ayrı parça olarak saklanır. Yedek dosyası (Hepsini dosyaya al) da iki sürümde açılır: aynı parçanın yenisi kalır.
 
+**Claude'a götür** (D14, Alper 30 Aralık 2026: "Orayı kaldır … onun yerine 'bunu Claude'a götür' seçeneği olsun … direkt parça sana gitsin ve sorumu sana
+iletebileyim"). Uygulamanın içindeki Claude paneli kalktı; `sample` artık istenmez. Üstteki düğme (`gotDlg`) soruyu alır, hazır üç soru da var. "Sohbeti aç"
+`https://claude.ai/new?q=` ile soru + parçanın tarifini (`T.letter`: kimlik, açık yer, form, bölüm bölüm nota, akor, bas, davul, trafik) yeni sohbetin
+kutusuna yazar; gönderen kullanıcıdır. Aynı metin panoya da konur; "Kopyala" süren bir sohbete eklemek içindir. Bağlantı 14.000 karaktere kadar metin
+taşır; 13.000'i aşan parçada bağlantıya yalnız soru girer, notalar yapıştırılır. `#ai` paneli artık yalnız uygulamanın kendi önerileridir (Parçama bak,
+Hızlı akor önerisi, Şaşırt) ve iki sürümde de yandan açılır.
+
 **Klavyeyle çal** (D6, Alper 30 Aralık 2026: "MIDI'yi de bağlayabileyim"). Claude'un içindeki sayfa klavyeye izin alamaz ve böyle bir yetki yok. Ton ve
-zaman > MIDI klavye bağla izin alamazsa "Klavyeyle çal" düğmesi çıkar: parça panoya kopyalanır, GitHub sürümü `#klavye` ile açılır. Orada `klvDlg`
-iki adım gösterir: Parçamı getir (ya da Cmd+V), Klavyeyi bağla. Basılan nota pencerede görünür ("Duyuyorum: E5"). Parça adres çubuğunda taşınmaz:
+zaman > MIDI klavye bağla izin alamazsa "Klavyeyle çal" düğmesi çıkar: bütün defter (açık parça başta) panoya kopyalanır, GitHub sürümü `#klavye` ile açılır. Orada `klvDlg`
+iki adım gösterir: Defterimi getir (ya da Cmd+V), Klavyeyi bağla. Basılan nota pencerede görünür ("Duyuyorum: E5"). Parça adres çubuğunda taşınmaz:
 bağlantıyla parça açılabilseydi, API anahtarının durduğu sayfaya dışarıdan içerik sokulabilirdi. Dönüş aynı panoyla.
 
 ### GitHub sürümünde Claude
 Sayfa tarayıcıdan doğrudan `api.anthropic.com/v1/messages` adresine konuşur (`app.js`de `mkApi`; model ve adres `API` sabitinde). Anahtarı kullanıcı
-uygulamaya kendisi girer (Öneri > Claude'u bağla); yalnız o cihazın `localStorage`ında (`md.key`) durur. **Anahtar depoya, yedek dosyasına, ekrana,
+uygulamaya kendisi girer (Parçalar > Claude bağlantısı); yalnız o cihazın `localStorage`ında (`md.key`) durur. **Anahtar depoya, yedek dosyasına, ekrana,
 test kancasına ya da sohbete girmez; kullanıcıdan sohbette istenmez.** Max planının aylık API kredisi bu kullanımı karşılar (claude.ai > Settings >
 Billing > API credits). Testler gerçek API'ye gitmez: `dev/e2e.py` sahte bir `api.anthropic.com` kurar (akış, düşünme blokları, hatalar).
 Gerçek uç noktaya karşı elle doğrulanan: sahte anahtarla istek gidiyor (CORS geçiyor), 401 doğru okunuyor. Gerçek anahtarla ilk cevap cihazda denenir.
@@ -275,3 +282,12 @@ sıra sıra gitsin. Melodinin içinde de ben onları tek tek ayarlayabileyim. �
   Her tekrarı ayrı satır yap, Formdan çıkar. Yeni satır görünür yere kayar ve bir an parlar.
 - **Claude ve bakış**: tarif yerleri sırasıyla sayar; "part":"B2" yalnız o yeri değiştirir, B aynı kalır. A2, A'nın kopyası diye kusur sayılmaz.
   Lead sheet, MIDI ve döküm ayrılmış yeri kendi hâliyle yazar.
+- **Intro ve Vamp** (Alper, 30 Aralık 2026: "intro ekleme kısmı olsun, vamp ekleme section'ı olsun, bunları kolay navige edebileyim"): iç adları `I` ve `V`,
+  ekranda, kâğıtta ve Claude'a giden metinde `T.say` ile "Intro", "Vamp", "Vamp 2". Bir satırları bir yerdir: Vamp ×4 şeritte tek düğme, dört kez döner.
+  Trafik'te "+ Intro" ve "+ Vamp"; Bölüm ekle penceresinde de var. Intro arkasından gelen, Vamp önündeki bölümün altlığını (akor, bas, davul, riff; melodisiz)
+  alır; Vamp en çok 4 ölçü, ×4, notu "işaretle çık". Form fikirlerinde Intro yalnız başta bir kez çalar. Bilgisayarda Q ve W önceki, sonraki bölüme geçer.
+- **Az ve büyük bölüm** (Alper, 30 Aralık 2026: "A1, A2, B, C, B2, B7 falan çok karışıyor … ölçülerini büyütüp … A, B, C, tekrar A2"): "Altındakiyle birleştir"
+  (`T.merge`) iki yeri tek bölüm yapar, **duyulan aynı kalır** (kontrol bütün olayları karşılaştırır). Bir yarıda kapalı katmanın notaları o yarıda silinir;
+  akorun çalımı, küme olup olmadığı ve ses dizilişinin yeniden başladığı yer `cy` alanında, akorun sustuğu yer `N.C.` ile saklanır; yürüyen bas nota olur.
+  En çok 16 ölçü; dönen Vamp ve biri doğaçlamaya açık iki yer birleşmez. Birleşen, var olan bir bölümün aynısıysa ona bağlanır.
+  "Adını değiştir" (`T.relabel`) harfi değiştirir; kullanılan harf onun çeşitlemesi olur (B2 → A2). Tek kalan A'nın adı değişmez.

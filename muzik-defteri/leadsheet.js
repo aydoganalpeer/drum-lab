@@ -34,16 +34,16 @@ function measure(s,m,ev,hard){const B=T.barT(s),a0=m*B,d4=s.den===4,G=d4?null:T.
   const grp=x=>d4?Math.floor(x.pos/12)+(x.tm?.5:0):gs(x.pos);let run=[];const flush=()=>{if(run.length>1)run.forEach((x,i)=>x.beam=i===0?'begin':i===run.length-1?'end':'continue');run=[]};
   for(const x of out){const bm=!x.rest&&(x.type==='eighth'||x.type==='16th');if(!bm||(run.length&&(grp(run[0])!==grp(x)||run[run.length-1].pos+run[run.length-1].dur!==x.pos)))flush();if(bm)run.push(x)}flush();
   return out}
-function harmony(sym){const c=T.parse(sym,true);if(!c)return'';const r=sp1(c.rn),sl=c.sym.split('/')[1],b=sl?sp1(sl):null,k=KIND[c.q];
+function harmony(sym){if(sym==='N.C.')return'<harmony><root><root-step text="">C</root-step></root><kind text="N.C.">none</kind></harmony>';const c=T.parse(sym,true);if(!c)return'';const r=sp1(c.rn),sl=c.sym.split('/')[1],b=sl?sp1(sl):null,k=KIND[c.q];
   return`<harmony><root><root-step>${r.step}</root-step>${r.alter?`<root-alter>${r.alter}</root-alter>`:''}</root><kind text="${esc(c.q)}">${k||'other'}</kind>${b?`<bass><bass-step>${b.step}</bass-step>${b.alter?`<bass-alter>${b.alter}</bass-alter>`:''}</bass>`:''}</harmony>`}
 /* o.ch false: akorsuz kâğıt (akorları çalan bulacak); melodi, form ve notlar aynı */
 function xml(s,o={}){const noCh=o.ch===false;if(noCh){s={...s,parts:Object.fromEntries(Object.entries(s.parts).map(([k,p])=>[k,{...p,ch:p.ch.map(()=>'')}]))}}const B=T.barT(s),f=fifths(s),ka=keyAlt(f),names=Object.keys(s.parts).sort(T.byName).filter(k=>s.parts[k].mel.length||s.parts[k].ch.some(Boolean));if(!names.length)return'';
-  const traf=s.form.map(x=>x.p+(x.n>1?'×'+x.n:'')+(x.o||x.x?' ('+[x.o?'doğaçlama':'',x.x].filter(Boolean).join(', ')+')':'')).join(' → ');let ms='',no=0;
+  const traf=s.form.map(x=>T.say(x.p)+(x.n>1?'×'+x.n:'')+(x.o||x.x?' ('+[x.o?'doğaçlama':'',x.x].filter(Boolean).join(', ')+')':'')).join(' → ');let ms='',no=0;
   names.forEach((k,pi)=>{const p=s.parts[k],ev=line(s,p),h=T.half(s);
     for(let m=0;m<p.bars;m++){no++;const hard=[0];if(p.ch[2*m+1]&&T.parse(p.ch[2*m+1],true))hard.push(h);const el=measure(s,m,ev,hard),st={};let x=`<measure number="${no}">`;
       if(no>1&&(m%4===0))x+='<print new-system="yes"/>';
       if(no===1)x+=`<attributes><divisions>12</divisions><key><fifths>${f}</fifths></key><time><beats>${s.num}</beats><beat-type>${s.den}</beat-type></time><clef><sign>G</sign><line>2</line></clef></attributes><direction placement="above"><direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>${s.bpm}</per-minute></metronome></direction-type><sound tempo="${s.bpm}"/></direction>${s.swing?'<direction placement="above"><direction-type><words font-style="italic">Swing</words></direction-type></direction>':''}`;
-      if(m===0)x+=`<direction placement="above"><direction-type><rehearsal>${k}</rehearsal></direction-type></direction>`;
+      if(m===0)x+=`<direction placement="above"><direction-type><rehearsal>${T.say(k)}</rehearsal></direction-type></direction>`;
       for(const e of el){for(const[i,pos]of[[2*m,0],[2*m+1,h]])if(e.pos===pos&&p.ch[i])x+=harmony(p.ch[i]);
         if(e.whole){x+=`<note><rest measure="yes"/><duration>${B}</duration><voice>1</voice></note>`;continue}
         let n='<note>';if(e.rest)n+='<rest/>';else{const q=sp1(T.nn(s,e.p)),id=q.step+q.oct,cur=id in st?st[id]:ka[q.step]||0;e.acc=!e.te&&q.alter!==cur?AC[q.alter]:null;st[id]=q.alter;n+=`<pitch><step>${q.step}</step>${q.alter?`<alter>${q.alter}</alter>`:''}<octave>${q.oct}</octave></pitch>`}
