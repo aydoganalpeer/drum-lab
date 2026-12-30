@@ -19,7 +19,7 @@ Her özellik, her karar ve her düzeltme bu ölçüyle sınanır.
    yalnız istendiğinde. Uygulamadaki Claude dahil hiçbir öneri bunun önüne geçmez.
 
 ## Donanımlar
-D1–D27, adlarıyla `checks.js` içindeki `CAPS` listesinde durur. Her donanımın en az bir kontrolü vardır.
+D1–D29, adlarıyla `checks.js` içindeki `CAPS` listesinde durur. Her donanımın en az bir kontrolü vardır.
 
 ## İki sürüm, tek kod
 Aynı dosyalar iki yerde yayınlanır. Sayfa hangisinde olduğunu kendisi anlar (`index.html`deki ilk betik, `app.js`de `SOLO`).
@@ -83,7 +83,7 @@ açılışta eksik dosyaları kendisi tamamlar (`warm`, kontrolü e2e'de).
 - `checks.js`: donanım kontrolleri (Node'da, tarayıcıda ve uygulamanın içinde aynı dosya)
 - `sw.js`, `manifest.webmanifest`, `icons/`: GitHub sürümünde ana ekran ve internetsiz açılma
 - `dev/`: kontrol betikleri (`run-checks.js`, `e2e.py`, `sw-list.js`, `write-run.py`) ve son koşunun özeti
-- `s/`: ses örnekleri (CC0: Virtuosity Drums, VCSL, VSCO 2 CE, Karoryfer Black And Green Guitars); `lame.min.js`: MP3 kodlayıcı (lamejs)
+- `s/`: ses örnekleri (CC0: Virtuosity Drums, VCSL, VSCO 2 CE, Karoryfer Black And Green Guitars, Meatbass, Swirly Drums); `lame.min.js`: MP3 kodlayıcı (lamejs)
 
 ## Şaşırt ve küme sesler (D24, 25 Aralık 2026)
 
@@ -291,3 +291,20 @@ sıra sıra gitsin. Melodinin içinde de ben onları tek tek ayarlayabileyim. �
   akorun çalımı, küme olup olmadığı ve ses dizilişinin yeniden başladığı yer `cy` alanında, akorun sustuğu yer `N.C.` ile saklanır; yürüyen bas nota olur.
   En çok 16 ölçü; dönen Vamp ve biri doğaçlamaya açık iki yer birleşmez. Birleşen, var olan bir bölümün aynısıysa ona bağlanır.
   "Adını değiştir" (`T.relabel`) harfi değiştirir; kullanılan harf onun çeşitlemesi olur (B2 → A2). Tek kalan A'nın adı değişmez.
+
+## Grup sesleri ve şiddet (D28, D29, Alper 30 Aralık 2026)
+
+Alper: "Bu kayıttaki soundları deftere de alsana. Orada da duyabileyim ben yazarken." Trio ve tenor kaydındaki çalgılar defterde de var; böylece yazarken
+grubun sesi duyulur.
+
+- **Çalgılar** (Ses düğmesi, `mixDlg`): melodiye Gitar (`egtr`, tele vuruş) ve Tenor (`tenor`), akora Gitar, basa Kontrbas 1958 (`song.bs='kb'`).
+  "Grup" düğmesi üçünü birlikte seçer. "Yalnız bu bölümde" işaretliyse seçim o bölümde kalır (`p.ms`): riff gitarda, tema tenorda olabilir.
+  Tenor tek ses çalar; melodi ondayken riff kendiliğinden gitara geçer.
+- **Tenor**: yazılandan bir oktav aşağıda duyulur (tenorcu kâğıdı böyle okur; kayıtta da böyleydi). Bağlı notalar (`e.lg`, `T.events` işaretler) tek nefeste, uzun notada geç başlayan titreme, kısık çalınca koyulaşan ton. Uzun nota sönmez:
+  örnek 1,6–3,9 saniye arasında döner, iki uç dosyada birbirine eşlenmiştir.
+- **Fırça** (`p.dk='br'`, Davul ekranında Baget / Fırça): bölüm başına. Trampet, kenar, ride, tomlar, crash ve ayak gerçek fırça kaydı. Yeni satır
+  "Daire" (`st`): trampette sürtme, sonraki daireye kadar sürer, en çok bir ölçü. Yalnız fırçada (ya da içinde nota varsa) görünür. Hazır ritim: "Fırça, daire".
+- **Şiddet** (`p.dy`, −2 fısıltı … 2 tepe; bölümün menüsünde): bütün katmanlar birlikte kısılır, sesin rengi de değişir; notalar ve zaman aynı.
+  MIDI ve MP3'e de girer. Takımı, şiddeti ya da çalgısı farklı iki bölüm sessizce birleşmez (`T.mergeNo`).
+- Sesler dosyada akortlu; kalan kayma `MEL.kb`deki üçüncü sayıda. Kontrol: her nota en çok 12 sent.
+- Kayıttaki kadar iyi değil: kayıtta nota başına daha çok örnek, nefes alan tempo ve ortak oda var; defterde bunların sadesi.
