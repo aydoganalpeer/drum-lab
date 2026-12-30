@@ -19,7 +19,7 @@ Her özellik, her karar ve her düzeltme bu ölçüyle sınanır.
    yalnız istendiğinde. Uygulamadaki Claude dahil hiçbir öneri bunun önüne geçmez.
 
 ## Donanımlar
-D1–D26, adlarıyla `checks.js` içindeki `CAPS` listesinde durur. Her donanımın en az bir kontrolü vardır.
+D1–D27, adlarıyla `checks.js` içindeki `CAPS` listesinde durur. Her donanımın en az bir kontrolü vardır.
 
 ## İki sürüm, tek kod
 Aynı dosyalar iki yerde yayınlanır. Sayfa hangisinde olduğunu kendisi anlar (`index.html`deki ilk betik, `app.js`de `SOLO`).
@@ -32,11 +32,16 @@ Aynı dosyalar iki yerde yayınlanır. Sayfa hangisinde olduğunu kendisi anlar 
 | Telefonda mikrofon (D1) | Claude uygulaması izin vermiyor | tarayıcıdan |
 | Dosya indirme (D20) | Claude'un penceresi | telefonda paylaşma penceresi, bilgisayarda düz indirme |
 | Ana ekran, internetsiz (D23) | yok | manifest + `sw.js` |
-| MIDI klavye (D6) | sayfaya izin verilmiyor | bilgisayarda Chrome, Edge, Firefox; iPhone'da yok |
+| MIDI klavye (D6) | sayfaya izin verilmiyor; "Klavyeyle çal" parçayı kopyalayıp öbür sürümü açar | bilgisayarda Chrome, Edge, Firefox; iPhone'da yok |
 
 Parça bir sürümden ötekine panoyla taşınır: birinde Parçalar > Bu parçayı kopyala (GitHub sürümünde Öneri > Claude'da aç da aynı şey), öbüründe
 Parçalar > Kopyalananı al. Karar `T.moveVerdict`te: buradaki hali son taşımadan beri değişmediyse gelen onun yerine geçer; iki yerde de değiştiyse
 gelen açılır, buradaki "(buradaki hali)" adıyla ayrı parça olarak saklanır. Yedek dosyası (Hepsini dosyaya al) da iki sürümde açılır: aynı parçanın yenisi kalır.
+
+**Klavyeyle çal** (D6, Alper 30 Aralık 2026: "MIDI'yi de bağlayabileyim"). Claude'un içindeki sayfa klavyeye izin alamaz ve böyle bir yetki yok. Ton ve
+zaman > MIDI klavye bağla izin alamazsa "Klavyeyle çal" düğmesi çıkar: parça panoya kopyalanır, GitHub sürümü `#klavye` ile açılır. Orada `klvDlg`
+iki adım gösterir: Parçamı getir (ya da Cmd+V), Klavyeyi bağla. Basılan nota pencerede görünür ("Duyuyorum: E5"). Parça adres çubuğunda taşınmaz:
+bağlantıyla parça açılabilseydi, API anahtarının durduğu sayfaya dışarıdan içerik sokulabilirdi. Dönüş aynı panoyla.
 
 ### GitHub sürümünde Claude
 Sayfa tarayıcıdan doğrudan `api.anthropic.com/v1/messages` adresine konuşur (`app.js`de `mkApi`; model ve adres `API` sabitinde). Anahtarı kullanıcı
@@ -248,3 +253,25 @@ Neden: "Leo Hornstraat 28"de riff temanın altında dönüyor ve bölümün akor
   oktav ve temizleme yalnız seçili sese dokunur. Öbür ses gölge olarak görünür. Mırıldan, Ritmi vur, Şaşırt ve Ritme ses ver hep melodiye yazar.
 - Ölçü sayısı, ikiye katlama ve gam değişimi iki sesi birlikte taşır. Lead sheet yalnız melodiyi yazar. MIDI'de riff kendi izinde ve dosyasındadır.
 - Uygulamanın içindeki Claude riff'i görür (`T.describe`).
+
+## Formdaki yerler: A, A2, B, B2 (D27, Alper 30 Aralık 2026)
+
+Alper: "İkinci B kısmı geldiğinde sadece o ikinci B'yi düzenlemek istiyorum … A olsun, tekrar aynı şeyi kullanacaksam A2 olsun orası ve böyle
+sıra sıra gitsin. Melodinin içinde de ben onları tek tek ayarlayabileyim. … Yeni section'lar açarken onu formda, trafikte daha rahat oturtabileyim."
+
+- **Yer** (`T.places`): formun her geçişi (×2 iki yerdir) kendi adını taşır; ad, harfin kaçıncı gelişi olduğudur: A, A2, B, C, B2. `parts` anahtarı
+  bölümün ilk duyulduğu yerin adıdır (`T.norm`, her form değişikliğinden sonra). Eski parçalarda hiçbir ad ve hiçbir nota değişmez.
+- **Aynı ya da ayrı**: tekrar eden yer, dokunulmadıkça ilkinin aynısıdır ("=A") ve ilki değişince o da değişir (bir kez söylenir). O yerde bir şey
+  değiştirildiği an (nota, akor, bas, davul, riff, uzunluk, öneri) yalnız orası ayrılır (`fork`/`T.split`); ×n satırı gerekirse bölünür, süre ve katmanlar
+  aynı kalır. Sonunda hiçbir nota değişmediyse yer ayrılmaz (`forkEnd`). Tempo, ton, ölçü ve ses ayarı hiçbir yeri ayırmaz. Geri al eski hâli getirir.
+- **Ekran yerinde durur**: görüntü, döngü ve başlangıç ölçüsü bölümün anahtarına değil yerin adına bağlıdır (`lab()`); ayrılırken hiçbir şey kaymaz.
+- **Şerit** (`strip`): formdaki her yer sırasıyla bir düğme. Telefonda dörtten çok yer olunca kendi satırına iner, yana kayar; "+" hep görünür.
+  Formda olmayan bölümler sonda ve soluk.
+- **Bölüm penceresi** ("4 ölçü" düğmesi): yerin durumu (neyin aynısı, kiminle ortak), Şimdi ayır, Yeniden B ile aynı yap, Arkasına bölüm ekle,
+  Formdan çıkar. Tek kalan A çıkarılamaz.
+- **Bölüm ekle** (`addPart`; şeritteki "+", Trafik'teki "+ Bölüm ekle", satırdaki ⋯): önce yeri seçilir (Başa ya da hangisinin arkasına; "B ile C
+  arasına girer"), sonra ne geleceği: var olan bir bölüm (altında alacağı ad: "A3 olur") ya da sıradaki yeni harf. En çok 8 harf.
+- **Trafik**: satır adı yerin adıdır, tekrar satırı A–A2; başka yerin aynısıysa altında "= A". ⋯: Notalarını aç, Altına bölüm ekle, Ayır ya da aynı yap,
+  Her tekrarı ayrı satır yap, Formdan çıkar. Yeni satır görünür yere kayar ve bir an parlar.
+- **Claude ve bakış**: tarif yerleri sırasıyla sayar; "part":"B2" yalnız o yeri değiştirir, B aynı kalır. A2, A'nın kopyası diye kusur sayılmaz.
+  Lead sheet, MIDI ve döküm ayrılmış yeri kendi hâliyle yazar.
