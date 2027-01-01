@@ -58,18 +58,28 @@ const kill=(v,at,f=.02)=>{try{v.g.gain.cancelScheduledValues(at);v.g.gain.setTar
 /* ---- çalıcı ---- */
 let P=null,tm=null,onend=()=>{};
 const lat=()=>ctx?(ctx.outputLatency||ctx.baseLatency||.01):0;
-function pump(){if(!P)return;const c=ctx,now=c.currentTime,ah=document.hidden?1.6:.3;
-  if(P.cnt.length&&P.cnt[0].at<now+ah){const e=P.cnt.shift();live.add({v:voice(G,{k:'x',n:e.n},Math.max(now,e.at)),at:e.at})}
+function pump(){if(!P)return;clk();const c=ctx,now=c.currentTime,ah=document.hidden?1.6:.3;
+  while(P.cnt.length&&P.cnt[0].at<now+ah){const e=P.cnt.shift();if(e.at<now-.06)continue;live.add({v:e.e?voice(G,e.e,Math.max(now,e.at),e.e.l*P.sp,e.e.k==='c'?P.cs:P.ms):voice(G,{k:'x',n:e.n},Math.max(now,e.at)),at:e.at})}
   let guard=0;while(P&&guard++<4000){const L=P.ev.length;if(P.i>=L){if(!P.loop){if(now>P.t0+P.len*P.sp+.05){stop();onend()}return}if(!P.len)return;if(P.t0+P.len*P.sp>now+ah)return;P.t0+=P.len*P.sp;P.i=0;P.lap++;if(!L)return;continue}
     const e=P.ev[P.i],at=P.t0+e.t*P.sp;if(at>=now+ah)return;P.i++;if(at<now-.06)continue;const v=voice(G,e,Math.max(at,now),e.l*P.sp,e.k==='c'?P.cs:P.ms);live.add({v,at})}
   if(live.size>40)for(const x of live)if(x.v.end<now)live.delete(x)}
-function start(o){stop();const c=ensure();unmute();const sp=60/o.bpm/12;P={...o,sp,t0:0,i:0,lap:0,cnt:[]};G.tempo(sp);G.echo(true);const base=c.currentTime+.07;const from=o.from||0;let t=base;if(o.count){o.count.forEach(([tk,n])=>P.cnt.push({at:base+tk*sp,n}));t=base+o.countLen*sp}P.t0=t-from*sp;P.s0=t;P.i=P.ev.findIndex(e=>e.t>=from-.001);if(P.i<0)P.i=P.ev.length;clearInterval(tm);tm=setInterval(pump,25);pump();
-  const c0=c.currentTime,me=P;setTimeout(()=>{if(P===me&&ctx.currentTime-c0<.05){rebuild();start({...o,count:null})}},700)}
+function start(o){stop();const c=ensure();unmute();const sp=60/o.bpm/12;P={...o,sp,t0:0,i:0,lap:0,cnt:[]};G.tempo(sp);G.echo(true);const base=c.currentTime+.07;const from=o.from||0;let t=base;/* o.pre: sayım yerine ya da sayımla birlikte çalan giriş (önceki ölçünün sesleri), countLen içinde */if(o.count){o.count.forEach(([tk,n])=>P.cnt.push({at:base+tk*sp,n}));for(const e of o.pre||[])P.cnt.push({at:base+e.t*sp,e});P.cnt.sort((a,b)=>a.at-b.at);t=base+o.countLen*sp}P.t0=t-from*sp;P.s0=t;P.i=P.ev.findIndex(e=>e.t>=from-.001);if(P.i<0)P.i=P.ev.length;clearInterval(tm);tm=setInterval(pump,25);pump();
+  const c0=c.currentTime,me=P;setTimeout(()=>{if(P===me&&ctx.currentTime-c0<.05){rebuild();start({...o,count:null,pre:null})}},700)}
 function update(o){if(!P)return;const now=ctx.currentTime,edge=Math.max(now,now+.02);let tk=(now-P.t0)/P.sp;const sp=60/o.bpm/12;if(tk<0&&P.loop&&P.lap&&P.len){P.t0-=P.len*P.sp;P.lap--;tk+=P.len}/* off: ölçü döngüsünün bölüm içindeki başı. Döngü değişince çalan yer içindeyse sürer, değilse aynı vuruştan döngüye girer. */const cin=tk<0,od=cin?0:(P.off||0)-(o.off||0);if(o.len!==P.len||sp!==P.sp||od){tk+=od;if(P.loop&&o.len&&!cin)tk=((tk%o.len)+o.len)%o.len;P.t0=now-tk*sp}
   for(const x of live)if(x.at>edge){kill(x.v,now,.002);live.delete(x)}Object.assign(P,o,{sp});const lim=(edge-P.t0)/sp;P.i=P.ev.findIndex(e=>e.t>lim);if(P.i<0)P.i=P.ev.length}
 function stop(){clearInterval(tm);tm=null;const was=P;P=null;if(ctx&&was){const n=ctx.currentTime;G.echo(false);for(const x of live)kill(x.v,n,.03);live.clear()}}
 /* ortadan başlarken ilk ses duyulana kadar yer başlangıçtır; yoksa bir an önceki ölçü sayılır */
 const pos=()=>{if(!P)return null;if(P.from>0&&!P.count&&ctx.currentTime-lat()<P.s0)return P.from+(P.off||0);let t=(ctx.currentTime-lat()-P.t0)/P.sp;if(P.loop&&P.len&&t<0&&P.lap)t+=P.len;return t<0?t:t+(P.off||0)};
+/* ---- kayıt saati (D30) ---- Bir tuşa basıldığı an kulağa hangi vuruş geliyordu? currentTime ses kartının parçaları kadar sıçrar (ölçüldü: ±5 ms) ve olay geç işlenebilir;
+   onun yerine olayın kendi zaman damgası, tarayıcının "şu an hoparlörden çıkan örnek" bilgisiyle (getOutputTimestamp) eşlenir. Sayıları tutarsızsa (Safari) son iki saniyenin üst zarfı
+   ve bildirilen gecikme kullanılır. */
+let ckA=[],ckB=[],ckN=0;
+function clk(){if(!ctx||ctx.state!=='running')return;const p=performance.now(),d=ctx.currentTime-p/1000;if(ckA.length&&Math.abs(d-ckA[ckA.length-1][1])>.25){ckA=[];ckB=[]}ckA.push([p,d]);while(ckA[0][0]<p-2000)ckA.shift();
+  if(ctx.getOutputTimestamp&&ckN<60){const o=ctx.getOutputTimestamp(),h=o.contextTime-o.performanceTime/1000;if(o.contextTime>0&&o.performanceTime>0&&d-h>-.01&&d-h<.8)ckB.push([p,h]);else if(o.contextTime>0)ckN++;while(ckB.length&&ckB[0][0]<p-2000)ckB.shift()}}
+/* ts anında (performance.now ölçeği, ms) duyulan ses zamanı, sn */
+function heard(ts){clk();if(ckB.length>=6){const v=ckB.map(x=>x[1]).sort((a,b)=>a-b),n=v.length;if(v[Math.floor(n*.9)]-v[Math.floor(n*.1)]<.012)return ts/1000+v[n>>1]}let m=-1e9;for(const x of ckA)m=Math.max(m,x[1]);return m<-1e8?ctx.currentTime-lat():ts/1000+m-lat()}
+/* kaydın ya da çalmanın başından beri geçen tık, tur sayısıyla birlikte; sayım sırasında eksi. from0: o an basılan nota sıfırıncı tık olsun diye çalmanın gireceği yer */
+const tickAt=ts=>P?(heard(ts)-P.t0)/P.sp+P.lap*P.len:null,abs=()=>tickAt(performance.now()),from0=(ts,sp)=>Math.max(0,(ctx.currentTime+.07-heard(ts))/sp);
 /* ---- elle çalma ---- */
 const held={};
 function on(id,e,inst){ensure();unmute();off(id);const v=voice(G,e,ctx.currentTime+.001,e.k==='d'?0:30,inst);held[id]=v}
@@ -98,4 +108,4 @@ async function testLive(){const c=ensure();if(c.state!=='running')return{warn:tr
   return{ok:hits.length===n&&w<(exact?.001:.003),n:hits.length,of:n,ms:w*1000,exact}}
 const wake=()=>{if(ctx&&ctx.state!=='running'&&ctx.state!=='closed')ctx.resume().catch(()=>{})};
 if(typeof document!=='undefined'){document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake();pump()});document.addEventListener('pointerdown',wake,true)}
-return{echo(){if(!G)return 0;const d=new Float32Array(2048);G.an.getFloatTimeDomainData(d);return Math.sqrt(d.reduce((a,b)=>a+b*b,0)/2048)},testOffline,testLive,load,get ctx(){return ctx},ensure,start,update,stop,pos,lat,on,off,hit,chord,setVol,render,drone,get playing(){return !!P},get loaded(){return loaded},total:all.length,set onload(f){onload=f},set onend(f){onend=f},get P(){return P}}})();
+return{echo(){if(!G)return 0;const d=new Float32Array(2048);G.an.getFloatTimeDomainData(d);return Math.sqrt(d.reduce((a,b)=>a+b*b,0)/2048)},testOffline,testLive,load,get ctx(){return ctx},ensure,start,update,stop,pos,abs,tickAt,from0,clk,lat,on,off,hit,chord,setVol,render,drone,get playing(){return !!P},get loaded(){return loaded},total:all.length,set onload(f){onload=f},set onend(f){onend=f},get P(){return P}}})();

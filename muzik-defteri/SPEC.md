@@ -19,7 +19,7 @@ Her özellik, her karar ve her düzeltme bu ölçüyle sınanır.
    yalnız istendiğinde. Uygulamadaki Claude dahil hiçbir öneri bunun önüne geçmez.
 
 ## Donanımlar
-D1–D29, adlarıyla `checks.js` içindeki `CAPS` listesinde durur. Her donanımın en az bir kontrolü vardır.
+D1–D30, adlarıyla `checks.js` içindeki `CAPS` listesinde durur. Her donanımın en az bir kontrolü vardır.
 
 ## İki sürüm, tek kod
 Aynı dosyalar iki yerde yayınlanır. Sayfa hangisinde olduğunu kendisi anlar (`index.html`deki ilk betik, `app.js`de `SOLO`).
@@ -308,3 +308,35 @@ grubun sesi duyulur.
   MIDI ve MP3'e de girer. Takımı, şiddeti ya da çalgısı farklı iki bölüm sessizce birleşmez (`T.mergeNo`).
 - Sesler dosyada akortlu; kalan kayma `MEL.kb`deki üçüncü sayıda. Kontrol: her nota en çok 12 sent.
 - Kayıttaki kadar iyi değil: kayıtta nota başına daha çok örnek, nefes alan tempo ve ortak oda var; defterde bunların sadesi.
+
+## Çalarken kayıt: istenen ölçüden, müzik programı gibi (D30, Alper 1 Ocak 2027)
+
+Alper: "Kaydı istediğim ölçüden başlatabiliyor olmalıyım. O kayıt şeylerini daha geliştirsene." ve MIDI ile denerken: "Ritmik olarak çok accurate
+kaydetmiyor … Baya böyle müzik programı gibi çalışması lazım."
+
+Ölçülen neden (eski sürüm): her nota ekrandaki ızgaraya (çoğu zaman sekizlik) yuvarlanıyordu; üçlemeler ve onaltılıklar her zaman bozuluyordu. Basılan an
+`currentTime`dan okunuyordu (±6 ms sıçrar) ve olay geç işlenirse geç yazılıyordu. Her notada parça yeniden kuruluyordu. 480 denemelik sınavda eski yöntem 162,
+yenisi 476 çalışı nota nota doğru yazdı (`checks.js`, "Ritim okuma sınavı").
+
+- **Nereden** (`recWin`, `recGo`): şeritte seçilen ölçüden; düğme söyler ("● 5. ölçüden yaz"). Döngü açıksa döngüye. Uzunluk 1, 2, 4, 8 ölçü ya da sonuna kadar.
+  Ölçü menüsünde "● Buradan yaz". Mırıldan, Ritmi vur ve "Az önce çaldığımı al" da seçilen ölçüden koyar; gerisine dokunmaz. "+ 4 ölçü" bölümü uzatıp oradan başlar.
+- **Ayarlar** (`RO`, `recDlg`, cihazda kalır): sayım (1, 2 ölçü, önceki ölçünün sesi, ilk notamda başla, hemen), eskinin üstüne ya da yerine, başa dön ya da dur, kayıt hızı
+  (%100, 85, 70), ritmin yazılışı, tık, sol el basa (C4 altı), basış şiddeti, klavye ayarı.
+- **Saat** (`sound.js` `heard`, `tickAt`): olayın kendi zaman damgası, `getOutputTimestamp` ile o an duyulan sese çevrilir. Tutarsızsa (Safari) `currentTime`ın üst zarfı ve
+  bildirilen gecikme. Kontrolü: sayfa 90 ms'ye kadar takılırken 12 nota, en çok 6 ms sapma.
+- **Klavye ayarı** (`keyCal`, `RO.kl`): tıkla on iki vuruş; ortanca fark sonraki kayıtlardan çıkarılır. Gerçek klavyede ölçüm Alper'de.
+- **Ham kayıt**: çalınan her şey ham hâliyle durur (`rc.raw`, `TK.raw`); ekranda tam basıldığı yerde görünür, deftere tur dönünce ya da bitince topluca yazılır. Bütün
+  kayıt tek geri al adımı. Bitince satır: Dinle, Yeniden, Ritim, Sil; ritim sonradan değiştirilince ham kayıttan yeniden yazılır.
+- **Ritim okuma** (`T.gridFit`, `T.played`): vuruş başına dörtlük, sekizlik, onaltılık, üçleme; aile bütün cümleden (Viterbi), ölçüt çalanın kendi oynaması, sabit gecikme ve
+  yavaş kayma ayıklanır. "Hafif düzelt" sapmanın %40'ını bırakır, "Çaldığım gibi" birebir (1/20 tık) yazar; yalnız ölçü başından bir an önce basılan nota çizgiye alınır.
+  Kâğıda (`T.paper`) hep oturmuş hâli gider; MIDI'ye olduğu gibi.
+- **Veri**: notanın dördüncü sayısı basış şiddeti olabilir (`[tık, uzunluk, nota, 0–1]`); yoksa eskisi gibi. Tık artık kesirli olabilir.
+- **Akor ekranı**: klavyede basılan akorun adı (`T.nameCh`) satırda çıkar, dokununca ya da Enter ile konur; R ile akorlar çalarken yazılır.
+- Klavyeden: R yazar / bitirir, ⇧R yeniden.
+
+## Seçim ve ölçü işleri (D5, D15, 1 Ocak 2027)
+
+- **Seç** (`SE`, `#tSel`; bilgisayarda ⇧ + sürükle): notaları çevrele, birlikte kaydır. Satırda ▲▼ gamda basamak, ◀▶ ızgara adımı, yarım ses, oktav, arkasına bir daha, yerine oturt,
+  kopyala, sil. Gam dışı nota kaymasını korur. Klavyede oklar, ⇧ oktav, ⌥ yarım ses, ⌘D, ⌘C / ⌘V (başka parçaya da), ⌘A, Sil, Esc.
+- **Ölçü menüsü**: bütün katmanlarıyla önüne boş ölçü, arkasına bir daha, çıkar (`T.insBars`, `T.dupBars`, `T.delBars`); döngü seçiliyse o ölçüler birlikte.
+- Parça dosyası ve ses kaydı sayfanın üstüne bırakılınca açılır.
